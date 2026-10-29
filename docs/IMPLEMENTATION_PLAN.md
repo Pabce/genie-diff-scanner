@@ -29,8 +29,9 @@ validated neutrino implementation.
 
 The `diff_xsec` Python/JAX package contains the moving-boundary numerical
 prototype, C12 SuSAv2 electron QE/MEC components and elementary EM RES/DIS. JAX/jaxlib 0.12.0.1 with CPU/x64 is tested and pinned in `uv.lock`.
-The module table describes the intended full architecture; the audited C12 QE/MEC slices and elementary RES/DIS kernels/W integrals are
-implemented; the RES/DIS nuclear layer remains open.
+The module table describes the intended full architecture. Audited C12 QE/MEC,
+elementary RES/DIS, and the C12 RES/DIS nuclear layer are implemented, along
+with a four-component point interface. Complete experimental bins remain open.
 
 | Module | Responsibility |
 | --- | --- |
@@ -119,9 +120,16 @@ The active PDF interpolator is ROOT triangular, not the alternative GSL branch.
 Native PDF-Q2min=.8 is a genuine nonsmooth parameter point; selected-fit
 Jacobians hold it fixed, while full-input tests use .9. BW normalization is
 recomputed, with independent adaptive native-BW checks for width-limit controls.
-The suite now has 57 tests. M4 remains open for nuclear motion, binding, boosts,
-conditional measure/normalization and nuclear DIS modifications. Implement and
-validate that layer next before constructing the four-component C12 total.
+That elementary milestone had 57 tests. The subsequent
+[C12 nuclear continuation](NUCLEAR_RES_DIS.md) implements motion, remnant-mass
+binding, boosts, phase-space vetoes and nuclear DIS modification. The active
+scanner path has no extra conditional accepted-state normalization. Its cached
+and direct DIS join modes are now explicit and independently checked; all
+97 nuclear inelastic inputs remain connected. After separate component gates,
+the four-component C12 point interface exposes 100 inputs and the initial eight
+fit derivatives. M4 remains open for other nuclear branches/targets and M5 for
+complete experimental bins, student acceptance and fitting. M6 remains the
+microscopic tensor/PDF implementation obligation.
 
 ### M1: reference and catalogue work
 

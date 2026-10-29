@@ -10,18 +10,24 @@ Discrete model choices and numerical settings are separate from physics
 parameters. Dependence hidden inside external response tables is an explicit
 implementation obligation, not an automatically supported gradient.
 
-**Status, 2026-10-29:** standalone JAX/x64 C12 SuSAv2 QE/MEC and
-**elementary EM RES/DIS** are implemented. RES covers 18 resonances on p/n;
-DIS includes BY/GRV98 and normalized low-W multiplicity suppression. The shared
-Wcut derivative is checked with the physical kernels. Native comparisons cover
-468 RES/DIS points and 33 parameter controls; all 76 explicit inelastic inputs
-also pass numerical derivative checks. The suite has 57 tests.
+**Status, 2026-10-29:** standalone JAX/x64 **C12 QE+MEC+RES+DIS point spectra**
+are implemented. RES/DIS include the native LocalFGM histogram measure,
+remnant-mass binding, boosts, support and nuclear DIS correction. The nuclear
+inelastic tree exposes 97 inputs; the complete C12 tree exposes 100. Both
+values and derivatives are checked before accepting a fit Jacobian.
 
-RES/DIS nuclear folding, broader target coverage, microscopic tensor/PDF
+The default reproduces the scanner's cached DIS join with parameter-dependent
+spline construction; direct AGKY joining is a separate explicit mode. Their
+bound-nucleon predictions can differ materially. See the nuclear report.
+
+Finite-bin RES/DIS observables, broader target coverage, microscopic tensor/PDF
 parameter variation and fitting remain open. The QE assets require the explicit
 known-tail policy; MEC and PDF loading are strict. No GitHub remote is configured.
 
 ## Start here
+
+- [Nuclear RES/DIS and complete C12](docs/NUCLEAR_RES_DIS.md): scanner comparisons,
+  moving boundaries, joining modes, full input scope and remaining limitations.
 
 - [Elementary RES/DIS implementation](docs/RES_DIS.md): shared Wcut, native PDF
   interpolation, parameter scope, normalization and derivative evidence.
@@ -50,6 +56,21 @@ The first fitting benchmark uses these parameters, supplied by the user:
 `RES-Omega`, `Wcut`, `QEL-EM-XSecScale`, `MEC-EM-XSecScale`.
 The student's partial best-fit values and quoted percentages are not adopted
 as reference results or priors.
+
+## Run the complete C12 point example
+
+```bash
+uv sync --locked --extra test
+.venv/bin/python examples/c12.py \
+  --tensor-dir /path/to/external/tensors \
+  --pdf-grid /path/to/GRV98lo_patched.LHgrid \
+  --asset-policy g21_verified_zero_tail
+```
+
+Add `--jacobian` for the eight initial-fit derivatives. First compilation can
+take minutes; subsequent calls reuse compiled kernels. `--join-mode direct`
+selects the separately validated uncached contract. Neither prediction path
+loads GENIE or ROOT. A failed component produces an unaccepted (`NaN`) total.
 
 ## Run the elementary RES/DIS example
 

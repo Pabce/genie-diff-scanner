@@ -6,9 +6,10 @@ with direct AGKY low-W suppression. One shared `Common.wcut` controls both.
 The production code needs Python/JAX and the external PDF asset; it does not
 load GENIE, ROOT, GSL or LHAPDF.
 
-This completes the elementary part of M4. **The C12 RES/DIS nuclear folds are
-not implemented.** These per-nucleon results must not be added directly to the
-existing per-nucleus QE/MEC results to claim a G21 nuclear prediction.
+This completes the elementary part of M4. The subsequent
+[C12 nuclear implementation](NUCLEAR_RES_DIS.md) supplies the fold and complete
+point interface. The elementary per-nucleon results in this report must still
+not be added directly to per-nucleus QE/MEC predictions.
 The student's fit, other targets and underlying tensor/PDF construction remain
 separate unfinished work.
 

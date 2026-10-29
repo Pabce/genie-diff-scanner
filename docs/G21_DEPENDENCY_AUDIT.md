@@ -293,5 +293,26 @@ Specific findings supersede source-only assumptions:
   threshold/margin, not at an assumed charged-pion threshold. The BW and DIS
   components impose their own zeros. The reference retains these distinctions.
 
-The nuclear folding graph and microscopic response/PDF construction remain
-unresolved implementation work, rather than zero-gradient dependencies.
+The elementary support statement above needs a nuclear DIS qualification:
+`KPhaseSpace::WLim` explicitly raises the physical DIS floor to neutron+pion,
+in addition to the join's reconstructed-W threshold.
+
+## 8. C12 nuclear dependency closure (2026-10-29)
+
+[NUCLEAR_RES_DIS.md](NUCLEAR_RES_DIS.md) supersedes the earlier open nuclear-fold
+status for this one branch. C12 LocalFGM density, histogram normalization,
+target/remnant masses, boost/Jacobian, phase-space support and the nuclear DIS
+factor are parameterized. The full nuclear inelastic tree has 97 scalar inputs.
+The scanner's RES/DIS fold has no extra conditional accepted-state factor.
+RFG removal energy is inactive in its default remnant-mass binding branch.
+
+The scanner's default cached DIS joining and uncached direct joining are
+different off-shell contracts. Both now have explicit modes, and the spline
+coefficients in the cached mode remain parameter-dependent. Changing the
+first-positive-bin topology of that spline, the integer momentum-histogram
+topology, SRC tail, or binding selector requires an explicitly unsupported
+branch, never a hidden constant or fabricated zero gradient.
+
+Microscopic response/PDF construction, other nuclear branches and broader target
+coverage remain implementation obligations. C12 component closure is not full
+G21 or underlying-physics closure.

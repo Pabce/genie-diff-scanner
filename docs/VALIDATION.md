@@ -2,15 +2,32 @@
 
 This document defines physics acceptance work. Completed evidence includes the
 runtime audit, analytic moving-boundary prototype, [C12 QE](QE_C12.md),
-[C12 MEC and QE regression](MEC_C12.md), and [elementary RES/DIS](RES_DIS.md).
-The suite has 57 tests. QE/MEC each have 280 native points and three finite bins;
+[C12 MEC and QE regression](MEC_C12.md), [elementary RES/DIS](RES_DIS.md), and
+[nuclear RES/DIS plus complete C12 point spectra](NUCLEAR_RES_DIS.md).
+QE/MEC each have 280 native points and three finite bins;
 RES/DIS have 468 native points, 33 control checks at two finite-difference steps,
 physical Wcut integration checks, and numerical derivative checks for all 76
 explicit inputs. The full native PDF-floor derivative is undefined at .8;
 validation separates nominal values/selected fits from smooth full-input tests.
 The three RES width-limit derivative checks use an independently converged
 integral of the native BW formula because the cached native quadrature is noisy.
-This is not validation of a full G21 nuclear total or the student's fit.
+The nuclear continuation adds 576 bound-state comparisons, 42 native measure
+checks, eight kinematics in both DIS join modes, and derivative/refinement
+checks across 97 explicit inputs. Independent Wcut surface and spline-bulk
+checks use native scanner states. Four smooth folded controls are also checked
+against scanner finite differences in both modes. The complete C12 interface
+has 100 explicit inputs and separate component statuses; its initial-fit
+Jacobian uses the eight requested controls. Experimental bins, full target/model
+coverage, microscopic tensor/PDF parameters and the student's fit remain open.
+
+The scanner default and direct AGKY DIS paths are distinct off-shell contracts;
+acceptance uses matching modes. Nuclear point comparisons have a stated pilot
+budget of 0.5% relative plus 0.0002 nb/(GeV unit cosine), with scanner and JAX
+refinement reported separately. This budget is not a fit-level uncertainty.
+Tensor knots have valid values but may have nonsmooth shape derivatives. The
+combined total accepts those values, rejects invalid/nonconverged components,
+and requires defined/converged derivatives for a fit Jacobian. Selected scale
+parameters may be differentiated at fixed tensor knots.
 
 ## Reference hierarchy
 

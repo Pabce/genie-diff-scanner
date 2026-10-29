@@ -39,7 +39,8 @@ moving-boundary derivative prototype. No remote hosting or publication was reque
   Shared contraction/bin infrastructure preserves QE native comparisons. The
   full suite has 46 tests. Outer angular/support intersections are now split
   explicitly after a value-only convergence check proved insufficient for gradients.
-- General-target, RES/DIS folding and performance benchmarks remain open.
+- General-target and systematic performance benchmarks remain open; C12 nuclear
+  folding was implemented in the continuation described below.
 - Existing scanner and GENIE trees were read only; their pre-existing edits
   are not part of this repository.
 
@@ -74,13 +75,31 @@ The suite now has 57 tests. The native PDF floor kink and the BW numerical
 normalization refinement are documented. A coincident-partition derivative
 bug was found by tests beyond the original fit subset and fixed.
 
+## Nuclear RES/DIS continuation (2026-10-29)
+
+[NUCLEAR_RES_DIS.md](NUCLEAR_RES_DIS.md) records the C12 nuclear fold and complete
+four-component point interface. The fold exposes 97 inputs, retains native
+histogram fill/bin conventions, integrates moving radial shells and resolves
+W-boundary intersections in momentum as well as angle. The default FermiMover
+uses remnant masses; the RFG removal-energy setting is inactive in RES/DIS.
+There is no extra conditional accepted-state normalization in this scanner
+path, correcting the earlier proposed work description.
+
+The default scanner caches AGKY suppression and evaluates it at reconstructed
+Wo; the direct path calls the hadronizer at physical W. Both modes are explicit
+and separately compared. The cached spline is rebuilt inside AD. A point that
+matched an inclusive direct native kernel initially disagreed with the default
+scanner DIS by about 8%; this was traced to that joining contract, not adjusted
+by normalization. The 100-input complete interface keeps shared constants and
+removal energy connected, and rejects a total if any required component fails.
+
 ## Next work
 
-Implement and validate the RES/DIS nuclear fold: LocalFGM state measure, binding,
-rest-frame transformations, phase-space support and conditional normalization,
-plus the active nuclear DIS correction. Compare separate C12 RES/DIS components
-against the scanner before assembling a QE+MEC+RES+DIS total or fitting data.
+Construct finite experimental energy/solid-angle bins for the complete model,
+using the student's observable definitions when available. Establish timings
+and a covariance-weighted numerical budget, then synthetic fit closure before
+claiming the student's fit has been reproduced.
 C12 QE/MEC are validated fixed-table components; microscopic tensor/PDF
 parameters, other targets, the full parameter catalogue and student fit remain
 open. The student-specific inputs above are still needed for fit acceptance,
-but do not block nuclear-kernel work.
+but do not block numerical/physics foundations.

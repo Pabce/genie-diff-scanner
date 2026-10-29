@@ -1,8 +1,11 @@
 # G21 dependency audit
 
 Date: 2026-10-29. Evidence level: **local source and XML inspection**. The
-student's exact tune/build has not been supplied, and no live GENIE registry or
-cross-section evaluation was run for this audit.
+student's exact tune/build has not been supplied. Sections below retain the
+initial static audit findings. A subsequent [live runtime export and derivative
+prototype](RUNTIME_AND_BOUNDARIES.md) resolves the provisional local profile,
+verifies all eight override responses, and records the cut-service limitation.
+Static questions marked unresolved below should be read with that addendum.
 
 ## 1. Audit boundary and evidence
 

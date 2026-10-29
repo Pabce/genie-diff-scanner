@@ -1,7 +1,9 @@
 # Validation contract
 
-This document defines acceptance work; it does not report completed physics
-tests. The initial repository contains a source audit only.
+This document defines physics acceptance work. Completed checks are limited to
+the live registry/parameter-response audit and 20 analytic moving-boundary tests;
+see [the report](RUNTIME_AND_BOUNDARIES.md) and its receipts. No differentiable
+G21 physics comparison or fit has been validated.
 
 ## Reference hierarchy
 

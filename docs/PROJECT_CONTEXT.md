@@ -12,19 +12,24 @@ physics parameters must remain in architectural scope, including parameters
 outside the initial fit. Intermediate response-surface/emulator acceleration
 was explicitly declined.
 
-The first task authorized here is creating a separate local repository and
-starting the G21 dependency audit and implementation plan. The user will add
-the repository directory to the Codex project. No remote hosting or publication
-was requested.
+The repository has been added to the Codex project. The user subsequently
+authorized the G21 runtime configuration/parameter dependency export and the
+moving-boundary derivative prototype. No remote hosting or publication was requested.
 
 ## Current state
 
 - Repository: /Users/pbarham/opt/diff-xsec.
 - Initial branch: codex/g21-audit.
 - Source audit: [local-g21-2026-10-29](../audit/local-g21-2026-10-29/manifest.json).
-- Audit is static, bounded and reproducible with a standard-library Python tool.
-- Numerical implementation, runtime registry export and performance benchmarks
-  have not been started.
+- Static audit remains reproducible with a standard-library Python tool.
+- Live audit: [runtime-g21-2026-10-29-v3](../audit/runtime-g21-2026-10-29-v3/summary.json),
+  30 nodes, 55 interactions, 311 distinct registry keys; eight override response checks pass.
+- JAX/x64 single moving-boundary and normalized-bin prototype: 20 tests pass.
+  [Results and reproduction](RUNTIME_AND_BOUNDARIES.md). No G21 kernel or fit yet.
+- Local missing CommonPhaseSpaceCuts.xml required an explicit 0.02 GeV² service
+  override, checked against the separate legacy fallback. This is an audit-profile
+  choice; the student setup remains unresolved.
+- Performance benchmarks and folded-physics comparisons have not been started.
 - Existing scanner and GENIE trees were read only; their pre-existing edits
   are not part of this repository.
 
@@ -49,8 +54,9 @@ block a claim that the student's fit has been reproduced.
 
 ## Next work
 
-Follow M1 in [the implementation plan](IMPLEMENTATION_PLAN.md): create a bounded
-reference registry/interaction export in tooling owned by this repository;
-resolve the proposed G21_11a_00_000 / EM profile against live GENIE; establish
-explicit parameter and observable contracts. Then implement the moving-boundary
-prototype before committing the RES/DIS fold to a quadrature strategy.
+Continue M1/M2 in [the implementation plan](IMPLEMENTATION_PLAN.md): review the
+311-key dependency inventory into a capability catalogue, establish the folded
+reference matrix and explicit observable contracts, and implement native tensor
+interpolation/support plus a physical RES/DIS fold slice with implicit boundary
+motion. The analytic prototype establishes the endpoint and normalization terms;
+it does not settle multidimensional nuclear support or tensor-internal dependence.

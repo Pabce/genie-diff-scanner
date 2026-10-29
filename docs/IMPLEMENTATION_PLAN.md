@@ -27,9 +27,9 @@ validated neutrino implementation.
 
 ## Proposed architecture
 
-Implement one Python/JAX package, provisionally `diff_xsec`, when numerical work
-starts. Establish x64 explicitly and pin a tested environment then; do not
-install a speculative dependency stack for this planning-only milestone.
+The `diff_xsec` Python/JAX package now contains the moving-boundary numerical
+prototype. JAX/jaxlib 0.12.0.1 with CPU/x64 is tested and pinned in `uv.lock`.
+The remaining modules below are planned, not implemented.
 
 | Module | Responsibility |
 | --- | --- |
@@ -83,11 +83,22 @@ issue. M3 and M4 share M2's contracts; they are not independent choices of units
 or quadrature conventions. Milestones are evidence gates rather than speculative
 calendar estimates. Measure effort after M1/M2.
 
-### M1: next executable task
+### Current gate status (2026-10-29)
 
-Create a small reference-export tool owned by this repository, linked against
-the existing GENIE build, without editing the GENIE/scanner source trees.
-Run bounded, explicit-profile probes first; no event production is needed.
+M1's provisional runtime export and all eight override-response checks are
+complete. The export retains 311 distinct registry keys with typed occurrences
+and source-read candidates; the full reviewed capability catalogue, student
+contract and folded reference matrix remain open. M2's analytic single-boundary
+and normalization prototype passes 20 tests; physical kinematics, native tensor
+interpolation and implicit/multiple-root support remain open. See
+[the runtime and derivative report](RUNTIME_AND_BOUNDARIES.md) for evidence.
+Neither M1 nor M2 is declared complete as a whole.
+
+### M1: reference and catalogue work
+
+The reference-export tool is owned by this repository and linked against the
+existing GENIE build. No GENIE/scanner edits or event production were needed.
+Continue the catalogue and reference-matrix work below from its recorded profile.
 
 1. Resolve G21_11a_00_000 / EM provisionally, then the student's exact profile
    when supplied. Export final registries, algorithm graph, source paths,

@@ -10,12 +10,17 @@ Discrete model choices and numerical settings are separate from physics
 parameters. Dependence hidden inside external response tables is an explicit
 implementation obligation, not an automatically supported gradient.
 
-**Status, 2026-10-29:** local Git repository initialized; static G21 dependency
-audit and implementation/validation plans recorded. No differentiable physics
-kernels or fitting engine have been implemented yet. No physics equivalence,
-derivative accuracy or performance claim is made. No GitHub remote is configured.
+**Status, 2026-10-29:** static and live G21 configuration audits recorded;
+all eight benchmark overrides verified at model consumers and direct evaluations.
+The JAX/x64 moving-boundary and normalization prototype passes 20 tests against
+analytic references. It is a mathematical prototype, not a G21 physics kernel.
+No folded physics equivalence, fit or performance claim is made. No GitHub
+remote is configured.
 
 ## Start here
+
+- [Runtime export and boundary results](docs/RUNTIME_AND_BOUNDARIES.md): commands,
+  resolved model graph, cut-source discovery, derivative tests and remaining gates.
 
 - [G21 dependency audit](docs/G21_DEPENDENCY_AUDIT.md): verified source findings,
   parameter families, external data, and unresolved runtime questions.
@@ -33,9 +38,21 @@ The first fitting benchmark uses these parameters, supplied by the user:
 The student's partial best-fit values and quoted percentages are not adopted
 as reference results or priors.
 
+## Run the numerical prototype
+
+```bash
+uv sync --locked --extra test
+.venv/bin/python -m pytest -q
+.venv/bin/python scripts/run_boundary_prototype.py --output out/boundary-receipt.json
+```
+
+The standalone prototype does not load GENIE or ROOT. Enable JAX x64 explicitly
+in applications; the example and tests do so. See the runtime report for building
+and running the separate development-only GENIE adapter.
+
 ## Reproduce the static audit
 
-Only the Python standard library is required for this repository's current tool:
+Only the Python standard library is required for the static audit tool:
 
 ```bash
 python3 scripts/collect_source_audit.py \

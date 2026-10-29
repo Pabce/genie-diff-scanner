@@ -1,0 +1,2 @@
+# Python csv's standard dialect writes CRLF; retain reproducible audit bytes.
+*.csv -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

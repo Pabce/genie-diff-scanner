@@ -1,0 +1,254 @@
+# G21 dependency audit
+
+Date: 2026-10-29. Evidence level: **local source and XML inspection**. The
+student's exact tune/build has not been supplied, and no live GENIE registry or
+cross-section evaluation was run for this audit.
+
+## 1. Audit boundary and evidence
+
+The provisional starting profile is G21_11a_00_000, probe 11, explicit `EM`
+generator list, and nuclear targets. This is a candidate profile based on the
+local G21_11a XML, not a claim about the student's resolved configuration.
+Other G21 suffixes/custom overlays require separate resolution.
+
+The [manifest](../audit/local-g21-2026-10-29/manifest.json) records 142 selected
+GENIE/scanner source and configuration files, 1,895 XML parameter declarations,
+239 lexical parameter-access candidates (177 distinct literal keys; 17
+nonliteral occurrences), and eight named data assets. Counts include inactive
+branches, alternative configurations, duplicate declarations and framework
+method declarations. They are **not** counts of independent active parameters.
+
+The [collector](../scripts/collect_source_audit.py) uses a curated
+[file scope](../config/audit-scope.json), not a complete C++ dependency resolver.
+The XML inventory ignores commented-out entries. The C++ inventory records
+literal keys and nonliteral expressions for manual review; it cannot prove
+reachability, resolve macros, or discover every hard-coded physics constant.
+
+Evidence files:
+
+- `manifest.json`: repository identities, selected-file hashes, asset availability.
+- `xml-parameter-candidates.csv`: declaration, parameter set, type and source value.
+- `parameter-read-sites.json`: source path, line, key/expression and review status.
+- `g21-vs-gem21.json`: parsed parameter differences between five tune files.
+
+All are in [the snapshot directory](../audit/local-g21-2026-10-29/).
+
+## 2. Configuration resolution must precede equivalence claims
+
+GENIE `Algorithm::FindConfig` loads algorithm Default and selected sets, shared
+Common* lists and the Tunable registry; these are not interchangeable sources
+of defaults. Runtime overlays and XML search precedence also matter.
+Source: `src/Framework/Algorithm/Algorithm.cxx`, especially `FindConfig`.
+
+The local G21_11a and GEM21_11a files name the same four EM cross-section
+algorithms, but their default generator lists differ: G21's Default list is
+weak-interaction oriented; GEM21's is EM. GEM21 explicitly declares
+`EM-Q2-min=0.02` in its tune CommonParam; G21_11a does not contain that entry.
+The base CommonParam does, but this audit does not establish the runtime
+fallback or applied value. Explicitly resolve `EM`, active cuts and overrides.
+Do not substitute GEM21 merely because its name looks convenient.
+
+Required runtime receipt: full tune identifier, ordered XML paths and actual
+loaded files, recursively resolved registries, enabled interaction list, applied
+cuts, algorithm selectors, binary/libraries, data assets and numerical settings.
+An override must be shown to reach each dependent subalgorithm. A configured
+number that is never read in the EM branch is not an effective tuning parameter.
+
+## 3. Inclusive dependency graph
+
+```mermaid
+flowchart TD
+    O[Experimental observable and kinematics] --> S[Sum enabled EM components]
+    S --> Q[Hybrid QE selector]
+    Q --> QT[SuSAv2 nuclear QE]
+    Q --> QF[Rosenbluth free nucleon]
+    QT --> T[Tensor loading, interpolation and contraction]
+    S --> M[SuSAv2 MEC]
+    M --> T
+    S --> R[Berger-Sehgal RES]
+    R --> H[EM helicity amplitudes, form factors, resonance data]
+    S --> D[KNO-tuned DIS]
+    D --> P[QPM cross section, BY structure functions, BYPDF, GRV98LO]
+    D --> A[AGKY multiplicity probabilities and low-W suppression]
+    R --> J[Shared RES/DIS boundary Wcut]
+    D --> J
+    R --> F[Scanner initial-state integration]
+    D --> F
+    F --> N[LocalFGM, nuclear density, binding, boosts, support]
+```
+
+This graph summarizes mathematical dependencies, not the order of function
+execution. Tensor nuclear QE/MEC must not receive a second Fermi fold. The
+free-nucleon QE branch and additional models need their own capability entries.
+
+### QE
+
+`HybridXSecAlgorithm/SuSAv2-QEL` selects
+`SuSAv2QELPXSec/SuSAv2` for complex nuclei, with explicit electron free-nucleon
+overrides to `RosenbluthPXSec/Default`. Nuclear EM QE selects proton/neutron
+SuSAv2 response types according to the hit nucleon. Target mapping, removal-energy
+differences and Fermi-momentum scaling live in `SuSAv2QELPXSec`.
+
+The nuclear result depends on the response grid, its support and bilinear
+interpolation, the Rosenbluth tensor contraction, species factors (`Z/2` or
+`N/2` in the inspected scaling function), target mapping, optional Q-value
+shifter, and `QEL-EM-XSecScale`. Reproduce those conventions before introducing
+a different physical interpretation. A removal-energy change can cancel when
+the same parameter is used for both target and reference tensor; a genuine zero
+sensitivity is different from a missing derivative.
+
+Sources: `config/HybridXSecAlgorithm.xml`, `config/SuSAv2QELPXSec.xml`,
+`src/Physics/QuasiElastic/XSection/SuSAv2QELPXSec.cxx`,
+`src/Physics/HadronTensors/TabulatedLabFrameHadronTensor.{h,cxx}`,
+`src/Framework/Numerical/BLI2DNonUnifObjectGrid.h`.
+
+### MEC
+
+`SuSAv2MECPXSec/Default` uses the carbon inclusive EM tensor in its XSec path.
+For another target, the inspected scaling includes
+`(A_target/A_carbon)*(kF_target/kF_carbon)^2`, plus a Q-value/removal-energy shift.
+It applies the physical Q2 cut before returning the EM-scaled cross section;
+the optional MEC scaling algorithm is another possible dependency.
+
+The pn/pp tensors are used by `PairRatio`, a distinct method. They must not be
+summed on top of the inclusive tensor. The active interaction-list convention
+still needs runtime inspection to prevent duplicate inclusive contributions.
+The empirical-MEC conditional shape and finite-retry issues in the G18 history
+do not define the SuSAv2 MEC calculation.
+
+Sources: `src/Physics/Multinucleon/XSection/SuSAv2MECPXSec.cxx`, especially
+`XSec`, `PairRatio`, `Qvalue`, `LoadConfig`; `config/G21_11a/MECInteractionListGenerator.xml`.
+
+### RES
+
+`BergerSehgalRESPXSec2014/EM-NoPauliBlock` uses the BSKLN base implementation.
+Its EM configuration disables the MiniBooNE GA/GV switches. The relevant graph
+includes FKR quantities, EM proton/neutron helicity models, resonance masses,
+widths and oscillator indices, Breit-Wigner weights/normalizations, selected
+resonances, species factors and the RES/DIS join. `RES-Mv` and `RES-Omega` enter
+the kernel; `RES-EM-XSecScale` controls the EM scale.
+
+The EM helicity models are requested directly from AlgFactory in code, so an
+XML-only dependency walk would miss them. Width truncations and the integral
+implementation must also be inspected; the scanner can use Integral() through
+its shape-normalization path when that mode is enabled.
+
+Sources: `config/BergerSehgalRESPXSec2014.xml`,
+`src/Physics/Resonance/XSection/BSKLNBaseRESPXSec2014.cxx`,
+`RSHelicityAmplModelEMp.cxx`, `RSHelicityAmplModelEMn.cxx`, `FKR.cxx`,
+`src/Framework/ParticleData/BaryonResUtils.cxx`, `src/Framework/Utils/BWFunc.cxx`.
+
+### DIS and nonresonant background
+
+`KNOTunedQPMDISPXSec/Default` calls `QPMDISPXSec/Default`, then applies
+`DISRESJoinSuppressionFactor`. Its structure-function graph is
+`BYStrucFunc/Default -> BYPDF/Default -> GRV98LO/Default` in the inspected XML.
+Preserve scaling variables, low-Q2 prescriptions, flavor and hit-nucleon
+bookkeeping, longitudinal corrections, nuclear modifications, and any active
+charm treatment. Dynamic charm-model selection remains a runtime-audit item.
+
+The joining factor depends on `AGKYLowW2019::MultiplicityProb`, including
+normalization and low-multiplicity weights. Inclusive predictions therefore
+depend on part of a hadronization model even though final hadrons are not
+generated. Final-state decay/intranuclear transport parameters are not thereby
+included in the inclusive calculation.
+
+For a state below Wcut, the structure is schematically
+
+    sigma_DIS_lowW = DIS_scale * NRB_scale * suppression * sigma_DIS_unscaled
+
+Above Wcut the extra NRB factor/suppression is absent. RES is vetoed at its own
+configured join boundary. Equality conventions must be preserved from code.
+The cached joining spline uses nodes whose range depends on Wcut. Separately
+compare the direct suppression law and native spline approximation: parameter
+dependence of the numerical cache is not automatically physical sensitivity.
+
+Sources: `src/Physics/DeepInelastic/XSection/{KNOTunedQPMDISPXSec,QPMDISPXSec,BYStrucFunc,QPMDISStrucFuncBase}.cxx`,
+`src/Physics/PartonDistributions/{BYPDF,GRV98LO}.cxx`,
+`src/Physics/Hadronization/AGKYLowW2019.cxx`.
+
+### Nuclear integration and observables
+
+The scanner's model-aware RES/DIS path applies initial-state motion before
+evaluating the elementary kernel, with FermiMover binding, boosts, Jacobians,
+thresholds and generator phase-space checks. Its default nuclear model for
+this G21 family is LocalFGM. Follow the scanner's actual deterministic measure,
+including momentum histograms and species weights, before changing numerical
+representations. Correlated/SRC variants remain in full scope but need separate
+support and validation; static parameter availability is not scanner support.
+
+Sources: scanner `src/detail/initial_state_folding.inc` and `evaluation.inc`;
+GENIE `src/Physics/NuclearState/{LocalFGM,FermiMover,NuclearUtils}.cxx`,
+`src/Framework/Interaction/{KPhaseSpace,KPhaseSpaceCuts}.cxx`.
+
+## 4. Full parameter-scope ledger
+
+Every implemented model will need a reviewed catalogue with canonical name,
+GENIE alias, unit, domain, shared identity, dependencies, branch applicability,
+origin, derivative status and validation evidence. The following families are
+the initial scope, not a claim that all are active in G21 EM.
+
+| Family | Examples and origin | Required handling |
+| --- | --- | --- |
+| Channel rates | Five EM scale parameters in the user's fit | Preserve DIS/NRB coupling; validate all component derivatives |
+| RES vector/amplitudes | RES-Mv, RES-Omega, conditional GVCAL coefficients | Port full formulas; classify branch-dependent coefficients |
+| RES axial/weak | RES-Ma, RES-Zeta, RES-CA50, CKM, weak constants | Catalogue; determine genuine EM inactivity from data flow, not names |
+| Resonance data | Masses, widths, indices, selected list, width cutoffs | Continuous data versus discrete species/indices; propagate normalization |
+| DIS structure functions/PDF | BY-A/B, BY-Cs*, BY-Cv*, BY-X*, PDF-Q2min, low-Q2 settings | Differentiate all active formulas and coordinate transforms; document grid-internal parameters |
+| Low-W multiplicity | KNO-EM-Alpha/Beta/LevyC, DIS-HMultWgt-*-EM-*, Wcut | Normalized probabilities, finite multiplicity sums and moving thresholds |
+| Nuclear external controls | Removal-energy entries, kF entries, density parameters, LFG momentum bounds, SRC settings | Parameter-dependent measure, support and bindings; some require new model coverage |
+| Tensor external controls | Scale, target/reference shifts, optional QvalueShifter/MECScaleVsW | Expose actual dependencies; preserve cancellations and table support |
+| Tensor internal physics | Form factors, nuclear dynamics/current parameters used to construct tables | Requires underlying parameterized response calculation; fixed grids cannot provide these derivatives |
+| Free-nucleon QE | Selected form-factor model and its coefficients | Separate hybrid branch and subsequent model audit |
+| Physical constants | Lepton/nucleon masses, electromagnetic coupling, density/response constants | Record config, catalogue or hard-coded origin; explicit inputs where in model scope |
+| Kinematic cuts | EM-Q2-min, physical thresholds | Explicit analysis/model configuration; moving-boundary derivatives if varied |
+| Numerical controls | Node counts, sample counts, tolerances, cache layout | Excluded from physics fit vector; validate convergence |
+| Discrete selectors | Algorithm, nucleus identity, channel/resonance set, switches | Separate model configurations; no fabricated continuous gradient |
+| Downstream event controls | FSI, decays, final-state sampling | Outside this inclusive observable unless an explicit selection/response depends on them |
+
+The initial eight-parameter benchmark does not close this ledger. Completion
+requires every candidate to be classified, dynamic keys expanded and hard-coded
+or external-input dependencies reviewed. Unsupported dependencies must be
+reported, never accepted as frozen numerical inputs with zero gradients.
+
+## 5. External assets and runtime replacement
+
+All eight assets listed in the manifest were present locally. Required starting
+nuclear responses are the carbon QE EM proton/neutron and inclusive MEC EM
+tables. The inventory also includes QE fallback and MEC pair-ratio auxiliary
+tables. GRV98LO reads `data/evgen/pdfs/GRV98lo_patched.LHgrid` in this source;
+the default path is not the optional LHAPDF configuration.
+
+`FermiMomentumTables.xml` is included among the hashed configuration files;
+G21_11a selects the SuSA table. A candidate GENIE particle catalogue is hashed,
+but actual runtime overrides must still be recorded. No tensor/PDF payload was
+copied into this repository.
+
+| Existing dependency | Planned production replacement |
+| --- | --- |
+| GENIE registries, AlgFactory, ROOT interaction objects | Validated explicit configuration/parameter objects and pure functions |
+| ROOT vectors/histograms/interpolation | JAX arrays and documented invariant transformations/measures |
+| GSL quadrature | Boundary-aware quadrature with independent value/derivative convergence checks |
+| Native tensor/PDF files | Versioned model-input assets, portable parsers and interpolation; no runtime GENIE |
+| GENIE event generation/ROOT IO/Pythia | Not required for inclusive production prediction |
+| GENIE and scanner binaries | Isolated development reference adapters |
+
+Static source headers refer to a top-level LICENSE that is absent in this local
+checkout. Before code/data redistribution, establish upstream terms and asset
+attribution. This is a provenance task; it does not block local design work.
+
+## 6. Open items and completion criterion
+
+1. Resolve the student's full tune/build/overlays and benchmark dataset.
+2. Export live recursive registries and interaction lists; verify cut application.
+3. Review all candidate parameters, generated keys, optional algorithms and
+   constants outside GetParam; establish an active EM dependency closure.
+4. Confirm component multiplicities, tensor conventions, particle data, PDF
+   interpolation and shape-normalization settings with bounded runtime probes.
+5. Audit boundary topology and native cache artifacts, especially Wcut and
+   low-W multiplicity transitions; separate physics and discretization effects.
+6. Obtain the source/provenance of underlying tensor calculations and specify
+   how their internal continuous parameters will become differentiable.
+
+This first audit is sufficient to organize implementation. It is not a closed
+runtime dependency graph, a port of G21, or validation of any new predictions.

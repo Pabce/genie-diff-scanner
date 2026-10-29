@@ -1,0 +1,186 @@
+# Implementation plan
+
+## Objective and completion levels
+
+Build an independently executable differentiable inclusive-cross-section
+framework. The first complete application is G21 electron scattering. The
+student's eight-parameter problem is the first fit acceptance test, while the
+model architecture retains all continuous parameters.
+
+Track three distinct completion levels:
+
+1. **First fit:** all four G21 nuclear EM contributions in the benchmark domain,
+   all eight requested derivatives, verified fit and no GENIE production runtime.
+2. **G21 exposed-parameter coverage:** all continuous inputs of the implemented
+   G21 models, including dependencies outside the initial eight, have reviewed
+   capability and validation records. All targets/branches claimed as supported
+   have tests; no silent fallback.
+3. **Underlying-physics coverage:** parameters internal to response/PDF
+   construction have a parameterized differentiable implementation, or an
+   explicit unresolved status. Fixed tensor tables do not meet this criterion.
+
+Full scope includes level 3. It is a substantial physics implementation effort,
+not something obtained by wrapping table interpolation in autodiff. Additional
+tunes/models extend the same interface and receive their own coverage ledger.
+Weak-channel candidates found in source are catalogued without claiming a
+validated neutrino implementation.
+
+## Proposed architecture
+
+Implement one Python/JAX package, provisionally `diff_xsec`, when numerical work
+starts. Establish x64 explicitly and pin a tested environment then; do not
+install a speculative dependency stack for this planning-only milestone.
+
+| Module | Responsibility |
+| --- | --- |
+| parameters | Canonical parameter identities, aliases, units, bounds, shared dependencies and capabilities |
+| models | QE/MEC responses, resonance amplitudes, DIS/PDF/multiplicity formulas; pure parameterized kernels |
+| nuclear | Target data, distributions, binding, boosts and nuclear scaling |
+| numerics | Interpolation, boundary/root handling, quadrature, derivative rules and convergence diagnostics |
+| observables | Point densities, bin/solid-angle averages, acceptance and optional experimental response |
+| inference | Residuals, covariance, nuisance parameters, priors, bounded fitting and sensitivity diagnostics |
+| reference | Development-only GENIE/scanner adapters, receipts and component/derivative comparisons |
+| assets | Portable response/PDF readers, data manifests, conventions and dependency declarations |
+
+Conceptual interface, not implemented API:
+
+```python
+prediction = predict(model_spec, physics_parameters, observable, numerical_settings)
+fit_result = fit(model_spec, physics_parameters, fit_spec, dataset)
+```
+
+The fit specification names free parameters and priors; it never changes the
+kernel's parameter interface. Shared parameters are stored once. Each model
+reports which parameter dependencies it implements and which inputs are inactive
+for a selected branch/observable. Unsupported requests fail before compilation.
+
+Parameter records must distinguish: continuous physics, external model data,
+discrete selector, numerical control, and experimental nuisance. Record units,
+domain, origin, aliases and derivative validation status. Fundamental constants
+may be fixed by policy in a fit while remaining explicit model inputs. Target
+identity is discrete; its continuous density/removal-energy data are separate.
+
+Do not let model objects, external callbacks, integer conversion or precomputed
+arrays disconnect a differentiable input. A data asset must declare parameters
+that are embedded/fixed inside it. Such a dependency cannot be varied through
+that asset provider until implemented. Any new tensor deformation is a new
+model parameterization, not a recovered microscopic derivative.
+
+## Milestones and acceptance gates
+
+| ID | Deliverable | Exit gate |
+| --- | --- | --- |
+| M0 | Separate repo, bounded static audit, reproducible evidence and plan | Complete in this initial task; runtime closure remains explicitly open |
+| M1 | Runtime configuration/interaction export; full parameter catalogue; benchmark contract | All eight overrides reach the intended consumers; active cuts, assets and component list recorded; unresolved families listed |
+| M2 | Differentiable kinematics, interpolation and moving-domain prototype | Independent analytic and numerical derivative checks, including Wcut-like boundary motion; explicit domain/status handling |
+| M3 | SuSAv2 QE/MEC nuclear predictions and free-QE branch inventory | Table conventions/support, target scaling, species accounting, shifts and available parameters match reference; hidden tensor inputs flagged |
+| M4 | RES and DIS elementary kernels, joining and nuclear folds | Components agree across parameter variations; Wcut and nuclear derivatives converge; no frozen normalization or suppression cache |
+| M5 | Complete first fit and broader exposed-parameter tests | Student benchmark reproduced within declared numerical budgets; synthetic closure and held-out checks; gradients outside the original eight verified |
+| M6 | Parameterized underlying response calculations and remaining G21 branches | Table-internal dependencies implemented/validated; exposed and internal coverage ledgers closed for the declared model/domain |
+
+M2 includes a small RES/DIS joining problem early to expose the hardest numerical
+issue. M3 and M4 share M2's contracts; they are not independent choices of units
+or quadrature conventions. Milestones are evidence gates rather than speculative
+calendar estimates. Measure effort after M1/M2.
+
+### M1: next executable task
+
+Create a small reference-export tool owned by this repository, linked against
+the existing GENIE build, without editing the GENIE/scanner source trees.
+Run bounded, explicit-profile probes first; no event production is needed.
+
+1. Resolve G21_11a_00_000 / EM provisionally, then the student's exact profile
+   when supplied. Export final registries, algorithm graph, source paths,
+   enabled interactions and observable conventions. Capture overrides and
+   XML search order. Include direct AlgFactory and generated-key dependencies.
+2. Confirm the eight canonical aliases and shared identities. Distinguish
+   values read by a branch from their actual effect on the EM observable.
+3. Record tensor/PDF/particle-data input identities and cut application. Verify
+   QE p/n and MEC inclusive component multiplicities.
+4. Review candidate parameter families, hard-coded constants and native-table
+   embedded inputs. Classify downstream-only knobs separately.
+5. Freeze a small reference matrix of components at nominal and perturbed
+   parameters, with absolute and relative numerical budgets tied to the
+   observable scale. Include low-W and threshold cases and an independent
+   simple free-nucleon control.
+
+Student data are required for the final fit contract but not for initial
+reference-kernel tests. The [benchmark seed](../config/g21-fit-benchmark.json)
+records supplied names/nominals and leaves unspecified inputs null. It is not
+an executable fit configuration or a set of priors.
+
+### M2: numerical design decisions to settle early
+
+- Use invariant kinematics and explicit coordinate Jacobians; preserve finite
+  masses where the reference does. Keep exact units at every boundary.
+- Start from native bilinear tensor interpolation and actual support. Do not
+  introduce smooth splines merely to make derivatives prettier. Derivatives
+  can be piecewise and undefined at knots.
+- Represent parameter-dependent integration domains explicitly. Map smooth
+  allowed intervals onto fixed reference nodes, retaining endpoint/Jacobian
+  dependence. Moving cuts include boundary contributions.
+- For implicit roots, use differentiable analytic formulas or validated
+  implicit derivative rules; track multiple roots and topology changes.
+- A fixed reference-node set is acceptable only after support is resolved;
+  autodiff through a hard mask over fixed physical nodes can miss flux across
+  a moving boundary. Fixed-seed sampling alone does not solve this problem.
+- Keep native histogram/discrete prescriptions explicit. If exact compatibility
+  is nonsmooth, report that; a continuous replacement requires its own model
+  version and physics validation.
+- Differentiation of converged integrals is the target. Adaptive mesh decisions
+  and cache spline artifacts are numerical issues to inspect separately.
+- Prove the derivative of both forward predictions and state/channel
+  normalization. Recompute parameter-dependent table values in the graph.
+
+### M3/M4: component implementation order
+
+For SuSAv2, first implement table parsing/interpolation and tensor contraction,
+then target mapping/shifts/scaling and channel bookkeeping. Use native model
+input grids; this is not a scanner-output emulator. Record tensor-internal
+parameter limitations and start locating the underlying response calculation
+during M1 rather than deferring discovery until M6.
+
+For RES, port FKR/vector expressions and EM helicity amplitudes, then resonance
+line shapes, sums, kinematic support and nuclear integration. Audit integrals
+and normalization settings rather than assuming a differential formula suffices.
+
+For DIS, implement GRV interpolation, BY corrections/structure functions and
+the cross-section kernel; then normalized multiplicity probabilities and the
+low-W join. Include direct-versus-cached native comparisons. Couple RES and
+DIS through one Wcut parameter and one explicit boundary policy.
+
+For nuclear variation, retain the actual G21 LocalFGM/FermiMover prescription
+and scanner measure first. Support broader nuclear models with explicit
+capabilities rather than silently approximating them with this one.
+
+### M5: fitting and performance
+
+Use the student's objective unchanged for the first comparison; distinguish
+experimental covariance and nuisance parameters from numerical integration
+error. Prefer bounded least-squares/trust-region fitting for this initial
+residual problem; compare full residual forward-mode Jacobians with scalar-loss
+reverse mode on measured workloads. Inspect rank/degeneracy and profile intervals
+before interpreting a local covariance as an uncertainty result.
+
+Benchmark startup/JIT compilation separately from repeated evaluations and
+gradients. Report end-to-end fit time, memory, accuracy and data size on the
+actual machine. CPU/x64 is the reference baseline; accelerator benefit is a
+measurement, not an assumed deliverable. Checkpoint fits and log meaningful
+progress before running expensive comparisons.
+
+## Risks with concrete resolution work
+
+| Risk | Resolution |
+| --- | --- |
+| Student setup differs from local G21 | M1 resolved manifest and override propagation test |
+| Hidden parameter dependence in response grids | Asset dependency declaration plus M6 underlying calculation; never fake gradients |
+| Wcut/histogram topology produces misleading autodiff | M2 moving-boundary tests and explicit nonsmooth capability status |
+| Shared parameter or cache is accidentally frozen | Parameter perturbations across all dependent components and cache-free reference checks |
+| Forward agreement hides wrong derivatives | Directional checks and gradient quadrature convergence before fitting |
+| Numerical errors are absorbed by fit parameters | Tightened-reference refit and likelihood-weighted discrepancy budget |
+| Unbounded scope | Named model/domain coverage ledger; milestones preserve full scope while making partial capability explicit |
+
+Official JAX references for implementation: [autodiff](https://docs.jax.dev/en/latest/301/cookbook.html),
+[custom derivatives](https://docs.jax.dev/en/latest/301/custom-jvp-vjp.html),
+[x64 configuration](https://docs.jax.dev/en/latest/101/default_dtypes.html).
+Verify current supported versions when creating the environment.

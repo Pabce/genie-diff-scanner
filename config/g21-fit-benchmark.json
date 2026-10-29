@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "status": "planning_seed_not_executable",
+  "source": "User-supplied parameter screenshot, 2026-10-29; best-fit values and percentages intentionally excluded.",
+  "confirmed_student_tune": null,
+  "provisional_reference_tune": "G21_11a_00_000",
+  "event_generator_list": "EM",
+  "probe_pdg": 11,
+  "dataset": null,
+  "targets": null,
+  "observable_definition": null,
+  "covariance": null,
+  "objective": null,
+  "priors": null,
+  "bounds": null,
+  "parameters": [
+    {
+      "genie_name": "DIS-EM-XSecScale",
+      "user_supplied_nominal": 1,
+      "unit": "dimensionless",
+      "implementation_status": "not_implemented",
+      "runtime_mapping_verified": false
+    },
+    {
+      "genie_name": "NRB-EM-XSecScale",
+      "user_supplied_nominal": 1,
+      "unit": "dimensionless",
+      "implementation_status": "not_implemented",
+      "runtime_mapping_verified": false
+    },
+    {
+      "genie_name": "RES-EM-XSecScale",
+      "user_supplied_nominal": 1,
+      "unit": "dimensionless",
+      "implementation_status": "not_implemented",
+      "runtime_mapping_verified": false
+    },
+    {
+      "genie_name": "RES-Mv",
+      "user_supplied_nominal": 0.84,
+      "unit": "GeV",
+      "implementation_status": "not_implemented",
+      "runtime_mapping_verified": false
+    },
+    {
+      "genie_name": "RES-Omega",
+      "user_supplied_nominal": 1.05,
+      "unit": "GeV^2",
+      "implementation_status": "not_implemented",
+      "runtime_mapping_verified": false,
+      "unit_basis": "Dimensional inference from FKR Lamda=sqrt(2/Omega)*M*Q/W and IR*Omega terms in BSKLNBaseRESPXSec2014.cxx:370-382."
+    },
+    {
+      "genie_name": "Wcut",
+      "user_supplied_nominal": 1.7,
+      "unit": "GeV",
+      "implementation_status": "not_implemented",
+      "runtime_mapping_verified": false
+    },
+    {
+      "genie_name": "QEL-EM-XSecScale",
+      "user_supplied_nominal": 1,
+      "unit": "dimensionless",
+      "implementation_status": "not_implemented",
+      "runtime_mapping_verified": false
+    },
+    {
+      "genie_name": "MEC-EM-XSecScale",
+      "user_supplied_nominal": 1,
+      "unit": "dimensionless",
+      "implementation_status": "not_implemented",
+      "runtime_mapping_verified": false
+    }
+  ]
+}

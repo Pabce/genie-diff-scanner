@@ -1,0 +1,53 @@
+# Working on diff-xsec
+
+Read README.md, docs/PROJECT_CONTEXT.md, docs/G21_DEPENDENCY_AUDIT.md and
+docs/IMPLEMENTATION_PLAN.md before implementing physics. Keep those and
+docs/VALIDATION.md consistent when scientific behavior or scope changes.
+
+## Scope and ownership
+
+- This is an independent differentiable inclusive-cross-section library.
+  G21 electron scattering is the first complete benchmark, not a hard-coded
+  eight-parameter product. No intermediate surrogate acceleration project.
+- Expose all continuous parameters of implemented models; fitted subsets belong
+  in fit specifications. Preserve explicit dependence of derived quantities,
+  quadrature boundaries, nuclear measures, normalizations and tables.
+- Discrete choices, numerical controls, inactive parameters, unsupported
+  dependencies and table-internal physics must be distinguished. Never turn an
+  unsupported dependency into an apparently valid zero gradient.
+- /Users/pbarham/opt/genie-dev is the local implementation reference;
+  /Users/pbarham/opt/genie-xsec-scan is the independent scanner reference.
+  Do not change either as a side effect of work here. Preserve their existing
+  work, including unrelated GENIE/MAID changes.
+- Local static audit evidence is not the student's resolved runtime. Record
+  active configuration, libraries and input-data hashes for actual comparisons.
+
+## Scientific implementation
+
+- Use pure parameterized numerical kernels. JAX and x64 are the planned first
+  backend; verify supported versions when establishing the environment.
+- Resolve moving boundaries mathematically. Do not silently smooth cuts, use
+  straight-through gradients, freeze parameter-dependent caches, or detach
+  normalizations to obtain easy derivatives.
+- Preserve species multiplicities, boosts, binding rules, units, support and
+  component bookkeeping. Native table interpolation is a model contract until
+  an explicit separately validated alternative is introduced.
+- Physical zeros, invalid input, missing data and failed quadrature are distinct.
+  A total requires every required component to succeed.
+- Use the validation contract. Value agreement at one tune is not gradient
+  validation. Point spectra are not finite-bin/solid-angle averages.
+- Keep physics compatibility choices and improvements explicitly versioned.
+  Do not reproduce sampler defects merely to match biased event samples.
+
+## Work discipline
+
+- Prefer bounded source checks for documentation/audit changes; do not generate
+  events or launch expensive runs for this purpose.
+- Expensive jobs must have meaningful periodic stdout progress and checkpoint/
+  resume configured before launch. Reuse only verified matching saved results.
+- Write fresh evidence snapshots. Preserve incomplete outputs for inspection.
+- Check attribution and external-data terms before importing or publishing
+  upstream implementations or tables. Current evidence stores hashes/metadata.
+- Use the relevant shared skill for any remote or inter-Mac operations. A Codex
+  project attachment does not synchronize files. No remote work is needed for
+  the initial local audit.

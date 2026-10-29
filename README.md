@@ -10,14 +10,18 @@ Discrete model choices and numerical settings are separate from physics
 parameters. Dependence hidden inside external response tables is an explicit
 implementation obligation, not an automatically supported gradient.
 
-**Status, 2026-10-29:** static and live G21 configuration audits recorded;
-all eight benchmark overrides verified at model consumers and direct evaluations.
-The JAX/x64 moving-boundary and normalization prototype passes 20 tests against
-analytic references. It is a mathematical prototype, not a G21 physics kernel.
-No folded physics equivalence, fit or performance claim is made. No GitHub
-remote is configured.
+**Status, 2026-10-29:** the first physical component is implemented: standalone
+JAX/x64 carbon-12 SuSAv2 electron QE, with separate proton/neutron contributions,
+parameter derivatives and finite-bin integration. Native GENIE comparisons pass
+for 280 points and three bins; 38 repository tests pass. The audited external
+tensors require an explicit, hash-restricted compatibility policy for their
+missing final row. MEC, RES/DIS, general-target coverage and fitting remain open.
+No GitHub remote is configured.
 
 ## Start here
+
+- [C12 QE implementation and validation](docs/QE_C12.md): standalone example,
+  parameter scope, table defect policy, units and native comparisons.
 
 - [Runtime export and boundary results](docs/RUNTIME_AND_BOUNDARIES.md): commands,
   resolved model graph, cut-source discovery, derivative tests and remaining gates.
@@ -37,6 +41,19 @@ The first fitting benchmark uses these parameters, supplied by the user:
 `RES-Omega`, `Wcut`, `QEL-EM-XSecScale`, `MEC-EM-XSecScale`.
 The student's partial best-fit values and quoted percentages are not adopted
 as reference results or priors.
+
+## Run the physical QE example
+
+```bash
+uv sync --locked --extra test
+.venv/bin/python examples/qe_c12.py \
+  --tensor-dir /path/to/external/tensors \
+  --asset-policy g21_verified_zero_tail
+```
+
+The two named C12 QE tensor files are external inputs, not redistributed here.
+Strict loading is the default; the explicit policy accepts only the exact audited
+files. See the C12 QE report before using other assets or domains.
 
 ## Run the numerical prototype
 

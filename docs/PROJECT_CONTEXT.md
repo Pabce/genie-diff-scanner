@@ -25,11 +25,16 @@ moving-boundary derivative prototype. No remote hosting or publication was reque
 - Live audit: [runtime-g21-2026-10-29-v3](../audit/runtime-g21-2026-10-29-v3/summary.json),
   30 nodes, 55 interactions, 311 distinct registry keys; eight override response checks pass.
 - JAX/x64 single moving-boundary and normalized-bin prototype: 20 tests pass.
-  [Results and reproduction](RUNTIME_AND_BOUNDARIES.md). No G21 kernel or fit yet.
+  [Results and reproduction](RUNTIME_AND_BOUNDARIES.md). C12 QE implementation followed; no full G21 fit yet.
 - Local missing CommonPhaseSpaceCuts.xml required an explicit 0.02 GeV² service
   override, checked against the separate legacy fallback. This is an audit-profile
   choice; the student setup remains unresolved.
-- Performance benchmarks and folded-physics comparisons have not been started.
+- Standalone C12 SuSAv2 QE now has native point/bin comparisons, explicit external
+  parameter contracts and derivative checks: [report](QE_C12.md),
+  [audit](../audit/qe-c12-2026-10-29/summary.json). 38 tests pass.
+- The actual C12 QE tensors are truncated by one q0 row. Strict loading rejects
+  them; explicit hash-restricted compatibility reproduces native zero-tail values.
+- General-target, RES/DIS folding and performance benchmarks remain open.
 - Existing scanner and GENIE trees were read only; their pre-existing edits
   are not part of this repository.
 
@@ -54,9 +59,8 @@ block a claim that the student's fit has been reproduced.
 
 ## Next work
 
-Continue M1/M2 in [the implementation plan](IMPLEMENTATION_PLAN.md): review the
-311-key dependency inventory into a capability catalogue, establish the folded
-reference matrix and explicit observable contracts, and implement native tensor
-interpolation/support plus a physical RES/DIS fold slice with implicit boundary
-motion. The analytic prototype establishes the endpoint and normalization terms;
-it does not settle multidimensional nuclear support or tensor-internal dependence.
+Implement C12 SuSAv2 MEC using the new tensor and bin infrastructure, auditing
+its distinct normalization and shifts. Continue reviewing the wider parameter
+catalogue, then implement physical RES/DIS kernels and implicit nuclear-support
+boundaries. C12 QE is one validated component with fixed native tensors; it does
+not close microscopic tensor dependence or the full G21/student fit contract.

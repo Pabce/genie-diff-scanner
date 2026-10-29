@@ -7,6 +7,10 @@ prototype](RUNTIME_AND_BOUNDARIES.md) resolves the provisional local profile,
 verifies all eight override responses, and records the cut-service limitation.
 Static questions marked unresolved below should be read with that addendum.
 
+The later [C12 QE implementation](QE_C12.md) also found that both local QE
+species tables are missing their final q0 row. Their explicit, hash-restricted
+compatibility policy and physical value/derivative checks are recorded there.
+
 ## 1. Audit boundary and evidence
 
 The provisional starting profile is G21_11a_00_000, probe 11, explicit `EM`

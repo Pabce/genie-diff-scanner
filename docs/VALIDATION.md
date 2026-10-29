@@ -1,9 +1,10 @@
 # Validation contract
 
-This document defines physics acceptance work. Completed checks are limited to
-the live registry/parameter-response audit and 20 analytic moving-boundary tests;
-see [the report](RUNTIME_AND_BOUNDARIES.md) and its receipts. No differentiable
-G21 physics comparison or fit has been validated.
+This document defines physics acceptance work. Completed evidence includes the
+runtime audit, analytic moving-boundary prototype, and [C12 QE point/bin and
+derivative comparisons](QE_C12.md) against native GENIE. The suite has 38 tests;
+280 native points and three bins are recorded separately. This validates a
+specific C12 QE slice with fixed assets, not all G21 components or a fit.
 
 ## Reference hierarchy
 

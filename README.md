@@ -10,15 +10,21 @@ Discrete model choices and numerical settings are separate from physics
 parameters. Dependence hidden inside external response tables is an explicit
 implementation obligation, not an automatically supported gradient.
 
-**Status, 2026-10-29:** standalone JAX/x64 C12 SuSAv2 electron QE **and MEC**
-are implemented, including parameter derivatives and finite-bin integration.
-Each component has 280-point/three-bin native GENIE checks; 46 tests pass.
-MEC includes the external removal-energy shape derivative and moving support.
-The QE assets need an explicit known-tail compatibility policy; the MEC asset
-loads strictly. RES/DIS, broader target coverage, microscopic tensor-parameter
-variation and fitting remain open. No GitHub remote is configured.
+**Status, 2026-10-29:** standalone JAX/x64 C12 SuSAv2 QE/MEC and
+**elementary EM RES/DIS** are implemented. RES covers 18 resonances on p/n;
+DIS includes BY/GRV98 and normalized low-W multiplicity suppression. The shared
+Wcut derivative is checked with the physical kernels. Native comparisons cover
+468 RES/DIS points and 33 parameter controls; all 76 explicit inelastic inputs
+also pass numerical derivative checks. The suite has 57 tests.
+
+RES/DIS nuclear folding, broader target coverage, microscopic tensor/PDF
+parameter variation and fitting remain open. The QE assets require the explicit
+known-tail policy; MEC and PDF loading are strict. No GitHub remote is configured.
 
 ## Start here
+
+- [Elementary RES/DIS implementation](docs/RES_DIS.md): shared Wcut, native PDF
+  interpolation, parameter scope, normalization and derivative evidence.
 
 - [C12 MEC implementation and validation](docs/MEC_C12.md): inclusive normalization,
   active removal-energy shift, boundary derivatives and QE regression.
@@ -44,6 +50,18 @@ The first fitting benchmark uses these parameters, supplied by the user:
 `RES-Omega`, `Wcut`, `QEL-EM-XSecScale`, `MEC-EM-XSecScale`.
 The student's partial best-fit values and quoted percentages are not adopted
 as reference results or priors.
+
+## Run the elementary RES/DIS example
+
+```bash
+uv sync --locked --extra test
+.venv/bin/python examples/res_dis.py --pdf-grid /path/to/GRV98lo_patched.LHgrid
+```
+
+This reports p/n W integrals and the six relevant initial-fit derivatives.
+The native PDF floor itself has a discontinuity at its nominal value; full
+Jacobian requests flag it, while selected fits can keep that floor fixed.
+See the report before interpreting elementary results as nuclear observables.
 
 ## Run the physical MEC example
 

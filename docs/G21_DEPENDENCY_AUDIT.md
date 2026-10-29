@@ -176,7 +176,8 @@ compare the direct suppression law and native spline approximation: parameter
 dependence of the numerical cache is not automatically physical sensitivity.
 
 Sources: `src/Physics/DeepInelastic/XSection/{KNOTunedQPMDISPXSec,QPMDISPXSec,BYStrucFunc,QPMDISStrucFuncBase}.cxx`,
-`src/Physics/PartonDistributions/{BYPDF,GRV98LO}.cxx`,
+`src/Physics/DeepInelastic/XSection/BYPDF.cxx`,
+`src/Physics/PartonDistributions/GRV98LO.cxx`,
 `src/Physics/Hadronization/AGKYLowW2019.cxx`.
 
 ### Nuclear integration and observables
@@ -264,3 +265,33 @@ attribution. This is a provenance task; it does not block local design work.
 
 This first audit is sufficient to organize implementation. It is not a closed
 runtime dependency graph, a port of G21, or validation of any new predictions.
+
+
+## 7. Elementary RES/DIS runtime closure (2026-10-29)
+
+The static audit above is retained as history. [RES_DIS.md](RES_DIS.md) records
+the implemented elementary slice and its [current receipts](../audit/res-dis-2026-10-29/summary.json).
+The 18 EM resonance p/n channels, their line shapes, BY/GRV structure functions,
+direct AGKY suppression and shared Wcut now have standalone implementations.
+Specific findings supersede source-only assumptions:
+
+- The active GRV backend is ROOT triangular interpolation, verified from library
+  symbols and numerical probes. GSL bilinear is an inactive source alternative.
+  PDF cell diagonals and their parameter-dependent crossing positions are part
+  of the integration contract.
+- GRV's Q²<=.8 -> .80001 rule makes the nominal PDF floor a discontinuity for
+  floor variation at low Q². A zero derivative must not be advertised there.
+- The native BW normalization cache and its finite-step quadrature are numerical
+  artifacts. The standalone kernel recomputes a converged normalization, with
+  differences and an adaptive native-BW derivative oracle explicitly recorded.
+- AGKY consumes KNO-Alpha/Beta/LevyC-vp/vn for electrons; the KNO-EM-* entries
+  present in this XML are not the keys read by the selected implementation.
+- EM charm subtraction is inactive when process checks are retained. Using
+  kIAssumeFreeNucleon would also bypass the DIS scale and is not the reference
+  setup used here.
+- Direct EM W support starts at the neutron mass plus the native small photon
+  threshold/margin, not at an assumed charged-pion threshold. The BW and DIS
+  components impose their own zeros. The reference retains these distinctions.
+
+The nuclear folding graph and microscopic response/PDF construction remain
+unresolved implementation work, rather than zero-gradient dependencies.

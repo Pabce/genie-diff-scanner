@@ -62,10 +62,25 @@ The screenshot supplies parameter names and nominal values only; ignore its
 partial best fit. These missing inputs do not block the foundation work but do
 block a claim that the student's fit has been reproduced.
 
+## Elementary RES/DIS continuation (2026-10-29)
+
+Both elementary kernels and physical W-boundary integrals are implemented:
+[RES_DIS.md](RES_DIS.md), [audit](../audit/res-dis-2026-10-29/summary.json).
+There are 18 RES channels on each nucleon, inclusive DIS, one shared Wcut, explicit
+normalization/multiplicity dependence, and native ROOT triangle interpolation.
+Native evidence covers 468 points and 33 parameter controls at two steps;
+all 76 explicit inputs also pass integral finite differences and refinement.
+The suite now has 57 tests. The native PDF floor kink and the BW numerical
+normalization refinement are documented. A coincident-partition derivative
+bug was found by tests beyond the original fit subset and fixed.
+
 ## Next work
 
-Implement RES EM elementary kernels (FKR/helicity amplitudes, resonance shapes
-and sums), then DIS structure functions and low-W suppression, sharing one Wcut
-contract. Validate values and derivatives before adding physical nuclear folds.
-C12 QE/MEC are validated fixed-table components; microscopic tensor dependence,
-other targets, the full parameter catalogue and the student fit remain open.
+Implement and validate the RES/DIS nuclear fold: LocalFGM state measure, binding,
+rest-frame transformations, phase-space support and conditional normalization,
+plus the active nuclear DIS correction. Compare separate C12 RES/DIS components
+against the scanner before assembling a QE+MEC+RES+DIS total or fitting data.
+C12 QE/MEC are validated fixed-table components; microscopic tensor/PDF
+parameters, other targets, the full parameter catalogue and student fit remain
+open. The student-specific inputs above are still needed for fit acceptance,
+but do not block nuclear-kernel work.

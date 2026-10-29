@@ -28,9 +28,9 @@ validated neutrino implementation.
 ## Proposed architecture
 
 The `diff_xsec` Python/JAX package contains the moving-boundary numerical
-prototype and C12 SuSAv2 electron QE/MEC components. JAX/jaxlib 0.12.0.1 with CPU/x64 is tested and pinned in `uv.lock`.
-The module table describes the intended full architecture; only the audited C12 QE/MEC
-asset/model/bin slices is implemented so far.
+prototype, C12 SuSAv2 electron QE/MEC components and elementary EM RES/DIS. JAX/jaxlib 0.12.0.1 with CPU/x64 is tested and pinned in `uv.lock`.
+The module table describes the intended full architecture; the audited C12 QE/MEC slices and elementary RES/DIS kernels/W integrals are
+implemented; the RES/DIS nuclear layer remains open.
 
 | Module | Responsibility |
 | --- | --- |
@@ -110,7 +110,18 @@ parameter outside the initial eight. Analytic outer support/interpolation
 intersections fix a derivative-convergence issue missed by values alone. The
 shared implementation passes QE regression; [MEC_C12.md](MEC_C12.md) records 46
 tests and separate component audits. M3 remains open for other targets, optional
-models and the complete branch inventory. M4 (RES/DIS) is next.
+models and the complete branch inventory.
+
+M4's elementary RES/DIS kernels and shared Wcut integration are now implemented.
+[RES_DIS.md](RES_DIS.md) records 468 native kinematic points, 33 native control
+checks at two steps, and derivative/refinement checks for all 76 explicit inputs.
+The active PDF interpolator is ROOT triangular, not the alternative GSL branch.
+Native PDF-Q2min=.8 is a genuine nonsmooth parameter point; selected-fit
+Jacobians hold it fixed, while full-input tests use .9. BW normalization is
+recomputed, with independent adaptive native-BW checks for width-limit controls.
+The suite now has 57 tests. M4 remains open for nuclear motion, binding, boosts,
+conditional measure/normalization and nuclear DIS modifications. Implement and
+validate that layer next before constructing the four-component C12 total.
 
 ### M1: reference and catalogue work
 

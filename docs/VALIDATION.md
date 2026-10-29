@@ -1,11 +1,16 @@
 # Validation contract
 
 This document defines physics acceptance work. Completed evidence includes the
-runtime audit, analytic moving-boundary prototype, and [C12 QE point/bin and
-derivative comparisons](QE_C12.md) against native GENIE, followed by
-[C12 MEC and QE regression](MEC_C12.md). The suite has 46 tests; each component
-has 280 native points and three bins, with moving-cut and removal-energy checks.
-This validates C12 QE/MEC with fixed assets, not all G21 components or a fit.
+runtime audit, analytic moving-boundary prototype, [C12 QE](QE_C12.md),
+[C12 MEC and QE regression](MEC_C12.md), and [elementary RES/DIS](RES_DIS.md).
+The suite has 57 tests. QE/MEC each have 280 native points and three finite bins;
+RES/DIS have 468 native points, 33 control checks at two finite-difference steps,
+physical Wcut integration checks, and numerical derivative checks for all 76
+explicit inputs. The full native PDF-floor derivative is undefined at .8;
+validation separates nominal values/selected fits from smooth full-input tests.
+The three RES width-limit derivative checks use an independently converged
+integral of the native BW formula because the cached native quadrature is noisy.
+This is not validation of a full G21 nuclear total or the student's fit.
 
 ## Reference hierarchy
 

@@ -28,9 +28,9 @@ validated neutrino implementation.
 ## Proposed architecture
 
 The `diff_xsec` Python/JAX package contains the moving-boundary numerical
-prototype and the first physical component, C12 SuSAv2 electron QE. JAX/jaxlib 0.12.0.1 with CPU/x64 is tested and pinned in `uv.lock`.
-The module table describes the intended full architecture; only the audited C12 QE
-asset/model/bin slice is implemented so far.
+prototype and C12 SuSAv2 electron QE/MEC components. JAX/jaxlib 0.12.0.1 with CPU/x64 is tested and pinned in `uv.lock`.
+The module table describes the intended full architecture; only the audited C12 QE/MEC
+asset/model/bin slices is implemented so far.
 
 | Module | Responsibility |
 | --- | --- |
@@ -102,6 +102,15 @@ C12 support integration with status/refinement checks. The 38-test suite and
 native receipts are documented in [QE_C12.md](QE_C12.md). The fixed assets need
 an explicit known-file tail compatibility policy. MEC, other targets, optional
 shifters, implicit RES/DIS support and tensor-internal parameterization remain open.
+
+M3's C12 MEC slice is now implemented as well: a single inclusive channel, no
+QE multiplicity factors, and the native -2*Eb_C12 EM shift. Its removal-energy
+point/bin derivatives are checked against GENIE; this adds an effective shape
+parameter outside the initial eight. Analytic outer support/interpolation
+intersections fix a derivative-convergence issue missed by values alone. The
+shared implementation passes QE regression; [MEC_C12.md](MEC_C12.md) records 46
+tests and separate component audits. M3 remains open for other targets, optional
+models and the complete branch inventory. M4 (RES/DIS) is next.
 
 ### M1: reference and catalogue work
 

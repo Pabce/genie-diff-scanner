@@ -5,6 +5,11 @@ Python/JAX with explicit external tensor files. It does not import, launch or
 link GENIE or ROOT. The reference adapter alone uses the existing GENIE build.
 This is the carbon-12 SuSAv2 QE component, not the full G21 inclusive prediction.
 
+Subsequent [MEC work](MEC_C12.md) extracted the shared contraction and bin engine,
+added outer angular/support intersection splits, and reran the native QE
+regression. The original receipts below remain historical evidence for this
+first QE implementation; the MEC report links the current regression receipts.
+
 ## Run the standalone calculation
 
 ```bash
@@ -198,8 +203,6 @@ response-grid payload is redistributed. The linked GENIE copyright site could
 not be retrieved during this task and this checkout has no top-level license;
 external-code/data distribution terms remain unresolved before publication.
 
-Next: implement C12 SuSAv2 MEC using the same table/observable infrastructure,
-while reviewing its distinct response normalization, Q-value shift and target
-scaling. Extend target mapping only with its own parameter/cancellation tests.
+C12 MEC has subsequently been implemented and validated; see MEC_C12.md. Extend target mapping only with its own parameter/cancellation tests.
 The full parameter catalogue, microscopic tensor/PDF dependence, RES/DIS kernels
 and nuclear folds, student data contract and full fit remain open.

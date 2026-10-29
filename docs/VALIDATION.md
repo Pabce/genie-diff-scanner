@@ -2,9 +2,10 @@
 
 This document defines physics acceptance work. Completed evidence includes the
 runtime audit, analytic moving-boundary prototype, and [C12 QE point/bin and
-derivative comparisons](QE_C12.md) against native GENIE. The suite has 38 tests;
-280 native points and three bins are recorded separately. This validates a
-specific C12 QE slice with fixed assets, not all G21 components or a fit.
+derivative comparisons](QE_C12.md) against native GENIE, followed by
+[C12 MEC and QE regression](MEC_C12.md). The suite has 46 tests; each component
+has 280 native points and three bins, with moving-cut and removal-energy checks.
+This validates C12 QE/MEC with fixed assets, not all G21 components or a fit.
 
 ## Reference hierarchy
 

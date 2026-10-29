@@ -34,6 +34,11 @@ moving-boundary derivative prototype. No remote hosting or publication was reque
   [audit](../audit/qe-c12-2026-10-29/summary.json). 38 tests pass.
 - The actual C12 QE tensors are truncated by one q0 row. Strict loading rejects
   them; explicit hash-restricted compatibility reproduces native zero-tail values.
+- C12 MEC is implemented with strict inclusive tensors and an active external
+  removal-energy shift: [report](MEC_C12.md), [audit](../audit/mec-c12-2026-10-29/summary.json).
+  Shared contraction/bin infrastructure preserves QE native comparisons. The
+  full suite has 46 tests. Outer angular/support intersections are now split
+  explicitly after a value-only convergence check proved insufficient for gradients.
 - General-target, RES/DIS folding and performance benchmarks remain open.
 - Existing scanner and GENIE trees were read only; their pre-existing edits
   are not part of this repository.
@@ -59,8 +64,8 @@ block a claim that the student's fit has been reproduced.
 
 ## Next work
 
-Implement C12 SuSAv2 MEC using the new tensor and bin infrastructure, auditing
-its distinct normalization and shifts. Continue reviewing the wider parameter
-catalogue, then implement physical RES/DIS kernels and implicit nuclear-support
-boundaries. C12 QE is one validated component with fixed native tensors; it does
-not close microscopic tensor dependence or the full G21/student fit contract.
+Implement RES EM elementary kernels (FKR/helicity amplitudes, resonance shapes
+and sums), then DIS structure functions and low-W suppression, sharing one Wcut
+contract. Validate values and derivatives before adding physical nuclear folds.
+C12 QE/MEC are validated fixed-table components; microscopic tensor dependence,
+other targets, the full parameter catalogue and the student fit remain open.

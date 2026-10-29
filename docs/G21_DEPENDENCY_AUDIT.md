@@ -126,6 +126,11 @@ do not define the SuSAv2 MEC calculation.
 Sources: `src/Physics/Multinucleon/XSection/SuSAv2MECPXSec.cxx`, especially
 `XSec`, `PairRatio`, `Qvalue`, `LoadConfig`; `config/G21_11a/MECInteractionListGenerator.xml`.
 
+The later [MEC implementation audit](MEC_C12.md) confirms one inclusive EM
+interaction and a complete C12 response table. The external EM correction is
+-2*Eb_C12, so unlike the C12 QE shift, the removal-energy dependence does not
+cancel. Native point/bin derivative checks are now recorded there.
+
 ### RES
 
 `BergerSehgalRESPXSec2014/EM-NoPauliBlock` uses the BSKLN base implementation.

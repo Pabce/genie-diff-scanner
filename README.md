@@ -10,15 +10,18 @@ Discrete model choices and numerical settings are separate from physics
 parameters. Dependence hidden inside external response tables is an explicit
 implementation obligation, not an automatically supported gradient.
 
-**Status, 2026-10-29:** the first physical component is implemented: standalone
-JAX/x64 carbon-12 SuSAv2 electron QE, with separate proton/neutron contributions,
-parameter derivatives and finite-bin integration. Native GENIE comparisons pass
-for 280 points and three bins; 38 repository tests pass. The audited external
-tensors require an explicit, hash-restricted compatibility policy for their
-missing final row. MEC, RES/DIS, general-target coverage and fitting remain open.
-No GitHub remote is configured.
+**Status, 2026-10-29:** standalone JAX/x64 C12 SuSAv2 electron QE **and MEC**
+are implemented, including parameter derivatives and finite-bin integration.
+Each component has 280-point/three-bin native GENIE checks; 46 tests pass.
+MEC includes the external removal-energy shape derivative and moving support.
+The QE assets need an explicit known-tail compatibility policy; the MEC asset
+loads strictly. RES/DIS, broader target coverage, microscopic tensor-parameter
+variation and fitting remain open. No GitHub remote is configured.
 
 ## Start here
+
+- [C12 MEC implementation and validation](docs/MEC_C12.md): inclusive normalization,
+  active removal-energy shift, boundary derivatives and QE regression.
 
 - [C12 QE implementation and validation](docs/QE_C12.md): standalone example,
   parameter scope, table defect policy, units and native comparisons.
@@ -41,6 +44,16 @@ The first fitting benchmark uses these parameters, supplied by the user:
 `RES-Omega`, `Wcut`, `QEL-EM-XSecScale`, `MEC-EM-XSecScale`.
 The student's partial best-fit values and quoted percentages are not adopted
 as reference results or priors.
+
+## Run the physical MEC example
+
+```bash
+uv sync --locked --extra test
+.venv/bin/python examples/mec_c12.py --tensor-dir /path/to/external/tensors
+```
+
+This requires only the audited inclusive `SuSAv2_1000060120_MEC_EM.dat` file.
+No pn/pp contribution is added to it.
 
 ## Run the physical QE example
 

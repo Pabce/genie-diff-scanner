@@ -225,3 +225,23 @@ falls from 70.89 to 11.03 s (6.43x). Recorded accepted-step work is 139.36 s;
 setup, refinement and native checks are separate. All-column finite differences,
 dataset-wide refinement, native KNO and endpoint RES/DIS checks pass; 119 tests
 pass. The experiment still does not claim convergence or remove weak directions.
+
+## Local structural optimization (2026-10-30)
+
+[LOCAL_STRUCTURAL_OPTIMIZATION.md](LOCAL_STRUCTURAL_OPTIMIZATION.md) implements
+fused geometry pullbacks, exact angular contraction, two-level qualified RES
+primitives, optional adaptive rules and projected damped Gauss-Newton. The
+x-ordered DIS prototype passes bounded checks but is slower and remains
+experimental. Accelerator/custom-kernel work was explicitly excluded.
+
+Same-data median L-BFGS steps fall from 11.03 s to 5.26 s without preparation,
+or 2.83 s with RES primitives; all 36 controls and native constraints remain
+live. Ten-step chi2/N is 4.075611, reproducing 4.075608. Preparation took 490.34 s
+and final plans use 3.21 GB; its break-even against the new direct path is about
+202 warm evaluations. Direct Gauss-Newton reaches chi2/N=3.722758 after two
+steps/10.34 s of descent; prepared Gauss-Newton reaches 2.761811 after ten
+steps/39.68 s, with local nu=215 and chi2/nu=3.211408. These remain step-budget
+diagnostics. All 175 tests, full-data refinement, finite/directional derivatives,
+native KNO and separate endpoint RES/DIS comparisons pass. The
+[audit](../audit/local-structural-2026-10-30/README.md) preserves measured costs,
+optional/slower prototypes, source identities and inspected chi2/dof plots.

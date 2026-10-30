@@ -27,7 +27,8 @@ def main():
     for path,sha in identity['sources'].items():
         if digest(ROOT/path)!=sha:raise ValueError('Changed model source')
     data,model,_=load_assets(a.preparation);bound=FitSpec.from_dict(identity['spec']).bind(c12.replace(c12.Parameters(),'PDF-Q2min',.80001))
-    evaluator=Evaluator(data,model,bound,a.fit,identity['rules'],join_strides=identity.get('join_strides'));guard=NativeKNOConstraints(bound);branches=SmoothBranches(bound,model,evaluator.points);branches.select(z)
+    from run_all_xml_fit import evaluator_options
+    evaluator=Evaluator(data,model,bound,a.fit,identity['rules'],join_strides=identity.get('join_strides'),**evaluator_options(identity));guard=NativeKNOConstraints(bound);branches=SmoothBranches(bound,model,evaluator.points);branches.select(z)
     jax.config.update('jax_compilation_cache_dir',str(a.fit/'jax-cache'))
     indices=[50,120,249];level=identity.get('fit_level','fine');out=a.fit/f'finite-difference-step-{a.step}.json';records=[]
     if out.exists():records=json.loads(out.read_text())['columns']

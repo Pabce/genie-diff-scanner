@@ -7,7 +7,7 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
-ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('run',type=Path);ap.add_argument('--out',type=Path,required=True);ap.add_argument('--quality',type=Path,help='Joint-fit dof receipt; defaults to RUN/fit-quality.json');ap.add_argument('--reference-run',type=Path,help='Saved comparison fit on the same points');ap.add_argument('--reference-label',help='Label for the saved comparison');a=ap.parse_args()
+ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('run',type=Path);ap.add_argument('--out',type=Path,required=True);ap.add_argument('--quality',type=Path,help='Joint-fit dof receipt; defaults to RUN/fit-quality.json');ap.add_argument('--reference-run',type=Path,help='Saved comparison fit on the same points');ap.add_argument('--reference-label',help='Label for the saved comparison');ap.add_argument('--label',help='Label for this fitted prediction');a=ap.parse_args()
 a.out.mkdir(parents=True,exist_ok=True)
 h=json.loads((a.run/'history.json').read_text());s=json.loads((a.run/'summary.json').read_text())
 with np.load(a.run/'predictions.npz') as z:data=z['data'];initial=z['initial'];final=z['final']
@@ -38,7 +38,7 @@ fig,ax=plt.subplots(figsize=(8,4.5),layout='constrained')
 ax.plot([x['step'] for x in h],[x['chi2_per_point'] for x in h],color='#176b8c',lw=2)
 if reference is not None:
  ax.plot([x['step'] for x in reference_history],[x['chi2_per_point'] for x in reference_history],color='#9b7055',lw=1.5,ls='--',label=a.reference_label or f'{len(reference_summary["parameters"])} controls')
- ax.lines[0].set_label(f'{len(names)} controls');ax.legend(loc='center right',bbox_to_anchor=(.99,.32))
+ ax.lines[0].set_label(a.label or f'{len(names)} controls');ax.legend(loc='center right',bbox_to_anchor=(.99,.32))
 ax.scatter([0,h[-1]['step']],[h[0]['chi2_per_point'],h[-1]['chi2_per_point']],color='#176b8c',zorder=3)
 ax.set(xlabel='Accepted optimization step',ylabel=r'$\chi^2/N$ (random errors)',title=f'G21 C12: {len(data)} points, {len(names)} free fit controls')
 ax.grid(alpha=.2);ax.text(.98,.96,f'{h[0]["chi2_per_point"]:.3f} → {h[-1]["chi2_per_point"]:.3f}\n'+global_label+conditional_note+f'\n{fit_seconds:.2f} s accepted-step work\nSetup and periodic checks separate',transform=ax.transAxes,ha='right',va='top',bbox=dict(boxstyle='round,pad=.35',facecolor='white',edgecolor='#bbbbbb',alpha=.95))
@@ -53,7 +53,7 @@ for ax,e in zip(axes.flat,np.unique(data['E_GeV'])):
  ax.errorbar(x,data['xsec_nb_sr_GeV'][mask]/1000,yerr=data['error_random_nb_sr_GeV'][mask]/1000,fmt='.',ms=3,color='#333333',lw=.7,label='Sealock: random errors')
  ax.plot(x,initial[mask].sum(axis=1)/1000,'--',color='#777777',lw=1.5,label='Nominal G21')
  if reference is not None:ax.plot(x,reference[mask].sum(axis=1)/1000,':',color='#9b7055',lw=1.5,label=a.reference_label or f'{len(reference_summary["parameters"])}-control trial')
- ax.plot(x,final[mask].sum(axis=1)/1000,color='#172c44',lw=2,label=f'After {h[-1]["step"]} steps')
+ ax.plot(x,final[mask].sum(axis=1)/1000,color='#172c44',lw=2,label=a.label or f'After {h[-1]["step"]} steps')
  for j,name in enumerate(['QE','MEC','RES','DIS']):ax.plot(x,final[mask,j]/1000,lw=1,color=colors[j],label=name)
  ax.set(xlabel=r'$\omega$ [GeV]',ylabel=r'$d^2\sigma/(d\Omega\,dE^\prime)$ [$\mu$b/(sr GeV)]',title=f'E = {e:.3f} GeV, θ = 37.5°',ylim=(0,None));ax.grid(alpha=.15)
  q=quality['spectra'][str(float(e))];ratio=q['chi2_per_effective_dof']

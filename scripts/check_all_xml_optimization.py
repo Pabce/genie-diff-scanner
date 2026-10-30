@@ -8,7 +8,7 @@ import argparse,hashlib,json
 from pathlib import Path
 import jax
 import numpy as np
-from run_all_xml_fit import Evaluator,load_assets,refinement,ROOT
+from run_all_xml_fit import Evaluator,load_assets,refinement,ROOT,evaluator_options
 from diff_xsec.observables import c12
 from diff_xsec.inference.fit_spec import FitSpec
 from benchmark_xml_fit import digest,save
@@ -30,7 +30,7 @@ def main():
     save(ip,identity)
     data,model,_=load_assets(a.preparation)
     bound=FitSpec.from_dict(current['spec']).bind(c12.replace(c12.Parameters(),'PDF-Q2min',.80001))
-    e=Evaluator(data,model,bound,a.fit,current['rules'],current['workers'],current['join_strides'])
+    e=Evaluator(data,model,bound,a.fit,current['rules'],current['workers'],current['join_strides'],**evaluator_options(current))
     jax.config.update('jax_compilation_cache_dir',str(a.fit/'jax-cache'))
     history=json.loads((a.baseline/'history.json').read_text())
     output=a.out/'comparison.json';records=json.loads(output.read_text()) if output.exists() else []

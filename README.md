@@ -180,3 +180,11 @@ The [optimized live implementation](docs/ALL_XML_OPTIMIZATION.md) keeps all 36
 controls and GENIE constraints, reducing the median three-worker step from
 70.89 to 11.03 seconds on the M5 Pro. The same ten-step fit, gradient checks,
 native comparisons and plots are recorded in its linked audit.
+
+The [local structural continuation](docs/LOCAL_STRUCTURAL_OPTIMIZATION.md)
+reduces the same median to **5.26 s without preparation**, or **2.83 s with
+qualified RES primitives**, keeping all 36 controls live. Optional damped
+Gauss-Newton reaches the previous ten-step objective in two steps: **10.34 s**
+without preparation. RES preparation costs 490 s once for these points and
+pays back after about 200 comparable evaluations. [Results, native checks and
+plots](audit/local-structural-2026-10-30/README.md) include 175 passing tests.

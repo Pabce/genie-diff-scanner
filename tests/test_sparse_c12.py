@@ -73,3 +73,16 @@ def test_shared_chain_rule_includes_moving_knots_and_normalizations(component):
     reference=jax.jit(jax.value_and_grad(lambda zz:sparse.kernel(zz,nodes,point,False,factory.value(zz))))(z)
     np.testing.assert_allclose(value,reference[0],rtol=2e-13)
     np.testing.assert_allclose(chained,reference[1],rtol=2e-10,atol=1e-10)
+
+
+def test_geometry_reverse_contraction_matches_all_forward_columns():
+    spec=json.loads((Path(__file__).parents[1]/'config/xml-fit-all-supported.json').read_text())
+    bound=FitSpec.from_dict(spec).bind(c12.replace(c12.Parameters(),'PDF-Q2min',.80001))
+    sparse=SparseFold(c12.Model(None,None,grid()),bound,f.rules(2,2,2,32),component='dis')
+    z=np.zeros(36);z[0]=(1.3-bound.centers[0])/bound.spec.free[0].scale
+    point=jnp.array([1.5,.8,.7933533402912352]);plan=sparse.topology(z,point,False)
+    take=np.linspace(0,plan.active_panels-1,8,dtype=int)
+    args=(jnp.asarray(z)[sparse.geometry_indices],point,False,plan.momentum_indices,plan.panel_p[take],plan.panel_w[take])
+    nodes=sparse.geometry(*args);cot=jnp.asarray(np.random.default_rng(4).normal(size=nodes.shape))
+    expected=np.einsum('cn,cng->g',np.asarray(cot),np.asarray(sparse.geometry_jac(*args)))
+    np.testing.assert_allclose(sparse.geometry_vjp(*args,cot),expected,rtol=3e-10,atol=1e-10)

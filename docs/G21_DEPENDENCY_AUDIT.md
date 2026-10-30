@@ -373,3 +373,12 @@ and contracting accumulated kernel adjoints. Moving nodes/measures remain in
 AD. Coarser integration partitions do not change the native 300-knot spline.
 All 36 columns pass finite differences and full-data old/new/refinement checks;
 the native KNO policy and GENIE/scanner implementations are unchanged.
+
+The [local structural continuation](LOCAL_STRUCTURAL_OPTIMIZATION.md) factors
+the angular algebra and differentiates geometry through fused pullbacks. Its
+optional RES primitives cache only the explicitly fixed dependencies of the
+current XML scope. R0, Wcut, width caps/normalizations, Mv/Omega and scales remain
+live. Dependency changes invalidate preparation; current-vector value and all-
+column derivative checks qualify interpolation, with a direct adaptive fallback.
+This is not an expansion of the XML capability ledger. Reordered DIS remains
+experimental and slower; the production path keeps the native PDF and spline.

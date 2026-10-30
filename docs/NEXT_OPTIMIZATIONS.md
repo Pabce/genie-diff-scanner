@@ -1,5 +1,12 @@
 # Next optimization round: change the integration representation
 
+The authorized local work is implemented in
+[LOCAL_STRUCTURAL_OPTIMIZATION.md](LOCAL_STRUCTURAL_OPTIMIZATION.md): fused
+geometry, angular contraction, qualified RES primitives, experimental x-ordered
+DIS, optional adaptive rules and a damped least-squares optimizer. The user
+excluded accelerator/custom-kernel work, which remains unstarted. The subsecond
+full-dataset target below remains an open target; it is not a measured result.
+
 The objective is subsecond full-dataset loss/gradient evaluation with all 36
 XML controls available and the current GENIE compatibility constraints intact.
 This is an engineering target, not a measured or promised speedup. The baseline
@@ -171,5 +178,6 @@ use one-sided checks where appropriate. Report fresh loss/gradient latency,
 accepted-step latency, compilation, preparation, validation, memory, storage
 and total time to a common fitting target separately. Plots retain chi2/dof.
 
-No production algorithm was changed in preparing this plan. The new evidence
-is the profile of the current implementation; proposed speedups remain unmeasured.
+This document preserves the original plan and its baseline profile. Measured
+implementation results and limitations are recorded in the linked continuation;
+the profile fractions above describe the old implementation.

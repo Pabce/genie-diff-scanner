@@ -11,6 +11,7 @@ import numpy as np
 from diff_xsec.models import dis_join,nuclear_c12,res_em,inelastic_bound as b
 from diff_xsec.observables import inelastic_c12 as f,prepared_c12 as old,c12
 from diff_xsec.observables.shared_c12 import SharedParameters
+from diff_xsec.observables import angular_c12
 
 GEOMETRY={'Wcut','MaxNWidthForN0Res','MaxNWidthForGNRes','MaxNWidthForN2Res',
           'BY-A','BY-B','PDF-Q2min','NUCL-R0'}
@@ -41,10 +42,14 @@ class Topology:
 
 
 class SparseFold:
-    def __init__(self, model, bound, rule, chunk=4096, component=None, shared_factory=None, join_stride=1):
+    def __init__(self, model, bound, rule, chunk=4096, component=None, shared_factory=None, join_stride=1, derivative_mode='fused', angular_mode='factored'):
         self.model,self.bound,self.rule,self.chunk=model,bound,rule,chunk
         if component not in (None,'res','dis'):raise ValueError('Unknown component')
         self.component=component
+        if derivative_mode not in ('fused','vjp','jacobian'):raise ValueError('Unknown geometry derivative mode')
+        self.derivative_mode=derivative_mode
+        if angular_mode not in ('factored','legacy'):raise ValueError('Unknown angular mode')
+        self.angular_mode=angular_mode
         self.shared_factory=shared_factory or SharedParameters(bound,rule.normalization)
         if not isinstance(join_stride,int) or join_stride<1:raise ValueError('Invalid join partition stride')
         self.geometry_indices=np.array([i for i,c in enumerate(bound.controls) if c.name in GEOMETRY],dtype=int)
@@ -91,7 +96,12 @@ class SparseFold:
             basis=jnp.array([r.omega,1.,1/r.omega,1/r.omega**2])*r.scale/(1+q2/r.mv**2)**4
             def at(pn,w,weight):
                 if component=='dis':
-                    return weight*dis_node(model.pdf,p,point,pn,w,n,rule,join)
+                    node=angular_c12.dis_node(model.pdf,p,point,pn,w,n,rule,join,certified=True) if angular_mode=='factored' else dis_node(model.pdf,p,point,pn,w,n,rule,join)
+                    return weight*node
+                if component=='res' and angular_mode=='factored':
+                    res,positive=angular_c12.res_value(p,point,pn,w,n,rule,norms)
+                    rr=jnp.where(w<c.wcut,res,0.)
+                    return jnp.where(weight==0,0.,jnp.where(positive,weight*rr,jnp.nan))
                 res,wo,dis,positive=old.node(model.pdf,p,*point,pn,w,n,rule,norms)
                 rr=jnp.where(w<c.wcut,jnp.dot(res,basis),0.)
                 dd=dis*d.scale*jnp.where(wo<c.wcut,d.nrb_scale*dis_join.evaluate(join,wo),1.)
@@ -110,6 +120,15 @@ class SparseFold:
         self.base=jax.jit(geometry_base,static_argnums=2)
         self.geometry=jax.jit(geometry,static_argnums=2)
         self.geometry_jac=jax.jit(jax.jacfwd(geometry),static_argnums=2)
+        def geometry_vjp(g,point,n,indices,pi,wi,cotangent):
+            _,pullback=jax.vjp(lambda gg:geometry(gg,point,n,indices,pi,wi),g)
+            return pullback(cotangent)[0]
+        self.geometry_vjp=jax.jit(geometry_vjp,static_argnums=2)
+        def fused(z,g,point,n,indices,pi,wi,shared):
+            return kernel(z,geometry(g,point,n,indices,pi,wi),point,n,shared)
+        self.fused=jax.jit(fused,static_argnums=3)
+        self.fused_jac=jax.jit(jax.jacrev(fused,argnums=(0,1,7)),static_argnums=3)
+        if component is not None:self.fused_vg=jax.jit(jax.value_and_grad(fused,argnums=(0,1,7)),static_argnums=3)
         self.kernel=jax.jit(kernel,static_argnums=3)
         self.kernel_jac=jax.jit(jax.jacrev(kernel,argnums=(0,1,4)),static_argnums=3)
         if component is not None:self.kernel_vg=jax.jit(jax.value_and_grad(kernel,argnums=(0,1,4)),static_argnums=3)
@@ -174,27 +193,50 @@ class SparseFold:
                 if gradient:
                     ag,ac=self.atom_jac(z,point,n,shared.values);jac+=np.asarray(ag);accumulate(ac)
             if plan is None:continue
+            if self.derivative_mode=='fused':
+                inputs=(z,g,point,n,plan.momentum_indices,plan.panel_p,plan.panel_w,shared.values)
+                counts.append(plan.active_panels*len(self.rule.w.nodes))
+                if self.component is not None:
+                    if gradient:
+                        val,(explicit,geometric,cot)=self.fused_vg(*inputs)
+                        jac[channel]+=np.asarray(explicit);jac[channel,self.geometry_indices]+=np.asarray(geometric);accumulate(cot)
+                    else:val=self.fused(*inputs)
+                    value[channel]+=float(val)
+                else:
+                    value+=np.asarray(self.fused(*inputs))
+                    if gradient:
+                        explicit,geometric,cot=self.fused_jac(*inputs)
+                        jac+=np.asarray(explicit);jac[:,self.geometry_indices]+=np.asarray(geometric);accumulate(cot)
+                continue
             args=(g,point,n,plan.momentum_indices,plan.panel_p,plan.panel_w)
-            nodes=np.asarray(self.geometry(*args));counts.append(plan.active_panels*len(self.rule.w.nodes))
-            geometry_jac=np.asarray(self.geometry_jac(*args)) if gradient else None
+            nodes=self.geometry(*args);counts.append(plan.active_panels*len(self.rule.w.nodes))
+            geometry_jac=np.asarray(self.geometry_jac(*args)) if gradient and self.derivative_mode=='jacobian' else None
+            cotangents=[]
             for start in range(0,nodes.shape[1],self.chunk):
                 size=min(self.chunk,nodes.shape[1]-start)
-                batch=np.pad(nodes[:,start:start+size],((0,0),(0,self.chunk-size)),mode='edge')
-                batch[2,size:]=0
+                batch=jnp.pad(nodes[:,start:start+size],((0,0),(0,self.chunk-size)),mode='edge')
+                batch=batch.at[2,size:].set(0.)
                 if self.component is not None:
                     if gradient:
                         val,(explicit,geometry,cot)=self.kernel_vg(z,batch,point,n,shared.values)
                         accumulate(cot)
                         jac[channel]+=np.asarray(explicit)
-                        jac[channel,self.geometry_indices]+=np.einsum('cn,cng->g',np.asarray(geometry)[:,:size],geometry_jac[:,start:start+size,:])
+                        if self.derivative_mode=='vjp':cotangents.append(geometry[:,:size])
+                        else:jac[channel,self.geometry_indices]+=np.einsum('cn,cng->g',np.asarray(geometry)[:,:size],geometry_jac[:,start:start+size,:])
                     else:val=self.kernel(z,batch,point,n,shared.values)
                     value[channel]+=float(val)
                 elif gradient:
                     value+=np.asarray(self.kernel(z,batch,point,n,shared.values))
                     explicit,geometry,cot=self.kernel_jac(z,batch,point,n,shared.values)
                     jac+=np.asarray(explicit);accumulate(cot)
-                    jac[:,self.geometry_indices]+=np.einsum('rcn,cng->rg',np.asarray(geometry)[:,:,:size],geometry_jac[:,start:start+size,:])
+                    if self.derivative_mode=='vjp':cotangents.append(geometry[:,:,:size])
+                    else:jac[:,self.geometry_indices]+=np.einsum('rcn,cng->rg',np.asarray(geometry)[:,:,:size],geometry_jac[:,start:start+size,:])
                 else:value+=np.asarray(self.kernel(z,batch,point,n,shared.values))
+            if gradient and self.derivative_mode=='vjp':
+                cotangent=jnp.concatenate(cotangents,axis=-1)
+                if self.component is not None:jac[channel,self.geometry_indices]+=np.asarray(self.geometry_vjp(*args,cotangent))
+                else:
+                    for channel_index in range(2):jac[channel_index,self.geometry_indices]+=np.asarray(self.geometry_vjp(*args,cotangent[channel_index]))
         if gradient:
             for cot,derivative in zip(adjoints,shared.jacobian):
                 jac+=cot.reshape((2,-1))@derivative.reshape((-1,len(z)))

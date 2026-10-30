@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Checkpointed live-physics descent with every supported G21 XML control.
 
-No prepared response densities are reused: all quadrature nodes, measures,
-PDFs, form factors and native DIS spline coefficients remain differentiable.
+All live XML dependencies remain differentiable. Optional prepared RES
+primitives cache only fixed physics and are qualified at every new vector.
 """
 import argparse, hashlib, json, time, shutil
 from concurrent.futures import ThreadPoolExecutor
@@ -17,7 +17,8 @@ from diff_xsec.observables.shared_c12 import SharedParameters
 from diff_xsec.inference.fit_spec import FitSpec
 from diff_xsec.inference.native_kno import NativeKNOConstraints
 from diff_xsec.inference.smooth_branches import SmoothBranches
-from diff_xsec.inference import lbfgs
+from diff_xsec.inference import lbfgs,gauss_newton
+from diff_xsec.numerics.refinement import objective_difference
 from benchmark_xml_fit import digest,save
 from validation_progress import progress
 from fit_quality import report as quality_report
@@ -34,8 +35,33 @@ def load_assets(preparation):
     return data,model,identity
 
 
+def evaluator_options(identity):
+    """Reconstruct the exact numerical path in every independent check."""
+    if identity.get('res_preparation'):
+        info=identity['res_preparation'];directory=Path(info['path'])
+        for name in ('identity','manifest'):
+            if digest(directory/(name+'.json'))!=info[name]:raise ValueError('RES collection changed: '+name)
+    return dict(fold_options=identity.get('fold_options'),
+                res_preparation=identity.get('res_preparation',{}).get('path'),
+                dis_x_rules=identity.get('dis_x_rules'),adaptive_dis=identity.get('adaptive_dis',False))
+
+
+def check_res_manifest(directory,points):
+    directory=Path(directory);manifest=json.loads((directory/'manifest.json').read_text())
+    if digest(directory/'identity.json')!=manifest['identity']:raise ValueError('RES preparation identity changed')
+    identity=json.loads((directory/'identity.json').read_text())
+    if not np.array_equal(np.asarray(identity['points']),points):raise ValueError('RES preparation points changed')
+    for i in range(len(points)):
+        for level in ('lower','upper'):
+            name=f'{level}/point-{i:03d}';item=manifest['plans'][name];plan=directory/name
+            if digest(plan/'identity.json')!=item['identity']:raise ValueError('RES plan identity changed: '+name)
+            receipt=json.loads((plan/'receipt.json').read_text())
+            if receipt['sha256']!=item['prepared']:raise ValueError('RES plan receipt changed: '+name)
+    return manifest
+
+
 class Evaluator:
-    def __init__(self,data,model,bound,out,rules,workers=1,join_strides=None):
+    def __init__(self,data,model,bound,out,rules,workers=1,join_strides=None,fold_options=None,res_preparation=None,dis_x_rules=None,adaptive_dis=False):
         if any(c.prior_sigma is not None for c in bound.spec.free):
             raise ValueError('This diagnostic uses no priors; prior terms are not implemented here')
         self.data,self.model,self.bound,self.out=data,model,bound,out
@@ -44,9 +70,32 @@ class Evaluator:
         self.points=np.stack([data['E_GeV'],data['E_GeV']-data['omega_GeV'],np.cos(np.deg2rad(data['theta_deg']))],axis=1)
         normalizations={r[3] for rs in rules.values() for r in rs}
         if len(normalizations)!=1:raise ValueError('Shared normalization rule must match all components and levels')
-        self.shared_factory=SharedParameters(bound,fold.rules(normalization=next(iter(normalizations))).normalization)
+        normalization=next(iter(normalizations))
+        self.shared_factory=SharedParameters(bound,fold.rules(normalization=normalization).normalization)
         join_strides=join_strides or {name:1 for name in rules}
-        self.folds={name:[SparseFold(model,bound,fold.rules(*r),chunk=16384,component=comp,shared_factory=self.shared_factory,join_stride=join_strides[name]) for comp,r in zip(('res','dis'),rs)] for name,rs in rules.items()}
+        fold_options=fold_options or {}
+        self.folds={name:[SparseFold(model,bound,fold.rules(*r),chunk=16384,component=comp,shared_factory=self.shared_factory,join_stride=join_strides[name],**fold_options) for comp,r in zip(('res','dis'),rs)] for name,rs in rules.items()}
+        self.prepared_res={}
+        self.adaptive_dis={}
+        if res_preparation is not None:
+            check_res_manifest(res_preparation,self.points)
+            from diff_xsec.observables.res_cumulative import load,CumulativeFold
+            from diff_xsec.observables.qualified_res import QualifiedRES
+            from diff_xsec.observables.adaptive_c12 import AdaptiveFold,LocalRule
+            fallback=AdaptiveFold.build(model,bound,'res',rules=[LocalRule(2,20,4),LocalRule(3,28,6),LocalRule(4,40,8)],normalization=normalization,shared_factory=self.shared_factory)
+            for i,point in enumerate(self.points):
+                plans=[CumulativeFold(bound,load(Path(res_preparation)/level/f'point-{i:03d}'),normalization=normalization) for level in ('lower','upper')]
+                self.prepared_res[i]=QualifiedRES(*plans,2*np.pi*data['error_random_nb_sr_GeV'][i],fallback=fallback)
+                if (i+1)%25==0:print(f'Loaded qualified RES primitives: {i+1}/{len(self.points)}',flush=True)
+        if dis_x_rules is not None:
+            from diff_xsec.observables.dis_x_c12 import DisXFold,Rules
+            for level,rule in dis_x_rules.items():
+                self.folds[level][1]=DisXFold(model,bound,Rules(**rule),shared_factory=self.shared_factory)
+        if adaptive_dis:
+            if dis_x_rules:raise ValueError('Choose adaptive direct DIS or experimental x-ordered DIS')
+            from diff_xsec.observables.adaptive_c12 import AdaptiveFold,AdaptiveComponent
+            adaptive=AdaptiveFold.build(model,bound,'dis',normalization=normalization,shared_factory=self.shared_factory,**fold_options)
+            self.adaptive_dis={i:AdaptiveComponent(adaptive,2*np.pi*data['error_random_nb_sr_GeV'][i]) for i in range(len(data))}
         def tensors(z):
             p=bound.unpack(z);v,status=jax.vmap(lambda point:c12._tensors(model,p,*point))(self.points)
             valid=bound.valid(z)&jnp.all((status==0)|(status==1))
@@ -62,22 +111,41 @@ class Evaluator:
         save(cache/'parameters.json',dict(z=z.tolist(),theta=np.asarray(self.bound.physical(z)).tolist()))
         tensor=np.asarray(self.tensors(z));tj=np.asarray(self.tensor_jac(z)) if gradient else None
         if not np.isfinite(tensor).all():raise ValueError('Invalid/nonsmooth tensor or inelastic inputs')
-        shared=self.shared_factory.prepare(z,gradient)
+        shared=self.shared_factory.prepare(z,gradient or bool(self.prepared_res) or bool(self.adaptive_dis))
         values=[];jac=[];start=time.perf_counter()
         def at(i):
             path=cache/f'point-{i:03d}.npz';v=g=None;computed=False;nodes=0
-            if path.exists():
+            qualified=level==self.fit_level and i in self.prepared_res
+            adaptive=level==self.fit_level and i in self.adaptive_dis
+            # The NPZ is the commit marker. A prepared result requires its
+            # numerical qualification receipt as well as its parameter key.
+            receipt_path=path.with_suffix('.json')
+            complete=path.exists() and (not (qualified or adaptive) or receipt_path.exists())
+            if complete:
+                if qualified:
+                    receipt=json.loads(receipt_path.read_text())['res']
+                    if receipt['backend']=='cumulative' and not receipt['primitive_comparison']['passed']:raise ValueError('Unqualified cached RES prediction')
+                    if receipt['backend'] not in ('cumulative','direct_adaptive'):raise ValueError('Unknown cached RES backend')
+                    if receipt['backend']=='direct_adaptive' and not receipt['comparisons'][-1]['passed']:raise ValueError('Unqualified cached direct RES')
+                if adaptive:
+                    receipt=json.loads(receipt_path.read_text())['dis']
+                    if receipt['backend']!='direct_adaptive' or not receipt['comparisons'][-1]['passed']:raise ValueError('Unqualified cached adaptive DIS')
                 with np.load(path) as saved:
                     if not np.array_equal(saved['z'],z):raise ValueError('Evaluation cache collision')
                     if not gradient or 'jacobian' in saved:v=saved['value'];g=saved['jacobian'] if gradient else None
             if v is None:
                 computed=True
                 v=np.zeros(2);g=np.zeros((2,len(z)))
-                for component in self.folds[level]:
+                components=list(self.folds[level]);receipts={}
+                if qualified:components[0]=self.prepared_res[i]
+                if adaptive:components[1]=self.adaptive_dis[i]
+                for component in components:
                     vv,gg,counts=component.evaluate(z,self.points[i],gradient,shared=shared);v+=vv;g+=gg;nodes+=sum(counts)
+                    if getattr(component,'last_receipt',None) is not None:receipts[component.component]=component.last_receipt
                 if not np.isfinite(v).all() or (gradient and not np.isfinite(g).all()):raise RuntimeError(f'Nonfinite point {i}')
                 record=dict(z=z,value=v)
                 if gradient:record['jacobian']=g
+                if receipts:save(receipt_path,receipts)
                 temp=path.with_suffix('.tmp.npz');np.savez(temp,**record);temp.replace(path)
             return i,v,g,computed,nodes
         rows=self.pool.map(at,indices) if self.pool else map(at,indices)
@@ -105,14 +173,25 @@ def refinement(evaluator,z,output,indices=None):
     a,ga=evaluator.evaluate(z,'coarse',True,indices);b,gb=evaluator.evaluate(z,'fine',True,indices)
     errors=evaluator.data['error_random_nb_sr_GeV'];errors=errors if indices is None else errors[indices]
     dv=abs(a-b)/errors[:,None];dg=abs(ga-gb)/errors[:,None,None]
-    report=dict(max_value_sigma=float(dv.max()),max_gradient_sigma=float(dg.max()),worst_value=list(map(int,np.unravel_index(dv.argmax(),dv.shape))),worst_gradient=list(map(int,np.unravel_index(dg.argmax(),dg.shape))),passed=bool(dv.max()<.02 and dg.max()<.02),indices=indices or 'all')
+    data=evaluator.data['xsec_nb_sr_GeV'];data=data if indices is None else data[indices]
+    loss_check=objective_difference((a,ga),(b,gb),data,errors)
+    delta=float(np.linalg.norm(loss_check['gradient_difference']));reference=float(np.linalg.norm(loss_check['reference_gradient']))
+    relative=delta/max(reference,1e-12)
+    report=dict(max_value_sigma=float(dv.max()),max_gradient_sigma=float(dg.max()),worst_value=list(map(int,np.unravel_index(dv.argmax(),dv.shape))),worst_gradient=list(map(int,np.unravel_index(dg.argmax(),dg.shape))),passed=bool(dv.max()<.02 and dg.max()<.02 and relative<.05),indices=indices or 'all',loss_difference=loss_check['loss_difference'],objective_gradient_difference_norm=delta,reference_gradient_norm=reference,objective_gradient_relative_error=relative)
     save(output,report);print('Refinement',report,flush=True)
     if not report['passed']:raise RuntimeError('Refinement failed; preserve checkpoints for repair')
     return report
 
 
 def main():
-    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--preparation',type=Path,required=True);ap.add_argument('--out',type=Path,required=True);ap.add_argument('--spec',type=Path,default=ROOT/'config/xml-fit-all-supported.json');ap.add_argument('--steps',type=int,default=20);ap.add_argument('--validate-only',action='store_true');ap.add_argument('--workers',type=int,default=3);ap.add_argument('--resume-from',type=Path);ap.add_argument('--join-strides',type=int,nargs=2,default=[8,4],metavar=('COARSE','FINE'));a=ap.parse_args()
+    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--preparation',type=Path,required=True);ap.add_argument('--out',type=Path,required=True);ap.add_argument('--spec',type=Path,default=ROOT/'config/xml-fit-all-supported.json');ap.add_argument('--steps',type=int,default=20);ap.add_argument('--validate-only',action='store_true');ap.add_argument('--workers',type=int,default=3);ap.add_argument('--resume-from',type=Path);ap.add_argument('--join-strides',type=int,nargs=2,default=[8,4],metavar=('COARSE','FINE'))
+    ap.add_argument('--derivative-mode',choices=['fused','vjp','jacobian'],default='fused')
+    ap.add_argument('--angular-mode',choices=['factored','legacy'],default='factored')
+    ap.add_argument('--res-preparation',type=Path)
+    ap.add_argument('--dis-x-rules',type=Path,help='Experimental JSON level-to-rule mapping')
+    ap.add_argument('--adaptive-dis',action='store_true',help='Check DIS local value/derivative rule at every vector; slower than current coarse rule')
+    ap.add_argument('--optimizer',choices=['lbfgs','gauss-newton'],default='lbfgs')
+    a=ap.parse_args()
     if not 1<=a.workers<=8:raise ValueError('Use between one and eight workers')
     if a.steps<0:raise ValueError('Step budget must be nonnegative')
     a.out.mkdir(parents=True,exist_ok=True)
@@ -123,10 +202,15 @@ def main():
     identity=dict(spec=specdata,centers=np.asarray(bound.centers).tolist(),pdf_floor_branch='Q2min > 0.8; nominal-equivalent center 0.80001',rules=rules,fit_level='coarse',data=assets['data'],assets=assets['assets'],indices=assets['indices'],constraints=constraints.receipt(),sources={str(p.relative_to(ROOT)):digest(p) for p in sorted((ROOT/'src').rglob('*.py'))},driver=digest(__file__),jax=jax.__version__)
     identity['workers']=a.workers
     identity['join_strides']=dict(zip(('coarse','fine'),a.join_strides))
+    identity['fold_options']=dict(derivative_mode=a.derivative_mode,angular_mode=a.angular_mode)
+    identity['res_preparation']=dict(path=str(a.res_preparation.resolve()),manifest=digest(a.res_preparation/'manifest.json'),identity=digest(a.res_preparation/'identity.json')) if a.res_preparation else {}
+    identity['dis_x_rules']=json.loads(a.dis_x_rules.read_text()) if a.dis_x_rules else None
+    identity['adaptive_dis']=a.adaptive_dis
+    identity['optimizer']=a.optimizer
     identity=json.loads(json.dumps(identity))
     if a.resume_from:
         previous=json.loads((a.resume_from/'identity.json').read_text())
-        for key in ('spec','centers','pdf_floor_branch','rules','join_strides','fit_level','data','assets','indices','constraints','sources','jax'):
+        for key in ('spec','centers','pdf_floor_branch','rules','join_strides','fold_options','res_preparation','dis_x_rules','adaptive_dis','optimizer','fit_level','data','assets','indices','constraints','sources','driver','jax'):
             if identity[key]!=previous[key]:raise ValueError('Incompatible resume dependency: '+key)
         identity['resume_from']=dict(path=str(a.resume_from.resolve()),identity=digest(a.resume_from/'identity.json'),history=digest(a.resume_from/'history.json'))
     path=a.out/'identity.json'
@@ -138,7 +222,7 @@ def main():
         for name in ('history.json','initial-refinement.json','finite-difference-step-0.json'):
             if (a.resume_from/name).exists():shutil.copy2(a.resume_from/name,a.out/name)
     save(path,identity);jax.config.update('jax_compilation_cache_dir',str(a.out/'jax-cache'))
-    evaluator=Evaluator(data,model,bound,a.out,rules,a.workers,identity['join_strides']);branches=SmoothBranches(bound,model,evaluator.points)
+    evaluator=Evaluator(data,model,bound,a.out,rules,a.workers,identity['join_strides'],**evaluator_options(identity));branches=SmoothBranches(bound,model,evaluator.points)
     def project(z):
         z=constraints.project(z);branches.select(z);return constraints.project(branches.project(z))
     z0=project(np.zeros(len(spec.free)))
@@ -161,7 +245,11 @@ def main():
     for x,y in zip(history,history[1:]):memory=lbfgs.update(memory,np.asarray(y['z'])-x['z'],np.asarray(y['gradient'])-x['gradient'])
     reason='step_budget'
     for step in range(history[-1]['step']+1,a.steps+1):
-        start=time.perf_counter();direction=lbfgs.direction(g,memory)
+        start=time.perf_counter()
+        if a.optimizer=='gauss-newton':
+            error=data['error_random_nb_sr_GeV']
+            direction=gauss_newton.direction((values.sum(axis=1)-data['xsec_nb_sr_GeV'])/error,jac.sum(axis=1)/error[:,None],radius=2.)
+        else:direction=lbfgs.direction(g,memory)
         # Scaled-coordinate trust radius limits untested extrapolation per step.
         direction*=min(1.,2/max(np.linalg.norm(direction),1e-30))
         if g@(project(z+direction)-z)>=0:direction=-g/max(1.,np.linalg.norm(g));memory=[]
@@ -194,7 +282,7 @@ def main():
         unconstrained=quality;_,s,vt=np.linalg.svd(normals,full_matrices=True);rank=np.sum(s>1e-10*s[0]);quality=quality_report(data,values.sum(axis=1),weighted@vt[rank:].T);quality['unconstrained_diagnostic']=unconstrained
     quality.update(checked_active_bounds=active,checked_active_constraints=physical);save(a.out/'fit-quality.json',quality)
     initial,_=evaluator.evaluate(z0,evaluator.fit_level,gradient=False);np.savez(a.out/'predictions.npz',data=data,initial=initial,final=values)
-    summary=dict(steps=history[-1]['step'],optimizer='projected L-BFGS with trust-radius limit',stop_reason=reason,convergence_claim=False,initial_chi2_per_point=history[0]['chi2_per_point'],final_chi2_per_point=objective,parameters={c.name:float(v) for c,v in zip(spec.free,bound.physical(z))},fit_bounds={c.name:dict(lower=c.lower,upper=c.upper) for c in spec.free},fit_quality=quality['global'],active_bounds=active,active_constraints=physical,descent_seconds=sum(x['seconds'] for x in history),final_refinement=ref,native_compatibility=constraints.check(z))
+    summary=dict(steps=history[-1]['step'],optimizer=('projected L-BFGS' if a.optimizer=='lbfgs' else 'projected damped Gauss-Newton')+' with trust-radius limit',stop_reason=reason,convergence_claim=False,initial_chi2_per_point=history[0]['chi2_per_point'],final_chi2_per_point=objective,parameters={c.name:float(v) for c,v in zip(spec.free,bound.physical(z))},fit_bounds={c.name:dict(lower=c.lower,upper=c.upper) for c in spec.free},fit_quality=quality['global'],active_bounds=active,active_constraints=physical,descent_seconds=sum(x['seconds'] for x in history),final_refinement=ref,native_compatibility=constraints.check(z))
     save(a.out/'summary.json',summary);print('Completed',json.dumps(summary),flush=True)
 
 if __name__=='__main__':main()

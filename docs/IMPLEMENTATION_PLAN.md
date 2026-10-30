@@ -279,3 +279,12 @@ gates; the four-spectrum result remains a functionality test.
 a fresh profile of the optimized code. It prioritizes fused geometry gradients,
 angular algebra, cumulative RES integrals and DIS integration reordering, with
 accelerator/custom-kernel experiments and common value/gradient accuracy gates.
+
+The [local implementation](LOCAL_STRUCTURAL_OPTIMIZATION.md) now provides the
+fused pullback, angular moments, qualified RES primitive representation, optional
+adaptive rules, experimental x-ordered DIS and projected damped Gauss-Newton.
+The user authorized local CPU work and excluded accelerator/custom-kernel work.
+Reordered DIS is not promoted because the qualified prototype loses on runtime.
+The direct fold remains the independent refinement reference. The preparation
+cost is measured separately, and optimizer comparisons use a common objective
+target rather than equating different amounts of progress per step.

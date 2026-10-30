@@ -203,3 +203,20 @@ differences are at most 0.005790% RES and 0.003136% DIS at the three check point
 Timing receipts identify 250 fresh computed points per accepted gradient;
 cached replay is excluded from the reported physics timing. Actual PDF renders
 of all three comparison figures were inspected, including per-panel chi2/dof.
+
+The [local structural continuation](LOCAL_STRUCTURAL_OPTIMIZATION.md) passes
+175 tests. All 36 finite-difference columns and three feasible directions pass
+at three points initially and at both ten-step endpoints. Maximum finite-
+difference/directional errors are 2.31e-7/9.26e-10 random-error units. Full 250-
+point component and all-column refinement passes at steps 0/5/10, including a new
+loss-gradient relative-error gate. Worst value/column differences across the
+prepared runs are 0.001307/0.006544 (limit 0.02). At both exact old vectors,
+old/new values/columns agree within 0.000589/0.000196 error units. Six native
+KNO checkpoints (1,652 evaluations each) pass; independent scanner RES/DIS
+endpoint differences stay below 0.005773%/0.011975%. Seven PDF renders were
+inspected with chi2/dof displayed. Current-vector RES qualification, explicit
+fallback/nonfinite behavior and interrupted-cache receipts have regressions.
+The failed initial adaptive DIS ladder is retained; the corrected ladder is
+independently qualified and optional. The slower x-ordered DIS prototype is
+not used for the reported fits. All 36 controls and native constraints remain
+intact; GENIE/scanner sources are unchanged.

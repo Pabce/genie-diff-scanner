@@ -14,7 +14,7 @@ import jax
 import jax.numpy as jnp
 import numpy as np
 from diff_xsec.models import nuclear_parameters,tensor_em
-from diff_xsec.observables import c12,inelastic_c12,prepared_c12
+from diff_xsec.observables import c12,inelastic_c12,prepared_c12,cut_density_c12
 
 FAST_XML=set(c12.INITIAL_FIT)|{
     f'{prefix}-{species}' for prefix in ('KNO-Alpha','KNO-Beta','KNO-LevyC') for species in ('vp','vn')
@@ -25,6 +25,7 @@ def strategy(bound,points,join_mode='scanner_cached'):
     free={c.name for c in bound.controls}
     dependencies=sorted({d for c in bound.controls for d in c.dependencies})
     candidate=free<=FAST_XML and join_mode=='scanner_cached'
+    cut_candidate=candidate
     ceiling=None
     if candidate:
         ceiling=max(float(prepared_c12.support_ceiling(bound.fixed.inelastic,*p)) for p in points)
@@ -36,10 +37,13 @@ def strategy(bound,points,join_mode='scanner_cached'):
     tensor_live='mec_coordinates' in dependencies
     cached=['tensor_unit_values'] if not tensor_live else []
     if candidate:cached+=['nuclear_quadrature','res_basis','unjoined_dis_weighted_nodes']
-    return dict(strategy='exact_res_and_spline' if candidate else 'general_moving_boundary',
+    elif cut_candidate:cached+=['native_W_and_Wo_Gaussian_measures','res_basis']
+    route='exact_res_and_spline' if candidate else 'gaussian_cut_measure' if cut_candidate else 'general_moving_boundary'
+    domain='certified support < Wcut < 2.9 GeV; outside-domain evaluations rejected' if candidate else 'native cached-join domain; moving Wcut integrated explicitly' if cut_candidate else 'general moving boundaries'
+    return dict(strategy=route,
                 free_xml=sorted(free),live_dependencies=dependencies,cached=cached,
                 live_tensor_coordinates=tensor_live,support_ceiling_GeV=ceiling,
-                domain='certified support < Wcut < 2.9 GeV; outside-domain evaluations rejected' if candidate else 'general moving boundaries',
+                domain=domain,
                 note='No millisecond timing claim for general selections. Caching is limited to the listed quantities.')
 
 
@@ -112,6 +116,10 @@ class PreparedFit:
         p=self.bound.unpack(z)
         if self.report['strategy']=='exact_res_and_spline':
             result=prepared_c12._values_from_parameters(self.plans[level],p)
+        elif self.report['strategy']=='gaussian_cut_measure':
+            inelastic=cut_density_c12.values(self.plans[level],p)
+            good=jax.vmap(lambda point:inelastic_c12.valid(p.inelastic,*point))(self.points)
+            result=jnp.concatenate([jnp.zeros((len(self.points),2)),jnp.where(good[:,None],inelastic,jnp.nan)],axis=1)
         else:
             inelastic=jax.vmap(lambda point:inelastic_c12.integral(self.model.pdf,p.inelastic,*point,self.rules[level],self.join_mode))(self.points)
             result=jnp.concatenate([jnp.zeros((len(self.points),2)),inelastic],axis=1)
@@ -155,7 +163,7 @@ class PreparedFit:
         return jnp.where(valid,value,jnp.nan)
 
 
-def prepare(bound,model,points,rule,refined_rule,*,join_mode='scanner_cached',checkpoint_dir=None,progress=_announce):
+def prepare(bound,model,points,rule,refined_rule,*,join_mode='scanner_cached',checkpoint_dir=None,progress=_announce,cut_settings=None):
     if not jax.config.x64_enabled:raise ValueError('Enable JAX x64 before preparing a physics fit')
     points=np.asarray(points,dtype=float)
     if points.ndim!=2 or points.shape[1]!=3 or not len(points) or not np.isfinite(points).all():
@@ -164,6 +172,33 @@ def prepare(bound,model,points,rule,refined_rule,*,join_mode='scanner_cached',ch
     report=strategy(bound,points,join_mode)
     rules=(rule,refined_rule);plans=[]
     report['cache_key']=cache_key(bound,model,points,rules,join_mode)
+    if report['strategy']=='gaussian_cut_measure':
+        if checkpoint_dir is None:raise ValueError('Provide checkpoint_dir for resumable Gaussian preparation')
+        settings=cut_settings or [dict(momentum=4,order=6,width=.01,phi=8),dict(momentum=8,order=10,width=.005,phi=12)]
+        if len(settings)!=2:raise ValueError('Provide two independent Gaussian refinement settings')
+        report['cut_settings']=settings
+        report['cache_key']=hashlib.sha256((report['cache_key']+json.dumps(settings,sort_keys=True)).encode()).hexdigest()
+        folder=Path(checkpoint_dir);folder.mkdir(parents=True,exist_ok=True);identity=folder/'identity.json'
+        if identity.exists():
+            if json.loads(identity.read_text())['cache_key']!=report['cache_key']:raise ValueError('Preparation identity mismatch')
+        else:
+            if any(folder.iterdir()):raise ValueError('Unidentified nonempty checkpoint directory')
+            identity.write_text(json.dumps(dict(cache_key=report['cache_key'])))
+        for level,setting in enumerate(settings):
+            values=[]
+            for i,point in enumerate(points):
+                path=folder/f'level-{level}-point-{i:04d}.npz';receipt=path.with_suffix('.json')
+                if path.exists() and receipt.exists():
+                    if _digest(path)!=json.loads(receipt.read_text())['sha256']:raise ValueError('Corrupt Gaussian checkpoint')
+                else:
+                    if path.exists():path.rename(path.with_suffix(f'.unreceipted-{time.time_ns()}'))
+                    if progress:progress(f'Prepare Gaussian level {level+1}/2 point {i+1}/{len(points)}')
+                    with _progress(f'Gaussian level {level+1} point {i+1}',progress):
+                        value=cut_density_c12.prepare_point(model,bound.fixed,point,**setting)
+                    cut_density_c12.save_point(path,value)
+                    temp=receipt.with_suffix('.tmp');temp.write_text(json.dumps(dict(sha256=_digest(path))));temp.replace(receipt)
+                values.append(cut_density_c12.load_point(path))
+            plans.append(cut_density_c12.assemble(values))
     if report['strategy']=='exact_res_and_spline':
         if checkpoint_dir is None:raise ValueError('Provide checkpoint_dir for resumable exact preparation')
         folder=Path(checkpoint_dir);folder.mkdir(parents=True,exist_ok=True)

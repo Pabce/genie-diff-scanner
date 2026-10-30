@@ -157,3 +157,15 @@ bounds, finite differences use an inward second-order stencil; projected
 descent is tested against a constrained quadratic. The plots remove active
 columns for a conditional fixed-active-set dof approximation, retaining the
 unconstrained diagnostic too. This is not exact constrained-fit dof or a p-value.
+
+The [moving-Wcut continuation](MOVING_WCUT_FIT.md) adds local Gaussian primitive
+and boundary tests, spline knot-union integration, low-cut cancellation checks,
+two-level refinement of all eleven derivatives across nine cuts, constrained
+L-BFGS and explicit native cached-join branch handling. Its 28 focused checks
+pass. Three-point native comparisons at three cuts pass separately for RES/DIS.
+An additional benchmark-scope test checks rejection of unprepared free controls
+and unhandled priors; the guarded driver revalidates the unchanged endpoint.
+The final endpoint itself fails native comparison through KNO overflow; this is
+retained as a failure, with a one-coefficient control comparison, not counted
+as a passing tune validation. At a coupled physical constraint, dof use the
+Jacobian in its tangent space rather than simply dropping individual columns.

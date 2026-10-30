@@ -335,3 +335,19 @@ subsets of current inputs through dependency-aware preparation, and implement
 missing response/branch dependencies. Matching the student's optimum is no
 longer an acceptance gate. The counts of current scalar inputs and runtime
 registry keys remain distinct from independent active tuning parameters.
+
+## Moving-cut and extreme KNO findings (2026-10-30)
+
+The [moving-cut implementation](MOVING_WCUT_FIT.md) now retains RES support and
+the DIS surface term when Wcut enters the nuclear support. Multiplicity changes
+at the native cached spline's moving knots can cause genuine discontinuities;
+piecewise gradients and explicit neighboring-branch comparisons are used.
+This does not introduce a smoothed joining prescription.
+
+The expanded descent also exposes a separate native numerical limitation:
+`AGKYLowW2019.cxx:669` computes Levy weights with direct powers and Gamma.
+At a fitted positive but tiny neutron multiplicity mean this overflows and
+produces NaN cached joining factors. The standalone log-normalized evaluation
+is finite; exact native endpoint equivalence is unresolved in this region.
+The source/outputs and a single-coefficient finite control are recorded in the
+[snapshot](../audit/moving-cut-2026-10-30/README.md).

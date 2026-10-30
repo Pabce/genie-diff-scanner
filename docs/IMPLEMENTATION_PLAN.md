@@ -249,4 +249,12 @@ Verify current supported versions when creating the environment.
 
 ## Current priority: full G21 parameter coverage (2026-10-30)
 
-[ALL_G21_PARAMETERS.md](ALL_G21_PARAMETERS.md) defines the next milestone. Generic fit specifications and dependency-aware preparation are implemented; phase one focuses on XML controls and defers internal tensor-response work. [XML_DESCENT.md](XML_DESCENT.md) demonstrates eleven controls in a matched, 250-step same-data trial. Next resolve the active Wcut bound and redundant DIS/NRB direction, then extend validated XML selections. Broader kinematics and target coverage follow sensitivity and validation needs.
+[ALL_G21_PARAMETERS.md](ALL_G21_PARAMETERS.md) defines the next milestone.
+Generic fit specifications and dependency-aware preparation are implemented;
+phase one focuses on XML controls and defers internal tensor-response work.
+[MOVING_WCUT_FIT.md](MOVING_WCUT_FIT.md) removes the earlier fit's Wcut
+restriction and validates boundary derivatives and native branch handling.
+Resolve the discovered native KNO overflow before accepting its fitted endpoint,
+then extend validated XML selections and address the residual DIS/NRB
+degeneracy. Broader kinematics and target coverage follow sensitivity and
+validation needs.

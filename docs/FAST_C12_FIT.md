@@ -1,5 +1,9 @@
 # Prepared differentiable C12 fit
 
+The [moving-Wcut extension](MOVING_WCUT_FIT.md) handles selections whose search
+domain crosses nuclear support. This report retains the original exact
+factorization and its restricted domain as a separate preparation route.
+
 This is an exact algebraic specialization of the implemented G21 physics to a
 specified fit subset, with controlled numerical quadrature. It does not train an
 emulator or fit a response surface to scanner outputs. The general 100-input

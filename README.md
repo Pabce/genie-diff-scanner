@@ -28,6 +28,10 @@ known-tail policy; MEC and PDF loading are strict. No GitHub remote is configure
 
 ## Start here
 
+- [Moving-Wcut fitting](docs/MOVING_WCUT_FIT.md): boundary-aware preparation,
+  eleven-control gradients in 28--29 ms and a 37-second continuation. Native
+  KNO overflow prevents accepting the fitted endpoint as a GENIE tune.
+
 - [Expanded XML descent](docs/XML_DESCENT.md): matched eight/eleven-control
   250-step trials on the same data, gradient checks, timing and active-bound limits.
 
@@ -154,6 +158,12 @@ redistributing external code or data; no project license has been selected yet.
 
 ## Prepared XML fitting
 
-The four-spectrum C12 benchmark now has an algebraically prepared JAX path, live Wcut spline derivatives, data-scaled refinement checks and a checkpointed descent driver. See [FAST_C12_FIT.md](docs/FAST_C12_FIT.md) for its domain, validation and reproduction, and [XML_DESCENT.md](docs/XML_DESCENT.md) for the expanded eleven-control trial. The general 100-input observable remains the interface for other parameter subsets.
+The four-spectrum C12 benchmark has prepared JAX paths, live Wcut derivatives,
+data-scaled refinement checks and checkpointed descent. The new
+[moving-cut path](docs/MOVING_WCUT_FIT.md) removes the earlier 1.69-GeV example
+restriction and retains native nonsmooth branch changes. The original
+[fast path](docs/FAST_C12_FIT.md) and [bounded XML trial](docs/XML_DESCENT.md)
+remain documented. The general 100-input observable remains the interface for
+other parameter subsets.
 
 The next milestone is [full G21 XML parameter coverage](docs/ALL_G21_PARAMETERS.md): extend the implemented generic specifications and dependency-based preparation to broader boundary/target support. Underlying tensor responses are phase two. Exact reproduction of the student's optimum is not required.

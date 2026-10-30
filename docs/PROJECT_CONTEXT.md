@@ -153,3 +153,25 @@ the box boundary. Final runs resume validated checkpoints; the initial
 continuations and completed 50-step expanded snapshot are preserved. The next
 same-data work is to resolve the Wcut restriction and redundant scale direction
 before treating the endpoint as an optimum or enlarging the data set.
+
+## Moving Wcut continuation (2026-10-30)
+
+[MOVING_WCUT_FIT.md](MOVING_WCUT_FIT.md) removes the 1.69-GeV example restriction
+using independently refined native-kernel W/Wo Gaussian measures with explicit
+boundary derivatives. The eleven-control route takes 28--29 ms per loss and
+gradient. All nine tested cuts from 1.1 to 1.7 GeV pass value/gradient checks;
+native component comparisons pass at 1.69, 1.6 and 1.4 GeV. Other XML selections
+retain the general moving-boundary route and unfrozen dependencies.
+
+The same-data continuation reaches chi2/N=2.77387; its final 250 steps take
+37.01 seconds including periodic refinement. It crosses the old bound, then
+ends at Wcut=1.79015 GeV. Native cached-join jumps require explicit branch
+search, and a native positive-mean constraint is active. Conditional dof boxes
+are included on all data panels; no convergence is claimed.
+
+An endpoint scanner-reference check fails because GENIE's direct KNO Gamma
+evaluation becomes nonfinite at the fitted neutron coefficient. Restoring
+only that coefficient gives finite, matching components. The stable standalone
+prediction is therefore a diagnostic, not an accepted GENIE tune. Resolve
+native numerical stability before exporting it; no native source was changed.
+Failed checks and their resumed continuations remain in the evidence snapshot.

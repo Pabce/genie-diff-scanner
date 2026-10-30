@@ -1,5 +1,8 @@
 # Expanded XML descent on the four C12 spectra
 
+The subsequent [moving-Wcut continuation](MOVING_WCUT_FIT.md) removes this
+trial's 1.69-GeV example bound. The historical results below remain unchanged.
+
 The 2026-10-30 experiment expands the original eight controls to eleven without
 adding data. It uses the generic fit specification and exact prepared physics
 from [the XML milestone](XML_PARAMETER_CATALOGUE.md). This is a numerical fit

@@ -46,6 +46,7 @@ def test_dependency_selection_and_fixed_input_cache_identity():
         assert report['strategy']=='general_moving_boundary'
         assert 'nuclear_quadrature' not in report['cached']
     assert strategy(bind('Wcut'),points,'direct')['strategy']=='general_moving_boundary'
+    assert strategy(bind('Wcut'),points)['strategy']=='gaussian_cut_measure'
     bound=bind('Wcut');key=cache_key(bound,(jnp.array([1.]),),points,(), 'scanner_cached')
     changed=FitSpec((Coordinate('Wcut'),)).bind(c12.replace(c12.Parameters(),'BY-A',.6))
     assert key!=cache_key(changed,(jnp.array([1.]),),points,(),'scanner_cached')

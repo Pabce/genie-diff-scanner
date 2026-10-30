@@ -274,3 +274,8 @@ same ten-step experiment: 6.43x lower median step time, with all 36 controls,
 native constraints, derivative checks and endpoint component validation intact.
 Broader datasets can use this path with the existing mandatory refinement
 gates; the four-spectrum result remains a functionality test.
+
+[NEXT_OPTIMIZATIONS.md](NEXT_OPTIMIZATIONS.md) records the next-round plan and
+a fresh profile of the optimized code. It prioritizes fused geometry gradients,
+angular algebra, cumulative RES integrals and DIS integration reordering, with
+accelerator/custom-kernel experiments and common value/gradient accuracy gates.

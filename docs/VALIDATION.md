@@ -191,3 +191,15 @@ all pass. Endpoint scanner RES/DIS agree within 0.005790%/0.002439% at three
 points. A nonnominal R0 test verifies the direct CommonParam/NUCL override.
 Fifteen final focused tests pass; the audit retains the earlier full-suite test-
 fixture failure and its corrected rerun. No GENIE/scanner source is changed.
+
+The [optimized live run](ALL_XML_OPTIMIZATION.md) passes all 119 tests. Initial
+and endpoint feasible finite differences cover every one of the 36 columns at
+three points (maximum 2.31e-7 random-error units). Full-data refinement at steps
+0/5/10 has maximum value/gradient differences 0.000600/0.001957 (limit 0.02).
+Full-data old/new comparison at both original parameter vectors has maxima
+0.000378/0.002014. The native 300-knot interpolation itself is unchanged.
+KNO checks pass at steps 0/5/10, 1,652 native evaluations each. Endpoint scanner
+differences are at most 0.005790% RES and 0.003136% DIS at the three check points.
+Timing receipts identify 250 fresh computed points per accepted gradient;
+cached replay is excluded from the reported physics timing. Actual PDF renders
+of all three comparison figures were inspected, including per-panel chi2/dof.

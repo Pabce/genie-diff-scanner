@@ -268,3 +268,9 @@ checks values and all selected derivatives under refinement, and records native
 KNO/scanner validation separately. Dataset expansion follows this functionality
 experiment; weak directions in four spectra are not resolved by selecting more
 parameters.
+
+The [live-path optimization](ALL_XML_OPTIMIZATION.md) is now validated on the
+same ten-step experiment: 6.43x lower median step time, with all 36 controls,
+native constraints, derivative checks and endpoint component validation intact.
+Broader datasets can use this path with the existing mandatory refinement
+gates; the four-spectrum result remains a functionality test.

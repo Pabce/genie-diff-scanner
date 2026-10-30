@@ -175,3 +175,8 @@ The next milestone is [full G21 XML parameter coverage](docs/ALL_G21_PARAMETERS.
 The [all-supported-XML functionality fit](docs/ALL_XML_FIT.md) selects all 36
 reviewed continuous G21/EM/C12 controls on the same four spectra, using live
 parameter-dependent quadrature rather than the eleven-control density cache.
+
+The [optimized live implementation](docs/ALL_XML_OPTIMIZATION.md) keeps all 36
+controls and GENIE constraints, reducing the median three-worker step from
+70.89 to 11.03 seconds on the M5 Pro. The same ten-step fit, gradient checks,
+native comparisons and plots are recorded in its linked audit.

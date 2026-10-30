@@ -7,6 +7,10 @@ Discrete choices, inactive controls, unreviewed service mappings and table
 internals retain their explicit catalogue status. There are no fit priors;
 the input uncertainties are the released diagonal random errors.
 
+The current [optimized live path](ALL_XML_OPTIMIZATION.md) retains this scope
+and reduces median three-worker step time from 70.89 to 11.03 s. The result
+below is the pre-optimization baseline; its source identities remain archived.
+
 ## Live implementation
 
 `config/xml-fit-all-supported.json` selects the complete capability ledger:
@@ -80,7 +84,7 @@ preserves the previous reference binary. `check_all_xml_endpoint.py` validates
 RES/DIS separately at three saved data points; it does not replace a full native
 scan of the dataset or a covariance-based scientific tune.
 
-## Completed result
+## Baseline result before optimization
 
 The [saved audit](../audit/all-xml-fit-2026-10-30/README.md) records ten accepted
 steps: chi2/N **10.912582 -> 4.075780**, global chi2 **1018.944918**, and
@@ -103,14 +107,8 @@ multiplicity weights. The endpoint's scanner comparisons pass independently
 for RES and DIS, with maximum relative differences **0.005790%** and
 **0.002439%** respectively. The PDF plots have been rendered and inspected.
 
-To continue the completed checkpoint with the same sources/settings:
-
-```sh
-.venv/bin/python -u scripts/run_all_xml_fit.py \
-  --preparation out/moving-cut-2026-10-30/preparation-v2 \
-  --out out/all-xml-fit-2026-10-30/fit \
-  --resume-from out/all-xml-fit-2026-10-30/trial-v3 --steps 20 --workers 3
-```
-
 Only source-compatible caches can be resumed. A new experiment should use a
 fresh output directory. Run identities retain the parent identity/history hash.
+The old baseline cannot be resumed using the optimized sources. Use the fresh
+run commands in [ALL_XML_OPTIMIZATION.md](ALL_XML_OPTIMIZATION.md), or retain the
+baseline implementation and exact identity when continuing that old run.

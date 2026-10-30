@@ -5,9 +5,11 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
+import pytest
 from diff_xsec.observables import c12,inelastic_c12 as f,prepared_c12 as dense
 from diff_xsec.observables.sparse_c12 import dis_node,SparseFold
 from diff_xsec.models import dis_join,res_em
+from diff_xsec.observables.shared_c12 import SharedParameters
 from diff_xsec.inference.fit_spec import FitSpec
 from diff_xsec.parameters.g21 import CONTROLS
 from test_res_dis import grid
@@ -42,3 +44,32 @@ def test_sparse_fold_physical_zero_before_quadrature():
     value,jac,counts=sparse.evaluate(np.zeros(1),[2.222,2.1,.999])
     np.testing.assert_array_equal(value,0.);np.testing.assert_array_equal(jac,0.)
     assert counts==[]
+
+
+def test_shared_quantities_reject_stale_or_value_only_snapshot():
+    bound=FitSpec.from_dict({'free':['Wcut','RES-Mv']}).bind()
+    rule=f.rules(2,2,2,16);factory=SharedParameters(bound,rule.normalization)
+    sparse=SparseFold(c12.Model(None,None,grid()),bound,rule,component='res',shared_factory=factory)
+    z=np.zeros(2);shared=factory.prepare(z,False)
+    with pytest.raises(ValueError,match='current parameters'):
+        sparse.evaluate(z,[1.5,.9,.8],True,shared=shared)
+    with pytest.raises(ValueError,match='current parameters'):
+        sparse.evaluate(z+np.array([.01,0]),[1.5,.9,.8],False,shared=shared)
+
+
+@pytest.mark.parametrize('component',['res','dis'])
+def test_shared_chain_rule_includes_moving_knots_and_normalizations(component):
+    # Exercise the hoisted derivative contract against a single end-to-end AD
+    # graph. The numerical/native join and RES normalization both vary.
+    spec=json.loads((Path(__file__).parents[1]/'config/xml-fit-all-supported.json').read_text())
+    bound=FitSpec.from_dict(spec).bind(c12.replace(c12.Parameters(),'PDF-Q2min',.80001))
+    rule=f.rules(2,2,2,64);factory=SharedParameters(bound,rule.normalization)
+    sparse=SparseFold(c12.Model(None,None,grid()),bound,rule,component=component,shared_factory=factory)
+    z=jnp.zeros(36);nodes=jnp.array([[.17,.19],[1.22,1.3],[.03,.04]]);point=jnp.array([1.5,.9,.8])
+    shared=factory.prepare(z,True)
+    value,(direct,_,cot)=sparse.kernel_vg(z,nodes,point,False,shared.values)
+    chained=np.asarray(direct).copy()
+    for leaf,jac in zip(jax.tree.leaves(cot),shared.jacobian):chained+=np.asarray(leaf).ravel()@jac.reshape((-1,36))
+    reference=jax.jit(jax.value_and_grad(lambda zz:sparse.kernel(zz,nodes,point,False,factory.value(zz))))(z)
+    np.testing.assert_allclose(value,reference[0],rtol=2e-13)
+    np.testing.assert_allclose(chained,reference[1],rtol=2e-10,atol=1e-10)

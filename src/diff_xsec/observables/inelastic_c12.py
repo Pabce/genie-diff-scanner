@@ -33,7 +33,7 @@ def rules(momentum=2,w=6,phi=6,normalization=256):
     return Rules(*(gauss_legendre(n) for n in (momentum,w,phi,normalization)))
 
 
-def _boundary_coefficients(grid,p,q2,neutron,join):
+def _boundary_coefficients(grid,p,q2,neutron,join,component=None):
     """Each W boundary squared is A*M^2 + B*M + D."""
     c=p.common;pdg=mass(c,neutron)
     knots=jnp.concatenate([grid.x,diagonal_crossings(grid,jnp.maximum(q2,p.dis.pdf_q2_min))])
@@ -50,6 +50,15 @@ def _boundary_coefficients(grid,p,q2,neutron,join):
     a=jnp.concatenate([jnp.zeros_like(physical),jnp.ones_like(outer),jnp.ones_like(pdf)])
     b=jnp.concatenate([jnp.zeros_like(physical),(outer*outer-pdg*pdg)/pdg,jnp.zeros_like(pdf)])
     d=jnp.concatenate([physical*physical,jnp.zeros_like(outer),pdf])
+    count=3+len(p.res.masses)
+    if component=='res':return a[:count],b[:count],d[:count]
+    if component=='dis':
+        if join is None:raise ValueError('DIS component partitions require the cached native join')
+        # Cached DIS has one physical pion floor; other multiplicity thresholds
+        # belong to its reconstructed-W spline, not physical W.
+        take=jnp.concatenate([jnp.array([0,count]),jnp.arange(len(physical),len(a))])
+        return a[take],b[take],d[take]
+    if component is not None:raise ValueError('Unknown boundary component')
     return a,b,d
 
 
@@ -59,7 +68,7 @@ def w_boundaries(grid,p,m,q2,neutron,lo,hi,join=None):
     return jnp.sort(jnp.clip(jnp.concatenate([jnp.array([lo,hi]),roots]),lo,hi))
 
 
-def momentum_boundaries(grid,p,e,ep,cosine,neutron,join):
+def momentum_boundaries(grid,p,e,ep,cosine,neutron,join,component=None):
     """Resolve where W partitions enter/leave the momentum-angle domain.
 
     Split each polar branch at its stationary point before finding crossings.
@@ -68,7 +77,7 @@ def momentum_boundaries(grid,p,e,ep,cosine,neutron,join):
     of the bisection iterations. Search brackets are only numerical aids.
     """
     _,_,q0,q3,q2,_=bound.lab_kinematics(p.common,e,ep,cosine)
-    a,b,d=_boundary_coefficients(grid,p,q2,neutron,join)
+    a,b,d=_boundary_coefficients(grid,p,q2,neutron,join,component)
     a=a[None,:,None];b=b[None,:,None];d=d[None,:,None]
     peak=p.nuclear.density_a*jnp.sqrt(jnp.maximum(0.,1-1/p.nuclear.density_alpha))
     top=nuclear_c12.fermi_momentum(p.nuclear,peak)+.002

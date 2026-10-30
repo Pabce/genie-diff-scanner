@@ -366,3 +366,10 @@ for the entire reviewed XML capability ledger. Width-limit normalizations and
 support, BY/PDF partitions, the nuclear measure and joining spline remain in
 the derivative graph. This does not reclassify unreviewed, inactive, discrete
 or table-internal catalogue entries as implemented controls.
+
+The [optimized consumer](ALL_XML_OPTIMIZATION.md) computes shared current-vector
+normalizations and native spline coefficients once, retaining their Jacobians
+and contracting accumulated kernel adjoints. Moving nodes/measures remain in
+AD. Coarser integration partitions do not change the native 300-knot spline.
+All 36 columns pass finite differences and full-data old/new/refinement checks;
+the native KNO policy and GENIE/scanner implementations are unchanged.

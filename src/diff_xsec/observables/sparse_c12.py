@@ -10,6 +10,7 @@ import jax.numpy as jnp
 import numpy as np
 from diff_xsec.models import dis_join,nuclear_c12,res_em,inelastic_bound as b
 from diff_xsec.observables import inelastic_c12 as f,prepared_c12 as old,c12
+from diff_xsec.observables.shared_c12 import SharedParameters
 
 GEOMETRY={'Wcut','MaxNWidthForN0Res','MaxNWidthForGNRes','MaxNWidthForN2Res',
           'BY-A','BY-B','PDF-Q2min','NUCL-R0'}
@@ -40,18 +41,26 @@ class Topology:
 
 
 class SparseFold:
-    def __init__(self, model, bound, rule, chunk=4096, component=None):
+    def __init__(self, model, bound, rule, chunk=4096, component=None, shared_factory=None, join_stride=1):
         self.model,self.bound,self.rule,self.chunk=model,bound,rule,chunk
         if component not in (None,'res','dis'):raise ValueError('Unknown component')
         self.component=component
+        self.shared_factory=shared_factory or SharedParameters(bound,rule.normalization)
+        if not isinstance(join_stride,int) or join_stride<1:raise ValueError('Invalid join partition stride')
         self.geometry_indices=np.array([i for i,c in enumerate(bound.controls) if c.name in GEOMETRY],dtype=int)
         def parameter(g):
             return bound.unpack(jnp.zeros(len(bound.controls)).at[self.geometry_indices].set(g)).inelastic
         def join_x(p):
             c=p.common;x=jnp.linspace(c.neutron_mass+c.charged_pion_mass+.001,c.wcut+.1,300)
-            return dis_join.Spline(x,jnp.zeros(300),jnp.zeros(300))
+            if join_stride>1:
+                # Quadrature partition only: kernels still use all 300 native
+                # spline knots. Retain knots near thresholds and the cut.
+                features=jnp.r_[c.neutron_mass+jnp.arange(2,18)*c.charged_pion_mass,c.wcut]
+                near=jnp.clip(jnp.searchsorted(x,features)[:,None]+jnp.arange(-2,3),0,299).ravel()
+                x=x[jnp.r_[jnp.arange(0,300,join_stride),299,near]]
+            return dis_join.Spline(x,jnp.zeros_like(x),jnp.zeros_like(x))
         def momentum(g,point,n):
-            p=parameter(g);return f.momentum_boundaries(model.pdf,p,*point,n,join_x(p))
+            p=parameter(g);return f.momentum_boundaries(model.pdf,p,*point,n,join_x(p),component)
         def geometry_base(g,point,n,indices):
             p=parameter(g);edges=momentum(g,point,n);i=indices//len(rule.momentum.nodes);j=indices%len(rule.momentum.nodes)
             pn=edges[i]+(edges[i+1]-edges[i])*rule.momentum.nodes[j]
@@ -64,11 +73,7 @@ class SparseFold:
             lo=jnp.maximum(p.common.neutron_mass+2e-6,jnp.sqrt(jnp.maximum(center-spread,1e-30)))
             hi=jnp.maximum(lo,jnp.sqrt(jnp.maximum(center+spread,1e-30)))
             def boundaries(mm,l,h):
-                aa,bb,dd=f._boundary_coefficients(model.pdf,p,q2,n,join_x(p))
-                count=3+len(p.res.masses)
-                if component=='res':aa,bb,dd=aa[:count],bb[:count],dd[:count]
-                elif component=='dis':
-                    aa,bb,dd=[jnp.concatenate([x[:1],x[count:]]) for x in (aa,bb,dd)]
+                aa,bb,dd=f._boundary_coefficients(model.pdf,p,q2,n,join_x(p),component)
                 roots=jnp.sqrt(jnp.maximum(aa*mm*mm+bb*mm+dd,1e-30))
                 return jnp.sort(jnp.clip(jnp.concatenate([jnp.array([l,h]),roots]),l,h))
             wedges=jax.vmap(boundaries)(m,lo,hi)
@@ -79,9 +84,9 @@ class SparseFold:
             w=lo[:,None]+width[:,None]*rule.w.nodes
             weight=pw[pi,None]*width[:,None]*rule.w.weights
             return jnp.stack([jnp.broadcast_to(pn[pi,None],w.shape).ravel(),w.ravel(),weight.ravel()])
-        def kernel(z,nodes,point,n):
+        def kernel(z,nodes,point,n,shared):
             p=bound.unpack(z).inelastic;c=p.common;r=p.res;d=p.dis
-            norms=res_em.normalizations(r,c,rule.normalization);join=dis_join.build(d,c,n)
+            norms=shared.norms;join=shared.joins[int(n)]
             q2=b.lab_kinematics(c,*point)[4]
             basis=jnp.array([r.omega,1.,1/r.omega,1/r.omega**2])*r.scale/(1+q2/r.mv**2)**4
             def at(pn,w,weight):
@@ -94,28 +99,27 @@ class SparseFold:
                 elif component=='dis':rr=jnp.asarray(0.);positive=True
                 return jnp.where(weight==0,0.,jnp.where(positive,weight*jnp.stack([rr,dd]),jnp.nan))
             return jnp.sum(jax.vmap(at)(*nodes),axis=0)
-        def atom(z,point,n):
+        def atom(z,point,n,shared):
             p=bound.unpack(z).inelastic;_,weight=nuclear_c12.momentum_weights(p.nuclear)
-            norms=res_em.normalizations(p.res,p.common,rule.normalization)
-            join=dis_join.build(p.dis,p.common,n)
+            norms=shared.norms;join=shared.joins[int(n)]
             result=weight*b.state(model.pdf,p,p.nuclear,p.nuclear_dis,*point,jnp.zeros(3),n,norms,join)
-            if component=='res':result=result.at[1].set(0.)
-            elif component=='dis':result=result.at[0].set(0.)
+            if component=='res':return result[0]
+            elif component=='dis':return result[1]
             return result
         self.momentum=jax.jit(momentum,static_argnums=2)
         self.base=jax.jit(geometry_base,static_argnums=2)
         self.geometry=jax.jit(geometry,static_argnums=2)
         self.geometry_jac=jax.jit(jax.jacfwd(geometry),static_argnums=2)
         self.kernel=jax.jit(kernel,static_argnums=3)
-        self.kernel_jac=jax.jit(jax.jacrev(kernel,argnums=(0,1)),static_argnums=3)
-        if component is not None:self.kernel_vg=jax.jit(jax.value_and_grad(kernel,argnums=(0,1)),static_argnums=3)
+        self.kernel_jac=jax.jit(jax.jacrev(kernel,argnums=(0,1,4)),static_argnums=3)
+        if component is not None:self.kernel_vg=jax.jit(jax.value_and_grad(kernel,argnums=(0,1,4)),static_argnums=3)
         self.atom=jax.jit(atom,static_argnums=2)
-        self.atom_jac=jax.jit(jax.jacrev(atom),static_argnums=2)
+        self.atom_jac=jax.jit(jax.jacrev(atom,argnums=(0,3)),static_argnums=2)
+        if component is not None:self.atom_vg=jax.jit(jax.value_and_grad(atom,argnums=(0,3)),static_argnums=2)
 
-    def topology(self,z,point,n):
+    def topology(self,z,point,n,weights=None):
         g=jnp.asarray(z)[self.geometry_indices];edges=np.asarray(self.momentum(g,point,n))
-        p=self.bound.unpack(z).inelastic
-        weights=np.asarray(nuclear_c12.momentum_weights(p.nuclear)[0])
+        if weights is None:weights=np.asarray(self.shared_factory.weights(z))
         mid=(edges[1:]+edges[:-1])/2;index=np.clip(np.floor(mid*1000).astype(int)-1,0,len(weights)-1)
         bins=np.flatnonzero((np.diff(edges)>1e-15)&(mid>=.001)&(weights[index]>0))
         ids=(bins[:,None]*len(self.rule.momentum.nodes)+np.arange(len(self.rule.momentum.nodes))).ravel()
@@ -127,13 +131,14 @@ class SparseFold:
         width[len(ids):]=0
         pi,wi=np.nonzero(width>1e-15);size=len(pi)
         if not size:return None
-        capacity=2**int(np.ceil(np.log2(size)))
+        block=max(1,self.chunk//len(self.rule.w.nodes))
+        capacity=block*((size+block-1)//block)
         # Repeating a zero-width interval makes harmless padded geometry.
         zero=np.argwhere(width[:len(ids)]==0)[0]
         pi=np.r_[pi,np.full(capacity-size,zero[0])];wi=np.r_[wi,np.full(capacity-size,zero[1])]
         return Topology(jnp.asarray(padded),jnp.asarray(pi),jnp.asarray(wi),size)
 
-    def evaluate(self,z,point,gradient=True):
+    def evaluate(self,z,point,gradient=True,shared=None):
         """Two components and a fully chained Jacobian in scaled coordinates.
 
         Unchecked quadrature: the caller must validate parameters and apply a
@@ -144,13 +149,30 @@ class SparseFold:
         ki=np.sqrt(e*e-c.electron_mass**2);kf=np.sqrt(ep*ep-c.electron_mass**2)
         q2=2*(e*ep-ki*kf*co-c.electron_mass**2)
         if q2<c.q2_min:return np.zeros(2),np.zeros((2,len(z))),[]
+        shared=shared or self.shared_factory.prepare(z,gradient)
+        if not np.array_equal(shared.z,z) or (gradient and shared.jacobian is None):
+            raise ValueError('Shared quantities must match current parameters and derivative request')
+        adjoints=[np.zeros((2,)+x.shape) for x in jax.tree.leaves(shared.values)]
+        channel=0 if self.component=='res' else 1
+        def accumulate(cot):
+            for target,leaf in zip(adjoints,jax.tree.leaves(cot)):
+                if self.component is None:target+=np.asarray(leaf)
+                else:target[channel]+=np.asarray(leaf)
         z=jnp.asarray(z);point=jnp.asarray(point);value=np.zeros(2);jac=np.zeros((2,len(z)))
         g=z[self.geometry_indices]
         counts=[]
         for n in (False,True):
-            plan=self.topology(z,point,n)
-            value+=np.asarray(self.atom(z,point,n))
-            if gradient:jac+=np.asarray(self.atom_jac(z,point,n))
+            plan=self.topology(z,point,n,shared.weights)
+            if self.component is not None:
+                if gradient:
+                    av,(ag,ac)=self.atom_vg(z,point,n,shared.values)
+                    jac[channel]+=np.asarray(ag);accumulate(ac)
+                else:av=self.atom(z,point,n,shared.values)
+                value[channel]+=float(av)
+            else:
+                value+=np.asarray(self.atom(z,point,n,shared.values))
+                if gradient:
+                    ag,ac=self.atom_jac(z,point,n,shared.values);jac+=np.asarray(ag);accumulate(ac)
             if plan is None:continue
             args=(g,point,n,plan.momentum_indices,plan.panel_p,plan.panel_w)
             nodes=np.asarray(self.geometry(*args));counts.append(plan.active_panels*len(self.rule.w.nodes))
@@ -160,17 +182,20 @@ class SparseFold:
                 batch=np.pad(nodes[:,start:start+size],((0,0),(0,self.chunk-size)),mode='edge')
                 batch[2,size:]=0
                 if self.component is not None:
-                    channel=0 if self.component=='res' else 1
                     if gradient:
-                        val,(explicit,geometry)=self.kernel_vg(z,batch,point,n)
+                        val,(explicit,geometry,cot)=self.kernel_vg(z,batch,point,n,shared.values)
+                        accumulate(cot)
                         jac[channel]+=np.asarray(explicit)
                         jac[channel,self.geometry_indices]+=np.einsum('cn,cng->g',np.asarray(geometry)[:,:size],geometry_jac[:,start:start+size,:])
-                    else:val=self.kernel(z,batch,point,n)
+                    else:val=self.kernel(z,batch,point,n,shared.values)
                     value[channel]+=float(val)
                 elif gradient:
-                    value+=np.asarray(self.kernel(z,batch,point,n))
-                    explicit,geometry=map(np.asarray,self.kernel_jac(z,batch,point,n))
-                    jac+=explicit
-                    jac[:,self.geometry_indices]+=np.einsum('rcn,cng->rg',geometry[:,:,:size],geometry_jac[:,start:start+size,:])
-                else:value+=np.asarray(self.kernel(z,batch,point,n))
+                    value+=np.asarray(self.kernel(z,batch,point,n,shared.values))
+                    explicit,geometry,cot=self.kernel_jac(z,batch,point,n,shared.values)
+                    jac+=np.asarray(explicit);accumulate(cot)
+                    jac[:,self.geometry_indices]+=np.einsum('rcn,cng->rg',np.asarray(geometry)[:,:,:size],geometry_jac[:,start:start+size,:])
+                else:value+=np.asarray(self.kernel(z,batch,point,n,shared.values))
+        if gradient:
+            for cot,derivative in zip(adjoints,shared.jacobian):
+                jac+=cot.reshape((2,-1))@derivative.reshape((-1,len(z)))
         return value,jac,counts

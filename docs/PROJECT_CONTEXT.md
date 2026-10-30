@@ -211,3 +211,17 @@ setup, refinement and native checks are separate. All free dependencies remain
 live, including BY/PDF, width-limit normalizations and the nuclear measure.
 The full path is slower than the eleven-control cached specialization. The
 user intends dataset expansion after this functionality test.
+
+## Optimized live XML fit (2026-10-30)
+
+[ALL_XML_OPTIMIZATION.md](ALL_XML_OPTIMIZATION.md) shares current-parameter
+normalizations/splines with exact derivative propagation, compiles the nuclear
+topology weights, removes irrelevant RES momentum partitions, reduces DIS
+integration subdivisions while keeping the native 300-knot spline, and reuses
+accepted line-search gradients. All 36 controls and native constraints remain
+live and unchanged in scope. Same-data ten-step chi2/N is 4.075608 versus the
+baseline 4.075780; chi2/nu=4.717139 with nu=216. Median three-worker step time
+falls from 70.89 to 11.03 s (6.43x). Recorded accepted-step work is 139.36 s;
+setup, refinement and native checks are separate. All-column finite differences,
+dataset-wide refinement, native KNO and endpoint RES/DIS checks pass; 119 tests
+pass. The experiment still does not claim convergence or remove weak directions.

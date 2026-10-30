@@ -17,12 +17,13 @@ def test_point_cache_requires_gradient_and_valid_parameter_identity(tmp_path,mon
     module=runner(monkeypatch);e=object.__new__(module.Evaluator)
     calls=[];lock=Lock()
     class Fold:
-        def evaluate(self,z,point,gradient):
+        def evaluate(self,z,point,gradient,shared=None):
             with lock:calls.append((int(point[0]),gradient))
             return np.array([point[0]+z[0],2*point[0]]),np.array([[1.],[0.]]),[]
     e.data=np.zeros(4);e.points=np.c_[np.arange(4),np.zeros((4,2))];e.out=tmp_path
     e.bound=SimpleNamespace(physical=lambda z:z);e.tensors=lambda z:np.zeros((4,2));e.tensor_jac=lambda z:np.zeros((4,2,1))
     e.folds={'coarse':[Fold()]};e.pool=ThreadPoolExecutor(max_workers=3)
+    e.shared_factory=SimpleNamespace(prepare=lambda z,gradient:None)
     try:
         z=np.array([.5]);v,_=e.evaluate(z,'coarse',False)
         v2,g=e.evaluate(z,'coarse',True);v3,g3=e.evaluate(z,'coarse',True)

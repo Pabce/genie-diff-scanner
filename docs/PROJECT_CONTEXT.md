@@ -245,3 +245,31 @@ diagnostics. All 175 tests, full-data refinement, finite/directional derivatives
 native KNO and separate endpoint RES/DIS comparisons pass. The
 [audit](../audit/local-structural-2026-10-30/README.md) preserves measured costs,
 optional/slower prototypes, source identities and inspected chi2/dof plots.
+
+## Direct RES and profiled optimization (2026-10-30)
+
+[DIRECT_OPTIMIZER_ROUND2.md](DIRECT_OPTIMIZER_ROUND2.md) implements all five local
+investigations: adaptive trust-region GN, exact nonnegative QE/MEC/RES amplitude
+profiling, W-outer direct RES, exact live-Q2 PDF slicing/panel diagnostics, and
+current-topology point batching. All 36 XML controls and native constraints are
+preserved. Profiled amplitudes remain fitted, and full-model Jacobians determine
+local dof. Unsupported profile branches fall back explicitly to full-coordinate
+GN; future moving nuclear dependencies unsupported by W-outer RES are rejected.
+
+Paired fresh 250-point AD medians are 4.8076 s original direct, 3.1032 s W-outer
+RES plus scalar DIS, and 3.0033 s with batched DIS. Batching adds only 3.3% to
+the full workload and has substantial early compilation cost, so scalar DIS
+remains the recommendation. Exact PDF slicing and panel selection showed no
+useful runtime improvement and remain experiments. Small executable compilations
+are retained with JAX_PERSISTENT_CACHE_MIN_COMPILE_TIME_SECS=0.
+
+The selected new direct path with fixed GN reproduces chi2/N=2.761951 in
+43.70 s of descent work, versus 2.761804/63.30 s for the original direct path.
+Adaptive GN alone reaches only 2.865980 in ten steps and is not the preferred
+standalone optimizer. The first profiled trial (2.615075/31.37 s) is retained as unpromoted: an
+independent stronger reference found a 0.021685-sigma PDF-floor derivative error
+against the unchanged 0.02 gate. The replacement uses join strides 4/2, reaches
+2.656208 in 41.35 s, and reaches the common 2.8 target in 18.43 s versus 58.50 s
+originally. These are bounded
+functionality runs, not convergence claims; setup/refinement and first-use
+compilation must not be conflated with warm physics throughput.

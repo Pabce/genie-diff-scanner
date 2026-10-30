@@ -1,0 +1,10 @@
+{
+  "coarse": {
+    "momentum": 2,
+    "w": 8,
+    "phi": 4,
+    "normalization": 256,
+    "support_stride": 0,
+    "boundary_neighbors": 1
+  }
+}

@@ -13,13 +13,18 @@ def runner(monkeypatch):
     return importlib.import_module('run_all_xml_fit')
 
 
-def test_point_cache_requires_gradient_and_valid_parameter_identity(tmp_path,monkeypatch):
+@pytest.mark.parametrize('batch_size',[1,3])
+def test_point_cache_requires_gradient_and_valid_parameter_identity(tmp_path,monkeypatch,batch_size):
     module=runner(monkeypatch);e=object.__new__(module.Evaluator)
     calls=[];lock=Lock()
     class Fold:
         def evaluate(self,z,point,gradient,shared=None):
             with lock:calls.append((int(point[0]),gradient))
             return np.array([point[0]+z[0],2*point[0]]),np.array([[1.],[0.]]),[]
+        def evaluate_many(self,z,points,gradient,shared=None):
+            rows=[self.evaluate(z,p,gradient,shared) for p in points]
+            return np.array([r[0] for r in rows]),np.array([r[1] for r in rows]),[r[2] for r in rows]
+    e.batch_size=batch_size
     e.data=np.zeros(4);e.points=np.c_[np.arange(4),np.zeros((4,2))];e.out=tmp_path
     e.bound=SimpleNamespace(physical=lambda z:z);e.tensors=lambda z:np.zeros((4,2));e.tensor_jac=lambda z:np.zeros((4,2,1))
     e.folds={'coarse':[Fold()]};e.pool=ThreadPoolExecutor(max_workers=3)
@@ -55,6 +60,7 @@ def test_prepared_cache_requires_qualification_receipt(tmp_path,monkeypatch):
             calls.append(gradient)
             self.last_receipt=dict(backend='cumulative',primitive_comparison=dict(passed=True))
             return np.array([1.,0.]),np.zeros((2,1)),[]
+    e.batch_size=4
     e.data=np.zeros(1);e.points=np.zeros((1,3));e.out=tmp_path;e.pool=None
     e.bound=SimpleNamespace(physical=lambda z:z);e.tensors=lambda z:np.zeros((1,2));e.tensor_jac=lambda z:np.zeros((1,2,1))
     component=Qualified();e.folds={'coarse':[component]};e.prepared_res={0:component};e.adaptive_dis={};e.fit_level='coarse'

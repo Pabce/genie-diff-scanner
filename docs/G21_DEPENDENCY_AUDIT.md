@@ -382,3 +382,22 @@ live. Dependency changes invalidate preparation; current-vector value and all-
 column derivative checks qualify interpolation, with a direct adaptive fallback.
 This is not an expansion of the XML capability ledger. Reordered DIS remains
 experimental and slower; the production path keeps the native PDF and spline.
+
+## W-outer direct RES and profiled XML amplitudes
+
+The direct RES continuation evaluates hadronic factors once per outer W node and
+integrates nuclear moments within native momentum bins. Wcut and width-cap fluxes
+are explicit Leibniz terms, including coincident resonance caps; normalizations,
+Mv/Omega, R0 weights and the p=0 atom remain live. It introduces no prepared
+response table. Unimplemented future moving-mass/density/common dependencies
+are rejected, preserving the current 36-control scope without claiming generic
+support for unseen parameters. See [RES_W_OUTER.md](RES_W_OUTER.md).
+
+QE/MEC/RES XML amplitudes can be solved as three nonnegative fitted coefficients
+at every nonlinear point. Unit-response evaluation and exact recombination keep
+the full 36-column physical Jacobian; the optimizer separately uses an exact
+33-coordinate profiled residual Jacobian. No amplitude is fixed, and degenerate
+or changing-active-set profile derivatives trigger the explicit full-model
+fallback. DIS/NRB remain separate live controls. Below Wcut they share a multiplicative
+normalization; above-cut support can break that degeneracy. See
+[PROFILED_OPTIMIZER.md](PROFILED_OPTIMIZER.md).

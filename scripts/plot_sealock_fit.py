@@ -30,7 +30,7 @@ global_quality=quality['global']
 active_bounds=quality.get('checked_active_bounds',[])+quality.get('checked_active_constraints',[])
 dof_note='Local-linear dof conditional on fixed active constraints; random errors' if active_bounds else 'Local-linear dof allocation across shared parameters; random errors'
 global_ratio=global_quality['chi2_per_effective_dof']
-global_label=(rf'Joint $\chi^2/\nu={global_ratio:.3f}$ ($\nu={global_quality["effective_dof"]:.0f}$)' if global_ratio is not None else 'Joint chi2/dof undefined')
+global_label=(rf'Joint $\chi^2/\nu={global_quality["chi2"]:.1f}/{global_quality["effective_dof"]:.0f}={global_ratio:.3f}$' if global_ratio is not None else 'Joint chi2/dof undefined')
 if s.get('native_endpoint_validation','').startswith('failed'):global_label+='\nNumerical diagnostic: GENIE endpoint nonfinite'
 conditional_note='\nDof conditional on fixed active constraints' if active_bounds else ''
 plt.rcParams.update({'font.size':10,'axes.spines.top':False,'axes.spines.right':False,'savefig.facecolor':'white'})
@@ -84,5 +84,5 @@ for i,ax in enumerate(axes.flat):
   limit=s.get('fit_bounds',{}).get('Wcut',{}).get('lower')
   if limit is not None and ax.get_ylim()[0]<=limit<=ax.get_ylim()[1]:ax.axhline(limit,color='#9b7055',ls='--',label='Fit lower bound')
   if ax.get_legend_handles_labels()[0]:ax.legend(fontsize=7)
-fig.suptitle(global_label+conditional_note,fontsize=11)
+fig.suptitle(global_label+conditional_note,fontsize=11,bbox=dict(boxstyle='round,pad=.35',facecolor='white',edgecolor='#bbbbbb'))
 fig.savefig(a.out/'parameter-history.png',dpi=180);fig.savefig(a.out/'parameter-history.pdf')

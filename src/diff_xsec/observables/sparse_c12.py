@@ -42,7 +42,7 @@ class Topology:
 
 
 class SparseFold:
-    def __init__(self, model, bound, rule, chunk=4096, component=None, shared_factory=None, join_stride=1, derivative_mode='fused', angular_mode='factored'):
+    def __init__(self, model, bound, rule, chunk=4096, component=None, shared_factory=None, join_stride=1, derivative_mode='fused', angular_mode='factored', pdf_mode='native'):
         self.model,self.bound,self.rule,self.chunk=model,bound,rule,chunk
         if component not in (None,'res','dis'):raise ValueError('Unknown component')
         self.component=component
@@ -50,6 +50,12 @@ class SparseFold:
         self.derivative_mode=derivative_mode
         if angular_mode not in ('factored','legacy'):raise ValueError('Unknown angular mode')
         self.angular_mode=angular_mode
+        if pdf_mode not in ('native','slice'):raise ValueError('Unknown PDF evaluation mode')
+        if pdf_mode=='slice' and angular_mode!='factored':raise ValueError('PDF slice requires factored angular kernel')
+        self.pdf_mode=pdf_mode
+        if pdf_mode=='slice':
+            from diff_xsec.assets.grv98_slice import prepare as pdf_slice
+            from diff_xsec.models.dis_slice import structure_functions_sliced
         self.shared_factory=shared_factory or SharedParameters(bound,rule.normalization)
         if not isinstance(join_stride,int) or join_stride<1:raise ValueError('Invalid join partition stride')
         self.geometry_indices=np.array([i for i,c in enumerate(bound.controls) if c.name in GEOMETRY],dtype=int)
@@ -93,10 +99,16 @@ class SparseFold:
             p=bound.unpack(z).inelastic;c=p.common;r=p.res;d=p.dis
             norms=shared.norms;join=shared.joins[int(n)]
             q2=b.lab_kinematics(c,*point)[4]
+            sliced=pdf_slice(model.pdf,jnp.maximum(q2,d.pdf_q2_min)) if pdf_mode=='slice' and component=='dis' else None
             basis=jnp.array([r.omega,1.,1/r.omega,1/r.omega**2])*r.scale/(1+q2/r.mv**2)**4
             def at(pn,w,weight):
                 if component=='dis':
-                    node=angular_c12.dis_node(model.pdf,p,point,pn,w,n,rule,join,certified=True) if angular_mode=='factored' else dis_node(model.pdf,p,point,pn,w,n,rule,join)
+                    if sliced is not None:
+                        en=nuclear_c12.bound_energy(p.nuclear,pn,n);m2=en*en-pn*pn
+                        x=jnp.clip(q2/(w*w-m2+q2),0.,1.)
+                        structure=structure_functions_sliced(sliced,d,c,x,q2,n)
+                        node=angular_c12.dis_node_from_structure(p,point,pn,w,n,rule,join,structure,certified=True)
+                    else:node=angular_c12.dis_node(model.pdf,p,point,pn,w,n,rule,join,certified=True) if angular_mode=='factored' else dis_node(model.pdf,p,point,pn,w,n,rule,join)
                     return weight*node
                 if component=='res' and angular_mode=='factored':
                     res,positive=angular_c12.res_value(p,point,pn,w,n,rule,norms)
@@ -135,6 +147,28 @@ class SparseFold:
         self.atom=jax.jit(atom,static_argnums=2)
         self.atom_jac=jax.jit(jax.jacrev(atom,argnums=(0,3)),static_argnums=2)
         if component is not None:self.atom_vg=jax.jit(jax.value_and_grad(atom,argnums=(0,3)),static_argnums=2)
+        # Batched callers keep the full moving-geometry and shared-quantity
+        # chain rule inside one compiled dispatch. vmap of scalar pullbacks
+        # avoids a cross-point Jacobian with identically zero off-diagonals.
+        if component is not None:
+            def complete(z,point,n,indices,pi,wi,shared):
+                return atom(z,point,n,shared)+fused(z,z[self.geometry_indices],point,n,indices,pi,wi,shared)
+            def complete_vg(z,point,n,indices,pi,wi,shared,derivatives):
+                value,(gradient,cotangent)=jax.value_and_grad(complete,argnums=(0,6))(z,point,n,indices,pi,wi,shared)
+                for cot,derivative in zip(jax.tree.leaves(cotangent),derivatives):
+                    gradient+=cot.reshape(-1)@derivative.reshape((-1,len(z)))
+                return value,gradient
+            def atom_complete_vg(z,point,n,shared,derivatives):
+                value,(gradient,cotangent)=jax.value_and_grad(atom,argnums=(0,3))(z,point,n,shared)
+                for cot,derivative in zip(jax.tree.leaves(cotangent),derivatives):
+                    gradient+=cot.reshape(-1)@derivative.reshape((-1,len(z)))
+                return value,gradient
+            self.batch_complete=jax.jit(jax.vmap(complete,in_axes=(None,0,None,0,0,0,None)),static_argnums=2)
+            self.batch_complete_vg=jax.jit(jax.vmap(complete_vg,in_axes=(None,0,None,0,0,0,None,None)),static_argnums=2)
+            self.batch_atom=jax.jit(jax.vmap(atom,in_axes=(None,0,None,None)),static_argnums=2)
+            self.batch_atom_vg=jax.jit(jax.vmap(atom_complete_vg,in_axes=(None,0,None,None,None)),static_argnums=2)
+            self.batch_momentum=jax.jit(jax.vmap(momentum,in_axes=(None,0,None)),static_argnums=2)
+            self.batch_base=jax.jit(jax.vmap(geometry_base,in_axes=(None,0,None,0)),static_argnums=2)
 
     def topology(self,z,point,n,weights=None):
         g=jnp.asarray(z)[self.geometry_indices];edges=np.asarray(self.momentum(g,point,n))

@@ -220,3 +220,20 @@ The failed initial adaptive DIS ladder is retained; the corrected ladder is
 independently qualified and optional. The slower x-ordered DIS prototype is
 not used for the reported fits. All 36 controls and native constraints remain
 intact; GENIE/scanner sources are unchanged.
+
+
+The [direct/optimizer continuation](DIRECT_OPTIMIZER_ROUND2.md) passes 226 tests.
+The first profiled fit is explicitly unpromoted: an independent stronger DIS
+reference found a 0.0216847-sigma PDF-floor derivative discrepancy, exceeding
+0.02 although the original paired refinement passed. Its replacement uses
+join strides 4/2 and retains the original gates. Full-data refinement passes
+at 0/5/10; three sensitive stronger-rule DIS checks have maximum derivative
+error 0.0162204 sigma, with the two strong references agreeing within 1.08e-10.
+Raw all-36 FD/directions and full-data profiled residual directions pass;
+maximum FD/profile-direction errors are 4.49e-7/2.35e-7 sigma. Recombined full
+Jacobians agree with direct evaluation within 1.92e-14 sigma. All 4,956 native
+KNO evaluations and six RES/DIS endpoint comparisons pass for the replacement;
+maximum endpoint discrepancies are 0.00853%/0.00773%. The audit keeps the failed
+strong check, original trial and corrected test fixtures. Five final PDF
+renders retain chi2/dof and were inspected. Source and native runtime identities
+remain locked; no GENIE/scanner changes are made.

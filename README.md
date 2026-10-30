@@ -188,3 +188,12 @@ Gauss-Newton reaches the previous ten-step objective in two steps: **10.34 s**
 without preparation. RES preparation costs 490 s once for these points and
 pays back after about 200 comparable evaluations. [Results, native checks and
 plots](audit/local-structural-2026-10-30/README.md) include 175 passing tests.
+
+The [direct/optimizer continuation](docs/DIRECT_OPTIMIZER_ROUND2.md) adds direct
+W-outer RES and exact fitting of the QE/MEC/RES amplitudes inside adaptive
+Gauss-Newton. The recommended ten-step trial uses tighter DIS quadrature after
+an independent check caught a derivative-tolerance miss in the first trial.
+It reaches **chi2/N=2.656 in 41.35 s** of descent work, versus 2.762 in 63.30 s
+for the original direct fixed-radius trial. The common chi2/N<=2.8 target takes
+**18.43 s instead of 58.50 s**. All 36 controls remain fitted. Setup/refinement
+are separate costs; batching and exact PDF slicing remain optional.

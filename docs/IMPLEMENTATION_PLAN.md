@@ -288,3 +288,16 @@ Reordered DIS is not promoted because the qualified prototype loses on runtime.
 The direct fold remains the independent refinement reference. The preparation
 cost is measured separately, and optimizer comparisons use a common objective
 target rather than equating different amounts of progress per step.
+
+## Completed direct/optimizer continuation
+
+[DIRECT_OPTIMIZER_ROUND2.md](DIRECT_OPTIMIZER_ROUND2.md) records the five local
+investigations and their measured selection. Prefer direct W-outer RES and
+profiled adaptive GN for this benchmark; retain all 36 fitted controls, full
+physical Jacobians, native guards and independent component/gradient refinement.
+Scalar DIS is the recommended execution mode: full-workload batching adds only
+3.3%, while exact PDF slicing and panel selection do not improve runtime.
+Adaptive stepping without profiling does not beat the fixed-radius endpoint
+within the ten-step budget. New modes are explicit options, preserving earlier
+comparisons and prepared RES compatibility. Broader data/target coverage still
+requires the existing numerical and native validation gates.

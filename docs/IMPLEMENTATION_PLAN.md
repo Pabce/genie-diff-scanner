@@ -259,3 +259,12 @@ overflow domain with coupled implementation constraints; its fresh endpoint
 passes native checks. Extend validated XML selections with corresponding native
 validity domains and address the residual DIS/NRB degeneracy. Broader kinematics
 and target coverage follow sensitivity and validation needs.
+
+## Same-data full XML functionality experiment
+
+[ALL_XML_FIT.md](ALL_XML_FIT.md) describes the live quadrature driver for all
+36 currently supported XML controls. It keeps the four-spectrum dataset fixed,
+checks values and all selected derivatives under refinement, and records native
+KNO/scanner validation separately. Dataset expansion follows this functionality
+experiment; weak directions in four spectra are not resolved by selecting more
+parameters.

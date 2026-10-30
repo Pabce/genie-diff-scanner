@@ -179,3 +179,15 @@ four actual fit checkpoints pass dense-W/cache/threshold checks. The boundary
 checkpoint and endpoint pass independent scanner component comparisons.
 The earlier MEC central-FD failure is preserved, with the same checkpoint
 resumed using explicit interpolation regions. No native library is modified.
+
+The [all-supported-XML run](ALL_XML_FIT.md) checks all 36 scaled derivatives and
+component values over 250 points at steps 0, 5 and 10. The initial order-12 RES
+check failed and is retained; orders 20/28 pass. Final refinement maxima are
+0.000433/0.000199 random-error units for values/derivatives. All-column feasible
+finite differences at three points pass initially/finally (max 8.36e-10 error
+units). Threaded and serial values/Jacobians agree exactly at three points.
+Three dense native KNO checkpoints include all four fitted multiplicity weights;
+all pass. Endpoint scanner RES/DIS agree within 0.005790%/0.002439% at three
+points. A nonnominal R0 test verifies the direct CommonParam/NUCL override.
+Fifteen final focused tests pass; the audit retains the earlier full-suite test-
+fixture failure and its corrected rerun. No GENIE/scanner source is changed.

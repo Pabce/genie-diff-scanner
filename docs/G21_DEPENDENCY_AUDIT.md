@@ -358,3 +358,11 @@ all allowed multiplicities and the continuous W range through the larger of
 the resolved 3-GeV KNO/PYTHIA transition and Wcut+0.1. A native private-method
 oracle validates the conservative constraints without changing GENIE. The
 fresh fitted endpoint is inside the constraint and passes native checks.
+
+## All-supported-control execution
+
+The [36-control fit](ALL_XML_FIT.md) now has a live sparse quadrature consumer
+for the entire reviewed XML capability ledger. Width-limit normalizations and
+support, BY/PDF partitions, the nuclear measure and joining spline remain in
+the derivative graph. This does not reclassify unreviewed, inactive, discrete
+or table-internal catalogue entries as implemented controls.

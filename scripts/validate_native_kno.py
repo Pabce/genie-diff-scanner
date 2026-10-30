@@ -13,7 +13,7 @@ from diff_xsec.inference.native_kno import NativeKNOConstraints
 from benchmark_xml_fit import digest,save
 
 ROOT=Path(__file__).resolve().parents[1]
-NAMES=tuple(f'KNO-{q}-{s}' for s in ('vp','vn') for q in ('Alpha','Beta','LevyC'))+('Wcut',)
+NAMES=tuple(f'KNO-{q}-{s}' for s in ('vp','vn') for q in ('Alpha','Beta','LevyC'))+tuple(f'DIS-HMultWgt-{s}-EM-m{m}' for s in ('vp','vn') for m in (2,3))+('Wcut',)
 
 
 def main():

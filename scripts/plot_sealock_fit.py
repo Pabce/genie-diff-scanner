@@ -71,8 +71,13 @@ labels={'DIS-EM-XSecScale':'DIS scale','NRB-EM-XSecScale':'NRB scale','RES-EM-XS
         'RFG-NucRemovalE@Pdg=1000060120':'C12 removal energy [GeV]'}
 for i,ax in enumerate(axes.flat):
  if i>=len(names):ax.set_visible(False);continue
- ax.plot([r['step'] for r in h],[r['theta'][i] for r in h],lw=1.5,color='#176b8c')
+ series=np.array([r['theta'][i] for r in h])
+ ax.plot([r['step'] for r in h],series,lw=1.5,color='#176b8c')
  ax.set(title=labels.get(names[i],names[i]),xlabel='Step');ax.grid(alpha=.15)
+ ax.ticklabel_format(axis='y',style='plain',useOffset=False)
+ if np.ptp(series)<1e-8*max(1.,abs(series[0])):
+  span=max(1e-5,1e-3*abs(series[0]));ax.set_ylim(series[0]-span,series[0]+span)
+  ax.text(.97,.95,f'Max change: {max(abs(series-series[0])):.1e}',transform=ax.transAxes,ha='right',va='top',fontsize=8)
  if names[i]=='Wcut':
   if s.get('cut_floor') is not None:ax.axhline(s['cut_floor'],color='#b63d3d',ls=':',label='Prepared-domain floor')
   if s.get('retired_Wcut_bound') is not None:ax.axhline(s['retired_Wcut_bound'],color='#b63d3d',ls=':',label='Previous fit bound')

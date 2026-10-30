@@ -193,3 +193,21 @@ triggered a central-FD failure after 259 steps; the saved checkpoint was
 resumed with explicit tensor regions and passed one-sided checks. The plots
 label that restart and retain conditional shared-panel dof. This is still a
 step-budget diagnostic, not a global optimum or a covariance-based tune.
+
+## All-supported-XML functionality fit (2026-10-30)
+
+[ALL_XML_FIT.md](ALL_XML_FIT.md) adds live sparse quadrature and a checkpointed
+runner selecting all 36 reviewed XML controls together. The same 250 points,
+random errors and no-prior objective are retained. Ten accepted steps reduce
+chi2/N from 10.912582 to 4.075780; local-linear rank 34 gives nu=216 and
+chi2/nu=4.717338. This is a functionality test, not a converged tune. NUCL-R0
+is essentially flat locally; DIS/NRB remain degenerate.
+
+All-column finite differences, dataset-wide value/gradient refinement,
+three native KNO checkpoints and separate endpoint scanner RES/DIS comparisons
+pass. The failed order-12 preflight and resumed histories are retained. Median
+three-worker step time is 70.89 s, with 950.74 s total accepted-step work;
+setup, refinement and native checks are separate. All free dependencies remain
+live, including BY/PDF, width-limit normalizations and the nuclear measure.
+The full path is slower than the eleven-control cached specialization. The
+user intends dataset expansion after this functionality test.

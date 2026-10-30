@@ -23,7 +23,12 @@ int main(int argc,char **argv) try {
     if(k==std::string::npos)throw std::runtime_error("Expected KEY=VALUE");
     const auto key=s.substr(0,k); const double v=std::stod(s.substr(k+1));
     if(!std::isfinite(v))throw std::runtime_error("Nonfinite override");
-    tune->Set(key,v);
+    if(key=="NUCL-R0") {
+      auto *nucl=AlgConfigPool::Instance()->CommonList("Param","NUCL");
+      if(!nucl)throw std::runtime_error("Missing NUCL registry");
+      nucl->UnLock();nucl->InhibitItemLocks();nucl->Set(key,v);
+      nucl->RestoreItemLocks();nucl->Lock();
+    } else tune->Set(key,v);
   }
   tune->RestoreItemLocks();tune->Lock();
   auto *fac=AlgFactory::Instance();

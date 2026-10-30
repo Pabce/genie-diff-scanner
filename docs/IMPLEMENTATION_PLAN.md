@@ -301,3 +301,20 @@ Adaptive stepping without profiling does not beat the fixed-radius endpoint
 within the ten-step budget. New modes are explicit options, preserving earlier
 comparisons and prepared RES compatibility. Broader data/target coverage still
 requires the existing numerical and native validation gates.
+
+## Longer fit and native-domain follow-up
+
+[LONG_GAUSS_NEWTON.md](LONG_GAUSS_NEWTON.md) records the 100-step same-data
+extension: chi2=528.8371, conditional local chi2/dof=2.403805, all 36 controls
+fitted. Stronger quadrature was needed along the path; source-matched numerical
+restarts requalify at saved parameters without importing old caches. The final
+stage remains budget-limited and improving.
+
+The native uninitialized AGKY legacy-cap flag adds a conservative
+Wcut <= 2.335267203 GeV compatibility restriction. GENIE stays unchanged; the
+higher-Wcut trial is explicitly unpromoted. A fresh physical-vector restart
+under this restriction passes endpoint gradients, stronger full-data refinement,
+five native KNO checkpoints and sampled scanner comparisons. Future same-data
+extensions must retain this restriction and the original refinement gates;
+broader data/target claims still need their own qualification. The audit includes
+both failed checks and the accepted continuation, not just the best scalar loss.

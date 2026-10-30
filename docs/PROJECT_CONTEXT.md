@@ -273,3 +273,36 @@ against the unchanged 0.02 gate. The replacement uses join strides 4/2, reaches
 originally. These are bounded
 functionality runs, not convergence claims; setup/refinement and first-use
 compilation must not be conflated with warm physics throughput.
+
+## Longer constrained Gauss–Newton descent (2026-10-30)
+
+[LONG_GAUSS_NEWTON.md](LONG_GAUSS_NEWTON.md) extends the selected direct/profiled
+fit to 100 recorded steps, including numerical and compatibility-domain restarts.
+All 36 controls remain fitted. Same-data chi2 falls from 664.0520 at ten steps
+to 528.8371 (20.36%); chi2/N=2.115348 and conditional local chi2/dof=2.403805
+with nu=220. It is still improving at the step budget, not converged. The final
+31-recorded-step stage costs 226.16 s of descent work (7.27 s median nonlinear
+step), 493.56 s including setup and periodic checks. Independent final validation
+adds 162.27 s. Selected-path recorded step work totals 1130.93 s; failed rule
+trials and discarded higher-Wcut exploration are additional retained work.
+
+The longer path required stronger RES/DIS quadrature: initial 5% objective-
+gradient gate failures are retained, not suppressed. Final all-point stronger
+refinement, all-column finite differences, full-data profile directions, native
+KNO and separate sampled RES/DIS comparisons pass. Fifty focused tests pass.
+
+Native KNO checks exposed an uninitialized `fForceNeuGenLimit` member in the
+locked GENIE AGKY class: identical inputs produced cap-10 and cap-18 results.
+The higher-Wcut endpoint (chi2=531.5385) is explicitly unpromoted despite its
+own passing endpoint comparison. Without modifying GENIE, the fit now enforces
+Wcut <= Mn+10*m_pi-1e-8 = 2.335267203 GeV, where inclusive suppression is
+insensitive to those observed cap choices. The fresh final stage starts from
+the last safe saved physical vector, with no old qualification/optimizer state
+imported. It passes 8,260 native evaluations and exact cap agreement on 8,310
+sampled points. This does not repair native undefined behavior or validate
+exclusive hadronization. Wcut and BY-A/B bounds are active at the final point.
+
+`--start-from` provides source-matched numerical restarts, while
+`--start-parameters` accepts an explicit physical vector and resets/requalifies
+under the current model/domain. The audit separates selected and rejected paths;
+the combined plotting history is never used as an optimizer checkpoint.

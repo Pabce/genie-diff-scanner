@@ -237,3 +237,30 @@ maximum endpoint discrepancies are 0.00853%/0.00773%. The audit keeps the failed
 strong check, original trial and corrected test fixtures. Five final PDF
 renders retain chi2/dof and were inspected. Source and native runtime identities
 remain locked; no GENIE/scanner changes are made.
+
+The [longer Gauss–Newton fit](LONG_GAUSS_NEWTON.md) retains the unchanged
+0.02-random-error-unit value/column and 5% whole-gradient gates. Original-rule
+step-15 refinement fails at 5.306%; stronger stages are requalified at their
+actual starting vectors. The final all-250-point stronger reference passes with
+maximum value/column differences 4.62e-5/0.001794 and whole-gradient relative
+error 0.2234%. Its chi2 differs from the fit by only 0.000360. Three sensitive
+DIS checks show strong/highest derivative agreement within 0.000295 units.
+All 36 inward-feasible endpoint FD columns and three raw directions pass
+(maxima 1.20e-9/1.70e-9 units). Three full-data profiled directions pass within
+1.24e-6; full-model Jacobian recombination agrees within 1.07e-14.
+
+An intermediate higher-Wcut native KNO failure is not dismissed after a passing
+retry. Source inspection and independent cap calculations identify an
+uninitialized AGKY `fForceNeuGenLimit`: 125 discrepant rows match cap 10, while
+identical replay inputs match cap 18. That continuation is unpromoted. The new
+Wcut <= Mn+10*m_pi-1e-8 restriction excludes the observed inclusive suppression
+ambiguity, leaving GENIE unchanged. The fresh accepted continuation passes five
+native KNO checkpoints (8,260 points, max 8.89e-16 absolute difference), and
+cap-10/18 calculations agree exactly on 8,310 sampled points. Separate scanner
+endpoint RES/DIS differences at three points are at most 0.00659%/0.00322%.
+These are inclusive/sampled claims, not a repair of native undefined behavior.
+
+Fifty focused continuation/constraint/direction tests pass. Four final PDF
+renders were inspected, retaining per-panel chi2/dof and the local-linear,
+active-constraint qualification. The final chi2=528.8371 is budget-limited and
+still improving; no convergence or statistical goodness-of-fit claim is made.

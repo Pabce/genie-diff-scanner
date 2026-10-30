@@ -58,3 +58,55 @@ def test_adaptive_driver_resumes_full_parameter_history(tmp_path,monkeypatch,pro
     resumed=json.loads((out/'history.json').read_text())
     assert resumed[:4]==first and resumed[-1]['step']==4
     assert resumed[-1]['trust_state']['accepted']>=history[-1]['trust_state']['accepted']
+    # Changed numerical rules need a fresh, explicitly requalified stage.
+    (out/'evaluations').mkdir();(out/'evaluations'/'old-cache').write_text('not reusable')
+    refined=[]
+    def check_seed(e,z,path,indices=None):
+        refined.append(np.array(z));return refinement(e,z,path,indices)
+    monkeypatch.setattr(driver,'refinement',check_seed)
+    stage=tmp_path/'tighter'
+    argv[argv.index('--out')+1]=str(stage);argv[argv.index('--steps')+1]='2'
+    rules={'coarse':[[3,28,6,256],[3,4,6,256]],'fine':[[4,40,8,256],[4,8,8,256]]}
+    rule_path=tmp_path/'rules.json';rule_path.write_text(json.dumps(rules))
+    argv+=['--start-from',str(out),'--join-strides','2','1','--quadrature-rules',str(rule_path)]
+    monkeypatch.setattr(sys,'argv',argv);driver.main()
+    staged=json.loads((stage/'history.json').read_text())
+    np.testing.assert_array_equal(refined[0],resumed[-1]['z'])
+    assert staged[0]['z']==resumed[-1]['z']
+    assert staged[0]['kind']=='numerical_restart' and staged[0]['source_step']==4
+    assert staged[0]['trust_state']==resumed[-1]['trust_state']
+    assert not (stage/'evaluations'/'old-cache').exists()
+    assert json.loads((out/'history.json').read_text())==resumed
+    identity=json.loads((stage/'identity.json').read_text())
+    assert identity['rules']==rules
+    assert identity['start_from']['entry']==resumed[-1]
+    with pytest.raises(ValueError,match='restart dependency: data'):
+        driver.restart_seed(out,{**identity,'data':{'different':True}})
+    with pytest.raises(ValueError,match='Missing or ambiguous'):
+        driver.restart_seed(out,identity,999)
+    # An older checkpoint is an explicit choice, never silently the latest.
+    assert driver.restart_seed(out,identity,2)['entry']==resumed[2]
+    physical=tmp_path/'physical.json'
+    payload={'parameters':{c['name']:v for c,v in zip(identity['spec']['free'],resumed[-1]['theta'])},
+             'provenance':{'source_step':4,'reason':'Tighter native compatibility domain'}}
+    physical.write_text(json.dumps(payload))
+    seed=driver.parameter_seed(physical,identity)
+    np.testing.assert_allclose(seed['entry']['z'],resumed[-1]['z'],atol=1e-12)
+    assert seed['entry']['trust_state']==driver.trust_region.State().to_dict()
+    assert seed['provenance']==payload['provenance']
+    physical_stage=tmp_path/'physical-stage'
+    physical_argv=['fit','--preparation',str(tmp_path),'--out',str(physical_stage),
+                   '--optimizer','adaptive-gauss-newton','--steps','2','--start-parameters',str(physical)]
+    if profile:physical_argv+=['--profile-normalizations']
+    monkeypatch.setattr(sys,'argv',physical_argv);driver.main()
+    ph=json.loads((physical_stage/'history.json').read_text())
+    np.testing.assert_allclose(ph[0]['theta'],resumed[-1]['theta'],atol=1e-12)
+    assert ph[0]['trust_state']==driver.trust_region.State().to_dict()
+    assert not (physical_stage/'evaluations'/'old-cache').exists()
+    payload['parameters'].pop(next(iter(payload['parameters'])));physical.write_text(json.dumps(payload))
+    with pytest.raises(ValueError,match='every fitted control'):
+        driver.parameter_seed(physical,identity)
+    monkeypatch.setattr(sys,'argv',argv)
+    rule_path.write_text(json.dumps({'coarse':[[2.5,2,4,256],[2,2,4,256]],'fine':rules['fine']}))
+    with pytest.raises(ValueError,match='Quadrature rules require'):
+        driver.main()

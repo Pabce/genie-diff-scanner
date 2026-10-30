@@ -87,6 +87,33 @@ separate scanner RES/DIS endpoint comparisons remain required. Plot panels must
 show chi2/dof with the numerator and denominator, accounting for shared fitted
 parameters through the full model's local sensitivity rank.
 
+For a longer descent that needs tighter numerical rules, `--start-from RUN`
+starts a fresh stage at the saved parameters (`--start-step N` selects an older
+checkpoint explicitly). This differs from exact `--resume-from`: it copies no
+physics caches or old qualification, rechecks the starting vector, and records
+the source identity, history and selected entry. The physical model, data,
+coordinate definitions, native constraints and optimizer policy must still
+match. Local step numbering restarts at zero; plots combining stages must mark
+the numerical-rule change. The trust-region state is retained, and the three
+normalizations are solved again under the new numerical rules.
+
+`--quadrature-rules FILE` accepts JSON `coarse` and `fine` pairs of RES/DIS
+`[momentum, W, phi, normalization]` orders. Use it with `--join-strides` and
+`--res-w-rules` to tighten accuracy without changing the physical model. Neither
+restart option relaxes the 0.02-error-unit component/column gate or the 5%
+objective-gradient gate. A failed check remains a failed artifact.
+
+`--start-parameters FILE` accepts a JSON object with `parameters` naming every
+fitted control in physical units and optional `provenance`. This is an explicit
+starting-point input for a changed model or compatibility domain: it imports
+no old caches, derivatives, qualification or optimizer state. The current
+constraints and initial refinement must pass. It is distinct from an exact
+resume and from the source-matched numerical restart above.
+
+The later [long fit](LONG_GAUSS_NEWTON.md) adds a Wcut restriction for an
+uninitialized native legacy-multiplicity flag. The ten-step benchmark here
+lies below that limit and its recorded result is unchanged.
+
 ## Measured selection and qualification
 
 The selected fit command above uses W-outer RES, scalar native-PDF DIS,

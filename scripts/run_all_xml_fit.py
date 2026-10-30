@@ -202,6 +202,51 @@ def refinement(evaluator,z,output,indices=None):
     return report
 
 
+def restart_seed(directory,identity,step=None):
+    """Transfer parameters/controller, never numerical caches or qualification.
+
+    Numerical rules and the orchestration driver may change between stages.
+    The physical model, data, coordinates, constraints and optimizer must match.
+    """
+    directory=Path(directory)
+    previous=json.loads((directory/'identity.json').read_text())
+    for key in ('spec','centers','pdf_floor_branch','data','assets','indices',
+                'constraints','sources','jax','optimizer','profile_normalizations',
+                'trust_metric','trust_policy'):
+        if identity[key]!=previous[key]:raise ValueError('Incompatible restart dependency: '+key)
+    history=json.loads((directory/'history.json').read_text())
+    rows=history[-1:] if step is None else [row for row in history if row['step']==step]
+    if len(rows)!=1:raise ValueError('Missing or ambiguous restart checkpoint')
+    row=rows[0];z=np.asarray(row['z'],dtype=float)
+    if z.shape!=(len(identity['centers']),) or not np.isfinite(z).all():
+        raise ValueError('Invalid restart coordinates')
+    scales=np.asarray([c.get('scale',1.) for c in identity['spec']['free']])
+    if not np.allclose(np.asarray(identity['centers'])+scales*z,row['theta'],rtol=0,atol=1e-12):
+        raise ValueError('Restart physical coordinates disagree')
+    trust_region.State.from_dict(row['trust_state'])
+    return dict(path=str(directory.resolve()),identity=digest(directory/'identity.json'),
+                history=digest(directory/'history.json'),entry=row,
+                qualification='parameters only; recompute and refine before descent')
+
+
+def parameter_seed(path,identity):
+    """An explicit physical starting point, requalified under the current model.
+
+    Unlike an exact restart this may come from a different model/domain. No
+    response, gradient, optimizer state, or old qualification is imported.
+    """
+    payload=json.loads(Path(path).read_text());parameters=payload['parameters']
+    names=[c['name'] for c in identity['spec']['free']]
+    if set(parameters)!=set(names):raise ValueError('Starting parameters must name every fitted control exactly once')
+    theta=np.asarray([parameters[n] for n in names],dtype=float)
+    if not np.isfinite(theta).all():raise ValueError('Nonfinite starting parameters')
+    scales=np.asarray([c.get('scale',1.) for c in identity['spec']['free']])
+    z=(theta-np.asarray(identity['centers']))/scales
+    return dict(path=str(Path(path).resolve()),sha256=digest(path),provenance=payload.get('provenance'),
+                entry=dict(step=0,z=z.tolist(),theta=theta.tolist(),trust_state=trust_region.State().to_dict()),
+                qualification='external physical starting values only; current model/domain must pass initial refinement; optimizer state reset')
+
+
 def main():
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--preparation',type=Path,required=True);ap.add_argument('--out',type=Path,required=True);ap.add_argument('--spec',type=Path,default=ROOT/'config/xml-fit-all-supported.json');ap.add_argument('--steps',type=int,default=20);ap.add_argument('--validate-only',action='store_true');ap.add_argument('--workers',type=int,default=3);ap.add_argument('--resume-from',type=Path);ap.add_argument('--join-strides',type=int,nargs=2,default=[8,4],metavar=('COARSE','FINE'))
     ap.add_argument('--derivative-mode',choices=['fused','vjp','jacobian'],default='fused')
@@ -216,15 +261,29 @@ def main():
     ap.add_argument('--compilation-cache',type=Path,help='Optional shared local JAX executable cache; never a physics-response cache')
     ap.add_argument('--pdf-mode',choices=['native','slice'],default='native')
     ap.add_argument('--res-w-rules',type=Path,help='Experimental direct W-outer JSON level-to-rule mapping')
+    ap.add_argument('--start-from',type=Path,help='Start a fresh numerical stage from saved parameters; requalify without copying caches')
+    ap.add_argument('--start-step',type=int,help='Checkpoint for --start-from; default is its latest accepted step')
+    ap.add_argument('--quadrature-rules',type=Path,help='JSON coarse/fine RES/DIS [momentum,W,phi,normalization] orders')
+    ap.add_argument('--start-parameters',type=Path,help='JSON physical values for every fitted control; requalify under current model/domain and reset optimizer')
     a=ap.parse_args()
     if not 1<=a.workers<=8:raise ValueError('Use between one and eight workers')
     if a.steps<0:raise ValueError('Step budget must be nonnegative')
+    if sum(x is not None for x in (a.start_from,a.resume_from,a.start_parameters))>1:raise ValueError('Choose exact resume, numerical restart, or physical starting values')
+    if a.start_step is not None and (not a.start_from or a.start_step<0):raise ValueError('--start-step requires --start-from and a nonnegative step')
     if a.profile_normalizations and a.optimizer!='adaptive-gauss-newton':raise ValueError('Profiling currently requires adaptive Gauss-Newton')
     a.out.mkdir(parents=True,exist_ok=True)
     data,model,assets=load_assets(a.preparation);specdata=json.loads(a.spec.read_text());spec=FitSpec.from_dict(specdata)
     # GENIE's GRV code maps nominal Q2 <= 0.8 to 0.80001 internally.
     bound=spec.bind(c12.replace(c12.Parameters(),'PDF-Q2min',.80001));constraints=NativeKNOConstraints(bound)
     rules={'coarse':[(2,20,4,256),(2,2,4,256)],'fine':[(3,28,6,256),(3,4,6,256)]}
+    if a.quadrature_rules:
+        rules=json.loads(a.quadrature_rules.read_text())
+        if (set(rules)!={'coarse','fine'} or
+            any(not isinstance(rs,list) or len(rs)!=2 or
+                any(not isinstance(r,list) or len(r)!=4 or
+                    any(type(n) is not int or n<2 for n in r) for r in rs)
+                for rs in rules.values())):
+            raise ValueError('Quadrature rules require coarse/fine pairs of four integer orders >= 2')
     identity=dict(spec=specdata,centers=np.asarray(bound.centers).tolist(),pdf_floor_branch='Q2min > 0.8; nominal-equivalent center 0.80001',rules=rules,fit_level='coarse',data=assets['data'],assets=assets['assets'],indices=assets['indices'],constraints=constraints.receipt(),sources={str(p.relative_to(ROOT)):digest(p) for p in sorted((ROOT/'src').rglob('*.py'))},driver=digest(__file__),jax=jax.__version__)
     identity['workers']=a.workers
     identity['join_strides']=dict(zip(('coarse','fine'),a.join_strides))
@@ -241,6 +300,10 @@ def main():
     from dataclasses import asdict
     identity['trust_policy']=asdict(trust_region.Policy())
     identity=json.loads(json.dumps(identity))
+    seed=restart_seed(a.start_from,identity,a.start_step) if a.start_from else None
+    if seed:identity['start_from']=seed
+    if a.start_parameters:
+        seed=parameter_seed(a.start_parameters,identity);identity['start_parameters']=seed
     if a.resume_from:
         previous=json.loads((a.resume_from/'identity.json').read_text())
         for key in ('spec','centers','pdf_floor_branch','rules','join_strides','fold_options','res_preparation','dis_x_rules','adaptive_dis','optimizer','batch_size','res_w_rules','profile_normalizations','trust_metric','trust_policy','fit_level','data','assets','indices','constraints','sources','driver','jax'):
@@ -259,15 +322,19 @@ def main():
     def project(z):
         z=constraints.project(z);branches.select(z);return constraints.project(branches.project(z))
     z0=project(np.zeros(len(spec.free)))
+    starting_z=np.asarray(seed['entry']['z']) if seed else z0
+    if seed and (not constraints.check(starting_z)['passed'] or
+                 not np.array_equal(project(starting_z),starting_z)):
+        raise ValueError('Restart parameters require projection; preserve and inspect the source checkpoint')
     hp=a.out/'history.json';history=json.loads(hp.read_text()) if hp.exists() else []
     if history and history[-1]['step']>a.steps:raise ValueError('Cannot rewind a later checkpoint with a smaller step budget')
     with progress('Validate initial all-XML quadrature'):
-        if not (a.out/'initial-refinement.json').exists():refinement(evaluator,z0,a.out/'initial-refinement.json')
+        if not (a.out/'initial-refinement.json').exists():refinement(evaluator,starting_z,a.out/'initial-refinement.json')
         elif not json.loads((a.out/'initial-refinement.json').read_text())['passed']:raise RuntimeError('Failed initial refinement')
-    z=np.asarray(history[-1]['z']) if history else z0
+    z=np.asarray(history[-1]['z']) if history else starting_z
     with progress('Evaluate full 36-control objective'):objective,g,values,jac=evaluator.objective(z)
     if history and not np.isclose(objective,history[-1]['chi2_per_point'],rtol=1e-12):raise ValueError('Resume loss changed')
-    state=trust_region.State.from_dict(history[-1]['trust_state']) if history and 'trust_state' in history[-1] else trust_region.State()
+    state=trust_region.State.from_dict(history[-1]['trust_state']) if history and 'trust_state' in history[-1] else (trust_region.State.from_dict(seed['entry']['trust_state']) if seed else trust_region.State())
     controller_path=a.out/'optimizer-state.json'
     if controller_path.exists():
         checkpoint=json.loads(controller_path.read_text())
@@ -282,7 +349,7 @@ def main():
         if not check['passed']:raise RuntimeError('Incompatible accepted point')
         history.append(dict(step=step,z=z.tolist(),theta=np.asarray(bound.physical(z)).tolist(),gradient=g.tolist(),chi2_per_point=objective,seconds=seconds,line_search_trials=trials,alpha=alpha,native_compatibility=check,trust_state=state.to_dict(),**extra))
         save(hp,history);print(f'ACCEPTED {step}: chi2/N={objective:.9f}, {seconds:.1f} s',flush=True)
-    if not history:record(0,0.,0,0.)
+    if not history:record(0,0.,0,0.,**(dict(kind='numerical_restart',source_step=seed['entry']['step']) if seed else {}))
     if a.validate_only:return
     if profiler and a.steps>0 and not history[-1].get('profile_fallback',False):
         start=time.perf_counter()

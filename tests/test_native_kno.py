@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 import numpy as np
+import pytest
 from diff_xsec.inference.fit_spec import FitSpec, Coordinate
 from diff_xsec.inference.native_kno import NativeKNOConstraints, Policy
 
@@ -49,3 +50,29 @@ def test_arithmetic_guard_rejects_more_than_positive_mean():
     assert not guard.check(np.array([1e3,1e4]))['passed']  # exp/pow arithmetic
     assert not guard.check(np.array([-5.22+1e-200,1.]))['passed']
     assert not guard.check(np.array([0.,1e300]))['passed']  # normalization underflow
+
+
+def test_wcut_cannot_expose_uninitialized_legacy_multiplicity_cap():
+    bound=FitSpec((Coordinate('Wcut',.17),Coordinate('RES-Mv',.084))).bind()
+    guard=NativeKNOConstraints(bound)
+    assert guard.legacy_threshold==pytest.approx(2.335267213,abs=1e-12)
+    assert guard.maximum_wcut==pytest.approx(guard.legacy_threshold-1e-8,abs=1e-14)
+    z=np.array([(2.61-bound.centers[0])/.17,.7])
+    assert not guard.check(z)['passed']
+    projected=guard.project(z)
+    assert guard.check(projected)['passed'] and projected[1]==z[1]
+    assert bound.physical(projected)[0]<=guard.maximum_wcut
+    assert guard.active(projected)[0]['name']=='GENIE AGKY legacy multiplicity-cap compatibility'
+    np.testing.assert_array_equal(guard.project(projected),projected)
+    inside=projected.copy();inside[0]-=.01
+    assert guard.check(inside)['passed'] and not guard.active(inside)
+    assert guard.receipt()['legacy_cap']['maximum_wcut']==guard.maximum_wcut
+
+
+def test_unsafe_fixed_cut_is_rejected_without_changing_other_physics():
+    from diff_xsec.observables import c12
+    bound=FitSpec((Coordinate('RES-Mv'),)).bind(c12.replace(c12.Parameters(),'Wcut',2.61))
+    guard=NativeKNOConstraints(bound)
+    assert not guard.check(np.zeros(1))['passed']
+    with pytest.raises(ValueError,match='Fixed Wcut'):
+        guard.project(np.zeros(1))

@@ -359,6 +359,16 @@ the resolved 3-GeV KNO/PYTHIA transition and Wcut+0.1. A native private-method
 oracle validates the conservative constraints without changing GENIE. The
 fresh fitted endpoint is inside the constraint and passes native checks.
 
+The longer 36-control fit subsequently exposed an uninitialized internal
+`AGKYLowW2019::fForceNeuGenLimit`. This is **not an XML-configurable control**:
+the current class declares and reads it without initializing or loading it.
+Native replays demonstrated both cap-10 and cap-18 suppression above the first
+eleven-particle threshold. `NativeKNOConstraints` now bounds Wcut below that
+threshold (2.335267203 GeV with its margin), where the two integrated
+prescriptions agree. The [long-fit report](LONG_GAUSS_NEWTON.md) preserves the
+rejected unrestricted trajectory and the constrained continuation. This adds
+an implementation-compatibility restriction, not a new fitted parameter.
+
 ## All-supported-control execution
 
 The [36-control fit](ALL_XML_FIT.md) now has a live sparse quadrature consumer

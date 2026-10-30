@@ -6,6 +6,30 @@ The [earlier moving-cut endpoint](MOVING_WCUT_FIT.md) remains a recorded failed
 native comparison; it is not used to initialize this experiment. GENIE and the
 scanner are unchanged.
 
+## Additional native-cap restriction from the longer fit
+
+The [long Gauss-Newton audit](LONG_GAUSS_NEWTON.md) found another limitation in
+the locked `AGKYLowW2019`: `fForceNeuGenLimit` is read at line 410 but is not
+initialized by either constructor or configuration loading. Identical native
+inputs produced both the 10-particle and 18-particle multiplicity prescriptions.
+The discrepant result matches the cap-10 calculation within 6.7e-16; replaying
+the same inputs matches cap 18. A finite result from one process is insufficient
+to establish compatibility in that region.
+
+The default guard therefore also requires
+`Wcut <= M_neutron + 10*M_charged_pion - 1e-8 GeV`, or **2.335267203 GeV**
+for the locked constants. Multiplicity first exceeds ten at 2.335267213 GeV.
+Below this threshold both cap choices use the same bins. Above Wcut the native
+histogram is normalized without suppression, so its integrated factor is one
+for either cap. The existing arithmetic checks still cover the full native W
+range. Wcut remains fitted within the admitted domain; no GENIE implementation,
+XML parameter, interpolation, or standalone prediction kernel is changed.
+
+This excludes the observed ambiguity rather than repairing GENIE or validating
+all its behavior. The historical extended-Wcut diagnostic below is no longer
+an admissible fit domain. The eleven-control endpoint reported here has
+Wcut=1.6979255437 GeV and remains below the added limit.
+
 ## Constraint and scope
 
 `inference.native_kno.NativeKNOConstraints` keeps alpha, beta, Levy c and Wcut

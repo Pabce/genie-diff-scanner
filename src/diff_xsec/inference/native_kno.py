@@ -18,13 +18,20 @@ class Policy:
     gamma_argument_max: float = 160.
     log_margin: float = 32.
     projection_interior: float = 1e-10
+    # The locked AGKYLowW2019 reads an uninitialized fForceNeuGenLimit.
+    # Keep suppression below the first W where its possible cap of 10 differs
+    # from 18. Above Wcut both normalized histograms integrate to one.
+    legacy_multiplicity_limit: int = 10
+    legacy_threshold_margin: float = 1e-8
 
     def __post_init__(self):
         if not all(math.isfinite(x) for x in asdict(self).values()):
             raise ValueError('Finite compatibility policy required')
         if not (self.hadronization_wmax > 0 and self.cache_extension >= 0 and
                 2 < self.gamma_argument_max <= 160 and self.log_margin >= 16 and
-                self.log_margin < 100 and self.projection_interior > 0):
+                self.log_margin < 100 and self.projection_interior > 0 and
+                type(self.legacy_multiplicity_limit) is int and self.legacy_multiplicity_limit == 10 and
+                0 < self.legacy_threshold_margin < 1e-4):
             raise ValueError('Unsupported compatibility policy')
 
 
@@ -43,6 +50,13 @@ class NativeKNOConstraints:
         self.scales = np.asarray([c.scale for c in bound.spec.free])
         self.coordinates = {c.name: i for i, c in enumerate(bound.controls)}
         self.p = bound.fixed.inelastic
+        self.legacy_threshold = float(self.p.common.neutron_mass +
+                                      policy.legacy_multiplicity_limit*self.p.common.charged_pion_mass)
+        self.maximum_wcut = self.legacy_threshold-policy.legacy_threshold_margin
+        if 'Wcut' in self.coordinates:
+            i=self.coordinates['Wcut']
+            self.upper[i]=min(self.upper[i],(self.maximum_wcut-self.centers[i])/self.scales[i])
+            if self.lower[i]>self.upper[i]:raise ValueError('Wcut bounds exclude the stable native AGKY domain')
         self.log_lo = math.log(np.finfo(float).tiny) + policy.log_margin
         self.log_hi = math.log(np.finfo(float).max) - policy.log_margin
 
@@ -94,6 +108,8 @@ class NativeKNOConstraints:
         proposed (subject to their boxes). A failed extra arithmetic gate is
         handled by line-search backtracking, not by changing physics values.
         """
+        if 'Wcut' not in self.coordinates and self.p.common.wcut>self.maximum_wcut:
+            raise ValueError('Fixed Wcut exceeds the stable native AGKY legacy-cap domain')
         z = np.clip(np.asarray(z, dtype=float), self.lower, self.upper)
         planes = self.planes(z)
         normals = np.array([p['normal'] for p in planes])
@@ -119,6 +135,8 @@ class NativeKNOConstraints:
 
     def check(self, z):
         z = np.asarray(z, dtype=float)
+        if np.isfinite(z).all() and self.inputs(z)[0]>self.maximum_wcut:
+            return dict(passed=False,reason='Wcut exceeds stable native AGKY legacy-cap domain',minimum_margin=self.maximum_wcut-self.inputs(z)[0])
         if not np.isfinite(z).all() or np.any(z < self.lower) or np.any(z > self.upper):
             return dict(passed=False, reason='fit bounds or nonfinite coordinates', minimum_margin=None)
         cut, species = self.inputs(z)
@@ -168,6 +186,11 @@ class NativeKNOConstraints:
 
     def active(self, z):
         cut, species = self.inputs(z); result=[]
+        if 'Wcut' in self.coordinates and self.maximum_wcut-cut<=1e-8:
+            normal=np.zeros(len(z));normal[self.coordinates['Wcut']]=-self.scales[self.coordinates['Wcut']]
+            result.append(dict(name='GENIE AGKY legacy multiplicity-cap compatibility',value=self.maximum_wcut-cut,
+                               normal=normal.tolist(),maximum_wcut=self.maximum_wcut,
+                               interpretation='Avoid uninitialized native cap10/cap18 ambiguity; not a physics prior'))
         for p in self.planes(z):
             value=float(p['normal']@z+p['offset'])
             if value > 1e-8: continue
@@ -181,4 +204,6 @@ class NativeKNOConstraints:
     def receipt(self):
         return dict(policy=asdict(self.policy),log_lower=self.log_lo,log_upper=self.log_hi,
                     scope='G21 electron p/n continuous W from three-hadron threshold to max(KNO2PYTHIA-Wmax,Wcut+0.1)',
-                    gamma_log_at_cap=math.lgamma(self.policy.gamma_argument_max))
+                    gamma_log_at_cap=math.lgamma(self.policy.gamma_argument_max),
+                    legacy_cap=dict(first_ambiguous_W=self.legacy_threshold,maximum_wcut=self.maximum_wcut,
+                                    reason='Locked AGKYLowW2019 fForceNeuGenLimit is uninitialized; require identical suppressed integral for both cap states'))

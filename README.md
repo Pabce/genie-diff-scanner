@@ -21,12 +21,22 @@ The default reproduces the scanner's cached DIS join with parameter-dependent
 spline construction; direct AGKY joining is a separate explicit mode. Their
 bound-nucleon predictions can differ materially. See the nuclear report.
 
-Finite-bin RES/DIS observables, broader target coverage, microscopic tensor/PDF
-parameter variation and broader fit performance/validation remain open; eight-
-and eleven-control numerical descents are implemented. The QE assets require the explicit
+Finite-bin RES/DIS observables, broader target coverage and microscopic tensor/PDF
+parameter variation remain open. All 36 currently supported XML controls can be
+fitted together; the longer constrained Gauss–Newton diagnostic reaches
+chi2=528.837 on the same 250 points, with conditional local chi2/dof=2.4038.
+It is still improving at its 100-recorded-step budget. The QE assets require the explicit
 known-tail policy; MEC and PDF loading are strict. No GitHub remote is configured.
 
 ## Start here
+
+- [Longer Gauss–Newton fit](docs/LONG_GAUSS_NEWTON.md): all 36 controls, a 20.36%
+  chi2 reduction beyond the ten-step result, stronger quadrature and independent
+  checks. A native uninitialized multiplicity flag requires Wcut <= 2.335267203
+  GeV; the higher-Wcut exploration is retained as unpromoted. GENIE is unchanged.
+
+- [Direct calculation and optimizer improvements](docs/DIRECT_OPTIMIZER_ROUND2.md):
+  W-outer RES, exact amplitude profiling, adaptive GN and validated restarts.
 
 - [GENIE-compatible fresh descent](docs/GENIE_COMPATIBLE_FIT.md): coupled KNO
   arithmetic constraints, native qualification and a fresh 500-step trial.

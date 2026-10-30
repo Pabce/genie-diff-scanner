@@ -130,3 +130,7 @@ Costly reference grids/fits must emit periodic stdout progress and save
 parameter vectors, objective, optimizer state where available, completed chunks
 and immutable input/runtime identities. Resume matching checkpoints; preserve
 failed partial outputs rather than starting over by default.
+
+## Prepared fit checks
+
+The prepared specialization adds kernel/basis value and full RES-parameter gradient checks, direct-versus-prefix spline value/derivative checks, polynomial-clamp rejection, spline endpoint/zero-measure checks and support-domain rejection. Its fit gates each component and scaled derivative against independently refined quadrature in units of released random errors. This does not weaken the general observable acceptance tests. See [FAST_C12_FIT.md](FAST_C12_FIT.md).

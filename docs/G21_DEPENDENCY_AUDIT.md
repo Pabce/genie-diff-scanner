@@ -316,3 +316,7 @@ branch, never a hidden constant or fabricated zero gradient.
 Microscopic response/PDF construction, other nuclear branches and broader target
 coverage remain implementation obligations. C12 component closure is not full
 G21 or underlying-physics closure.
+
+## Fit specialization and parameter scope
+
+The prepared C12 fit is an explicit eight-control specialization, not a replacement of the general parameter tree. It retains Wcut dependence in native spline construction and proves physical joins inactive over its support; outside that domain it rejects evaluation. Fixed masses, widths, nuclear parameters and assets require fresh preparation when changed. See [FAST_C12_FIT.md](FAST_C12_FIT.md).

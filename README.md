@@ -142,3 +142,7 @@ load them. Existing native response/PDF tables may be model inputs with explicit
 provenance, which is distinct from fitting an emulator of scanner outputs.
 Distribution permissions and upstream attribution must be settled before
 redistributing external code or data; no project license has been selected yet.
+
+## Prepared eight-control fitting
+
+The four-spectrum C12 benchmark now has an algebraically prepared JAX path, live Wcut spline derivatives, data-scaled refinement checks and a checkpointed descent driver. See [FAST_C12_FIT.md](docs/FAST_C12_FIT.md) for its domain, validation and reproduction. The general 100-input observable remains the interface for other parameter subsets.

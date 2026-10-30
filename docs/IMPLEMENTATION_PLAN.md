@@ -232,3 +232,7 @@ Official JAX references for implementation: [autodiff](https://docs.jax.dev/en/l
 [custom derivatives](https://docs.jax.dev/en/latest/301/custom-jvp-vjp.html),
 [x64 configuration](https://docs.jax.dev/en/latest/101/default_dtypes.html).
 Verify current supported versions when creating the environment.
+
+## M5 first diagnostic implementation
+
+[FAST_C12_FIT.md](FAST_C12_FIT.md) implements a bounded, checkpointed four-spectrum diagnostic with exact algebraic preparation, scalar-loss AD, periodic value/gradient refinement and singular-value reporting. Broader parameter subsets continue through the general model. Synthetic closure, bin/covariance matching and an acceptance-grade student reproduction remain open.

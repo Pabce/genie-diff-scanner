@@ -103,3 +103,9 @@ C12 QE/MEC are validated fixed-table components; microscopic tensor/PDF
 parameters, other targets, the full parameter catalogue and student fit remain
 open. The student-specific inputs above are still needed for fit acceptance,
 but do not block numerical/physics foundations.
+
+## Prepared fit continuation (2026-10-30)
+
+The user authorized aggressive optimization for the four-spectrum trial. [FAST_C12_FIT.md](FAST_C12_FIT.md) describes exact RES factorization, live DIS spline moment sums and a checkpointed eight-control benchmark. Fixed physics inputs are prepared explicitly; no scanner-output emulator was introduced. The first quadrature attempt failed Wcut derivative refinement and stopped before descent. General parameter scope and moving-boundary support remain in the original observable.
+
+The first 50-step diagnostic now completes: chi2/N 10.912565 -> 4.534915, about 2 seconds after preparation on the M5 Pro. This is a bounded trial with random errors, not a converged tune. The [receipt](../audit/fit-c12-2026-10-30/README.md) includes preparation/memory costs and validation.

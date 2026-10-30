@@ -62,8 +62,8 @@ def normalizations(p, c, rule):
     return jnp.sum(rule.weights[:,None,None]*jac*line_shape(x,mr,wr,ls,c),axis=(0,1))
 
 
-def strengths(lam,r,t,s,neutron):
-    """Sum transverse helicities and one longitudinal helicity squared.
+def amplitudes(lam,r,t,s,neutron):
+    """Two transverse and one longitudinal EM helicity amplitudes.
 
     EM has equal left/right strengths and equal squared longitudinal +/-.
     Entries are ordered by NAMES; no parameter-dependent coefficient is cached.
@@ -85,8 +85,12 @@ def strengths(lam,r,t,s,neutron):
     a3n=a3p.at[2].set(-3/sq(2.)*t).at[4].set(-3/sq(10.)*lr).at[5].set(sq(.6)*lr)
     a3n=a3n.at[10].set(z).at[11].set(z).at[17].set(l2r/sq(7.))
     a0n=a0p.at[1].set(sq(1.5)*ls).at[2].set(sq(3.)*ls).at[8].set(z).at[10].set(z).at[11].set(z).at[16].set(-sq(3/8)*l2s)
-    return (jnp.where(neutron,a1n*a1n+a3n*a3n,a1p*a1p+a3p*a3p),
-            jnp.where(neutron,a0n*a0n,a0p*a0p))
+    return tuple(jnp.where(neutron,n,p) for n,p in ((a1n,a1p),(a3n,a3p),(a0n,a0p)))
+
+
+def strengths(lam,r,t,s,neutron):
+    a1,a3,a0=amplitudes(lam,r,t,s,neutron)
+    return a1*a1+a3*a3,a0*a0
 
 
 def raw_channels(p,c,energy,w,q2,neutron,norms):
@@ -97,12 +101,13 @@ def raw_channels(p,c,energy,w,q2,neutron,norms):
     gv=(1+q2/(4*w*w))**((1-ir)/2)/(1+q2/(p.mv*p.mv))**2
     mq=m*q/w;d=(w+m)**2+q2;root=jnp.sqrt(2/p.omega)
     lam=root*mq
-    r=jnp.sqrt(2.)*mq*(w+m)*gv/d;t=gv/(3*w*root)
-    s=(q2/(q*q))*(3*w*m-q2-m*m)*gv/(6*m*m)
-    # strengths() operates on scalar FKR values for each oscillator index;
-    # diagonal extracts the same resonance from its corresponding FKR set.
+    r=jnp.sqrt(2.)*mq*(w+m)/d;t=1/(3*w*root)
+    s=(q2/(q*q))*(3*w*m-q2-m*m)/(6*m*m)
+    # Every helicity amplitude is linear in the common vector form factor.
+    # Factor it out before constructing the 18 strengths, avoiding an 18x18
+    # intermediate whose off-diagonal entries were previously discarded.
     tr,lo=strengths(lam,r,t,s,neutron)
-    tr=jnp.diag(tr);lo=jnp.diag(lo)
+    tr=tr*gv*gv;lo=lo*gv*gv
     sig0=c.alpha*c.alpha*jnp.pi/q2/(q*q)*w/m
     value=sig0*((u*u+vv*vv)*w/m*tr+4*u*vv*m/w*(q*q)/q2*lo)
     mr=jnp.asarray(p.masses);wr=jnp.asarray(p.widths)

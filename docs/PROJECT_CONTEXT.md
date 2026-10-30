@@ -306,3 +306,22 @@ exclusive hadronization. Wcut and BY-A/B bounds are active at the final point.
 `--start-parameters` accepts an explicit physical vector and resets/requalifies
 under the current model/domain. The audit separates selected and rejected paths;
 the combined plotting history is never used as an optimizer checkpoint.
+
+## Exact DIS performance pass (2026-10-31)
+
+[PERFORMANCE_ROUND3.md](PERFORMANCE_ROUND3.md) reduces repeated native spline
+arithmetic, fixed PDF triangle interpolation and W-boundary sorting inside AD.
+The current topology supplies endpoint identities only; physical endpoints,
+histogram/atom probabilities and native join coefficients retain their exact
+parameter dependence. No numerical rules, native guards or 36-control scope
+change. The old interpolation and sorted geometry remain independent references.
+
+The full late-fit value/all-column benchmark improves from 6.753 to 5.611 s at
+three workers, and to 5.054 s at six workers. All 250 points are recomputed per
+timed call; compilation/warm-up and checkpoints are identified separately.
+Matched ten-step continuations from the prior endpoint take 72.636/52.007 s of
+descent work, and 202.089/172.672 s for the full commands. Their chi2 histories
+agree within 2.22e-13, with identical trial decisions, ending at 527.500368.
+Generic defaults remain unchanged; six workers is a local measured choice.
+The performance audit retains the original source identity, intermediate
+ablations, full-gradient parity, validation and plot receipts.

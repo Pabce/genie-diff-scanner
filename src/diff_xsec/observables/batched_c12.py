@@ -43,9 +43,9 @@ class BatchedFold:
             for start in range(0,len(group),self.batch_size):
                 batch=group[start:start+self.batch_size];indices=[r[0] for r in batch]
                 padded=np.stack([r[1] for r in batch])
-                _,_,wedges=fold.batch_base(g,points[indices],neutron,padded)
+                wedges,orders=fold.batch_ordered_edges(g,points[indices],neutron,padded)
                 widths=np.diff(np.asarray(wedges),axis=-1)
-                for (i,ids,size),width in zip(batch,widths):
+                for (i,ids,size),width,order in zip(batch,widths,np.asarray(orders)):
                     width[size:]=0
                     pi,wi=np.nonzero(width>1e-15);active=len(pi)
                     if not active:result[i]=None;continue
@@ -53,7 +53,8 @@ class BatchedFold:
                     zero=np.argwhere(width[:size]==0)[0]
                     pi=np.r_[pi,np.full(capacity-active,zero[0])]
                     wi=np.r_[wi,np.full(capacity-active,zero[1])]
-                    result[i]=Topology(jnp.asarray(ids),jnp.asarray(pi),jnp.asarray(wi),active)
+                    endpoints=np.stack([order[pi,wi],order[pi,wi+1]],axis=1)
+                    result[i]=Topology(jnp.asarray(ids),jnp.asarray(pi),jnp.asarray(endpoints),active)
         return result
 
     def evaluate_many(self,z,points,gradient=True,shared=None):

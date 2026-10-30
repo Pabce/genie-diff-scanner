@@ -264,3 +264,21 @@ Fifty focused continuation/constraint/direction tests pass. Four final PDF
 renders were inspected, retaining per-panel chi2/dof and the local-linear,
 active-constraint qualification. The final chi2=528.8371 is budget-limited and
 still improving; no convergence or statistical goodness-of-fit claim is made.
+
+The [third performance pass](PERFORMANCE_ROUND3.md) passes all 241 tests.
+At identical late-fit quadrature, all-250 component values/36 scaled-coordinate
+columns match the preserved implementation within 8.26e-15/1.89e-14 error units;
+whole-gradient relative error is 1.36e-13. Matched ten-step histories agree
+within 2.22e-13 in chi2, with identical trial decisions and unchanged native
+constraints. Fresh evaluations improve from 6.753 to 5.611 s at three workers,
+or 5.054 s at six. Recorded descent work improves from 72.636 to 52.007 s.
+
+The independent stronger full-data endpoint rule passes at 4.65e-5/5.99e-4
+value/column error units and 0.2457% whole-gradient difference. All 36 feasible
+FD columns pass initially/finally at three points (maximum 1.20e-9 units),
+three raw directions pass within 2.02e-9, and three full-data profiled directions
+within 5.88e-6. Full-Jacobian profile recombination agrees within 7.13e-15 units.
+Native KNO passes 4,956 evaluations at 0/5/10; cap-10/18 predictions agree on
+4,986 samples. Separate scanner endpoint RES/DIS differences are at most
+0.00521%/0.00318%. The original accuracy gates and Wcut restriction are intact.
+Two final comparison PDF renders were inspected with chi2/dof boxes.

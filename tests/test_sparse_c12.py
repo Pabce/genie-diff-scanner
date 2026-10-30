@@ -86,3 +86,37 @@ def test_geometry_reverse_contraction_matches_all_forward_columns():
     nodes=sparse.geometry(*args);cot=jnp.asarray(np.random.default_rng(4).normal(size=nodes.shape))
     expected=np.einsum('cn,cng->g',np.asarray(cot),np.asarray(sparse.geometry_jac(*args)))
     np.testing.assert_allclose(sparse.geometry_vjp(*args,cot),expected,rtol=3e-10,atol=1e-10)
+
+
+@pytest.mark.parametrize('component',['res','dis'])
+def test_shared_nuclear_measure_keeps_radius_derivative_at_nontrivial_tail(component):
+    bound=FitSpec.from_dict({'free':[{'name':'NUCL-R0','scale':.14}]}).bind()
+    sparse=SparseFold(c12.Model(None,None,grid()),bound,f.rules(2,2,2,32),
+                      component=component,join_stride=16,chunk=1024)
+    z=np.array([(.8-1.4)/.14]);point=np.array([1.5,.8,.7933533402912352])
+    value,jac,_=sparse.evaluate(z,point,True)
+    step=1e-5
+    fd=(sparse.evaluate(z+step,point,False)[0]-sparse.evaluate(z-step,point,False)[0])/(2*step)
+    channel=0 if component=='res' else 1
+    assert abs(jac[channel,0])>1e-4
+    np.testing.assert_allclose(jac[:,0],fd,rtol=1e-7,atol=2e-8)
+
+
+@pytest.mark.parametrize('component',['res','dis'])
+def test_selected_endpoints_match_stable_dense_sort_and_derivatives(component):
+    spec=json.loads((Path(__file__).parents[1]/'config/xml-fit-all-supported.json').read_text())
+    bound=FitSpec.from_dict(spec).bind(c12.replace(c12.Parameters(),'PDF-Q2min',.80001))
+    fold=SparseFold(c12.Model(None,None,grid()),bound,f.rules(2,2,2,32),component=component,join_stride=8)
+    z=jnp.linspace(-.02,.02,36);point=jnp.array([1.5,.8,.7933533402912352]);g=z[fold.geometry_indices]
+    plan=fold.topology(z,point,False)
+    edges,order=fold.ordered_edges(g,point,False,plan.momentum_indices)
+    # Include every active panel and padded coincident endpoints. The ranks
+    # are the independent stable-sort reference, not another endpoint formula.
+    inverse=np.argsort(np.asarray(order),axis=1)
+    ranks=jnp.asarray(inverse[np.asarray(plan.panel_p),np.asarray(plan.panel_w)[:,0]])
+    args=(g,point,False,plan.momentum_indices,plan.panel_p)
+    selected=fold.geometry(*args,plan.panel_w);dense=fold.geometry(*args,ranks)
+    np.testing.assert_allclose(selected,dense,rtol=2e-13,atol=1e-14)
+    cot=jnp.asarray(np.random.default_rng(8).normal(size=selected.shape))
+    np.testing.assert_allclose(fold.geometry_vjp(*args,plan.panel_w,cot),
+                               fold.geometry_vjp(*args,ranks,cot),rtol=1e-9,atol=1e-9)

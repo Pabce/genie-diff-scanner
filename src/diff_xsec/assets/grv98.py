@@ -19,6 +19,29 @@ class Grid(NamedTuple):
     coefficients: jax.Array  # x, Q2, six native transformed columns
 
 
+class PreparedGrid(NamedTuple):
+    x: jax.Array
+    q2: jax.Array
+    diagonals: jax.Array
+    planes: jax.Array  # x cell, Q2 cell, triangle, [constant,u,v], flavour
+
+
+def prepare(grid):
+    """Re-express each native triangle as an affine polynomial, exactly.
+
+    The source grid is a fixed external asset in XML fits. Keeping this as
+    pure JAX algebra also permits derivatives of vertex values when called
+    within a larger differentiated computation. No new sampling is involved.
+    """
+    a=grid.coefficients;ll=a[:-1,:-1];lr=a[1:,:-1];ul=a[:-1,1:];ur=a[1:,1:]
+    rising=jnp.stack([jnp.stack([ll,lr-ll,ur-lr],axis=2),
+                      jnp.stack([ll,ur-ul,ul-ll],axis=2)],axis=2)
+    falling=jnp.stack([jnp.stack([ll,lr-ll,ul-ll],axis=2),
+                       jnp.stack([lr+ul-ur,ur-ul,ur-lr],axis=2)],axis=2)
+    planes=jnp.where(grid.diagonals[:,:,None,None,None],rising,falling)
+    return PreparedGrid(grid.x,grid.q2,grid.diagonals,planes)
+
+
 REFERENCE_SHA256="8320112ee7446816d5352c30febdf538fffcc979f5ddbbf709ebd531909c9967"
 
 
@@ -53,11 +76,16 @@ def evaluate(grid,x,q2):
     i=jnp.clip(jnp.searchsorted(gx,lx,side='right')-1,0,len(gx)-2)
     j=jnp.clip(jnp.searchsorted(gq,lq,side='right')-1,0,len(gq)-2)
     u=(lx-gx[i])/(gx[i+1]-gx[i]);v=(lq-gq[j])/(gq[j+1]-gq[j])
-    a=grid.coefficients
-    ll=a[i,j];lr=a[i+1,j];ul=a[i,j+1];ur=a[i+1,j+1]
-    rising=jnp.where(u>=v,(1-u)*ll+(u-v)*lr+v*ur,(1-v)*ll+(v-u)*ul+u*ur)
-    falling=jnp.where(u+v<=1,(1-u-v)*ll+u*lr+v*ul,(1-v)*lr+(1-u)*ul+(u+v-1)*ur)
-    t=jnp.where(grid.diagonals[i,j],rising,falling)
+    if isinstance(grid,PreparedGrid):
+        first=jnp.where(grid.diagonals[i,j],u>=v,u+v<=1)
+        plane=grid.planes[i,j,jnp.where(first,0,1)]
+        t=plane[0]+u*plane[1]+v*plane[2]
+    else:
+        a=grid.coefficients
+        ll=a[i,j];lr=a[i+1,j];ul=a[i,j+1];ur=a[i+1,j+1]
+        rising=jnp.where(u>=v,(1-u)*ll+(u-v)*lr+v*ur,(1-v)*ll+(v-u)*ul+u*ur)
+        falling=jnp.where(u+v<=1,(1-u-v)*ll+u*lr+v*ul,(1-v)*lr+(1-u)*ul+(u+v-1)*ur)
+        t=jnp.where(grid.diagonals[i,j],rising,falling)
     b=1-x
     t=t*jnp.stack([b**3*x**.5,b**4*x**.5,b**7*x**.5,b**7*x**(-.2),b**7*x**(-.2),b**5*x**(-.2)])
     return jnp.stack([t[0],t[1],(t[3]-t[2])/2,(t[3]+t[2])/2,t[4],t[5]])

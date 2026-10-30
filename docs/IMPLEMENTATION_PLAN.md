@@ -318,3 +318,12 @@ five native KNO checkpoints and sampled scanner comparisons. Future same-data
 extensions must retain this restriction and the original refinement gates;
 broader data/target claims still need their own qualification. The audit includes
 both failed checks and the accepted continuation, not just the best scalar loss.
+
+## Further exact evaluation optimization
+
+[PERFORMANCE_ROUND3.md](PERFORMANCE_ROUND3.md) retains all 36 controls and the
+native constraints while reducing redundant DIS boundary sorting and native
+interpolation arithmetic. The full late-fit AD benchmark improves from 6.75 s
+to 5.61 s at three workers and 5.05 s at six. Six workers are recommended only
+for this measured local workload. Broader datasets and tunes still require
+their own quadrature, gradient and native checks; no accuracy gate is relaxed.

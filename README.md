@@ -30,6 +30,10 @@ known-tail policy; MEC and PDF loading are strict. No GitHub remote is configure
 
 ## Start here
 
+- [Further local performance gains](docs/PERFORMANCE_ROUND3.md): exact native
+  PDF/join algebra and moving-boundary evaluation reduce the late-fit full
+  36-column calculation from 6.75 to 5.05 seconds, with unchanged accuracy rules.
+
 - [Longer Gauss–Newton fit](docs/LONG_GAUSS_NEWTON.md): all 36 controls, a 20.36%
   chi2 reduction beyond the ten-step result, stronger quadrature and independent
   checks. A native uninitialized multiplicity flag requires Wcut <= 2.335267203

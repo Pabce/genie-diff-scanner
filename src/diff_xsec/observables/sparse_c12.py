@@ -53,6 +53,10 @@ class SparseFold:
         if pdf_mode not in ('native','slice'):raise ValueError('Unknown PDF evaluation mode')
         if pdf_mode=='slice' and angular_mode!='factored':raise ValueError('PDF slice requires factored angular kernel')
         self.pdf_mode=pdf_mode
+        from diff_xsec.assets.grv98 import prepare as prepare_pdf
+        # Fixed external vertices; the live x and PDF-floor/Q2 coordinates
+        # still enter the exact native triangle interpolation inside AD.
+        evaluation_grid=prepare_pdf(model.pdf) if pdf_mode=='native' and component=='dis' else model.pdf
         if pdf_mode=='slice':
             from diff_xsec.assets.grv98_slice import prepare as pdf_slice
             from diff_xsec.models.dis_slice import structure_functions_sliced
@@ -72,10 +76,10 @@ class SparseFold:
             return dis_join.Spline(x,jnp.zeros_like(x),jnp.zeros_like(x))
         def momentum(g,point,n):
             p=parameter(g);return f.momentum_boundaries(model.pdf,p,*point,n,join_x(p),component)
-        def geometry_base(g,point,n,indices):
+        def momentum_data(g,point,n,indices,probabilities=None):
             p=parameter(g);edges=momentum(g,point,n);i=indices//len(rule.momentum.nodes);j=indices%len(rule.momentum.nodes)
             pn=edges[i]+(edges[i+1]-edges[i])*rule.momentum.nodes[j]
-            weights,_=nuclear_c12.momentum_weights(p.nuclear)
+            weights=nuclear_c12.momentum_weights(p.nuclear)[0] if probabilities is None else probabilities
             index=jnp.clip(jnp.floor(pn*1000).astype(int)-1,0,len(weights)-1)
             pw=(edges[i+1]-edges[i])*rule.momentum.weights[j]*1000*weights[index]
             en=nuclear_c12.bound_energy(p.nuclear,pn,n);m=jnp.sqrt(en*en-pn*pn)
@@ -83,15 +87,42 @@ class SparseFold:
             center=m*m+2*en*q0-q2;spread=2*pn*q3
             lo=jnp.maximum(p.common.neutron_mass+2e-6,jnp.sqrt(jnp.maximum(center-spread,1e-30)))
             hi=jnp.maximum(lo,jnp.sqrt(jnp.maximum(center+spread,1e-30)))
-            def boundaries(mm,l,h):
+            return pn,pw,m,lo,hi
+        def unordered_edges(g,point,n,indices,probabilities=None):
+            pn,pw,m,lo,hi=momentum_data(g,point,n,indices,probabilities)
+            p=parameter(g);q2=b.lab_kinematics(p.common,*point)[4]
+            aa,bb,dd=f._boundary_coefficients(model.pdf,p,q2,n,join_x(p),component)
+            roots=jnp.sqrt(jnp.maximum(aa[None,:]*m[:,None]**2+bb[None,:]*m[:,None]+dd[None,:],1e-30))
+            # Preserve the original clip on the explicit endpoints as well:
+            # its tie derivatives contribute at closed/zero-width panels.
+            edges=jnp.clip(jnp.concatenate([lo[:,None],hi[:,None],roots],axis=1),lo[:,None],hi[:,None])
+            return pn,pw,edges
+        def geometry_base(g,point,n,indices,probabilities=None):
+            pn,pw,edges=unordered_edges(g,point,n,indices,probabilities)
+            return pn,pw,jnp.sort(edges,axis=1)
+        def ordered_edges(g,point,n,indices):
+            _,_,edges=unordered_edges(g,point,n,indices)
+            order=jnp.argsort(edges,axis=1,stable=True)
+            return jnp.take_along_axis(edges,order,axis=1),order
+        def geometry(g,point,n,indices,pi,wi,probabilities=None):
+            if wi.ndim==2:
+                # Current topology carries original endpoint identities. Only
+                # these endpoints are rebuilt in AD; no sort or dense W mesh
+                # is needed. This is the same stable permutation as the
+                # reference sort, including coincident-boundary ties.
+                pn,pw,m,low,high=momentum_data(g,point,n,indices,probabilities)
+                p=parameter(g);q2=b.lab_kinematics(p.common,*point)[4]
                 aa,bb,dd=f._boundary_coefficients(model.pdf,p,q2,n,join_x(p),component)
-                roots=jnp.sqrt(jnp.maximum(aa*mm*mm+bb*mm+dd,1e-30))
-                return jnp.sort(jnp.clip(jnp.concatenate([jnp.array([l,h]),roots]),l,h))
-            wedges=jax.vmap(boundaries)(m,lo,hi)
-            return pn,pw,wedges
-        def geometry(g,point,n,indices,pi,wi):
-            pn,pw,edges=geometry_base(g,point,n,indices)
-            lo=edges[pi,wi];width=edges[pi,wi+1]-lo
+                k=jnp.maximum(wi-2,0);mm=m[pi,None]
+                roots=jnp.sqrt(jnp.maximum(aa[k]*mm*mm+bb[k]*mm+dd[k],1e-30))
+                endpoints=jnp.where(wi==0,low[pi,None],jnp.where(wi==1,high[pi,None],roots))
+                endpoints=jnp.clip(endpoints,low[pi,None],high[pi,None])
+                lo=endpoints[:,0];width=endpoints[:,1]-lo
+            else:
+                # Retain the dense sorted path for independent checks and
+                # external callers using interval ranks.
+                pn,pw,edges=geometry_base(g,point,n,indices,probabilities)
+                lo=edges[pi,wi];width=edges[pi,wi+1]-lo
             w=lo[:,None]+width[:,None]*rule.w.nodes
             weight=pw[pi,None]*width[:,None]*rule.w.weights
             return jnp.stack([jnp.broadcast_to(pn[pi,None],w.shape).ravel(),w.ravel(),weight.ravel()])
@@ -108,7 +139,7 @@ class SparseFold:
                         x=jnp.clip(q2/(w*w-m2+q2),0.,1.)
                         structure=structure_functions_sliced(sliced,d,c,x,q2,n)
                         node=angular_c12.dis_node_from_structure(p,point,pn,w,n,rule,join,structure,certified=True)
-                    else:node=angular_c12.dis_node(model.pdf,p,point,pn,w,n,rule,join,certified=True) if angular_mode=='factored' else dis_node(model.pdf,p,point,pn,w,n,rule,join)
+                    else:node=angular_c12.dis_node(evaluation_grid,p,point,pn,w,n,rule,join,certified=True) if angular_mode=='factored' else dis_node(evaluation_grid,p,point,pn,w,n,rule,join)
                     return weight*node
                 if component=='res' and angular_mode=='factored':
                     res,positive=angular_c12.res_value(p,point,pn,w,n,rule,norms)
@@ -122,7 +153,7 @@ class SparseFold:
                 return jnp.where(weight==0,0.,jnp.where(positive,weight*jnp.stack([rr,dd]),jnp.nan))
             return jnp.sum(jax.vmap(at)(*nodes),axis=0)
         def atom(z,point,n,shared):
-            p=bound.unpack(z).inelastic;_,weight=nuclear_c12.momentum_weights(p.nuclear)
+            p=bound.unpack(z).inelastic;weight=shared.atom
             norms=shared.norms;join=shared.joins[int(n)]
             result=weight*b.state(model.pdf,p,p.nuclear,p.nuclear_dis,*point,jnp.zeros(3),n,norms,join)
             if component=='res':return result[0]
@@ -130,6 +161,7 @@ class SparseFold:
             return result
         self.momentum=jax.jit(momentum,static_argnums=2)
         self.base=jax.jit(geometry_base,static_argnums=2)
+        self.ordered_edges=jax.jit(ordered_edges,static_argnums=2)
         self.geometry=jax.jit(geometry,static_argnums=2)
         self.geometry_jac=jax.jit(jax.jacfwd(geometry),static_argnums=2)
         def geometry_vjp(g,point,n,indices,pi,wi,cotangent):
@@ -137,7 +169,7 @@ class SparseFold:
             return pullback(cotangent)[0]
         self.geometry_vjp=jax.jit(geometry_vjp,static_argnums=2)
         def fused(z,g,point,n,indices,pi,wi,shared):
-            return kernel(z,geometry(g,point,n,indices,pi,wi),point,n,shared)
+            return kernel(z,geometry(g,point,n,indices,pi,wi,shared.weights),point,n,shared)
         self.fused=jax.jit(fused,static_argnums=3)
         self.fused_jac=jax.jit(jax.jacrev(fused,argnums=(0,1,7)),static_argnums=3)
         if component is not None:self.fused_vg=jax.jit(jax.value_and_grad(fused,argnums=(0,1,7)),static_argnums=3)
@@ -169,6 +201,7 @@ class SparseFold:
             self.batch_atom_vg=jax.jit(jax.vmap(atom_complete_vg,in_axes=(None,0,None,None,None)),static_argnums=2)
             self.batch_momentum=jax.jit(jax.vmap(momentum,in_axes=(None,0,None)),static_argnums=2)
             self.batch_base=jax.jit(jax.vmap(geometry_base,in_axes=(None,0,None,0)),static_argnums=2)
+            self.batch_ordered_edges=jax.jit(jax.vmap(ordered_edges,in_axes=(None,0,None,0)),static_argnums=2)
 
     def topology(self,z,point,n,weights=None):
         g=jnp.asarray(z)[self.geometry_indices];edges=np.asarray(self.momentum(g,point,n))
@@ -180,7 +213,8 @@ class SparseFold:
         # A small power-of-two family prevents recompilation for each point.
         capacity=2**int(np.ceil(np.log2(len(ids))))
         padded=np.pad(ids,(0,capacity-len(ids)),mode='edge')
-        _,_,wedges=self.base(g,point,n,padded);width=np.diff(np.asarray(wedges),axis=1)
+        wedges,order=self.ordered_edges(g,point,n,padded);order=np.asarray(order)
+        width=np.diff(np.asarray(wedges),axis=1)
         width[len(ids):]=0
         pi,wi=np.nonzero(width>1e-15);size=len(pi)
         if not size:return None
@@ -189,7 +223,8 @@ class SparseFold:
         # Repeating a zero-width interval makes harmless padded geometry.
         zero=np.argwhere(width[:len(ids)]==0)[0]
         pi=np.r_[pi,np.full(capacity-size,zero[0])];wi=np.r_[wi,np.full(capacity-size,zero[1])]
-        return Topology(jnp.asarray(padded),jnp.asarray(pi),jnp.asarray(wi),size)
+        endpoints=np.stack([order[pi,wi],order[pi,wi+1]],axis=1)
+        return Topology(jnp.asarray(padded),jnp.asarray(pi),jnp.asarray(endpoints),size)
 
     def evaluate(self,z,point,gradient=True,shared=None):
         """Two components and a fully chained Jacobian in scaled coordinates.

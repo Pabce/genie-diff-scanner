@@ -411,3 +411,11 @@ or changing-active-set profile derivatives trigger the explicit full-model
 fallback. DIS/NRB remain separate live controls. Below Wcut they share a multiplicative
 normalization; above-cut support can break that degeneracy. See
 [PROFILED_OPTIMIZER.md](PROFILED_OPTIMIZER.md).
+
+The [third performance pass](PERFORMANCE_ROUND3.md) changes evaluation order,
+not parameter scope. Shared nuclear probabilities/atom and native spline
+coefficients retain exact parameter Jacobians. Current-topology endpoint
+identities replace redundant W sorting, while every selected endpoint remains
+live inside AD. Fixed PDF vertices may be expressed as exact triangle planes;
+the query coordinates and XML PDF floor remain differentiable. These operations
+do not make any unimplemented tensor/PDF-production control XML-configurable.

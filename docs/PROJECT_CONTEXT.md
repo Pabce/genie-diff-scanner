@@ -325,3 +325,21 @@ agree within 2.22e-13, with identical trial decisions, ending at 527.500368.
 Generic defaults remain unchanged; six workers is a local measured choice.
 The performance audit retains the original source identity, intermediate
 ablations, full-gradient parity, validation and plot receipts.
+
+## Fused x-outer DIS continuation (2026-10-31)
+
+[PERFORMANCE_ROUND4.md](PERFORMANCE_ROUND4.md) records a further local gain:
+fresh full-250 value/all-36-column evaluation 4.871 -> 3.097 s, matched ten-step
+Gauss-Newton work 52.951 -> 31.995 s, both at six workers. The selected direct
+x-outer fold reuses structure functions across momentum panels and applies the
+exact logarithmic momentum transformation. Full discrete AD retains moving
+nodes/weights/endpoints and the native histogram/spline derivatives. The final
+chi2 is 527.499603 (conditional local dof 221), versus 527.500368 with the previous
+code; no convergence or improved physical optimum is claimed.
+
+The selected numerical rule is explicit, independently refined and subject to
+the original gates. Cheap discrete rules and a continuous-gradient experiment
+were not promoted when their checks failed. See [DIS_X_FUSED.md](DIS_X_FUSED.md)
+for the derivative distinction and the audit for successful and failed receipts.
+Native GENIE/scanner references, all 36 XML controls, the optimizer and the Wcut
+compatibility restriction are unchanged.

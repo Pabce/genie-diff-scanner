@@ -100,7 +100,13 @@ class Evaluator:
         if dis_x_rules is not None:
             from diff_xsec.observables.dis_x_c12 import DisXFold,Rules
             for level,rule in dis_x_rules.items():
-                self.folds[level][1]=DisXFold(model,bound,Rules(**rule),shared_factory=self.shared_factory)
+                settings=dict(rule);implementation=settings.pop('implementation','staged')
+                if implementation=='fused':
+                    from diff_xsec.observables.dis_x_fused import FusedDisXFold,Rules as FusedRules
+                    self.folds[level][1]=FusedDisXFold(model,bound,FusedRules(**settings),shared_factory=self.shared_factory)
+                elif implementation=='staged':
+                    self.folds[level][1]=DisXFold(model,bound,Rules(**settings),shared_factory=self.shared_factory)
+                else:raise ValueError('Unknown x-outer DIS implementation: '+implementation)
         if adaptive_dis:
             if dis_x_rules:raise ValueError('Choose adaptive direct DIS or experimental x-ordered DIS')
             from diff_xsec.observables.adaptive_c12 import AdaptiveFold,AdaptiveComponent

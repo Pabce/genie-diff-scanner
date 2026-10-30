@@ -43,11 +43,11 @@ class BatchedFold:
             for start in range(0,len(group),self.batch_size):
                 batch=group[start:start+self.batch_size];indices=[r[0] for r in batch]
                 padded=np.stack([r[1] for r in batch])
-                wedges,orders=fold.batch_ordered_edges(g,points[indices],neutron,padded)
+                wedges,orders,keeps=fold.batch_plan_data(g,points[indices],neutron,padded)
                 widths=np.diff(np.asarray(wedges),axis=-1)
-                for (i,ids,size),width,order in zip(batch,widths,np.asarray(orders)):
+                for (i,ids,size),width,order,keep in zip(batch,widths,np.asarray(orders),np.asarray(keeps)):
                     width[size:]=0
-                    pi,wi=np.nonzero(width>1e-15);active=len(pi)
+                    pi,wi=np.nonzero((width>1e-15)&keep);active=len(pi)
                     if not active:result[i]=None;continue
                     block=max(1,fold.chunk//len(fold.rule.w.nodes));capacity=block*((active+block-1)//block)
                     zero=np.argwhere(width[:size]==0)[0]

@@ -419,3 +419,11 @@ identities replace redundant W sorting, while every selected endpoint remains
 live inside AD. Fixed PDF vertices may be expressed as exact triangle planes;
 the query coordinates and XML PDF floor remain differentiable. These operations
 do not make any unimplemented tensor/PDF-production control XML-configurable.
+
+The [fused x-outer DIS path](DIS_X_FUSED.md) reuses the native structure functions
+across momentum panels and retains the current 36-control scope. The selected
+discrete AD mode differentiates every numerical endpoint, node and weight,
+including the exact logarithmic momentum Jacobian. Shared native spline and
+nuclear-probability derivatives remain live. The alternative continuous-volume
+plus Wcut-flux derivative is explicit and experimental; failed coarse self-FD
+checks prevent its selection for the performance continuation.

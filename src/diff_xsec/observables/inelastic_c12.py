@@ -68,7 +68,7 @@ def w_boundaries(grid,p,m,q2,neutron,lo,hi,join=None):
     return jnp.sort(jnp.clip(jnp.concatenate([jnp.array([lo,hi]),roots]),lo,hi))
 
 
-def momentum_boundaries(grid,p,e,ep,cosine,neutron,join,component=None):
+def momentum_boundaries(grid,p,e,ep,cosine,neutron,join,component=None,*,coefficients=None):
     """Resolve where W partitions enter/leave the momentum-angle domain.
 
     Split each polar branch at its stationary point before finding crossings.
@@ -77,7 +77,7 @@ def momentum_boundaries(grid,p,e,ep,cosine,neutron,join,component=None):
     of the bisection iterations. Search brackets are only numerical aids.
     """
     _,_,q0,q3,q2,_=bound.lab_kinematics(p.common,e,ep,cosine)
-    a,b,d=_boundary_coefficients(grid,p,q2,neutron,join,component)
+    a,b,d=_boundary_coefficients(grid,p,q2,neutron,join,component) if coefficients is None else coefficients
     a=a[None,:,None];b=b[None,:,None];d=d[None,:,None]
     peak=p.nuclear.density_a*jnp.sqrt(jnp.maximum(0.,1-1/p.nuclear.density_alpha))
     top=nuclear_c12.fermi_momentum(p.nuclear,peak)+.002

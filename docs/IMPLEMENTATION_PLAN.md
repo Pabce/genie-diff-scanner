@@ -327,3 +327,13 @@ interpolation arithmetic. The full late-fit AD benchmark improves from 6.75 s
 to 5.61 s at three workers and 5.05 s at six. Six workers are recommended only
 for this measured local workload. Broader datasets and tunes still require
 their own quadrature, gradient and native checks; no accuracy gate is relaxed.
+
+## Reordered direct DIS integration
+
+[DIS_X_FUSED.md](DIS_X_FUSED.md) adds a single compiled point/species reverse
+pass with structure-function reuse and logarithmic integration inside the native
+momentum bins. The selected mode uses full discrete AD and remains an explicit
+`--dis-x-rules` choice. Scalar and batched p-outer integration also skip only
+provably zero support panels. [The matched trial](PERFORMANCE_ROUND4.md) keeps
+the optimizer, full XML subset and native guards unchanged; the continuous
+derivative experiment is retained separately with its failed self checks.

@@ -104,6 +104,24 @@ class SparseFold:
             _,_,edges=unordered_edges(g,point,n,indices)
             order=jnp.argsort(edges,axis=1,stable=True)
             return jnp.take_along_axis(edges,order,axis=1),order
+        def plan_data(g,point,n,indices):
+            pn,_,raw=unordered_edges(g,point,n,indices)
+            order=jnp.argsort(raw,axis=1,stable=True)
+            edges=jnp.take_along_axis(raw,order,axis=1)
+            keep=jnp.ones((len(indices),edges.shape[1]-1),dtype=bool)
+            if component=='dis':
+                p=parameter(g);c=p.common
+                en=nuclear_c12.bound_energy(p.nuclear,pn,n);m=jnp.sqrt(en*en-pn*pn)
+                pdg=c.neutron_mass if n else c.proton_mass
+                floor=c.neutron_mass+c.charged_pion_mass
+                outer=jnp.sqrt(jnp.maximum(m*m+m/pdg*((floor+.001)**2-pdg*pdg),0.))
+                lower=jnp.maximum(floor,outer)
+                # Only discard intervals wholly below a physical threshold.
+                # Keep floating-point neighbors of the boundary conservatively;
+                # the retained endpoints and all their derivatives stay live.
+                margin=64*jnp.finfo(jnp.float64).eps*(1+lower)
+                keep=edges[:,1:]>=lower[:,None]-margin[:,None]
+            return edges,order,keep
         def geometry(g,point,n,indices,pi,wi,probabilities=None):
             if wi.ndim==2:
                 # Current topology carries original endpoint identities. Only
@@ -162,6 +180,7 @@ class SparseFold:
         self.momentum=jax.jit(momentum,static_argnums=2)
         self.base=jax.jit(geometry_base,static_argnums=2)
         self.ordered_edges=jax.jit(ordered_edges,static_argnums=2)
+        self.plan_data=jax.jit(plan_data,static_argnums=2)
         self.geometry=jax.jit(geometry,static_argnums=2)
         self.geometry_jac=jax.jit(jax.jacfwd(geometry),static_argnums=2)
         def geometry_vjp(g,point,n,indices,pi,wi,cotangent):
@@ -202,6 +221,7 @@ class SparseFold:
             self.batch_momentum=jax.jit(jax.vmap(momentum,in_axes=(None,0,None)),static_argnums=2)
             self.batch_base=jax.jit(jax.vmap(geometry_base,in_axes=(None,0,None,0)),static_argnums=2)
             self.batch_ordered_edges=jax.jit(jax.vmap(ordered_edges,in_axes=(None,0,None,0)),static_argnums=2)
+            self.batch_plan_data=jax.jit(jax.vmap(plan_data,in_axes=(None,0,None,0)),static_argnums=2)
 
     def topology(self,z,point,n,weights=None):
         g=jnp.asarray(z)[self.geometry_indices];edges=np.asarray(self.momentum(g,point,n))
@@ -213,10 +233,10 @@ class SparseFold:
         # A small power-of-two family prevents recompilation for each point.
         capacity=2**int(np.ceil(np.log2(len(ids))))
         padded=np.pad(ids,(0,capacity-len(ids)),mode='edge')
-        wedges,order=self.ordered_edges(g,point,n,padded);order=np.asarray(order)
+        wedges,order,keep=self.plan_data(g,point,n,padded);order=np.asarray(order)
         width=np.diff(np.asarray(wedges),axis=1)
         width[len(ids):]=0
-        pi,wi=np.nonzero(width>1e-15);size=len(pi)
+        pi,wi=np.nonzero((width>1e-15)&np.asarray(keep));size=len(pi)
         if not size:return None
         block=max(1,self.chunk//len(self.rule.w.nodes))
         capacity=block*((size+block-1)//block)

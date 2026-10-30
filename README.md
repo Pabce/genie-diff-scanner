@@ -30,6 +30,11 @@ known-tail policy; MEC and PDF loading are strict. No GitHub remote is configure
 
 ## Start here
 
+- [Fused DIS integration](docs/PERFORMANCE_ROUND4.md): a direct x-outer fold,
+  logarithmic momentum integration and fully differentiated moving quadrature.
+  The local all-36-column benchmark improves from 4.87 to 3.10 seconds at six
+  workers; the original gradient and GENIE-compatibility gates remain in place.
+
 - [Further local performance gains](docs/PERFORMANCE_ROUND3.md): exact native
   PDF/join algebra and moving-boundary evaluation reduce the late-fit full
   36-column calculation from 6.75 to 5.05 seconds, with unchanged accuracy rules.

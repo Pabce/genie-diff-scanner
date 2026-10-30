@@ -282,3 +282,30 @@ Native KNO passes 4,956 evaluations at 0/5/10; cap-10/18 predictions agree on
 4,986 samples. Separate scanner endpoint RES/DIS differences are at most
 0.00521%/0.00318%. The original accuracy gates and Wcut restriction are intact.
 Two final comparison PDF renders were inspected with chi2/dof boxes.
+
+## Fused x-outer DIS qualification (2026-10-31)
+
+The selected six-x-node, one-log-momentum-node discrete-AD rule passes full-250
+initial, step-5 and final refinement under the original 0.02 component/column
+and 5% whole-gradient gates. Stronger independent p-outer DIS gives a final
+maximum column difference of 0.00800 random-error units and whole-gradient
+relative difference of 0.404%; chi2 changes by 0.000377. All 36 feasible self-FD
+columns at both endpoints pass at three points (maximum 0.000478 units), using
+the unchanged 0.002 gate. The implementation also has staged-path/all-column
+parity, physical-zero pruning, logarithmic-coordinate and nonzero Wcut-flux tests.
+
+The cheaper continuous-gradient experiment is separately identified: its fine
+physical-gradient comparison passes, but four coarse self-FD columns fail.
+Those failures are retained and prevent selection; production uses full discrete
+AD. [PERFORMANCE_ROUND4.md](PERFORMANCE_ROUND4.md) and its audit contain numerical
+settings, matched timing/fit receipts, raw/profile directions and native checks.
+No baseline check or GENIE constraint is relaxed.
+
+Three raw directions pass within 4.16e-9 error units and three full-data profiled
+residual directions within 1.01e-5; full-Jacobian recombination is within
+1.07e-14. Native KNO passes all 4,956 evaluations at steps 0/5/10, with a maximum
+7.78e-16 difference. Both observed native cap prescriptions agree on 4,986
+samples; sampled scanner endpoint RES/DIS differences are at most
+0.00539%/0.00312%. Nominal plot values agree with the saved direct baseline within
+1.97e-5 error units. Five PDF renders were inspected, including the shared-
+parameter and conditional-constraint interpretation of the chi2/dof boxes.

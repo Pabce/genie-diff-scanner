@@ -18,6 +18,7 @@ ap.add_argument('--repeats',type=int,default=3)
 ap.add_argument('--indices',help='Comma-separated diagnostic subset; default all data')
 ap.add_argument('--reference',type=Path,help='Independent saved prediction.npz at the identical vector')
 ap.add_argument('--native-join',action='store_true',help='Ablation: retain original spline evaluation when supported')
+ap.add_argument('--dis-x-rules',type=Path,help='Explicit experimental numerical-rule override, recorded in identity')
 a=ap.parse_args()
 if not 1<=a.workers<=8 or a.repeats<1:raise ValueError('Invalid worker/repetition count')
 sys.path.insert(0,str(a.code_root.resolve()/'src'));sys.path.insert(0,str(a.code_root.resolve()/'scripts'))
@@ -27,6 +28,8 @@ from validation_progress import progress
 import jax
 import numpy as np
 fit=json.loads((a.fit/'identity.json').read_text());history=json.loads((a.fit/'history.json').read_text());z=np.asarray(history[-1]['z'])
+options=evaluator_options(fit)
+if a.dis_x_rules:options['dis_x_rules']=json.loads(a.dis_x_rules.read_text())
 data,model,assets=load_assets(a.preparation)
 for key in ('data','assets','indices'):
     if assets[key]!=fit[key]:raise ValueError('Changed preparation: '+key)
@@ -40,13 +43,14 @@ identity=dict(fit_identity=digest(a.fit/'identity.json'),history=digest(a.fit/'h
               workers=a.workers,repeats=a.repeats,indices=indices,native_join=a.native_join,
               reference=None if a.reference is None else dict(path=str(a.reference.resolve()),sha256=digest(a.reference)),
               rules=fit['rules'],join_strides=fit['join_strides'],res_w_rules=fit.get('res_w_rules'),
+              dis_x_rules=options.get('dis_x_rules'),
               jax=jax.__version__,numpy=np.__version__,platform=platform.platform(),constraints=guard.receipt())
 a.out.mkdir(parents=True,exist_ok=True);ip=a.out/'identity.json'
 if ip.exists() and json.loads(ip.read_text())!=identity:raise ValueError('Benchmark identity changed')
 save(ip,identity)
 jax.config.update('jax_compilation_cache_dir',str(Path(fit['compilation_cache']).resolve()))
 jax.config.update('jax_persistent_cache_min_compile_time_secs',0)
-e=Evaluator(data,model,bound,a.out/'setup',fit['rules'],workers=a.workers,join_strides=fit['join_strides'],**evaluator_options(fit))
+e=Evaluator(data,model,bound,a.out/'setup',fit['rules'],workers=a.workers,join_strides=fit['join_strides'],**options)
 if a.native_join:
     from diff_xsec.observables.shared_c12 import SharedParameters
     from diff_xsec.observables.inelastic_c12 import rules

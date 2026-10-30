@@ -4,8 +4,9 @@
 
 Build an independently executable differentiable inclusive-cross-section
 framework. The first complete application is G21 electron scattering. The
-student's eight-parameter problem is the first fit acceptance test, while the
-model architecture retains all continuous parameters.
+student's eight-parameter problem provided the first optimization benchmark;
+current priority is full parameter coverage, without requiring reproduction of
+her optimum. The model architecture retains all continuous parameters.
 
 Track three distinct completion levels:
 
@@ -77,7 +78,7 @@ model parameterization, not a recovered microscopic derivative.
 | M2 | Differentiable kinematics, interpolation and moving-domain prototype | Independent analytic and numerical derivative checks, including Wcut-like boundary motion; explicit domain/status handling |
 | M3 | SuSAv2 QE/MEC nuclear predictions and free-QE branch inventory | Table conventions/support, target scaling, species accounting, shifts and available parameters match reference; hidden tensor inputs flagged |
 | M4 | RES and DIS elementary kernels, joining and nuclear folds | Components agree across parameter variations; Wcut and nuclear derivatives converge; no frozen normalization or suppression cache |
-| M5 | Complete first fit and broader exposed-parameter tests | Student benchmark reproduced within declared numerical budgets; synthetic closure and held-out checks; gradients outside the original eight verified |
+| M5 | Complete first fit and broader exposed-parameter tests | Validated numerical benchmark within declared budgets; synthetic closure and held-out checks; gradients outside the original eight verified |
 | M6 | Parameterized underlying response calculations and remaining G21 branches | Table-internal dependencies implemented/validated; exposed and internal coverage ledgers closed for the declared model/domain |
 
 M2 includes a small RES/DIS joining problem early to expose the hardest numerical
@@ -203,7 +204,8 @@ capabilities rather than silently approximating them with this one.
 
 ### M5: fitting and performance
 
-Use the student's objective unchanged for the first comparison; distinguish
+Use an explicitly recorded objective for each fit; reproducing the student's
+optimum is no longer required. Distinguish
 experimental covariance and nuisance parameters from numerical integration
 error. Prefer bounded least-squares/trust-region fitting for this initial
 residual problem; compare full residual forward-mode Jacobians with scalar-loss
@@ -236,3 +238,7 @@ Verify current supported versions when creating the environment.
 ## M5 first diagnostic implementation
 
 [FAST_C12_FIT.md](FAST_C12_FIT.md) implements a bounded, checkpointed four-spectrum diagnostic with exact algebraic preparation, scalar-loss AD, periodic value/gradient refinement and singular-value reporting. Broader parameter subsets continue through the general model. Synthetic closure, bin/covariance matching and an acceptance-grade student reproduction remain open.
+
+## Current priority: full G21 parameter coverage (2026-10-30)
+
+[ALL_G21_PARAMETERS.md](ALL_G21_PARAMETERS.md) defines the next milestone: a generic fit specification and dependency-aware preparation, demonstrated with mixed RES, DIS, nuclear and tensor-shift parameters. Begin underlying tensor-response work at the same time. Broader kinematics and target coverage follow sensitivity and validation needs.

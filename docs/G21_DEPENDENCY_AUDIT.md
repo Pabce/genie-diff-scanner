@@ -320,3 +320,12 @@ G21 or underlying-physics closure.
 ## Fit specialization and parameter scope
 
 The prepared C12 fit is an explicit eight-control specialization, not a replacement of the general parameter tree. It retains Wcut dependence in native spline construction and proves physical joins inactive over its support; outside that domain it rejects evaluation. Fixed masses, widths, nuclear parameters and assets require fresh preparation when changed. See [FAST_C12_FIT.md](FAST_C12_FIT.md).
+
+## Next coverage target (2026-10-30)
+
+[ALL_G21_PARAMETERS.md](ALL_G21_PARAMETERS.md) records the expanded implementation
+priority: review the full configuration catalogue, support arbitrary free
+subsets of current inputs through dependency-aware preparation, and implement
+missing response/branch dependencies. Matching the student's optimum is no
+longer an acceptance gate. The counts of current scalar inputs and runtime
+registry keys remain distinct from independent active tuning parameters.

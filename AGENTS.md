@@ -51,3 +51,16 @@ docs/VALIDATION.md consistent when scientific behavior or scope changes.
 - Use the relevant shared skill for any remote or inter-Mac operations. A Codex
   project attachment does not synchronize files. No remote work is needed for
   the initial local audit.
+
+## Comparison plots
+
+- Include a small chi-square/dof box on every data-comparison panel, showing
+  chi-square and the denominator as well as their ratio.
+- For a joint fit, account for parameters shared between panels. The current
+  diagonal-error diagnostic allocates effective dof using the local whitened
+  Jacobian projection; label `nu_eff` and state the approximation. Do not
+  subtract the full parameter count independently in every panel or label
+  chi-square/N as chi-square/dof.
+- Report the global fit statistic too. Keep random-error, covariance, prior,
+  constraint and convergence assumptions explicit. Missing diagnostics must
+  not be replaced with an invented dof count.

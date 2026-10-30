@@ -91,8 +91,8 @@ The objective is the mean squared residual of point predictions against the
 four Sealock spectra at 37.5 degrees, using their tabulated random errors.
 Predictions in nb/(GeV unit cosine) are divided by `2*pi`; plots additionally
 divide by 1000 for microbarn/(sr GeV). No correlated errors, priors or normalization
-nuisances were inferred. Finite bin/acceptance definitions, the student's exact
-runtime/objective and synthetic closure remain prerequisites for interpreting
+nuisances were inferred. Documented bin/acceptance definitions, runtime/objective, experimental covariance
+and synthetic closure remain prerequisites for interpreting
 this as a validated physics tune. Tensor-internal physics remains outside the
 implemented fixed-table contract.
 
@@ -117,3 +117,26 @@ Validate the saved scalar-loss gradient independently:
 ```bash
 .venv/bin/python scripts/validate_prepared_fit.py out/sealock-fit
 ```
+
+## Fit-quality boxes
+
+Comparison panels now show chi-square, effective dof and their ratio. For this
+joint fit, form the whitened residual Jacobian J at the plotted parameters,
+retain its identifiable singular directions (relative threshold 1e-10), and
+allocate `nu_g = N_g - trace(H_gg)` with `H = J J^+`. The panel allocations sum
+to global `N - rank(J) = 250 - 7 = 243`. This is a local-linear approximation
+with the recorded diagonal random errors; it is not a p-value or convergence
+claim. Priors, active constraints or a different covariance need their own
+appropriate diagnostic.
+
+The benchmark driver saves `fit-quality.json` and the weighted residual Jacobian
+for future runs. For an existing run, reuse the saved quadrature without fitting:
+
+```bash
+.venv/bin/python scripts/export_fit_quality.py out/sealock-fit \
+  --output out/sealock-fit/fit-quality.json
+```
+
+The plotter reads that file by default, or accepts `--quality PATH`. It checks
+that the diagnostics match the plotted residuals. The updated existing plots
+are in [this PDF](../output/pdf/sealock-2026-10-30-fit-quality/four-spectra.pdf).

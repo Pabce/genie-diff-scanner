@@ -134,3 +134,7 @@ failed partial outputs rather than starting over by default.
 ## Prepared fit checks
 
 The prepared specialization adds kernel/basis value and full RES-parameter gradient checks, direct-versus-prefix spline value/derivative checks, polynomial-clamp rejection, spline endpoint/zero-measure checks and support-domain rejection. Its fit gates each component and scaled derivative against independently refined quadrature in units of released random errors. This does not weaken the general observable acceptance tests. See [FAST_C12_FIT.md](FAST_C12_FIT.md).
+
+## Shared-fit plot diagnostics
+
+Every comparison panel reports chi-square and labelled degrees of freedom. Under diagonal errors with no priors/active constraints, the current local-linear diagnostic uses `N_g - trace((J J^+)_gg)` so panel dof sum to `N - rank(J)`. Tests cover shared and degenerate controls, group-specific directions, basis changes, fixed/saturated models and invalid inputs. This diagnostic does not establish convergence.

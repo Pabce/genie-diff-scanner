@@ -12,6 +12,7 @@ import jax.numpy as jnp
 import numpy as np
 from diff_xsec.observables import c12,inelastic_c12 as fold,prepared_c12 as fast
 from validation_progress import progress
+from fit_quality import report as fit_quality_report
 from diff_xsec.numerics import spline_quadrature
 
 NOMINAL=np.array([1.,1.,1.,.84,1.05,1.7,1.,1.])
@@ -190,6 +191,8 @@ def main():
     np.savez(a.out/'predictions.npz',initial=initial,final=components,data=data)
     residual_jac=np.asarray(jacobian(plan,NOMINAL+SCALES*z)).sum(axis=1)*SCALES/(2*np.pi*np.asarray(errors)[:,None])
     singular=np.linalg.svd(residual_jac,compute_uv=False)
+    np.save(a.out/'weighted-residual-jacobian.npy',residual_jac)
+    save(a.out/'fit-quality.json',fit_quality_report(data,components.sum(axis=1),residual_jac))
     summary={'plan_bytes':plan_bytes,'peak_process_rss_bytes':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*(1 if platform.system()=='Darwin' else 1024),'scaled_residual_jacobian_singular_values':singular.tolist(),'fit_wall_seconds_including_refinement':fit_wall,'steps':history[-1]['step'],'stop_reason':reason,'initial_chi2_per_point':history[0]['chi2_per_point'],
              'final_chi2_per_point':float(value),'parameters':dict(zip(c12.INITIAL_FIT,(NOMINAL+SCALES*np.asarray(z)).tolist())),
              'preparation_seconds':prep_seconds,'scalar_loss_gradient_seconds':timings,'warmup_call_seconds':compile_seconds,'lowering_and_compilation_seconds':compile_times,

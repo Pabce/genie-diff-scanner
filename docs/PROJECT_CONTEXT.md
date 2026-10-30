@@ -109,3 +109,7 @@ but do not block numerical/physics foundations.
 The user authorized aggressive optimization for the four-spectrum trial. [FAST_C12_FIT.md](FAST_C12_FIT.md) describes exact RES factorization, live DIS spline moment sums and a checkpointed eight-control benchmark. Fixed physics inputs are prepared explicitly; no scanner-output emulator was introduced. The first quadrature attempt failed Wcut derivative refinement and stopped before descent. General parameter scope and moving-boundary support remain in the original observable.
 
 The first 50-step diagnostic now completes: chi2/N 10.912565 -> 4.534915, about 2 seconds after preparation on the M5 Pro. This is a bounded trial with random errors, not a converged tune. The [receipt](../audit/fit-c12-2026-10-30/README.md) includes preparation/memory costs and validation.
+
+## User steering after the first fit (2026-10-30)
+
+Exact reproduction of the student's optimum is not required. Extend to all G21 parameters, preserving the distinction between exposed inputs, active physics, discrete choices and missing tensor-internal dependencies. [Next milestone](ALL_G21_PARAMETERS.md). Future data-comparison panels must include a small chi-square/dof box; shared-fit effective dof are allocated and labelled explicitly.

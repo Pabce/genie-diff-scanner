@@ -21,7 +21,8 @@ spline construction; direct AGKY joining is a separate explicit mode. Their
 bound-nucleon predictions can differ materially. See the nuclear report.
 
 Finite-bin RES/DIS observables, broader target coverage, microscopic tensor/PDF
-parameter variation and fitting remain open. The QE assets require the explicit
+parameter variation and general-parameter fitting remain open; the initial
+eight-control numerical fit is implemented. The QE assets require the explicit
 known-tail policy; MEC and PDF loading are strict. No GitHub remote is configured.
 
 ## Start here
@@ -146,3 +147,5 @@ redistributing external code or data; no project license has been selected yet.
 ## Prepared eight-control fitting
 
 The four-spectrum C12 benchmark now has an algebraically prepared JAX path, live Wcut spline derivatives, data-scaled refinement checks and a checkpointed descent driver. See [FAST_C12_FIT.md](docs/FAST_C12_FIT.md) for its domain, validation and reproduction. The general 100-input observable remains the interface for other parameter subsets.
+
+The next milestone is [full G21 parameter coverage](docs/ALL_G21_PARAMETERS.md): generic fit specifications, preparation based on active dependencies, broader boundary/target support and the underlying tensor responses. Exact reproduction of the student's optimum is not required.

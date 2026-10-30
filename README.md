@@ -22,11 +22,14 @@ spline construction; direct AGKY joining is a separate explicit mode. Their
 bound-nucleon predictions can differ materially. See the nuclear report.
 
 Finite-bin RES/DIS observables, broader target coverage, microscopic tensor/PDF
-parameter variation and broader fit performance/validation remain open; the initial
-eight-control numerical fit is implemented. The QE assets require the explicit
+parameter variation and broader fit performance/validation remain open; eight-
+and eleven-control numerical descents are implemented. The QE assets require the explicit
 known-tail policy; MEC and PDF loading are strict. No GitHub remote is configured.
 
 ## Start here
+
+- [Expanded XML descent](docs/XML_DESCENT.md): matched eight/eleven-control
+  250-step trials on the same data, gradient checks, timing and active-bound limits.
 
 - [XML catalogue and generic fitting](docs/XML_PARAMETER_CATALOGUE.md):
   tune-independent native extraction, XML provenance, the reviewed 36-control
@@ -149,8 +152,8 @@ provenance, which is distinct from fitting an emulator of scanner outputs.
 Distribution permissions and upstream attribution must be settled before
 redistributing external code or data; no project license has been selected yet.
 
-## Prepared eight-control fitting
+## Prepared XML fitting
 
-The four-spectrum C12 benchmark now has an algebraically prepared JAX path, live Wcut spline derivatives, data-scaled refinement checks and a checkpointed descent driver. See [FAST_C12_FIT.md](docs/FAST_C12_FIT.md) for its domain, validation and reproduction. The general 100-input observable remains the interface for other parameter subsets.
+The four-spectrum C12 benchmark now has an algebraically prepared JAX path, live Wcut spline derivatives, data-scaled refinement checks and a checkpointed descent driver. See [FAST_C12_FIT.md](docs/FAST_C12_FIT.md) for its domain, validation and reproduction, and [XML_DESCENT.md](docs/XML_DESCENT.md) for the expanded eleven-control trial. The general 100-input observable remains the interface for other parameter subsets.
 
-The next milestone is [full G21 parameter coverage](docs/ALL_G21_PARAMETERS.md): generic fit specifications, preparation based on active dependencies, broader boundary/target support and the underlying tensor responses. Exact reproduction of the student's optimum is not required.
+The next milestone is [full G21 XML parameter coverage](docs/ALL_G21_PARAMETERS.md): extend the implemented generic specifications and dependency-based preparation to broader boundary/target support. Underlying tensor responses are phase two. Exact reproduction of the student's optimum is not required.

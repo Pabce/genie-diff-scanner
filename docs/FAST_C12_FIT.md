@@ -18,6 +18,8 @@ specification and dependency-based route selection. It extends this exact
 strategy to live AGKY multiplicity controls and external MEC removal energy;
 other supported XML selections use the general fold. The timing and 50-step
 results below remain specific to the original eight-control benchmark.
+The subsequent [eleven-control descent](XML_DESCENT.md) adds a matched
+250-step comparison, projected bounds and explicit active-bound dof diagnostics.
 
 RES amplitudes are homogeneous in the common vector form factor. At fixed
 laboratory Q2 their sum factors into `(1 + Q2/Mv^2)^-4` and four coefficients

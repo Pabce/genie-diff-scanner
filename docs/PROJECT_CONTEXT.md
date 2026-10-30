@@ -135,3 +135,21 @@ broader supported selections use the general fold. Cache receipts, bounds,
 unsupported categories and derivative refinement remain explicit. An expanded
 descent and finer-grained RES/DIS caching are subsequent work, not completed
 results of this configuration/interface milestone.
+
+## Expanded descent (2026-10-30)
+
+The user authorized increasing the free parameters before adding data.
+[XML_DESCENT.md](XML_DESCENT.md) records eleven controls (the original eight,
+two KNO coefficients and C12 removal energy) and a matched eight-control trial,
+both at 250 accepted steps. Final chi2/N is 3.461342 versus 3.545274. All
+initial/periodic/final value and gradient checks pass. Both remain unconverged
+and reach the example Wcut lower bound of 1.69 GeV. Plot dof are explicitly
+conditional on this bound being fixed; full unconstrained diagnostics remain
+available. DIS/NRB are still exactly degenerate. The hot loss/gradient call is
+about 7.8 ms, with preparation/loading/memory costs recorded separately.
+
+A projected-step and feasible-finite-difference repair permits progress along
+the box boundary. Final runs resume validated checkpoints; the initial
+continuations and completed 50-step expanded snapshot are preserved. The next
+same-data work is to resolve the Wcut restriction and redundant scale direction
+before treating the endpoint as an optimum or enlarging the data set.

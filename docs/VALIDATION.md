@@ -149,3 +149,11 @@ passed the eight affected focused checks. See [the snapshot](../audit/xml-parame
 ## Shared-fit plot diagnostics
 
 Every comparison panel reports chi-square and labelled degrees of freedom. Under diagonal errors with no priors/active constraints, the current local-linear diagnostic uses `N_g - trace((J J^+)_gg)` so panel dof sum to `N - rank(J)`. Tests cover shared and degenerate controls, group-specific directions, basis changes, fixed/saturated models and invalid inputs. This diagnostic does not establish convergence.
+
+The [expanded XML descent](XML_DESCENT.md) checks every selected derivative at
+three initial vectors, every five accepted steps and the endpoint. Both matched
+250-step runs pass refinement and whole-loss finite differences. At active
+bounds, finite differences use an inward second-order stencil; projected
+descent is tested against a constrained quadratic. The plots remove active
+columns for a conditional fixed-active-set dof approximation, retaining the
+unconstrained diagnostic too. This is not exact constrained-fit dof or a p-value.

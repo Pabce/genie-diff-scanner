@@ -254,7 +254,8 @@ Generic fit specifications and dependency-aware preparation are implemented;
 phase one focuses on XML controls and defers internal tensor-response work.
 [MOVING_WCUT_FIT.md](MOVING_WCUT_FIT.md) removes the earlier fit's Wcut
 restriction and validates boundary derivatives and native branch handling.
-Resolve the discovered native KNO overflow before accepting its fitted endpoint,
-then extend validated XML selections and address the residual DIS/NRB
-degeneracy. Broader kinematics and target coverage follow sensitivity and
-validation needs.
+[GENIE_COMPATIBLE_FIT.md](GENIE_COMPATIBLE_FIT.md) now excludes the native KNO
+overflow domain with coupled implementation constraints; its fresh endpoint
+passes native checks. Extend validated XML selections with corresponding native
+validity domains and address the residual DIS/NRB degeneracy. Broader kinematics
+and target coverage follow sensitivity and validation needs.

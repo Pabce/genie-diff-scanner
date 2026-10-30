@@ -1,5 +1,9 @@
 # Fast fitting with a moving Wcut
 
+The subsequent [GENIE-compatible fit](GENIE_COMPATIBLE_FIT.md) adds hard
+arithmetic-domain constraints and runs a fresh nominal-G21 descent with passing
+native endpoint checks. The earlier failed endpoint below is retained as history.
+
 The prepared C12 fit can now integrate through the RES and DIS boundaries.
 The old Wcut >= 1.69 GeV example restriction is removed in
 [`xml-fit-moving-cut.json`](../config/xml-fit-moving-cut.json). Its lower bound

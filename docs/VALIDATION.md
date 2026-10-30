@@ -169,3 +169,13 @@ The final endpoint itself fails native comparison through KNO overflow; this is
 retained as a failure, with a one-coefficient control comparison, not counted
 as a passing tune validation. At a coupled physical constraint, dof use the
 Jacobian in its tangent space rather than simply dropping individual columns.
+
+The [GENIE-compatible fit](GENIE_COMPATIBLE_FIT.md) adds regression against the
+previous native-breaking endpoint, coupled projection/tangent checks, negative
+beta and full-W coverage, arithmetic failures beyond positive mean, and a true
+MEC-knot one-sided derivative test. Its 34 focused tests pass. Native oracle
+qualification covers seven admitted cases and the reproduced rejected case;
+four actual fit checkpoints pass dense-W/cache/threshold checks. The boundary
+checkpoint and endpoint pass independent scanner component comparisons.
+The earlier MEC central-FD failure is preserved, with the same checkpoint
+resumed using explicit interpolation regions. No native library is modified.

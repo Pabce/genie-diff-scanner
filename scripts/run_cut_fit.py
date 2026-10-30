@@ -9,8 +9,8 @@ import numpy as np
 from diff_xsec.inference.fit_spec import FitSpec
 from diff_xsec.inference.projected_descent import scaled_bounds,projected_step,projected_gradient,feasible_difference
 from diff_xsec.inference import lbfgs
-from diff_xsec.inference.xml_constraints import Constraints
-from diff_xsec.inference.join_branches import JoinBranches
+from diff_xsec.inference.native_kno import NativeKNOConstraints as Constraints
+from diff_xsec.inference.smooth_branches import SmoothBranches
 from check_cut_fit import load,functions
 from benchmark_xml_fit import digest,save
 from fit_quality import report as quality_report
@@ -19,30 +19,35 @@ from validation_progress import progress
 ROOT=Path(__file__).resolve().parents[1]
 
 def main():
- ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--preparation',type=Path,required=True);ap.add_argument('--spec',type=Path,required=True);ap.add_argument('--start-from',type=Path,required=True);ap.add_argument('--out',type=Path,required=True);ap.add_argument('--steps',type=int,default=500);ap.add_argument('--optimizer',choices=['gradient','lbfgs'],default='lbfgs');a=ap.parse_args()
+ ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--preparation',type=Path,required=True);ap.add_argument('--spec',type=Path,required=True);ap.add_argument('--start-from',type=Path,help='Omit for a fresh nominal-G21 descent');ap.add_argument('--out',type=Path,required=True);ap.add_argument('--steps',type=int,default=500);ap.add_argument('--optimizer',choices=['gradient','lbfgs'],default='lbfgs');a=ap.parse_args()
  a.out.mkdir(parents=True,exist_ok=True);start=time.perf_counter()
  with progress('Load moving-cut preparation'):data,model,plans,prep_identity=load(a.preparation)
  setup=time.perf_counter()-start;spec_data=json.loads(a.spec.read_text());spec=FitSpec.from_dict(spec_data);bound,value,jac,loss,vg=functions(data,spec)
  constraints=Constraints(bound);lower,upper=constraints.lower,constraints.upper;errors=data['error_random_nb_sr_GeV']
- source_identity=json.loads((a.start_from/'identity.json').read_text());source_path=a.start_from/'summary.json'
- if source_path.exists():source=json.loads(source_path.read_text())
- else:
-  source_path=a.start_from/'history.json';last=json.loads(source_path.read_text())[-1]
-  source=dict(steps=last['step'],parameters={c['name']:v for c,v in zip(source_identity['spec']['free'],last['theta'])},final_chi2_per_point=last['chi2_per_point'])
- previous_contract=source_identity
- if 'data' not in previous_contract:
-  previous_file=Path(source_identity['preparation_path'])/'identity.json'
-  if digest(previous_file)!=source_identity['preparation_identity']:raise ValueError('Warm-start preparation identity changed')
-  previous_contract=json.loads(previous_file.read_text())
- if previous_contract['data']!=prep_identity['data'] or previous_contract['assets']!=prep_identity['assets']:raise ValueError('Warm-start data/assets changed')
- identity=dict(spec=spec_data,optimizer=a.optimizer,constraints=constraints.receipt(),native_branches=True,data=prep_identity['data'],assets=prep_identity['assets'],preparation_identity=digest(a.preparation/'identity.json'),preparation_path=str(a.preparation.resolve()),start_from=str(a.start_from.resolve()),start_identity=digest(a.start_from/'identity.json'),start_checkpoint=digest(source_path),
+ source=dict(steps=0,parameters={c.name:center for c,center in zip(spec.free,bound.centers)})
+ source_identity=None;source_path=None
+ if a.start_from:
+  source_identity=json.loads((a.start_from/'identity.json').read_text());source_path=a.start_from/'summary.json'
+  if source_path.exists():source=json.loads(source_path.read_text())
+  else:
+   source_path=a.start_from/'history.json';last=json.loads(source_path.read_text())[-1]
+   source=dict(steps=last['step'],parameters={c['name']:v for c,v in zip(source_identity['spec']['free'],last['theta'])},final_chi2_per_point=last['chi2_per_point'])
+  previous_contract=source_identity
+  if 'data' not in previous_contract:
+   previous_file=Path(source_identity['preparation_path'])/'identity.json'
+   if digest(previous_file)!=source_identity['preparation_identity']:raise ValueError('Warm-start preparation identity changed')
+   previous_contract=json.loads(previous_file.read_text())
+  if previous_contract['data']!=prep_identity['data'] or previous_contract['assets']!=prep_identity['assets']:raise ValueError('Warm-start data/assets changed')
+ identity=dict(spec=spec_data,optimizer=a.optimizer,constraints=constraints.receipt(),native_branches=True,data=prep_identity['data'],assets=prep_identity['assets'],preparation_identity=digest(a.preparation/'identity.json'),preparation_path=str(a.preparation.resolve()),start_from=str(a.start_from.resolve()) if a.start_from else 'nominal G21',start_identity=digest(a.start_from/'identity.json') if a.start_from else None,start_checkpoint=digest(source_path) if source_path else None,
  sources={str(p.relative_to(ROOT)):digest(p) for p in sorted((ROOT/'src').rglob('*.py'))},driver=digest(__file__),harness=digest(ROOT/'scripts/check_cut_fit.py'),jax=jax.__version__)
  ip=a.out/'identity.json'
  if ip.exists() and json.loads(ip.read_text())!=identity:raise ValueError('Run identity mismatch')
  if not ip.exists() and any(a.out.iterdir()):raise ValueError('Unidentified output')
  save(ip,identity);jax.config.update('jax_compilation_cache_dir',str(a.out/'jax-cache'))
- z0=jnp.asarray(constraints.project(np.array([(source['parameters'][c.name]-center)/c.scale for c,center in zip(spec.free,bound.centers)])))
- branches=JoinBranches(bound);branches.select(z0)
+ z0=jnp.asarray(np.array([(source['parameters'][c.name]-center)/c.scale for c,center in zip(spec.free,bound.centers)]))
+ if not constraints.check(z0)['passed']:raise ValueError('Initial checkpoint violates GENIE compatibility; select a valid checkpoint')
+ points=np.stack([data['E_GeV'],data['E_GeV']-data['omega_GeV'],np.cos(np.deg2rad(data['theta_deg']))],axis=1)
+ branches=SmoothBranches(bound,model,points);branches.select(z0)
  def project(z):return constraints.project(branches.project(z))
  z0=jnp.asarray(project(z0))
  compile_start=time.perf_counter()
@@ -58,15 +63,17 @@ def main():
   for h in (1e-4,1e-5):
    rows=[]
    for i in range(len(z)):
-    step=min(h,.1*(branches.interval[1]-branches.interval[0])/spec.free[i].scale) if i==branches.coordinate else h
-    rows.append(feasible_difference(lambda x:loss(plans[1],model,jnp.asarray(x)) if branches.contains(x) else np.nan,z,i,step))
+    step=branches.fd_step(i,h)
+    rows.append(feasible_difference(lambda x:loss(plans[1],model,jnp.asarray(x)) if branches.contains(x) and constraints.check(x)['passed'] else np.nan,z,i,step))
    fd.append([r[0] for r in rows]);stencils.append([r[1] for r in rows])
   rec=dict(gradient=g.tolist(),finite_differences=fd,stencils=stencils,max_absolute_error=float(np.max(abs(g-np.array(fd[-1])))),passed=bool(np.allclose(g,fd[-1],rtol=2e-3,atol=2e-4)))
   save(a.out/f'finite-difference-{label}.json',rec)
   if not rec['passed']:raise RuntimeError('Whole loss FD failed: '+label)
  check=compare(z0);save(a.out/'initial-refinement.json',check)
  if not check['passed']:raise RuntimeError('Warm start does not refine')
- if (a.start_from/'predictions.npz').exists():
+ if not a.start_from:
+  parity=dict(start='nominal G21',passed=True)
+ elif (a.start_from/'predictions.npz').exists():
   with np.load(a.start_from/'predictions.npz') as old:delta=(np.asarray(value(plans[1],model,z0))/(2*np.pi)-old['final'])/errors[:,None]
   parity=dict(max_error_sigma=float(abs(delta).max()),passed=bool(abs(delta).max()<.02))
  else:
@@ -76,11 +83,14 @@ def main():
  finite_difference(z0,'initial')
  hp=a.out/'history.json';history=json.loads(hp.read_text()) if hp.exists() else [];z=jnp.asarray(history[-1]['z']) if history else z0
  branches.select(z)
+ if not constraints.check(z)['passed']:raise ValueError('Resume checkpoint violates GENIE compatibility')
  if not compare(z)['passed']:raise RuntimeError('Resume point fails refinement')
  objective,g=vg(plans[1],model,z);jax.block_until_ready((objective,g))
  if history and not np.isclose(objective,history[-1]['chi2_per_point'],rtol=1e-12):raise RuntimeError('Checkpoint loss changed')
  def record(step,seconds,alpha,trials,kind='smooth_descent'):
-  h=dict(step=step,chi2_per_point=float(objective),z=z.tolist(),theta=bound.physical(z).tolist(),gradient=g.tolist(),gradient_norm=float(jnp.linalg.norm(g)),projected_gradient_norm=float(np.linalg.norm(np.asarray(z)-project(np.asarray(z)-np.asarray(g)))),seconds=seconds,alpha=alpha,line_search_trials=trials,kind=kind,native_branch=list(map(float,branches.raw)))
+  compatibility=constraints.check(z)
+  if not compatibility['passed']:raise RuntimeError('Refusing incompatible accepted checkpoint')
+  h=dict(step=step,chi2_per_point=float(objective),z=z.tolist(),theta=bound.physical(z).tolist(),gradient=g.tolist(),gradient_norm=float(jnp.linalg.norm(g)),projected_gradient_norm=float(np.linalg.norm(np.asarray(z)-project(np.asarray(z)-np.asarray(g)))),seconds=seconds,alpha=alpha,line_search_trials=trials,kind=kind,native_branch=list(map(float,branches.raw)),native_compatibility=compatibility)
   history.append(h);save(hp,history);print(f'Step {step}: chi2/N={float(objective):.8f}, Wcut={float(bound.unpack(z).inelastic.common.wcut):.7f}, |projected g|={h["projected_gradient_norm"]:.5g}',flush=True)
  if not history:record(0,0.,0.,0)
  memory=[]
@@ -92,7 +102,10 @@ def main():
   crossing=None;neighbor_checks=[]
   if branches.active(np.asarray(z)):
    for test in branches.neighbors(z):
-    test=constraints.project(test);test_value=float(loss(plans[1],model,jnp.asarray(test)))
+    try:test=constraints.project(test)
+    except ValueError:continue
+    if not constraints.check(test)['passed']:continue
+    test_value=float(loss(plans[1],model,jnp.asarray(test)))
     neighbor_checks.append(dict(Wcut=branches.physical(test),loss=test_value))
     if np.isfinite(test_value) and test_value<float(objective)-1e-10 and (crossing is None or test_value<crossing[0]):crossing=(test_value,test)
    save(a.out/'last-neighbor-check.json',dict(step=step,checks=neighbor_checks))
@@ -103,7 +116,10 @@ def main():
    candidate=jnp.asarray(crossing[1]);branches.select(candidate);memory=[];trial=len(neighbor_checks)-1;alpha=0.
   else:
    for trial in range(30):
-    candidate=jnp.asarray(project(np.asarray(z)+alpha*direction));v=loss(plans[1],model,candidate);slope=float(g@(candidate-z))
+    try:candidate=jnp.asarray(project(np.asarray(z)+alpha*direction))
+    except ValueError:alpha*=.5;continue
+    if not constraints.check(candidate)['passed']:alpha*=.5;continue
+    v=loss(plans[1],model,candidate);slope=float(g@(candidate-z))
     if slope<0 and np.isfinite(v) and float(v)<=float(objective)+1e-4*slope:break
     alpha*=.5
    else:reason='line_search_stalled';break
@@ -138,7 +154,7 @@ def main():
  save(a.out/'fit-quality.json',quality)
  u,s,vh=np.linalg.svd(weighted,full_matrices=False);save(a.out/'identifiability.json',dict(singular_values=s.tolist(),right_singular_vectors=vh.tolist(),ranks={str(t):int(np.sum(s>t*s[0])) for t in (1e-10,1e-8,1e-6)},parameter_names=[c.name for c in spec.free]))
  np.savez(a.out/'predictions.npz',data=data,initial=nominal,final=final)
- summary=dict(steps=history[-1]['step'],optimizer=a.optimizer,stop_reason=reason,convergence_claim=reason=='projected_gradient_tolerance',initial_chi2_per_point=history[0]['chi2_per_point'],final_chi2_per_point=float(objective),
+ summary=dict(steps=history[-1]['step'],optimizer=a.optimizer,stop_reason=reason,convergence_claim=reason=='projected_gradient_tolerance',native_compatibility=constraints.check(z),initial_chi2_per_point=history[0]['chi2_per_point'],final_chi2_per_point=float(objective),
  parameters={c.name:float(x) for c,x in zip(spec.free,bound.physical(z))},fit_bounds={c.name:dict(lower=c.lower,upper=c.upper) for c in spec.free},
  cut_floor=None,fit_quality=quality['global'],active_bounds=active,active_constraints=physical_active,fit_wall_seconds_including_refinement=wall,descent_seconds=sum(r['seconds'] for r in history),
  scalar_loss_gradient_seconds=timings,assembly_seconds=setup,compilation_seconds=compile_seconds,plan_bytes=[sum(x.nbytes for x in jax.tree.leaves(p)) for p in plans],

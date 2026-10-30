@@ -351,3 +351,10 @@ produces NaN cached joining factors. The standalone log-normalized evaluation
 is finite; exact native endpoint equivalence is unresolved in this region.
 The source/outputs and a single-coefficient finite control are recorded in the
 [snapshot](../audit/moving-cut-2026-10-30/README.md).
+
+The [compatibility continuation](GENIE_COMPATIBLE_FIT.md) treats this native
+failure as an excluded implementation domain. The guard follows both species,
+all allowed multiplicities and the continuous W range through the larger of
+the resolved 3-GeV KNO/PYTHIA transition and Wcut+0.1. A native private-method
+oracle validates the conservative constraints without changing GENIE. The
+fresh fitted endpoint is inside the constraint and passes native checks.

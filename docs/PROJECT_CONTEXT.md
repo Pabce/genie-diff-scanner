@@ -175,3 +175,21 @@ only that coefficient gives finite, matching components. The stable standalone
 prediction is therefore a diagnostic, not an accepted GENIE tune. Resolve
 native numerical stability before exporting it; no native source was changed.
 Failed checks and their resumed continuations remain in the evidence snapshot.
+
+## GENIE compatibility constraint and fresh descent (2026-10-30)
+
+The user requires fits to remain within the unmodified GENIE implementation's
+numerical domain. [GENIE_COMPATIBLE_FIT.md](GENIE_COMPATIBLE_FIT.md) implements
+coupled alpha/beta/Levy/Wcut feasibility checks over the entire relevant KNO
+W range, including cache construction. The stable standalone kernel cannot
+authorize parameters outside that domain. Native boundary/control tests pass
+and reject the previous broken endpoint. Neither reference repo was changed.
+
+A fresh nominal-G21 eleven-control run reaches chi2/N=2.747917 after 500
+accepted steps, with finite matching native KNO and scanner component checks
+at an intermediate boundary checkpoint and the endpoint. It has 119.82 s of
+recorded accepted-step work and 30.91 ms hot loss/gradient calls. A MEC kink
+triggered a central-FD failure after 259 steps; the saved checkpoint was
+resumed with explicit tensor regions and passed one-sided checks. The plots
+label that restart and retain conditional shared-panel dof. This is still a
+step-budget diagnostic, not a global optimum or a covariance-based tune.

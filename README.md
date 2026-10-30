@@ -28,6 +28,10 @@ known-tail policy; MEC and PDF loading are strict. No GitHub remote is configure
 
 ## Start here
 
+- [GENIE-compatible fresh descent](docs/GENIE_COMPATIBLE_FIT.md): coupled KNO
+  arithmetic constraints, native qualification and a fresh 500-step trial.
+  The final native comparisons pass; the unchanged-data fit reaches chi2/N=2.748.
+
 - [Moving-Wcut fitting](docs/MOVING_WCUT_FIT.md): boundary-aware preparation,
   eleven-control gradients in 28--29 ms and a 37-second continuation. Native
   KNO overflow prevents accepting the fitted endpoint as a GENIE tune.

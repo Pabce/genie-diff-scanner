@@ -38,11 +38,13 @@ fig,ax=plt.subplots(figsize=(8,4.5),layout='constrained')
 ax.plot([x['step'] for x in h],[x['chi2_per_point'] for x in h],color='#176b8c',lw=2)
 if reference is not None:
  ax.plot([x['step'] for x in reference_history],[x['chi2_per_point'] for x in reference_history],color='#9b7055',lw=1.5,ls='--',label=a.reference_label or f'{len(reference_summary["parameters"])} controls')
- ax.lines[0].set_label(f'{len(names)} controls');ax.legend(loc='lower left')
+ ax.lines[0].set_label(f'{len(names)} controls');ax.legend(loc='center right',bbox_to_anchor=(.99,.32))
 ax.scatter([0,h[-1]['step']],[h[0]['chi2_per_point'],h[-1]['chi2_per_point']],color='#176b8c',zorder=3)
 ax.set(xlabel='Accepted optimization step',ylabel=r'$\chi^2/N$ (random errors)',title=f'G21 C12: {len(data)} points, {len(names)} free fit controls')
 ax.grid(alpha=.2);ax.text(.98,.96,f'{h[0]["chi2_per_point"]:.3f} → {h[-1]["chi2_per_point"]:.3f}\n'+global_label+conditional_note+f'\n{fit_seconds:.2f} s accepted-step work\nSetup and periodic checks separate',transform=ax.transAxes,ha='right',va='top',bbox=dict(boxstyle='round,pad=.35',facecolor='white',edgecolor='#bbbbbb',alpha=.95))
-for event in s.get('stages',[]):ax.axvline(event['start_step'],color='#999999',ls=':',lw=.8)
+for event in s.get('stages',[]):
+ ax.axvline(event['start_step'],color='#999999',ls=':',lw=.8)
+ if event.get('label'):ax.text(event['start_step'],.45,event['label'],transform=ax.get_xaxis_transform(),rotation=90,ha='right',va='center',fontsize=7,color='#666666')
 fig.savefig(a.out/'chi2-history.png',dpi=180);fig.savefig(a.out/'chi2-history.pdf');plt.close(fig)
 fig,axes=plt.subplots(2,2,figsize=(11,8),layout='constrained')
 colors=['#2c7bb6','#a76cb1','#df8b20','#439c6d']

@@ -13,6 +13,12 @@ fixed inputs for this particular fit. A different selection must use the general
 observable or a separately derived specialization; changing a fixed input
 requires preparing its physics again.
 
+The later [XML fit planner](XML_PARAMETER_CATALOGUE.md) adds a generic
+specification and dependency-based route selection. It extends this exact
+strategy to live AGKY multiplicity controls and external MEC removal energy;
+other supported XML selections use the general fold. The timing and 50-step
+results below remain specific to the original eight-control benchmark.
+
 RES amplitudes are homogeneous in the common vector form factor. At fixed
 laboratory Q2 their sum factors into `(1 + Q2/Mv^2)^-4` and four coefficients
 multiplying `(Omega, 1, Omega^-1, Omega^-2)`. Nuclear integration acts directly on

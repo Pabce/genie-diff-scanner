@@ -113,3 +113,25 @@ The first 50-step diagnostic now completes: chi2/N 10.912565 -> 4.534915, about 
 ## User steering after the first fit (2026-10-30)
 
 Exact reproduction of the student's optimum is not required. Extend to all G21 parameters, preserving the distinction between exposed inputs, active physics, discrete choices and missing tensor-internal dependencies. [Next milestone](ALL_G21_PARAMETERS.md). Future data-comparison panels must include a small chi-square/dof box; shared-fit effective dof are allocated and labelled explicitly.
+
+## XML-first scope and generic fit implementation (2026-10-30)
+
+The user narrowed phase one to XML-configurable controls and explicitly deferred
+internal/hard-coded knobs to phase two. This supersedes the immediate microscopic
+tensor recommendation. A model's optional `GetParamDef` inputs remain XML controls
+even when absent from baseline XML; constants with no XML read remain phase two.
+
+[XML_PARAMETER_CATALOGUE.md](XML_PARAMETER_CATALOGUE.md) records the general native
+configuration extractor, tested on G21/EM and G18 weak lists, with provenance,
+selectors, non-registry tables, lexical reads and unresolved configurations.
+It discovered the ambient setup script's base-config GXMLPATH override; separate
+explicitly clean profiles resolve the intended tune XML. No GENIE/scanner files
+were changed. Registry presence and configured reachability are not runtime activity.
+
+The first two roadmap steps are implemented: a canonical 36-control G21 EM C12
+fit ledger/specification and dependency-based preparation. The exact path now
+keeps AGKY controls live and optionally recomputes MEC tensor coordinates;
+broader supported selections use the general fold. Cache receipts, bounds,
+unsupported categories and derivative refinement remain explicit. An expanded
+descent and finer-grained RES/DIS caching are subsequent work, not completed
+results of this configuration/interface milestone.

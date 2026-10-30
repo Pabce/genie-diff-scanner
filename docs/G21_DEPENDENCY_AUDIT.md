@@ -1,5 +1,11 @@
 # G21 dependency audit
 
+**Scope update, 2026-10-30:** phase one is XML-configurable controls, including
+optional XML reads with code defaults. Internal-only and microscopic tensor/PDF
+parameters are phase two. The [generic XML catalogue](XML_PARAMETER_CATALOGUE.md)
+supersedes the curated static file list as the extraction method; the historical
+findings and runtime checks below remain complementary evidence.
+
 Date: 2026-10-29. Evidence level: **local source and XML inspection**. The
 student's exact tune/build has not been supplied. Sections below retain the
 initial static audit findings. A subsequent [live runtime export and derivative

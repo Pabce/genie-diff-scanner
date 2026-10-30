@@ -12,6 +12,14 @@ docs/VALIDATION.md consistent when scientific behavior or scope changes.
 - Expose all continuous parameters of implemented models; fitted subsets belong
   in fit specifications. Preserve explicit dependence of derived quantities,
   quadrature boundaries, nuclear measures, normalizations and tables.
+- Phase one now targets XML-configurable GENIE controls. Catalogue extraction
+  must work across tunes/process lists. Internal-only constants and microscopic
+  tensor/PDF-production knobs are phase two; retain their low-level inputs but
+  do not prioritize implementing them over remaining XML controls. Optional
+  GetParamDef reads are XML-configurable even when omitted from baseline XML.
+- Do not equate a registry occurrence, lexical read, or declarative graph edge
+  with runtime activity. Keep consumer identities, inheritance, XML precedence,
+  numerical/discrete controls, unresolved configurations and provenance explicit.
 - Discrete choices, numerical controls, inactive parameters, unsupported
   dependencies and table-internal physics must be distinguished. Never turn an
   unsupported dependency into an apparently valid zero gradient.

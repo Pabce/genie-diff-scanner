@@ -1,0 +1,15 @@
+{
+  "free": [
+    {"name":"DIS-EM-XSecScale", "scale":0.1, "lower":0.0},
+    {"name":"NRB-EM-XSecScale", "scale":0.1, "lower":0.0},
+    {"name":"RES-EM-XSecScale", "scale":0.1, "lower":0.0},
+    {"name":"RES-Mv", "scale":0.084, "lower":0.1},
+    {"name":"RES-Omega", "scale":0.105, "lower":0.1},
+    {"name":"Wcut", "scale":0.17, "lower":1.69, "upper":2.0},
+    {"name":"QEL-EM-XSecScale", "scale":0.1, "lower":0.0},
+    {"name":"MEC-EM-XSecScale", "scale":0.5, "lower":0.0},
+    {"name":"KNO-Alpha-vp", "scale":0.04},
+    {"name":"KNO-Beta-vn", "scale":0.142, "lower":0.1},
+    {"name":"RFG-NucRemovalE@Pdg=1000060120", "scale":0.002, "lower":0.0}
+  ]
+}

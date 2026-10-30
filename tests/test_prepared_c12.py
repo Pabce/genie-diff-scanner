@@ -56,7 +56,9 @@ def test_prepared_domain_and_full_parameter_api_are_separate():
     plan=fast.assemble([dummy],p);theta=jnp.array([1.,1.,1.,.84,1.05,1.7,1.,1.])
     assert np.isfinite(fast.values(plan,theta)).all()
     assert np.isnan(fast.values(plan,theta.at[5].set(1.67))).all()
+    assert np.isnan(fast.values(plan,theta.at[5].set(2.9))).all()
     assert np.isnan(fast.values(plan,theta.at[3].set(0.))).all()
+    with pytest.raises(ValueError,match='eight'):fast.values(plan,theta[:-1])
     # The general model still exposes resonance masses, not just eight controls.
     q=c12.replace(p,'res.masses.0',1.24)
     assert q.inelastic.res.masses[0]==1.24

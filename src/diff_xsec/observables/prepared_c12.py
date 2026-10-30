@@ -29,9 +29,22 @@ class Prepared(NamedTuple):
 
 def values(plan,theta):
     """(N,4) components; theta order is c12.INITIAL_FIT. Invalid -> NaN."""
+    if jnp.shape(theta)!=(8,):raise ValueError('Expected eight initial-fit controls')
+    p=plan.fixed
+    for name,value in zip(c12.INITIAL_FIT,theta):p=c12.replace(p,name,value)
+    return _values_from_parameters(plan,p)
+
+
+def _values_from_parameters(plan,p):
+    """Internal: caller must certify other prepared dependencies remain fixed.
+
+    The generic planner also permits live AGKY multiplicity controls: the
+    spline is rebuilt inside AD. Tensor-coordinate changes are handled there.
+    """
+    theta=jnp.asarray([c12.get(p,name) for name in c12.INITIAL_FIT])
     ds,ns,rs,mv,omega,cut,qs,ms=theta
-    c=plan.fixed.inelastic.common._replace(wcut=cut)
-    dp=plan.fixed.inelastic.dis
+    c=p.inelastic.common
+    dp=p.inelastic.dis
     channels=[]
     for neutron,spec in enumerate(plan.species):
         spline=dis_join.build(dp,c,bool(neutron))
@@ -39,7 +52,7 @@ def values(plan,theta):
     dis=(channels[0]+channels[1])*ds*ns
     res=(plan.res@jnp.array([omega,1.,1/omega,1/omega**2]))*rs/(1+plan.q2/mv**2)**4
     result=jnp.stack([plan.tensor[:,0]*qs,plan.tensor[:,1]*ms,res,dis],axis=-1)
-    valid=jnp.all(jnp.isfinite(theta))&jnp.all(theta>=0)&(mv>0)&(omega>0)&(cut>plan.cut_floor)
+    valid=jnp.all(jnp.isfinite(theta))&jnp.all(theta>=0)&(mv>0)&(omega>0)&(cut>plan.cut_floor)&(cut<2.9)
     return jnp.where(valid,result,jnp.nan)
 
 

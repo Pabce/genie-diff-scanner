@@ -6,8 +6,9 @@ The four spectra remain a regression/optimization benchmark.
 
 ## Scope and current coverage
 
-The target is a reviewed catalogue of the full G21 configuration and every
-continuous dependency of its supported observables. Track activity by process,
+Phase one targets a reviewed catalogue of XML-configurable controls, with a
+tune-independent extractor. Internal-only constants and microscopic tensor/PDF
+production inputs are explicitly phase two. Track activity by process,
 target and branch. Weak-only couplings and final-state transport settings cannot
 be constrained by an inclusive electron spectrum; discrete selectors require
 explicit alternatives, not formal zero gradients. Electron-active parameters
@@ -33,10 +34,16 @@ example, so exposing its name does not make its derivative well-defined there.
 
 The existing runtime registry has 311 distinct keys across the exported graph,
 including duplicate consumers, selectors and inactive entries. Completion means
-reviewing that dependency closure and the underlying response calculations;
+reviewing the relevant XML dependency closure;
 matching the number 100 or 311 is not a completion criterion.
 
-## Next implementation milestone
+## Implementation milestone and next work
+
+Steps 1 and 2 below now have an executable implementation:
+[XML catalogue and generic fit preparation](XML_PARAMETER_CATALOGUE.md).
+The first reviewed fit ledger contains 36 G21 EM C12 XML controls, not every
+discovered XML candidate. Preparation selects an exact strategy or the general
+fold conservatively; further subkernel caching remains performance work.
 
 1. **Canonical parameter catalogue and generic fit specification.** Build on
    `nuclear_parameters` and `c12.get/replace`; canonicalize aliases before checking
@@ -52,7 +59,7 @@ matching the number 100 or 311 is not a completion criterion.
    AD is insufficient. Cache keys include fixed inputs, assets and numerical
    settings. Keep the current exact eight-control factorization as one strategy.
 3. **A mixed-parameter validation fit.** First demonstrate the original eight
-   controls plus `inelastic.res.masses.0`, `BY-A`, `C12-density-a` and
+   controls plus `MaxNWidthForN0Res`, `BY-A`, `NUCL-R0` and
    `RFG-NucRemovalE@Pdg=1000060120`. These exercise BW normalization, PDF lookup
    coordinates, the nuclear measure/support and tensor coordinates. Verify the
    generic strategy against the existing eight-control result, finite differences
@@ -71,18 +78,11 @@ boundaries; failures remain explicit; results carry component, value/gradient,
 rank and timing diagnostics. No separate bespoke fitting implementation per
 new parameter subset.
 
-## Subsequent coverage, with tensor work starting immediately
+## Subsequent phase-one coverage
 
-- Extend efficient, validated operation across all current RES, DIS, nuclear and
-  tensor-external inputs. Review optional Q-value/MEC-scaling providers and
+- Extend efficient, validated operation across all XML-configurable RES, DIS,
+  nuclear and tensor-external inputs. Review optional Q-value/MEC-scaling providers and
   correlated nuclear/binding branches against their actual runtime selection.
-- Locate and implement the parameterized QE/MEC response calculations underlying
-  SuSAv2 tables. Form-factor/current/nuclear parameters embedded in a fixed tensor
-  cannot be recovered by differentiating interpolation. Tensor deformations may
-  be useful new models, but do not count as those original physics derivatives.
-  Begin source/provenance and formula work now; do not defer it until every
-  external coefficient is tuned. Apply the same distinction to underlying
-  PDF-fit parameters versus the already implemented BY corrections.
 - Add the free-nucleon QE branch and other nuclear targets with explicit target
   data and scaling/binding contracts. Complete energy/angle-bin observables as
   the datasets require them.
@@ -91,6 +91,11 @@ new parameter subset.
   contribution depends on DIS scale alone and can break that degeneracy. Use
   sensitivity/rank studies to select additional data, rather than assuming the
   four current spectra determine every exposed parameter.
+
+Phase two will address the parameterized QE/MEC response calculations underlying
+SuSAv2 tables and underlying PDF-fit parameters. These inputs cannot be recovered
+by differentiating fixed-grid interpolation. This explicitly supersedes the
+earlier suggestion to start microscopic tensor implementation immediately.
 
 “All parameters can be varied” and “all parameters can be measured in one fit”
 are different deliverables. Preserve both the full physics interface and honest

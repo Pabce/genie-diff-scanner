@@ -6,9 +6,10 @@ contributions. The intended numerical backend is JAX with double precision.
 
 The architecture must expose every continuous parameter of each implemented
 model. A fit chooses a subset; that subset must never define the physics API.
-Discrete model choices and numerical settings are separate from physics
-parameters. Dependence hidden inside external response tables is an explicit
-implementation obligation, not an automatically supported gradient.
+Phase one focuses on XML-configurable controls; internal-only and microscopic
+tensor/PDF-production inputs are phase two. Discrete model choices and numerical
+settings are separate from continuous physics controls. Fixed tensor files can
+remain model assets for XML parity; their hidden physics is not differentiable.
 
 **Status, 2026-10-29:** standalone JAX/x64 **C12 QE+MEC+RES+DIS point spectra**
 are implemented. RES/DIS include the native LocalFGM histogram measure,
@@ -21,11 +22,15 @@ spline construction; direct AGKY joining is a separate explicit mode. Their
 bound-nucleon predictions can differ materially. See the nuclear report.
 
 Finite-bin RES/DIS observables, broader target coverage, microscopic tensor/PDF
-parameter variation and general-parameter fitting remain open; the initial
+parameter variation and broader fit performance/validation remain open; the initial
 eight-control numerical fit is implemented. The QE assets require the explicit
 known-tail policy; MEC and PDF loading are strict. No GitHub remote is configured.
 
 ## Start here
+
+- [XML catalogue and generic fitting](docs/XML_PARAMETER_CATALOGUE.md):
+  tune-independent native extraction, XML provenance, the reviewed 36-control
+  G21 C12 subset, generic fit specifications and dependency-based preparation.
 
 - [Nuclear RES/DIS and complete C12](docs/NUCLEAR_RES_DIS.md): scanner comparisons,
   moving boundaries, joining modes, full input scope and remaining limitations.

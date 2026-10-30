@@ -5,26 +5,34 @@
 Build an independently executable differentiable inclusive-cross-section
 framework. The first complete application is G21 electron scattering. The
 student's eight-parameter problem provided the first optimization benchmark;
-current priority is full parameter coverage, without requiring reproduction of
-her optimum. The model architecture retains all continuous parameters.
+current priority is XML-configurable parameter coverage, without requiring
+reproduction of her optimum. Internal-only parameters are phase two. The model
+architecture retains all continuous parameters.
 
 Track three distinct completion levels:
 
 1. **First fit:** all four G21 nuclear EM contributions in the benchmark domain,
    all eight requested derivatives, verified fit and no GENIE production runtime.
-2. **G21 exposed-parameter coverage:** all continuous inputs of the implemented
-   G21 models, including dependencies outside the initial eight, have reviewed
+2. **G21 XML-parameter coverage:** all XML-configurable continuous inputs of the
+   implemented G21 models, including dependencies outside the initial eight, have reviewed
    capability and validation records. All targets/branches claimed as supported
    have tests; no silent fallback.
 3. **Underlying-physics coverage:** parameters internal to response/PDF
    construction have a parameterized differentiable implementation, or an
    explicit unresolved status. Fixed tensor tables do not meet this criterion.
 
-Full scope includes level 3. It is a substantial physics implementation effort,
+Level 3 is explicitly deferred to phase two. It is a substantial physics implementation effort,
 not something obtained by wrapping table interpolation in autodiff. Additional
 tunes/models extend the same interface and receive their own coverage ledger.
 Weak-channel candidates found in source are catalogued without claiming a
 validated neutrino implementation.
+
+The 2026-10-30 [XML catalogue milestone](XML_PARAMETER_CATALOGUE.md) implements
+generic extraction using GENIE's configuration resolver, a reviewed 36-control
+G21 EM C12 fit ledger, canonical fit specifications and dependency-aware strategy
+selection. Remaining XML controls are unreviewed/unsupported, not implicitly
+covered. New AGKY controls stay live in the exact spline path; other supported
+selections retain the general differentiated fold.
 
 ## Proposed architecture
 

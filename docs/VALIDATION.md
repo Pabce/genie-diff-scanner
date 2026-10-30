@@ -135,6 +135,17 @@ failed partial outputs rather than starting over by default.
 
 The prepared specialization adds kernel/basis value and full RES-parameter gradient checks, direct-versus-prefix spline value/derivative checks, polynomial-clamp rejection, spline endpoint/zero-measure checks and support-domain rejection. Its fit gates each component and scaled derivative against independently refined quadrature in units of released random errors. This does not weaken the general observable acceptance tests. See [FAST_C12_FIT.md](FAST_C12_FIT.md).
 
+The XML/generic-fit milestone adds tests for consumer-qualified provenance,
+native layer consistency, duplicate declarations, vectors/matrices and direct
+table leaves; canonical coordinate collisions, rejected phase-two/inactive/
+discrete/unsupported controls; fixed-input cache identities and checkpoint
+integrity; live multiplicity/removal-energy derivatives; and general BY and
+width-limit derivatives against finite differences. Native extraction receipts
+cover G21/EM, G18/CCQE, G18/Default and overlay precedence. These configuration
+checks do not establish physics or gradient coverage for arbitrary tunes.
+The full regression suite passed 95 tests; subsequent fast-domain/shape guards
+passed the eight affected focused checks. See [the snapshot](../audit/xml-parameters-2026-10-30/README.md).
+
 ## Shared-fit plot diagnostics
 
 Every comparison panel reports chi-square and labelled degrees of freedom. Under diagonal errors with no priors/active constraints, the current local-linear diagnostic uses `N_g - trace((J J^+)_gg)` so panel dof sum to `N - rank(J)`. Tests cover shared and degenerate controls, group-specific directions, basis changes, fixed/saturated models and invalid inputs. This diagnostic does not establish convergence.

@@ -98,7 +98,9 @@ class DirectCampaign:
         if len(parsed)!=len(rows)+1:raise ValueError('Incomplete native output')
         verify_nominal_xml_precedence(self.genie,self.tune,parsed[0]['resolved_xml'])
         for p in parsed[0]['resolved_xml'].values():
-            if str(Path(p).resolve()) not in self.identity['files']:
+            resolved=str(Path(p).resolve())
+            if (resolved not in self.identity['files']
+                    and resolved not in self.identity['configuration_namespace']['files']):
                 raise ValueError('Resolved XML absent from declared identity: '+p)
         payload=gzip.compress(json.dumps(parsed,separators=(',',':'),allow_nan=False).encode(),mtime=0)
         temp=archive.with_suffix('.tmp');temp.write_bytes(payload);temp.replace(archive)

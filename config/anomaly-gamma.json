@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "algorithm": "genie::H3AMNuGammaPXSec",
+  "configuration": "Default",
+  "reference_profile": "G21_11a_00_000 direct H3 Default stationary-hit fixtures",
+  "parameters": {
+    "AMNuGamma-Gw": 20.0
+  },
+  "assets": [],
+  "constants": {
+    "mean_nucleon_mass": 0.938918747,
+    "cm2_in_gev_minus2": 2.568189462691132e+27
+  }
+}

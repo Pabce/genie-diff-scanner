@@ -1,5 +1,6 @@
 """Reference-cache regressions for master XML and namespace changes."""
 import importlib.util
+import json
 from pathlib import Path
 import pytest
 
@@ -46,3 +47,21 @@ def test_empty_reweight_environment_still_selects_native_overlay(tmp_path,monkey
     monkeypatch.setenv('GENIE_REWEIGHT','')
     with pytest.raises(ValueError,match='GENIE_REWEIGHT'):
         campaign.validate_native_environment(genie)
+
+
+def test_resolved_cmc_xml_is_locked_by_namespace_without_redundant_source_entry(tmp_path,monkeypatch):
+    _,genie=prepare(tmp_path,monkeypatch)
+    selected=genie/'config/G21_11a/ModelConfiguration.xml'
+    selected.write_text('<cmc/>')
+    runner=campaign.DirectCampaign(tmp_path/'fresh',tmp_path/'binary',[],genie=genie)
+    payload=[{'resolved_xml':{'ModelConfiguration.xml':str(selected)},'loaded_images':[]},{'value':3.}]
+    class Child:
+        def __init__(self,command,**kwargs):
+            Path(command[3]).write_text(''.join(json.dumps(row)+'\n' for row in payload))
+        def wait(self,**kwargs):return 0
+    monkeypatch.setattr(campaign.subprocess,'Popen',Child)
+    assert runner('model',[[1.]])==payload
+    assert runner('model',[[1.]])==payload
+    assert runner.calls==1 and runner.cached==1
+    selected.write_text('<changed/>')
+    with pytest.raises(ValueError,match='namespace changed'):runner('model',[[1.]])

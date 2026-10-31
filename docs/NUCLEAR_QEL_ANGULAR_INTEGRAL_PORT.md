@@ -82,6 +82,11 @@ and returns NONCONVERGED when the requested value tolerance is not met. This
 is an estimator, not a rigorous error bound. A successful value check leaves
 numerical gradient convergence UNQUALIFIED; derivative refinement is separate.
 Invalid states remain invalid even if an angular interval is empty.
+An exactly zero value (for example, zero CC rate scale) also leaves gradient
+convergence unqualified: its scale derivative can be nonzero. A coordinate
+degeneracy retains the stronger UNDEFINED_DERIVATIVE status. The
+[wrapper-only correction](../audit/full-port-execution-2026-10-31/nuclear-qel-angles/integrals-checked-status-v1/seal.json)
+preserves the raw-integral implementation used by the native campaign.
 
 The independent native adapter calls the unchanged linked
 `ComputeFullQELPXSec`, with ROOT boosts and rotations. It solves the support

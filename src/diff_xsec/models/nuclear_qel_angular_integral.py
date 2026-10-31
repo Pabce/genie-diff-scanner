@@ -135,5 +135,6 @@ def checked_integral(parameters,state,spec,energy,*,order=24,phi_order=16,rtol=1
     tolerances=jnp.isfinite(rtol)&(rtol>0)&jnp.isfinite(atol)&(atol>=0)
     valid=(fine.value_status==Status.OK)|(fine.value_status==Status.PHYSICAL_ZERO)
     status=jnp.where(~tolerances,Status.INVALID_INPUT,jnp.where(valid&~accepted,Status.NONCONVERGED,fine.value_status))
-    gradient=jnp.where(status==Status.OK,Status.UNQUALIFIED,jnp.where(status==Status.PHYSICAL_ZERO,fine.gradient_status,status))
+    accepted_status=(status==Status.OK)|(status==Status.PHYSICAL_ZERO)
+    gradient=jnp.where(accepted_status,jnp.where(fine.gradient_status==Status.UNDEFINED_DERIVATIVE,Status.UNDEFINED_DERIVATIVE,Status.UNQUALIFIED),status)
     return Prediction(jnp.where(tolerances,fine.values,jnp.nan),status,gradient,error)

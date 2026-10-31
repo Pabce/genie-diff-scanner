@@ -13,6 +13,18 @@ def fixture():
  rows=[json.loads(l) for l in (ROOT/'audit/full-port-execution-2026-10-31/nuclear-qel-com/points-v3/pauli-1.jsonl').read_text().splitlines()];meta=rows[0];p={k:float(v['value']) for name in ('elastic_registry','axial_registry','registry') for k,v in meta[name].items() if k in w.cc_parameter_keys()};r=next(r for r in rows[1:] if r['probe']==14 and r['binding_mode']=='UseNuclearModel' and r['momentum'][0]>.1)
  state=q.State(*(jnp.asarray(r[k]) for k in ('momentum','removal_input','nucleus_mass','remnant_mass','isobar_mass','kf_initial','kf_final','pauli_kf')));return p,state,q.Spec(n.Target(12,6,True),14)
 
+
+def test_checked_zero_scale_does_not_promote_nonzero_derivative():
+ p,state,spec=fixture();p=dict(p);p['QEL-CC-XSecScale']=0.
+ got=ai.checked_integral(p,state,spec,.8,order=6,phi_order=6)
+ assert int(got.value_status[0])==Status.PHYSICAL_ZERO
+ assert int(got.gradient_status[0])==Status.UNQUALIFIED
+ derivative=jax.grad(lambda scale:ai.integral(dict(p,**{'QEL-CC-XSecScale':scale}),state,spec,.8,order=6,phi_order=6).total)(0.)
+ assert jnp.isfinite(derivative) and derivative>0
+ degenerate=state._replace(momentum=jnp.zeros(3))
+ got=ai.checked_integral(p,degenerate,spec,.8,order=6,phi_order=6)
+ assert int(got.gradient_status[0])==Status.UNDEFINED_DERIVATIVE
+
 def test_quadratic_linear_limit_has_implicit_coefficient_derivative():
  coefficients=jnp.array([0.,2.,-3.]);roots,tangent=jax.jvp(ai._polynomial_roots,(coefficients,),(jnp.array([1.,0.,0.]),))
  np.testing.assert_array_equal(roots,[1.5,1.5]);np.testing.assert_allclose(tangent,[-1.125,-1.125],atol=0.)

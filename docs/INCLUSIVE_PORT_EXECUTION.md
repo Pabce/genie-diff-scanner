@@ -26,16 +26,36 @@ explicit source/asset dependencies; the initial identity is not qualification.
   providers at recorded native points, 133 consumer/key derivative coordinates;
   direct Rosenbluth/BBA07 has 39 active XML columns, native support checks and
   independent Q²-bin integrals. This is not all P10/P11 or full G21 tune closure.
+- [LS/MK and transverse-enhancement providers](QEL_FORM_FACTORS_PORT.md):
+  91 provider-coordinate occurrences and eight active TE map coefficients with
+  native values, two-step XML derivatives and standalone checks. Complete
+  cross-section combinations remain separate.
 - [Free weak QE](FREE_WEAK_PORT.md): Llewellyn–Smith CC with 42 active XML
   coordinates and Ahrens NC with seven, covering the six flavors/signs on their
   allowed free targets. Native point values, two-step XML derivatives and moving
   Q² integrals pass. Ahrens native totals pass the sampled value/gradient checks;
-  the LS default COM total remains a separate unqualified contract.
+  the [free COM profile](FREE_WEAK_COM_PORT.md) additionally qualifies all 42
+  XML columns and support-split native integrals. Default unsplit native totals
+  miss a narrow cutoff region (sampled discrepancies up to 1.34%) and remain
+  a separate unqualified numerical contract.
 - [Conditional nuclear measures](GENERAL_NUCLEAR_PORT.md): LocalFGM/SRC and BR
   histograms, binding/density services and selected joint removal branches; 75
   native cases. Native endpoint rounding is preserved in eager/JIT evaluation,
-  including valid core-only distributions. General radial folds, full positive-
-  removal normalization and the MB replacement remain unqualified.
+  including valid core-only distributions. [Radial statistics](NUCLEAR_RADIAL_PORT.md)
+  now close the fixed-radius positive-removal normalization in the declared
+  profile. [EffectiveSF](EFFECTIVE_SF_PORT.md) adds histogram/channel/map
+  values and direct native binding checks. Complete cross-section folds, spectral
+  generated-state laws and the MB replacement remain open.
+- [Two-dimensional spectral functions](SPECTRAL_FUNCTION_PORT.md): native
+  C12/Fe56 interpolation, external asset topology and normalized joint momentum/
+  removal-energy measure. [SF1d](SPECTRAL_FUNCTION_1D_PORT.md) separately qualifies
+  public probability/removal and an explicitly named public-shape projection;
+  native sampler-envelope saturation is not promoted as a physics measure.
+- [General SuSAv2 MEC](GENERAL_MEC_PORT.md): EM and weak contractions, target
+  scaling, 22 required and 51 optional XML columns, finite-bin projections and
+  standalone checks. The weak tensor uses a separately identified diagnostic
+  asset because the native reader fails on the nominal file; this is not
+  nominal G21 qualification. Nieves/empirical and general SuSAv2 QE remain open.
 - [Patton CEvNS](CEVNS_PORT.md): direct-model neutron-density moments, recoil/Q²
   measures and integrals under a tightened native numerical profile. Native
   default moment/total settings are explicitly unpromoted. Raw fixed-rule results
@@ -43,6 +63,18 @@ explicit source/asset dependencies; the initial identity is not qualification.
 - [Leptonic channels](LEPTONIC_PORT.md): all six NuElectron flavors and IMD
   annihilation, including native-y and recoil-bin measures, XML derivatives and
   the distinction between full raw support and native total-provider bounds.
+- [Inverse beta decay](IBD_PORT.md): SV free-target values, totals and analytic
+  lepton measure with all six XML controls, KLV oxygen total-only interpolation
+  and native IBD dispatch. Independent review confirms the corrected v2
+  source/runtime/configuration identities; no general tune closure is claimed.
+
+- [H3 anomaly gamma](ANOMALY_GAMMA_PORT.md): 768 native stationary-hit cases
+  and the single Gw control qualify the total-only species contribution.
+  The native differential placeholder is not a spectrum.
+- [Common model/operator API](COMPILED_MODELS.md): SV IBD, NuElectron and H3
+  adapters, explicit component sums and consumer-specific parameter sharing.
+  The reviewed integration passes 28 tests and nine isolated standalone cases;
+  shared-parameter VJP refinement is checked per component before summation.
 
 The [build inventory](../audit/full-port-execution-2026-10-31/build-availability/summary.json)
 checks the same ROOT dictionary lookup used by AlgFactory: 79/90 inventoried
@@ -169,19 +201,17 @@ standalone inclusive projections.
 
 ## Remaining work and exact next task
 
-The next executable task is the free `FullDifferentialXSec`/COM limit used by
-`NewQELXSec`, with native value and active-XML derivative checks. At sampled
-5-GeV points the LS native total differs by 0.034–0.174% from its integrated
-natural-Q² formula. The port preserves that distinction; no fitted scale or
-altered native source conceals it.
+Active packages now cover remaining form factors followed by weak RES/SPP,
+SuSAv2/MEC followed by Nieves/empirical MEC, and portable spectral-function
+assets/dispatch. Root is extending general QPM/BY structure functions, including
+independent consumer cutoff dependencies, before general DIS cross sections. Completed COM, radial and IBD
+slices are recorded above; none closes a full tune.
 
-Other ready work remains in the [task queue](../audit/full-port-execution-2026-10-31/task-queue.json):
-joint radial nuclear measures; spectral/effective-SF models; general SuSAv2/MEC,
-RES/SPP and DIS/HEDIS coverage beyond the retained C12 slices; other coherent,
-diffractive, leptonic/rare and exotic families; dynamic configuration/asset closure;
-general projections, fit operators and all-tune composition. The 11 missing
-native dictionaries require a separate optional reference build, leaving the
-current GENIE checkout read-only. All remain in scope.
+The [task queue](../audit/full-port-execution-2026-10-31/task-queue.json) retains
+nuclear cross-section folds; DIS/HEDIS beyond C12; remaining coherent/diffractive,
+leptonic/rare and exotic models; optional reference builds; dynamic configuration
+and asset closure; general projections, fits and all-tune composition. All remain
+in scope, including missing dictionaries in the current reference build.
 
 Timing claims are deliberately narrow. Recorded warm conditional nuclear arrays
 take about 12–20 microseconds for values and 33–78 microseconds for selected

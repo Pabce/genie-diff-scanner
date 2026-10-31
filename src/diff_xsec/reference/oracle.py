@@ -60,6 +60,8 @@ def validate_request(request):
             raise ValueError(f'Invalid {key}')
     if 'em_q2_min' in request and (not math.isfinite(request['em_q2_min']) or request['em_q2_min'] < 0):
         raise ValueError('Invalid explicit Q2 cut')
+    if 'em_q2_min' in request and abs(request['probe']) not in (11, 13, 15):
+        raise ValueError('EM Q2 cut requires a charged-lepton reference profile')
     for point in request['points']:
         if set(point) != {'interaction_index', 'phase_space', 'coordinates'}:
             raise ValueError('Unknown/missing point fields')
@@ -113,7 +115,31 @@ def finite_difference_requests(request, registry, key, center, steps):
 
 def runtime_identity(executable, genie, request):
     genie = Path(genie).resolve()
+    root = Path(__file__).resolve().parents[3]
     files = {Path(executable).resolve(), Path(__file__).resolve()}
+    files.update(root/'reference'/name for name in
+                 ('inclusive_oracle.cxx', 'catalogue_json.h'))
+    build_receipt = root/'out/reference/inclusive-oracle-build.json'
+    if build_receipt.is_file():
+        build = json.loads(build_receipt.read_text())
+        if Path(executable).name == 'inclusive_oracle' and (
+            build['binary_sha256'] != digest_file(executable) or
+            build['source_sha256'] != digest_file(root/'reference/inclusive_oracle.cxx')
+        ):
+            raise ValueError('Oracle source/build receipt does not match executable')
+        files.add(build_receipt)
+    # PDGLibrary::LoadDBase chooses a named catalogue; hash all native candidates
+    # and an explicit registry-selected candidate before launch, not a guessed
+    # obsolete path. ROOT's documented fallback is also an input if available.
+    pdg_dir = genie/'data/evgen/catalogues/pdg'
+    files.update(p.resolve() for p in pdg_dir.glob('*.txt'))
+    for override in request['overrides']:
+        if override['key'] == 'PDG-TableName':
+            files.add((pdg_dir/str(override['value'])).resolve())
+    if os.environ.get('ROOTSYS'):
+        fallback = Path(os.environ['ROOTSYS'])/'etc/pdg_table.txt'
+        if fallback.is_file():
+            files.add(fallback.resolve())
     files.update(p.resolve() for p in (genie/'lib').glob('*.dylib'))
     files.update(p.resolve() for p in (genie/'config').rglob('*.xml'))
     for relative in request['source_files']:

@@ -18,6 +18,7 @@
 #include "Framework/ParticleData/PDGLibrary.h"
 #include "Framework/Conventions/Units.h"
 #include "Framework/Interaction/KPhaseSpaceCuts.h"
+#include "Framework/Interaction/KPhaseSpace.h"
 #ifdef __APPLE__
 #include <mach-o/dyld.h>
 #endif
@@ -49,6 +50,14 @@ int main(int argc, char **argv) try {
     else throw std::runtime_error("Override type mismatch");
     r->RestoreItemLocks();r->Lock();
   }
+  const double legacy_cut=KPhaseSpace::GetQ2MinEM();
+  // Several pinned EM kernels (including Rosenbluth and SuSAv2) read the
+  // legacy common registry rather than KPhaseSpaceCuts. Never silently label
+  // a service-only override as an applied physics cut. A different legacy cut
+  // needs an explicit source-locked common-registry/overlay profile.
+  if(cut>=0&&std::abs(legacy_cut-cut)>1e-14)
+    throw std::runtime_error("Requested EM Q2 cut is not applied by the legacy physics reader: requested="+
+                             std::to_string(cut)+", legacy="+std::to_string(legacy_cut));
   auto *pdg=PDGLibrary::Instance()->Find(probe);
   if(!pdg||!std::isfinite(energy)||energy<=pdg->Mass())throw std::runtime_error("Invalid probe/energy");
   const double mass=pdg->Mass();TLorentzVector beam(0,0,std::sqrt(energy*energy-mass*mass),energy);
@@ -57,10 +66,14 @@ int main(int argc, char **argv) try {
   auto *ilist=driver.Interactions();if(!ilist)throw std::runtime_error("No interaction list");
   std::vector<const XSecAlgorithmI*> algorithms;
   std::vector<bool> hybrid_forced_q2;
+  std::vector<std::string> selected_names;
   std::ofstream out(argv[1]);out<<std::setprecision(17);
   out<<"{\"schema_version\":1,\"tune\":"<<quote(argv[2])<<",\"generator_list\":"<<quote(argv[3])
      <<",\"target\":"<<target<<",\"probe\":"<<probe<<",\"energy_GeV\":"<<energy
      <<",\"probe_mass_GeV\":"<<mass<<",\"xml_search_path\":"<<quote(utils::xml::GetXMLPathList())
+     <<",\"legacy_em_q2_min_GeV2\":"<<legacy_cut<<",\"requested_em_q2_min_GeV2\":";
+  if(cut>=0)out<<cut;else out<<"null";
+  out<<",\"em_cut_application\":"<<quote(cut>=0?"service_override_and_legacy_reader_agree":"native_configuration_no_override")
      <<",\"interaction_bits_policy\":\"native_no_skip_bits\",\"interactions\":[";
   for(size_t n=0;n<ilist->size();++n) {
     const auto *i=(*ilist)[n];auto *g=driver.FindGenerator(i);
@@ -70,10 +83,12 @@ int main(int argc, char **argv) try {
     const auto &config=x->GetConfig();
     const std::string hybrid_key="XSecAlg@Interaction="+i->AsString();
     const bool hybrid=x->Id().Name()=="genie::HybridXSecAlgorithm";
-    const bool forced=hybrid&&config.Exists(hybrid_key);
-    hybrid_forced_q2.push_back(forced);
     const Algorithm *selected=x;
-    if(hybrid)selected=x->SubAlg(forced?hybrid_key:"DefaultXSecAlg");
+    const Algorithm *default_child=hybrid&&config.Exists("DefaultXSecAlg")?x->SubAlg("DefaultXSecAlg"):nullptr;
+    if(hybrid)selected=config.Exists(hybrid_key)?x->SubAlg(hybrid_key):default_child;
+    const bool forced=hybrid&&selected&&selected!=default_child;
+    hybrid_forced_q2.push_back(forced);
+    selected_names.push_back(selected?selected->Id().Name():"");
     // ValidProcess triggers the native lazy branch selection too. The explicit
     // selected metadata follows the pinned HybridXSecAlgorithm registry rule.
     const bool process_ok=x->ValidProcess(i);
@@ -81,10 +96,10 @@ int main(int argc, char **argv) try {
        <<",\"algorithm\":"<<quote(x->Id().Name())<<",\"config\":"<<quote(x->Id().Config())
        <<",\"hit_pdg\":"<<i->InitState().Tgt().HitNucPdg()
        <<",\"valid_process\":"<<(process_ok?"true":"false")
-       <<",\"selected_algorithm\":"<<quote(selected->Id().Name())
-       <<",\"selected_config\":"<<quote(selected->Id().Config())
+       <<",\"selected_algorithm\":"<<quote(selected?selected->Id().Name():"")
+       <<",\"selected_config\":"<<quote(selected?selected->Id().Config():"")
        <<",\"hybrid_forces_Q2_measure\":"<<(forced?"true":"false")
-       <<",\"selected_registry\":";registry(out,selected->GetConfig());
+       <<",\"selected_registry\":";if(selected)registry(out,selected->GetConfig());else out<<"null";
     out<<",\"registry\":";registry(out,x->GetConfig());out<<'}';
   }
   out<<"],\"points\":[";
@@ -115,13 +130,13 @@ int main(int argc, char **argv) try {
     }
     else if(phase=="Tlctl"){k->SetKV(kKVTl,a);k->SetKV(kKVctl,b);ps=kPSTlctl;}
     else if(phase!="total")throw std::runtime_error("Unsupported coordinate contract");
-    const auto *x=algorithms[index];const auto name=x->Id().Name();
+    const auto *x=algorithms[index];const auto name=selected_names[index];
     std::string status="ok";double value=0;
     const bool valid_process=x->ValidProcess(&state);
     // These classes do not supply an ordinary differential physics calculation.
     const bool placeholder=name=="genie::MartiniEricsonChanfrayMarteauMECPXSec2016";
     const bool outside=name=="genie::DummyHNLPXSec"||name=="genie::DummyPXSec"||name=="genie::NNBarOscDummyPXSec";
-    const bool total_only=name=="genie::EvtLibPXSec";
+    const bool total_only=name=="genie::evtlib::EvtLibPXSec";
     if(hybrid_forced_q2[index]&&phase!="Q2"&&phase!="total")status="unsupported_measure_hybrid_forces_Q2";
     else if(placeholder)status="native_placeholder";
     else if(outside)status="outside_inclusive_scope";

@@ -8,7 +8,7 @@ from diff_xsec.core.contracts import (
     Asset, Capability, Current, Interaction, Measure, Parameter, Qualification,
     Status, Target, complete_total, load_model_manifest, validate_parameter_selection,
 )
-from diff_xsec.core.adapters import c12_prediction
+from diff_xsec.core.adapters import c12_prediction, nuclear_histogram_prediction, free_elastic_q2_prediction
 from diff_xsec.observables.c12 import Result
 
 
@@ -18,6 +18,10 @@ def test_totals_fail_closed_in_jit_and_do_not_hide_missing_components():
     assert np.isnan(total(jnp.array([1., 0.]), jnp.array([Status.OK, Status.UNSUPPORTED])))
     assert np.isnan(total(jnp.array([1., 2.]), jnp.array([Status.OK, Status.PHYSICAL_ZERO])))
     assert np.isnan(total(jnp.array([1., jnp.nan]), jnp.array([Status.OK, Status.OK])))
+    assert np.isnan(total(jnp.array([1., 2.]), jnp.array([Status.OK, Status.UNSUPPORTED]),
+                          jnp.array([1, 1])))
+    assert total(jnp.array([1., 2.]), jnp.array([Status.OK, Status.UNSUPPORTED]),
+                  jnp.array([1, 0])) == 1.
     with pytest.raises(ValueError):
         complete_total(jnp.array([]), jnp.array([]))
 
@@ -72,3 +76,17 @@ def test_asset_construction_dependencies_and_immutable_manifest(tmp_path):
     loaded = load_model_manifest(manifest)
     with pytest.raises(TypeError):
         loaded['parameters'][0]['key'] = 'y'
+
+
+def test_free_and_conditional_nuclear_vertical_adapters():
+    from diff_xsec.models import nuclear_general as n
+    histogram = n.local_histogram(n.LocalParameters(src_fraction=.2), .221, n.HistogramSpec(1000))
+    result = nuclear_histogram_prediction(histogram)
+    np.testing.assert_allclose(result.total.sum(), 1., atol=1e-14)
+    assert np.all(result.gradient_status == Status.UNQUALIFIED)
+    free = free_elastic_q2_prediction(1., .2, .938, jnp.array([1., 2.79, 0., -1.91]),
+                                     proton=True, alpha=1/137.036)
+    assert free.total[0] > 0 and free.values.shape == (1, 1)
+    zero = free_elastic_q2_prediction(1., .01, .938, jnp.array([1., 2.79, 0., -1.91]),
+                                     proton=True, alpha=1/137.036)
+    assert zero.total[0] == 0 and zero.value_status[0, 0] == Status.PHYSICAL_ZERO

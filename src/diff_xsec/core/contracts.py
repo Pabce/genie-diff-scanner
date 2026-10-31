@@ -213,7 +213,7 @@ def complete_total(values, statuses, required=None):
         raise ValueError("Component values/statuses must have identical non-scalar shape")
     if values.shape[0] == 0:
         raise ValueError("A total requires at least one component")
-    required = jnp.ones(values.shape, bool) if required is None else jnp.asarray(required)
+    required = jnp.ones(values.shape, bool) if required is None else jnp.asarray(required, dtype=bool)
     if required.shape != values.shape:
         raise ValueError("Required-component mask shape mismatch")
     valid = ((statuses == Status.OK) | (statuses == Status.PHYSICAL_ZERO)) & jnp.isfinite(values)

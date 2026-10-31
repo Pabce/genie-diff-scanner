@@ -20,7 +20,8 @@ check without restoring those flags; that diagnostic failure and exact source
 are retained in `total-flags-v1`. The corrected child check sets the requested
 bits explicitly. The native total path likewise sets its own pair after copying;
 caller assume-free flags are not automatically inherited by that fresh path.
-The latter source consequence still needs an explicit numerical total check.
+The retained EM native-total pilot also confirms that the caller assume-free
+flag produces exactly the same fresh total as the ordinary caller.
 
 The default native integrator is adaptive, with relative tolerance 1e-4 and
 maximum five million evaluations. The fresh path also sets an absolute tolerance
@@ -65,5 +66,28 @@ It uses the fresh-total integrand and explicitly adds its EM-charm PDF/support
 partitions. Full totals and their derivatives still require independent numerical
 qualification. An initial native scaled-tolerance experiment failed refinement
 (including a returned zero total) and is retained in `native-totals-v1`; native
-integrator status must be inspected before that profile can supply a reference.
-The ordinary direct densities and finite bins retain their own definitions.
+integrator status was subsequently inspected using a separately identified
+[observer of the same fresh setup](../audit/full-port-execution-2026-10-31/dis-general/native-total-status-v1/summary.json).
+It calls the native W,Q² density and exports ROOT's status, error estimate and
+evaluation count. It does not replace GENIE's implementation.
+
+For the E=10-GeV C12/proton diagnostic, the default EM total is
+0.04748436591 GeV⁻². Scaling the density by 10⁶ and 10⁹, then dividing the
+result by that factor, reduces the effective absolute tolerance without changing
+the integrand. Both tight profiles reached 4,999,989 evaluations: the first
+returned zero with status 0 and a nonzero error estimate; the second returned
+0.04748170601 with status 1. This inconsistent refinement is unqualified. The
+cause of the status-0 zero is not established here.
+
+The analogous CC/NC tight profiles also reached the evaluation cap with status
+1. Their default totals differ from the tighter estimates by approximately
+1.38% and 1.99%, respectively. Those estimates are diagnostic, not accepted
+reference values. Status 0 alone, or agreement between two capped estimates,
+does not satisfy the numerical qualification contract.
+
+The separate pure full-support CC pilot agrees with native density evaluations
+at all quadrature nodes, but its initial 6→8 and subsequent 12→16 value
+refinement checks missed the unchanged 3e-7 gate. Completed native vectors and
+rules are retained and reused only after their source/profile identities match.
+Full-integral XML differences and wider projections remain open. The ordinary
+direct densities and finite bins retain their own definitions.

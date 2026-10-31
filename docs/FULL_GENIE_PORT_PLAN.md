@@ -1,8 +1,9 @@
 # Complete inclusive GENIE port: implementation plan
 
 Decision: 2026-10-31. This expands the programme from G21 to **all inclusive
-cross-section models and tunes in a versioned GENIE inventory**. The present
-turn prepares the plan and inventory; implementation starts in the next thread.
+cross-section models and tunes in a versioned GENIE inventory**. This document
+records the original plan and inventory; implementation is now tracked in the
+[execution report](INCLUSIVE_PORT_EXECUTION.md).
 The existing G21 code and its qualified fast path remain the regression anchor.
 
 ## 1. Scope and meaning of completion

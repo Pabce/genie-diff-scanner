@@ -1,9 +1,12 @@
 # Inclusive port execution, 2026-10-31
 
-Implementation is active on `codex/g21-audit`; the [full plan](FULL_GENIE_PORT_PLAN.md)
+This implementation pass is integrated on `codex/g21-audit`; the [full plan](FULL_GENIE_PORT_PLAN.md)
 remains the scope contract. Infrastructure, implementation, native values, gradients
 and tune closure have separate states. Existing C12 physics and its 36-control
-fit API are unchanged.
+fit API are unchanged. The full inclusive port is incomplete: no complete nominal
+or full-XML-variation tune is qualified. The linked
+[coverage ledger](../audit/full-port-execution-2026-10-31/coverage-ledger.json)
+keeps inventory, concrete family profiles and tune closure separate.
 
 The [initial identity](../audit/full-port-execution-2026-10-31/initial-identity.json)
 verifies GENIE `b230cbdd6b35bedcd0725cd0962a9ff57d58d695`, preserves its unrelated
@@ -23,12 +26,20 @@ explicit source/asset dependencies; the initial identity is not qualification.
   providers at recorded native points, 133 consumer/key derivative coordinates;
   direct Rosenbluth/BBA07 has 39 active XML columns, native support checks and
   independent Q²-bin integrals. This is not all P10/P11 or full G21 tune closure.
+- [Free weak QE](FREE_WEAK_PORT.md): Llewellyn–Smith CC with 42 active XML
+  coordinates and Ahrens NC with seven, covering the six flavors/signs on their
+  allowed free targets. Native point values, two-step XML derivatives and moving
+  Q² integrals pass. Ahrens native totals pass the sampled value/gradient checks;
+  the LS default COM total remains a separate unqualified contract.
 - [Conditional nuclear measures](GENERAL_NUCLEAR_PORT.md): LocalFGM/SRC and BR
-  histograms, binding/density services and selected joint removal branches; 61
-  native cases. General radial folds and the MB replacement remain unqualified.
+  histograms, binding/density services and selected joint removal branches; 75
+  native cases. Native endpoint rounding is preserved in eager/JIT evaluation,
+  including valid core-only distributions. General radial folds, full positive-
+  removal normalization and the MB replacement remain unqualified.
 - [Patton CEvNS](CEVNS_PORT.md): direct-model neutron-density moments, recoil/Q²
   measures and integrals under a tightened native numerical profile. Native
-  default moment/total settings are explicitly unpromoted.
+  default moment/total settings are explicitly unpromoted. Raw fixed-rule results
+  report unknown numerical error; a valid input status does not certify convergence.
 - [Leptonic channels](LEPTONIC_PORT.md): all six NuElectron flavors and IMD
   annihilation, including native-y and recoil-bin measures, XML derivatives and
   the distinction between full raw support and native total-provider bounds.
@@ -45,6 +56,23 @@ The original [253-test C12 regression](../audit/full-port-execution-2026-10-31/c
 passes in 261.87 seconds with unchanged original source/test identities. Its
 runner owns the single heavy-compute lock and atomically checkpoints test items.
 Family tests and native fixtures are additional, not replacements for these gates.
+The final [combined new-code test run](../audit/full-port-execution-2026-10-31/integration/new-tests-final/README.md)
+passes all 112 tests in ten new files in 14.05 seconds, with no skips and verified
+unchanged source identities. It is disjoint from the 253-test baseline.
+
+[Independent core review](../audit/full-port-execution-2026-10-31/review-core/REVIEW.md),
+[nuclear/CEvNS review](../audit/full-port-execution-2026-10-31/review-nuclear-cevns/REVIEW.md)
+and [weak review](../audit/full-port-execution-2026-10-31/review-weak/REVIEW.md)
+record the reproduced findings, repairs and final source identities. The latter
+checks 260 cached native receipts and all 49 active weak XML coordinates.
+
+A [clean-environment execution check](../audit/full-port-execution-2026-10-31/standalone-families/README.md)
+passes 16 eager/JIT fixture cases across nuclear, coherent, leptonic and weak
+kernels. Audit hooks reject native imports, subprocesses, library loads and
+reference-tree reads; the loaded-image inventory contains no GENIE/ROOT.
+[Final reference checks](../audit/full-port-execution-2026-10-31/standalone-families/reference-identities.json)
+match both reference commits, 1,149 source/config files, 47 libraries and four
+build/config identities. This does not expand the declared physics domains.
 
 `core.elastic.compile_free_elastic` consumes the standalone
 [BBA07 manifest](../config/free-elastic-bba07.json) and provides values, a selected
@@ -53,6 +81,7 @@ fail explicitly. The direct e± free-target profile is separate from native G21
 hybrid dispatch: the current G21 positron/free branch resolves to SuSAv2 and
 fails its process predicate. The integrated e− proton values agree with the
 independent generic driver/hybrid oracle at three points.
+The qualified factory requires JAX x64 and rejects implicit float32 execution.
 
 ```sh
 .venv/bin/python examples/free_elastic.py
@@ -62,6 +91,10 @@ independent generic driver/hybrid oracle at three points.
 These examples use only JAX and the manifest. Their qualification remains the
 recorded points/configurations, and the new wrapper has no production-throughput
 claim. Existing C12 adapters and all 36 fit controls remain unchanged.
+The final [isolated example receipts](../audit/full-port-execution-2026-10-31/integration/standalone-free-elastic-final/summary.json)
+check e−/proton and e+/neutron values, JVP/VJP, source identities and absence of
+native imports/calls/images. Each complete cold process takes about 1.2 seconds;
+this is an execution smoke check, not a throughput benchmark.
 
 ## Shared contracts (P01)
 
@@ -133,3 +166,25 @@ Remaining P02 work: other coordinate contracts, dynamic helper/read closure,
 optional-key fixtures, generic projection/refinement and remaining build profiles.
 Native total integrators are exposed without asserting equivalence to all
 standalone inclusive projections.
+
+## Remaining work and exact next task
+
+The next executable task is the free `FullDifferentialXSec`/COM limit used by
+`NewQELXSec`, with native value and active-XML derivative checks. At sampled
+5-GeV points the LS native total differs by 0.034–0.174% from its integrated
+natural-Q² formula. The port preserves that distinction; no fitted scale or
+altered native source conceals it.
+
+Other ready work remains in the [task queue](../audit/full-port-execution-2026-10-31/task-queue.json):
+joint radial nuclear measures; spectral/effective-SF models; general SuSAv2/MEC,
+RES/SPP and DIS/HEDIS coverage beyond the retained C12 slices; other coherent,
+diffractive, leptonic/rare and exotic families; dynamic configuration/asset closure;
+general projections, fit operators and all-tune composition. The 11 missing
+native dictionaries require a separate optional reference build, leaving the
+current GENIE checkout read-only. All remain in scope.
+
+Timing claims are deliberately narrow. Recorded warm conditional nuclear arrays
+take about 12–20 microseconds for values and 33–78 microseconds for selected
+Jacobians; the 294-point NuElectron batch takes about 5.3 microseconds. These are
+kernel measurements in their receipts, not end-to-end inclusive or fit performance.
+The new weak profiles have validation timings but no production-throughput claim.

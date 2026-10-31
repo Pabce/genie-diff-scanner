@@ -209,7 +209,7 @@ restriction and retains native nonsmooth branch changes. The original
 remain documented. The general 100-input observable remains the interface for
 other parameter subsets.
 
-The next milestone is [full G21 XML parameter coverage](docs/ALL_G21_PARAMETERS.md): extend the implemented generic specifications and dependency-based preparation to broader boundary/target support. Underlying tensor responses are phase two. Exact reproduction of the student's optimum is not required.
+Within the retained C12 workstream, the next milestone is [full G21 XML parameter coverage](docs/ALL_G21_PARAMETERS.md): extend the implemented generic specifications and dependency-based preparation to broader boundary/target support. Underlying tensor responses are phase two. Exact reproduction of the student's optimum is not required.
 
 The [all-supported-XML functionality fit](docs/ALL_XML_FIT.md) selects all 36
 reviewed continuous G21/EM/C12 controls on the same four spectra, using live

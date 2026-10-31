@@ -57,8 +57,9 @@ explicit source/asset dependencies; the initial identity is not qualification.
   asset because the native reader fails on the nominal file; this is not
   nominal G21 qualification. [Nieves MEC](NIEVES_MEC_PORT.md) now has direct
   density and bounded projection evidence, including an explicit signed-response
-  diagnostic for a native negative region. Optional W maps, empirical MEC and
-  general SuSAv2 QE remain active.
+  diagnostic for a native negative region. [Optional W-map finite bins](MEC_MAP_INTEGRALS.md)
+  now have native two-step derivative and refinement checks for9/19/43 live
+  coordinates. Their full totals, empirical MEC and general SuSAv2 QE remain active.
 - [Patton CEvNS](CEVNS_PORT.md): direct-model neutron-density moments, recoil/Q²
   measures and integrals under a tightened native numerical profile. Native
   default moment/total settings are explicitly unpromoted. Raw fixed-rule results
@@ -204,10 +205,17 @@ standalone inclusive projections.
 
 ## Remaining work and exact next task
 
-Active packages cover BSKLN/SPP/MK, optional/empirical MEC, and nuclear NewQEL
-angular/state folds. [Fixed-state NewQEL](NUCLEAR_QEL_COM_PORT.md) now passes
+Active packages cover MK, empirical MEC, and nuclear NewQEL state folds.
+[BSKLN](WEAK_RES_PORT.md) now has five explicit profiles with19 unique XML
+controls. Legacy SPP composition and process diagnostics preserve the unresolved
+advertised configuration and do not qualify a positive native no-skip density.
+[Fixed-state NewQEL](NUCLEAR_QEL_COM_PORT.md) now passes
 42 XML and seven geometry-coordinate checks, and its
 [COM angular map](NUCLEAR_QEL_ANGLES_PORT.md) matches 972 native points.
+Its [angular integral](NUCLEAR_QEL_ANGULAR_INTEGRAL_PORT.md) now has native
+refinement, all42 XML and six geometry-coordinate derivative checks. Independent
+review repaired a checked-wrapper status that could overstate zero-rate gradient
+convergence; raw integral formulas and accepted native evidence are unchanged.
 Free RS has an independent review and exact tau-knot/Omega-zero source bridges.
 
 Root has sealed [general DIS densities](GENERAL_DIS_CROSS_SECTIONS.md):
@@ -215,8 +223,12 @@ Root has sealed [general DIS densities](GENERAL_DIS_CROSS_SECTIONS.md):
 off-shell mass separation,13 focused tests and20 isolated execution cases.
 [Two CC finite-bin pilots](GENERAL_DIS_INTEGRALS.md) also have independent
 native-node, derivative and refinement evidence. Full totals, outgoing-lepton
-projections, AGKY/HEDIS and nuclear folding remain open; the native total path
-sets flags that change the integrand and is being verified separately.
+projections, AGKY/HEDIS and nuclear folding remain open. The
+[native total path](DIS_NATIVE_TOTAL_CONTRACT.md) sets flags that change the
+integrand; its separate density now passes27-coordinate checks. Native total
+refinement failed and the status observer records evaluation-cap failures,
+including an inconsistent EM zero. Pure full-support CC quadrature matches native
+at its nodes but has not yet passed value refinement. No full total is promoted.
 None of these family slices closes a full tune.
 
 The [task queue](../audit/full-port-execution-2026-10-31/task-queue.json) retains

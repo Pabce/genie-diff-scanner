@@ -247,3 +247,11 @@ execution have bounded evidence. [Two CC finite bins](docs/GENERAL_DIS_INTEGRALS
 also pass native-node, derivative and refinement checks. Full totals, outgoing
 projections, nuclear folds and tune closure remain active work. The original
 C12 implementation and its 36 controls are unchanged.
+
+The latest bounded additions are [BSKLN and legacy SPP dispositions](docs/WEAK_RES_PORT.md),
+[fixed-state nuclear angular integrals](docs/NUCLEAR_QEL_ANGULAR_INTEGRAL_PORT.md),
+and [optional MEC W-map finite bins](docs/MEC_MAP_INTEGRALS.md). The
+[fresh DIS total-path density](docs/DIS_NATIVE_TOTAL_CONTRACT.md) has separate
+27-coordinate evidence; full totals remain unqualified after numerical refinement
+failures. See the [execution ledger](docs/INCLUSIVE_PORT_EXECUTION.md) for
+current boundaries. No full tune is qualified.

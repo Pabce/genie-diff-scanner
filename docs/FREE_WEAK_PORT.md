@@ -152,3 +152,9 @@ selected XML. Native authorship/terms remain credited to the GENIE
 Collaboration (including Costas Andreopoulos and subsequent contributors);
 this is local independent numerical implementation and oracle output, not
 publication or a redistribution of native source/data payloads.
+
+The subsequent [free COM implementation](FREE_WEAK_COM_PORT.md) supplies the
+separate full-differential contraction and its resolved support integral.
+It also distinguishes the native unsplit `Integral()` numerical behavior from
+an explicitly support-split native reference. The historical Q²-density
+receipts above retain their original scope and inputs.

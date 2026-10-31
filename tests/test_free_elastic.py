@@ -27,8 +27,8 @@ def test_analytic_delta_measure_bin_matches_angle_integration():
     expected=np.dot(w,m.dsigma_dcosine)*(c1-c0)/2
     np.testing.assert_allclose(value,expected,rtol=5e-13)
     q2=2*M*(e-m.outgoing_energy)
-    momentum=np.sqrt(e*e-.00051099895**2);outgoing=np.sqrt(np.asarray(m.outgoing_energy)**2-.00051099895**2)
-    np.testing.assert_allclose(q2,2*(e*m.outgoing_energy-momentum*outgoing*cs-.00051099895**2),rtol=3e-14)
+    momentum=np.sqrt(e*e-.0005109989461**2);outgoing=np.sqrt(np.asarray(m.outgoing_energy)**2-.0005109989461**2)
+    np.testing.assert_allclose(q2,2*(e*m.outgoing_energy-momentum*outgoing*cs-.0005109989461**2),rtol=3e-14)
     assert float(rosenbluth_bin('Dipole',P,e,e+1,e+2,c0,c1,M,proton=True,alpha=ALPHA))==0.
 
 

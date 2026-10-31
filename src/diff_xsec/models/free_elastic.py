@@ -17,18 +17,18 @@ class ElasticMeasure(NamedTuple):
     valid: object
 
 
-def elastic_energy(energy, cosine, mass, lepton_mass=.00051099895):
+def elastic_energy(energy, cosine, mass, lepton_mass=.0005109989461):
     """Physical free-target two-body outgoing energy, positive elastic root."""
     p2=energy**2-lepton_mass**2
     numerator=(energy+mass)*(mass*energy+lepton_mass**2)+p2*cosine*jnp.sqrt(mass**2-lepton_mass**2*(1-cosine**2))
     return numerator/((energy+mass)**2-p2*cosine**2)
 
 
-def q2_from_cosine(energy, cosine, mass, lepton_mass=.00051099895):
+def q2_from_cosine(energy, cosine, mass, lepton_mass=.0005109989461):
     return 2*mass*(energy-elastic_energy(energy,cosine,mass,lepton_mass))
 
 
-def native_em_q2_limits(energy,mass,lepton_mass=.00051099895,q2_min=.02):
+def native_em_q2_limits(energy,mass,lepton_mass=.0005109989461,q2_min=.02):
     """Exact pinned electromagnetic::InelQ2Lim_W algebra at W=mass.
 
     This native support prescription differs slightly from exact two-body
@@ -45,7 +45,7 @@ def native_em_q2_limits(energy,mass,lepton_mass=.00051099895,q2_min=.02):
 
 def rosenbluth_dq2(energy, q2, mass, form_factors, *, proton: bool,
                     alpha, scale=1., assume_free_nucleon: bool = False,
-                    lepton_mass=.00051099895, q2_min=.02, check_kinematics: bool = True):
+                    lepton_mass=.0005109989461, q2_min=.02, check_kinematics: bool = True):
     """dσ/dQ² in GeV^-4; physical forbidden q2 is zero, malformed input NaN.
 
     Native kIAssumeFreeNucleon returns before QEL-EM-XSecScale. An actual free
@@ -83,7 +83,7 @@ def rosenbluth_dq2(energy, q2, mass, form_factors, *, proton: bool,
 
 
 def rosenbluth_elastic_measure(model, p, energy, cosine, mass, *, proton: bool,
-                               alpha, scale=1., q2_min=.02, lepton_mass=.00051099895, **form_factor_options):
+                               alpha, scale=1., q2_min=.02, lepton_mass=.0005109989461, **form_factor_options):
     """Return δ(Eprime-Eelastic) dσ/dcosine, never an ordinary 2D density."""
     q2=q2_from_cosine(energy,cosine,mass,lepton_mass)
     ep=elastic_energy(energy,cosine,mass,lepton_mass)
@@ -99,7 +99,7 @@ def rosenbluth_elastic_measure(model, p, energy, cosine, mass, *, proton: bool,
 
 def rosenbluth_bin(model, p, energy, ep_lower, ep_upper, cosine_lower,
                     cosine_upper, mass, *, proton: bool, alpha, scale=1.,
-                    q2_min=0.02, order: int=64, lepton_mass=.00051099895, **form_factor_options):
+                    q2_min=0.02, order: int=64, lepton_mass=.0005109989461, **form_factor_options):
     """Integrate the elastic measure over an Eprime/cosine rectangle (GeV^-2).
 
     Integrating in Q² exposes all moving endpoints to AD. Derivatives at equal

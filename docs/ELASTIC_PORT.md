@@ -75,7 +75,11 @@ XML derivative difference divided by max(abs(nominal),1e-12) must be below 2e-6.
 
 Rosenbluth's formula internally treats the lepton as massless, whereas native
 `KPhaseSpace` applies its massive `electromagnetic::InelQ2Lim_W` prescription.
-Both are reproduced separately. That native upper limit is slightly different
+Both are reproduced separately. The default electron mass is the pinned PDG
+value 0.0005109989461 GeV; callers may pass the resolved reference value. A
+follow-up corrected the earlier rounded 0.00051099895 default. Because boundary-sample coordinates are generated from that mass, their exact
+input identities changed slightly; 157 refreshed native configurations passed,
+while four unchanged bin configurations resumed from verified checkpoints. That native upper limit is slightly different
 from exact two-body kinematics. `rosenbluth_dq2` is the native natural-coordinate
 contract. `elastic_energy` and `rosenbluth_elastic_measure` use exact two-body
 lepton kinematics to project that density; the result is

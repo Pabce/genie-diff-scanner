@@ -237,3 +237,21 @@ methods and the selected MK/Galster/axial providers at the pinned commit above.
 The native headers credit the GENIE Collaboration, I. Kakorin, V. Naumov,
 M. Kabirnezhad and C. Andreopoulos. This transcription adds no native callback
 or runtime dependence on GENIE, ROOT or their XML files.
+
+The subsequent [massless-current source bridge](../audit/full-port-execution-2026-10-31/weak-res/mk-massless-current-v1/summary.json)
+resolves the native identities `kl=k2`, `ap=0` and the absent scalar-helicity
+normalization equal to one before differentiation. The physical massless
+branch has `k2>0`. This removes inactive square-root 0/0 derivatives when W or
+Q² moves; every previous CC expression is unchanged. Twelve independent
+two-step native coordinate derivatives pass (maximum scaled error 4.74e-8),
+and all prior NC XML groups agree with the sealed value/Jacobian fixtures
+to 2.07e-14 relative and 3.89e-13 scaled respectively. The original source,
+failed moving-node reproduction and source identities are retained. This
+repair does not change the distinct unsupported native NC total geometry.
+
+The advertised MK `Default` configuration remains unresolved. Its bounded
+[native construction audit](../audit/full-port-execution-2026-10-31/weak-res/mk-default-construction-v1/summary.json)
+fails at the required `UsePauliBlockingForRES` read, and source/XML inspection
+also finds no `XSec-Integrator`. The named `NoPauliBlock` configuration used
+above supplies the required controls; no native XML is repaired or overridden
+to make the advertised `Default` appear qualified.

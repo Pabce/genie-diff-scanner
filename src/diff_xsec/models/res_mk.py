@@ -62,8 +62,12 @@ def kinematics(energy,w,q2,cosine,*,final_mass,probe,author_code,constants):
     m=(constants.proton_mass+constants.neutron_mass)/2;mpi2=constants.pion_mass**2;ml2=final_mass**2
     q0=(w*w-m*m+mpi2)/(2*w);k0=(w*w-m*m-q2)/(2*w);qm=jnp.sqrt(jnp.maximum(0.,q0*q0-mpi2));km=jnp.sqrt(k0*k0+q2)
     k2=(m*m+2*m*energy-w*w-ml2)/(2*w);k1=k2+k0;p10=(w*w+m*m+q2)/(2*w)
-    kl=jnp.sqrt(jnp.maximum(0.,k2*k2-ml2));ct=jnp.where(kl>0,(2*k1*k2-q2-ml2)/jnp.where(kl>0,2*k1*kl,1.),0.);ct=jnp.clip(ct,-1.,1.)
-    ap=jnp.sqrt(k1*(k2-kl));am=jnp.sqrt(k1*(k2+kl));cm=jnp.sqrt(1-ct);cp=jnp.sqrt(1+ct)
+    # On the physical massless branch k2>0, native sqrt(k2²)=k2 and ap=0
+    # identically. Resolve that identity before AD to avoid sqrt(0)'s 0/0.
+    kl=k2 if final_mass==0. else jnp.sqrt(jnp.maximum(0.,k2*k2-ml2))
+    ct=jnp.where(kl>0,(2*k1*k2-q2-ml2)/jnp.where(kl>0,2*k1*kl,1.),0.);ct=jnp.clip(ct,-1.,1.)
+    ap=jnp.zeros_like(k1) if final_mass==0. else jnp.sqrt(k1*(k2-kl))
+    am=jnp.sqrt(k1*(k2+kl));cm=jnp.sqrt(1-ct);cp=jnp.sqrt(1+ct)
     e1p=2*ap*(k1-kl)/km*cp;e1m=-2*am*(k1+kl)/km*cm;e2p=2*ap*cp;e2m=2*am*cm
     e0m=-2*am*cp;e0p=2*ap*cm;ezm=-2*am*(k1-kl)/km*cp;ezp=2*ap*(k1+kl)/km*cm
     if probe<0:
@@ -71,7 +75,9 @@ def kinematics(energy,w,q2,cosine,*,final_mass,probe,author_code,constants):
         e0m=2*ap*cm;e0p=2*am*cp;ezm=2*ap*(k1+kl)/km*cm;ezp=2*am*(k1-kl)/km*cp
         if author_code:e1p,e1m,e2p,e2m=-e1p,-e1m,-e2p,-e2m
     clp=(e1p-e2p)/2**.5;clm=(e1m-e2m)/2**.5;crp=-(e1p+e2p)/2**.5;crm=-(e1m+e2m)/2**.5
-    csp=jnp.sqrt(jnp.abs(e0p*e0p-ezp*ezp));csm=jnp.sqrt(jnp.abs(e0m*e0m-ezm*ezm));csp=jnp.where(csp==0,1.,csp);csm=jnp.where(csm==0,1.,csm)
+    csp=jnp.ones_like(k1) if final_mass==0. and probe>0 else jnp.sqrt(jnp.abs(e0p*e0p-ezp*ezp))
+    csm=jnp.ones_like(k1) if final_mass==0. and probe<0 else jnp.sqrt(jnp.abs(e0m*e0m-ezm*ezm))
+    csp=jnp.where(csp==0,1.,csp);csm=jnp.where(csm==0,1.,csm)
     wp,wm=w+m,w-m;qk=q0*k0-km*qm*cosine
     o1p=jnp.sqrt((wp*wp+q2)*(wp*wp-mpi2))/(2*w);o1m=jnp.sqrt(jnp.maximum(0.,(wm*wm+q2)*(wm*wm-mpi2)))/(2*w)
     o2p=jnp.sqrt((wp*wp+q2)/(wp*wp-mpi2));o2m=jnp.where(wm*wm>mpi2,jnp.sqrt((wm*wm+q2)/jnp.where(wm*wm>mpi2,wm*wm-mpi2,1.)),0.)

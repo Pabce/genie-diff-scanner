@@ -49,3 +49,14 @@ def test_invalid_parameters_cannot_become_below_threshold_zeros():
     assert mk.density(p,.1,1.3,.2,0.,**kwargs)==0
     assert jax.grad(lambda e:mk.density(p,e,1.3,.2,0.,**kwargs))(.1)==0
     with pytest.raises(ValueError):mk.density(p,5.,1.3,.2,0.,channel=1,probe=-14,branching=BR)
+
+
+def test_massless_moving_coordinates_have_native_finite_derivatives():
+    evidence=json.loads((FIX.parent.parent/'mk-massless-current-v1/summary.json').read_text())
+    for case in evidence['coordinate_checks']:
+        def fn(x):return mk.density(DATA['parameters']['NC'],*x,.2,channel=case['channel'],probe=case['probe'],branching=BR,constants=CONSTANTS,phi=.7)
+        derivative=np.asarray(jax.jit(jax.jacfwd(fn))(jnp.array(case['point'])))
+        assert np.all(np.isfinite(derivative))
+        np.testing.assert_allclose(derivative,case['gradient'],rtol=2e-11,atol=1e-25)
+        for check in case['finite_differences']:
+            assert abs(derivative[check['coordinate']]-check['native_fd'])/abs(case['value'])<1e-6

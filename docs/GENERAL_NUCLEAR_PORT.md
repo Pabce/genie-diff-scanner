@@ -175,7 +175,9 @@ Reproduce the native audit from the existing local linker receipt:
    exceeds one the accepted distribution is saturated. The intended MB density
    and this sampling prescription differ. No sampler defect is copied into a
    claimed physics kernel, and `SRC-Ermv-C/sigma` are unsupported for this branch.
-3. Complete NuclearModelMap dispatch. The [SF1d public probability/removal
+3. The [NuclearModelMap dispatch](NUCLEAR_MODEL_MAP_PORT.md) now preserves
+   native child/key selection and each probability measure. Its remaining work
+   is connecting model-specific inclusive folds. The [SF1d public probability/removal
    profile](SPECTRAL_FUNCTION_1D_PORT.md) now preserves its exact spline wrapper
    and live cutoff/normalization, but its native generated-state measure remains
    unqualified because the rejection ceiling is too low. The 2D SpectralFunc
@@ -198,3 +200,18 @@ values and exact native endpoint rounding. Its v5 campaign reused all 61 cases
 and added 14 in 7.89 seconds. The final v6 reanalysis reused all 75 native outputs,
 verified the recorded runtime library hashes, and rechecked values/derivatives
 under the final module identity in 2.70 seconds. Final focused tests pass 23 cases.
+
+## ROOT lookup follow-up
+
+Native ROOT 6.40 `TAxis::FindBin` computes the uniform bin width first and
+corrects a rounded index against neighboring width-multiple boundaries. The
+previous scaled-floor lookup differed at a few internal bin-edge ULPs. The
+[lookup-only repair](../audit/full-port-execution-2026-10-31/nuclear-lookup/qualification-v4/summary.json)
+now matches 30,901 native probes exactly in eager and compiled execution,
+including signed zero and its subnormal neighbors. Histogram fill masses and
+interval integrals are unchanged. The [v8 conditional replay](../audit/full-port-execution-2026-10-31/nuclear/qualification-v8/summary.json)
+reuses all 75 native cases, and the [dependency bridge](../audit/full-port-execution-2026-10-31/nuclear-lookup/dependency-bridge.json)
+proves that every other definition consumed by the radial, EffectiveSF, SF1d
+and CEvNS kernels is unchanged. Original C12 modules are untouched. The cited
+conditional-array timings above are historical measurements of the unchanged
+histogram construction; they do not benchmark the new lookup.

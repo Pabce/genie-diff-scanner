@@ -32,9 +32,14 @@ project license. No external tensor or PDF assets are imported by this slice.
 
 LocalFGM needs a specified radius, target and hit species. Its `Histogram.masses`
 are dimensionless probabilities, not dP/dp and not a nuclear cross section.
-The p grid used to fill GENIE's histogram is `i*pmax/(N-1)`, whereas bin edges
-are `i*pmax/N`. The final fill is overflow and excluded from normalization.
-The implementation retains this distinction. Empty/invalid measures return an
+The p grid used to fill GENIE's histogram evaluates `dp=pmax/(N-1)` then
+`p=i*dp`, whereas bin edges are `i*pmax/N`. In exact arithmetic the final fill
+is overflow. Native double rounding can put it just below pmax, retaining it in
+the last regular bin. This matters in core-only configurations: at pmax=.1005
+GeV, the native last-bin mass is .02984924623115578. JAX barriers on both the
+division denominator and divided step preserve the native operation order under
+JIT; a barrier on the step alone permits reciprocal multiplication with different
+rounding. Eager and compiled values are independently checked. Empty/invalid measures return an
 invalid flag and NaNs; they do not silently acquire a p=0 atom.
 
 The nuclear removal registry has a non-obvious native convention: entries are
@@ -49,6 +54,19 @@ maxima (LocalFGM 1 GeV and BR 4 GeV) lie on integer-topology boundaries. Values
 there are supported, but a requested pmax derivative is rejected. Within an
 open topology cell all normalization and bin edges remain differentiable inputs.
 Derivative requests also reject kF/cutoff coincidences with fill abscissae.
+The filled endpoint is included when rounding places it in a regular bin.
+When the endpoint can carry mass, pmax derivatives are explicitly unavailable:
+its floating-point bin membership can flip inside a fixed bin-count cell.
+The recorded original tail-zero pmax derivative profiles remain qualified.
+
+Core-only native histograms with kF>=pmax are supported, including BR kF=pmax
+without evaluating its inactive singular tail coefficient. LocalFGM also permits
+cutoff<=kF with SRC fraction below one: normalization cancels its residual core
+coefficient. Empty SRC=1 cores remain invalid. BR retains the native source
+assertion cutoff<pmax; LocalFGM permits cutoff=pmax. Positive-removal conditioning
+requires finite offset and, in the momentum-dependent branch, finite positive
+kF and mass. Malformed active inputs yield NaN weights and normalization; inactive
+kF/mass inputs in the constant-removal branch do not affect the measure.
 
 For LocalFGM SRC, cutoff dependence remains live even between fill crossings
 through the tail coefficient. For BR, cutoff changes only fill membership, so
@@ -66,8 +84,8 @@ separate from continuous fit coordinates.
 
 ## Native evidence
 
-[Final comparison summary](../audit/full-port-execution-2026-10-31/nuclear/qualification-v4/summary.json)
-records 61 native process cases. It verifies both species of He4, C12, O16,
+[Final comparison summary](../audit/full-port-execution-2026-10-31/nuclear/qualification-v6/summary.json)
+records 75 native process cases. The original 61 verify both species of He4, C12, O16,
 Ar40, Fe56 and Pb208; radii 1.3 fm for the lighter targets and 3 fm for the
 heavier targets, with additional C12 r=0 and 6 fm. Conditional source profiles
 use G21's resolved **SuSA** Fermi table, SRC fractions 0, .12 and .2,
@@ -75,6 +93,12 @@ LocalFGM pmax 1/1.0005 GeV, BR pmax 4.0005 GeV, and an explicit positive
 removal offset .0317 GeV. A BR parameterized Ar40-neutron case is separate.
 These are sampled native validation points, not an unrestricted target/domain
 qualification.
+
+Fourteen additional C12-proton cases cover core-only histograms at pmax .2005
+GeV, BR kF=pmax, an absent LocalFGM SRC tail at cutoff .15 GeV, and both models'
+rounded-in endpoint at pmax .1005 GeV/cutoff .09 GeV. Native finite differences
+at two steps verify that core-only SRC fraction and BR kF are inactive after
+normalization. Their pmax derivatives are not promoted.
 
 The maximum bin-mass discrepancy is 5.56e-17, maximum density/binding/kF scalar
 relative discrepancy 3.3e-16, and maximum sampled removal-energy discrepancy
@@ -99,21 +123,21 @@ The final v3 audit reuses all 57 by exact binary/native/input/output identities,
 adds four removal-derivative cases, and completes in 3.63 s. Individual receipts
 retain timings and commands; no expensive physics artifacts were discarded.
 
-[Identity receipt](../audit/full-port-execution-2026-10-31/nuclear/qualification-v4/identity.json)
+[Identity receipt](../audit/full-port-execution-2026-10-31/nuclear/qualification-v6/identity.json)
 locks native libraries/configuration/source/PDG data, adapter and module hashes.
 [Runtime images](../audit/full-port-execution-2026-10-31/nuclear/runtime-libraries.json)
 add hashes for 102 actual loadable images observed with DYLD_PRINT_LIBRARIES,
 including ROOT/dependencies; system shared-cache images remain in the linked
 runtime log. Native processes never supply production values or derivatives.
 
-Thirteen focused tests cover invalid measures, exact interval/moment integrals,
+Twenty-three focused tests cover invalid measures, exact interval/moment integrals,
 XML selection, histogram topology boundaries, active coefficient dependence,
 positive-removal support and the saved native receipt. A small
-[CPU timing probe](../audit/full-port-execution-2026-10-31/nuclear/timing-scoped.json)
-measures 1000-bin LocalFGM values/(pmax, cutoff, SRC) Jacobians at 17/23
-microseconds and 4000-bin BR values/(pmax, cutoff) Jacobians at 43/60
+[CPU timing probe](../audit/full-port-execution-2026-10-31/nuclear/timing-v2.json)
+measures 1000-bin LocalFGM values/(pmax, cutoff, SRC) Jacobians at 12/33
+microseconds and 4000-bin BR values/(pmax, cutoff) Jacobians at 20/78
 microseconds after compilation; kF is held fixed in this timing probe. Compilation/first-call
-costs are 34–63 ms. These conditional-array timings are not full-fold performance
+costs are 33–61 ms. These conditional-array timings are not full-fold performance
 qualification and do not replace broader production benchmarks.
 
 Reproduce the native audit from the existing local linker receipt:
@@ -156,3 +180,9 @@ measure cannot become an apparently physical zero. The new tests cover this
 case; all 13 focused tests pass. The [v4 reanalysis](../audit/full-port-execution-2026-10-31/nuclear/qualification-v4/summary.json)
 reuses and rechecks all 61 native cases under the updated module identity in
 2.16 seconds. Their well-formed scientific values and gradients are unchanged.
+
+The subsequent independent review added finite conditioning guards, core-only
+values and exact native endpoint rounding. Its v5 campaign reused all 61 cases
+and added 14 in 7.89 seconds. The final v6 reanalysis reused all 75 native outputs,
+verified the recorded runtime library hashes, and rechecked values/derivatives
+under the final module identity in 2.70 seconds. Final focused tests pass 23 cases.

@@ -84,6 +84,55 @@ def test_removal_is_joint_and_positive_cut_is_inside_bins():
     with pytest.raises(NotImplementedError):n.positive_removal_histogram(h,.22,.938,.01,use_mb=True)
 
 
+@pytest.mark.parametrize('kf,mass,offset',[(.22,.938,jnp.inf),(jnp.inf,.938,.01),(-.22,.938,.01),(.22,-.938,.01),(.22,jnp.nan,.01)])
+def test_positive_removal_rejects_malformed_active_inputs(kf,mass,offset):
+    h=n.local_histogram(n.LocalParameters(src_fraction=.2),.22,n.HistogramSpec(1000))
+    _,_,weights,norm=n.positive_removal_histogram(h,kf,mass,offset,momentum_dependent=True)
+    assert np.isnan(weights).all() and np.isnan(norm)
+
+
+def test_constant_removal_does_not_depend_on_inactive_kf_or_mass():
+    h=n.local_histogram(n.LocalParameters(),.22,n.HistogramSpec(1000))
+    _,_,weights,norm=n.positive_removal_histogram(h,jnp.nan,jnp.nan,.01)
+    np.testing.assert_allclose(weights,h.masses,rtol=2e-15)
+    assert norm==pytest.approx(1.)
+    assert np.isnan(n.positive_removal_histogram(h,.22,.938,jnp.inf)[3])
+
+
+@pytest.mark.parametrize('model,p',[(n.local_histogram,n.LocalParameters(.2005,.15,.2)),(n.br_histogram,n.BRParameters(.2005,.15))])
+def test_core_only_histogram_and_safe_inactive_tail(model,p):
+    spec=n.HistogramSpec.at(p.pmax)
+    for kf in (.228,p.pmax):
+        h=model(p,kf,spec)
+        assert h.valid
+        expected=jnp.arange(spec.nbins,dtype=float)**2
+        expected=expected.at[-1].set(0.);expected/=expected.sum()
+        np.testing.assert_allclose(h.masses,expected,atol=1e-16)
+        assert np.isfinite(jax.jacfwd(lambda k:model(p,k,spec).masses)(kf)).all()
+    assert n.derivative_domain(p,p.pmax,spec,['kf'])
+    with pytest.raises(ValueError,match='final-fill'):
+        n.derivative_domain(p,p.pmax,spec,['pmax'])
+
+
+def test_native_last_fill_rounding_is_preserved_under_jit():
+    spec=n.HistogramSpec(100)
+    f=lambda maximum:n.br_histogram(n.BRParameters(maximum,.09),.228,spec).masses
+    for actual in (f(.1005),jax.jit(f)(.1005)):
+        assert actual[-1]==pytest.approx(.02984924623115578,abs=2e-16)
+        assert actual.sum()==pytest.approx(1.,abs=1e-14)
+    with pytest.raises(ValueError,match='fill crossing'):
+        n.derivative_domain(n.BRParameters(.1005,.09),.1005,spec,['kf'])
+
+
+def test_absent_local_src_tail_and_native_br_cutoff_constraint():
+    p=n.LocalParameters(1.0005,.15,.2);spec=n.HistogramSpec.at(p.pmax)
+    h=n.local_histogram(p,.26,spec)
+    assert h.valid
+    np.testing.assert_allclose(h.masses,n.local_histogram(p._replace(src_fraction=0),.26,spec).masses,atol=1e-16)
+    assert not n.local_histogram(p._replace(src_fraction=1),.26,spec).valid
+    assert not n.br_histogram(n.BRParameters(.2005,.2005),.228,n.HistogramSpec(200)).valid
+
+
 def test_removal_xml_is_resolved_by_z_with_first_isotope_winning():
     registry={'RFG-NucRemovalE@Pdg=1000060130':.045,'RFG-NucRemovalE@Pdg=1000060120':.025}
     eb,key=n.resolve_removal_energy(registry,n.Target(13,6))
@@ -101,7 +150,7 @@ def test_fermi_xml_reader_and_native_nearest_z(tmp_path):
 
 
 def test_saved_native_qualification_receipt():
-    path=Path(__file__).parents[1]/'audit/full-port-execution-2026-10-31/nuclear/qualification-v4/summary.json'
+    path=Path(__file__).parents[1]/'audit/full-port-execution-2026-10-31/nuclear/qualification-v6/summary.json'
     if not path.exists():pytest.skip('Native qualification has not been run')
     s=json.loads(path.read_text())
     assert s['passed'] and s['native_cases']>=30

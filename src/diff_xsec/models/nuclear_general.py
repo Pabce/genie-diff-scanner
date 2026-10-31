@@ -12,6 +12,7 @@ from dataclasses import dataclass
 from typing import NamedTuple
 import math
 import xml.etree.ElementTree as ET
+import jax
 import jax.numpy as jnp
 
 
@@ -102,6 +103,16 @@ def _histogram(raw, pmax, spec, valid):
     return Histogram(jnp.arange(spec.nbins+1)*pmax/spec.nbins,masses,valid,norm)
 
 
+def _native_fill_grid(pmax,spec):
+    # Native forms dp first, then i*dp. Preserve that double operation order:
+    # the last fill can round below pmax and remain in the last regular bin.
+    # Barrier the denominator too: XLA otherwise replaces division by a known
+    # integer with reciprocal multiplication, which changes endpoint rounding.
+    denominator=jax.lax.optimization_barrier(jnp.asarray(spec.nbins-1,dtype=pmax.dtype))
+    dp=jax.lax.optimization_barrier(pmax/denominator)
+    return jnp.arange(spec.nbins)*dp
+
+
 def local_histogram(p, kf, spec):
     """Native LocalFGM conditional momentum-bin masses, including SRC tail.
 
@@ -109,28 +120,32 @@ def local_histogram(p, kf, spec):
     Native scanner empty-grid conventions belong in that scanner's adapter.
     """
     p=type(p)(*(jnp.asarray(v) for v in p));kf=jnp.asarray(kf)
-    x=jnp.arange(spec.nbins)*p.pmax/(spec.nbins-1)
+    x=_native_fill_grid(p.pmax,spec)
     safe=jnp.where(x>0,x,1.)
     tail_den=jnp.where(p.cutoff>kf,1/kf-1/p.cutoff,1.)
     raw=jnp.where(x<=kf,3*(1-p.src_fraction)*x*x/kf**3,
         jnp.where(x<p.cutoff,p.src_fraction/tail_den/safe**2,0.))
-    # The final fill lands in ROOT overflow, excluded from Integral("width").
-    raw=raw.at[-1].set(0.)
-    valid=(kf>0)&(kf<p.pmax)&(p.cutoff>0)&(p.cutoff<=p.pmax)&(p.src_fraction>=0)&(p.src_fraction<=1)
-    valid=valid&((p.src_fraction==0)|(p.cutoff>kf))&(jnp.floor(1000*p.pmax)==spec.nbins)
+    raw=jnp.where(x<p.pmax,raw,0.)
+    # Native core branch still defines a normalized histogram when kF exceeds
+    # the maximum or cutoff. An absent SRC tail does not invalidate the core.
+    valid=jnp.isfinite(kf)&jnp.all(jnp.isfinite(jnp.asarray(p)))&(kf>0)&(p.cutoff>0)&(p.cutoff<=p.pmax)&(p.src_fraction>=0)&(p.src_fraction<=1)
+    valid=valid&(jnp.floor(1000*p.pmax)==spec.nbins)
     return _histogram(raw,p.pmax,spec,valid)
 
 
 def br_histogram(p, kf, spec):
     """Native Bodek-Ritchie bin masses with live kF/cutoff/maximum."""
     p=type(p)(*(jnp.asarray(v) for v in p));kf=jnp.asarray(kf)
-    x=jnp.arange(spec.nbins)*p.pmax/(spec.nbins-1)
+    x=_native_fill_grid(p.pmax,spec)
     safe=jnp.where(x>0,x,1.)
     alpha=(2*kf/jnp.pi)**2
+    # Native scalar evaluation never consumes R when every fill is in the
+    # core. Keep that inactive denominator finite also under vectorized AD.
+    tail_den=jnp.where((kf<p.pmax)&(kf<p.cutoff),1-kf/p.pmax,1.)
     raw=jnp.where(x<=kf,3*x*x/kf**3*(1-6*alpha),
-        jnp.where(x<p.cutoff,6/(1-kf/p.pmax)*alpha*kf/safe**2,0.))
-    raw=raw.at[-1].set(0.)
-    valid=(kf>0)&(kf<p.pmax)&(p.cutoff>0)&(p.cutoff<p.pmax)&(6*alpha<=1)
+        jnp.where(x<p.cutoff,6/tail_den*alpha*kf/safe**2,0.))
+    raw=jnp.where(x<p.pmax,raw,0.)
+    valid=jnp.isfinite(kf)&jnp.all(jnp.isfinite(jnp.asarray(p)))&(kf>0)&(p.cutoff>0)&(p.cutoff<p.pmax)&(6*alpha<=1)
     valid=valid&(jnp.floor(1000*p.pmax)==spec.nbins)
     return _histogram(raw,p.pmax,spec,valid)
 
@@ -171,8 +186,12 @@ def derivative_domain(p,kf,spec,names):
     if int(1000*p.pmax)!=spec.nbins:raise ValueError('Histogram topology mismatch')
     if 'pmax' in names and abs(1000*p.pmax-round(1000*p.pmax))<1e-9:
         raise ValueError('pmax lies on native integer histogram-topology boundary')
-    fills=[i*p.pmax/(spec.nbins-1) for i in range(spec.nbins)]
-    active_tail=not isinstance(p,LocalParameters) or p.src_fraction>0
+    if 'pmax' in names and (kf>=p.pmax or (isinstance(p,LocalParameters) and p.src_fraction>0 and p.cutoff==p.pmax)):
+        raise ValueError('pmax derivative unavailable when final-fill floating-point membership can carry mass')
+    # Match scalar native fill arithmetic, including a rounded-in endpoint.
+    step=p.pmax/(spec.nbins-1)
+    fills=[i*step for i in range(spec.nbins) if i*step<p.pmax]
+    active_tail=p.cutoff>kf and (not isinstance(p,LocalParameters) or p.src_fraction>0)
     if set(names)&{'pmax','kf'} and min(abs(kf-x) for x in fills)<1e-12:
         raise ValueError('kF lies on a native histogram fill crossing')
     if active_tail and set(names)&{'pmax','cutoff'} and min(abs(p.cutoff-x) for x in fills)<1e-12:
@@ -234,8 +253,10 @@ def positive_removal_histogram(histogram,kf,mass,offset,*,momentum_dependent=Fal
     hi=jnp.maximum(edge[:-1],jnp.minimum(edge[1:],cap))
     accepted=histogram.masses*(hi-edge[:-1])/(edge[1:]-edge[:-1])
     norm=jnp.sum(accepted)
-    valid=histogram.valid&(offset>=0)&(norm>0)
-    return edge[:-1],hi,jnp.where(valid,accepted/jnp.where(norm>0,norm,1),jnp.nan),norm
+    valid=histogram.valid&jnp.isfinite(offset)&(offset>=0)&jnp.isfinite(norm)&(norm>0)
+    if momentum_dependent:
+        valid=valid&jnp.isfinite(kf)&(kf>0)&jnp.isfinite(mass)&(mass>0)&jnp.isfinite(cap)
+    return edge[:-1],hi,jnp.where(valid,accepted/jnp.where(norm>0,norm,1),jnp.nan),jnp.where(valid,norm,jnp.nan)
 
 
 def load_fermi_table(path,name='Default'):

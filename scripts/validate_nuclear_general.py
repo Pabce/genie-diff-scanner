@@ -22,6 +22,9 @@ def main():
     native+=list((genie/'src/Physics/NuclearState').glob('*.*'))+[genie/'data/evgen/catalogues/pdg/genie_pdg_table.txt']
     identity={'genie_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=genie,text=True).strip(),'source_hashes':{str(p.relative_to(ROOT)):sha(p) for p in sources},'native_hashes':{str(p):sha(p) for p in native if p.is_file()},'binary_sha256':sha(binary),'build':json.loads((ROOT/'out/reference/nuclear-general-build-command.json').read_text()),'tune':'G21_11a_00_000','jax':jax.__version__,'x64':True,'units':{'momentum':'GeV','radius':'fm','density':'fm^-3','probabilities':'dimensionless bin masses'},'scope':'conditional histograms, not radius-integrated cross sections','fermi_table_override_profile':'G21 SuSA','gates':{'bin_mass_abs':1e-13,'scalar_relative':1e-12,'native_fd_abs':2e-8}}
     if identity['genie_commit']!='b230cbdd6b35bedcd0725cd0962a9ff57d58d695':ap.error('Unexpected GENIE commit')
+    runtime=json.loads((ROOT/'audit/full-port-execution-2026-10-31/nuclear/runtime-libraries.json').read_text())
+    if runtime['binary_sha256']!=identity['binary_sha256'] or any(sha(path)!=digest for path,digest in runtime['libraries'].items()):ap.error('Previously observed native runtime changed')
+    identity['verified_runtime_images']=runtime['libraries']
     out=args.output.resolve()
     if out.exists():
         if not args.resume or json.loads((out/'identity.json').read_text())!=identity:ap.error('Use fresh output or identity-matching --resume')
@@ -85,6 +88,22 @@ def main():
     for i,changes in enumerate([{'src':0.},{'src':.12,'momdep':True,'positive':True},{'src':.2,'momdep':True},{'pmax':1.0},{'r':0.},{'r':6.}]):
         c=case();c.update(changes);run(f'local-branch-{i}',c)
     c=case('br',40,18,True);c['useparam']=True;run('br-parameterized',c)
+    core_cases=[]
+    for label,mode,changes in [
+        ('local-core-only','local',{'pmax':.2005,'cutoff':.15}),
+        ('local-no-src-tail','local',{'cutoff':.15}),
+        ('br-core-only','br',{'pmax':.2005,'cutoff':.15}),
+        ('br-kf-equals-max','br',{'pmax':.2005,'cutoff':.15,'kf_override':.2005}),
+        ('br-final-fill-rounded-below-max','br',{'pmax':.1005,'cutoff':.09}),
+        ('local-final-fill-rounded-below-max','local',{'pmax':.1005,'cutoff':.09}),
+    ]:
+        c=case(mode);c.update(changes);r=run(label,c);spec=n.HistogramSpec.at(c['pmax'])
+        model=n.local_histogram if mode=='local' else n.br_histogram
+        p=n.LocalParameters(c['pmax'],c['cutoff'],c['src']) if mode=='local' else n.BRParameters(c['pmax'],c['cutoff'])
+        compiled=jax.jit(lambda pp,k:model(pp,k,spec).masses)(p,r['kf'])
+        compiled_error=float(np.max(np.abs(np.asarray(compiled)-r['probabilities'])))
+        if compiled_error>1e-13:raise AssertionError(('compiled core-only',label,compiled_error))
+        core_cases.append({'label':label,'native_last_bin_mass':r['probabilities'][-1],'compiled_max_bin_error':compiled_error,'pmax_gradient':'unqualified_final_fill_rounding' if r['kf']>=c['pmax'] else 'regular_fixed_topology'})
     derivatives=[]
     for mode in ('local','br'):
         base=case(mode);r=run(mode+'-derivative-base',base);spec=n.HistogramSpec.at(base['pmax'])
@@ -108,6 +127,22 @@ def main():
                 if error>2e-8:raise AssertionError((mode,name,step,error))
                 derivatives.append({'mode':mode,'parameter':name,'step':step,'max_abs_error':error})
     removal_derivatives=[]
+    # The tail-free core has zero SRC/kF dependence after normalization. Its
+    # endpoint-carrying pmax coordinate is deliberately not promoted by AD.
+    core_derivatives=[]
+    for mode,name in [('local','src'),('br','kf_override')]:
+        base=case(mode);base.update(pmax=.2005,cutoff=.15)
+        value=base['src'] if name=='src' else .228
+        spec=n.HistogramSpec.at(base['pmax'])
+        f=(lambda v:n.local_histogram(n.LocalParameters(base['pmax'],base['cutoff'],v),.2600265256263232,spec).masses) if mode=='local' else (lambda v:n.br_histogram(n.BRParameters(base['pmax'],base['cutoff']),v,spec).masses)
+        ad=np.asarray(jax.jacfwd(f)(value))
+        for step in (1e-6,3e-7):
+            vals=[]
+            for sign in (-1,1):
+                c=dict(base);c[name]=value+sign*step;r=run(f'{mode}-core-fd-{name}-{step}-{sign}',c);vals.append(np.asarray(r['probabilities']))
+            error=float(np.max(np.abs((vals[1]-vals[0])/(2*step)-ad)))
+            if error>2e-8:raise AssertionError(('core-only derivative',mode,name,error))
+            core_derivatives.append({'mode':mode,'parameter':name,'step':step,'max_abs_error':error,'activity':'inactive after native core normalization'})
     base=case();base['momdep']=True
     for step in (1e-6,3e-7):
         pair=[]
@@ -120,5 +155,6 @@ def main():
         if error>2e-8:raise AssertionError(('removal',step,error))
         removal_derivatives.append({'parameter':'RFG-NucRemovalE@Pdg=1000060120','step':step,'max_abs_error':error})
     summary={'passed':True,'native_cases':native_count,'max_bin_mass_error':max_bin,'max_scalar_relative_error':max_scalar,'max_sample_removal_error':max_removal,'derivatives':derivatives,'removal_derivatives':removal_derivatives,'native_checks':receipts,'elapsed_seconds':time.monotonic()-started,'qualification':'conditional LocalFGM (SRC on/off) and BR momentum measures at sampled targets/radii; density/binding services; deterministic removal samples; XML histograms smooth only within topology cells','not_qualified':['radius-integrated measure','full nuclear-fold predictions','MB replacement','SpectralFunc','SpectralFunc1d','EffectiveSF','NuclearModelMap','full tune closure']}
+    summary.update(core_only_checks=core_cases,core_only_derivatives=core_derivatives,endpoint_pmax_derivatives='unqualified when the final native fill can carry mass; float rounding changes membership inside fixed bin-count cells')
     write(out/'summary.json',summary);print(json.dumps({k:summary[k] for k in ('passed','native_cases','max_bin_mass_error','elapsed_seconds')}),flush=True)
 if __name__=='__main__':main()

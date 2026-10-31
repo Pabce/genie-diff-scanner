@@ -92,10 +92,69 @@ requests and outputs. The total-refinement identity also includes the parent
 source closure of the earlier point/derivative receipts without changing any
 native binary, source or input.
 
-This free RS slice does not complete P14. Nuclear folding, SPP routing and the
-BSKLN finite-mass lepton prescriptions/alternative form factors remain separate
-profiles under development. The sealed helicity adapter and accepted C12 EM
-modules are unchanged by this extension.
+`models/res_bskln.py` adds free CC/NC BSKLN densities and deterministic totals,
+with intrinsic finite charged-lepton masses, all 18 resonances and all six
+neutrino flavors/signs. Units remain GeV^-5 for d²σ/(dW dQ²) and GeV^-2 for
+totals. Its named profiles are Berger–Sehgal `NoPauliBlock` with MiniBooNE
+form factors, Sarita–Schwinger Type I and Type II, an explicit dipole-selector
+profile, and a diagnostic completed Kuzmin–Lyubushkin–Naumov profile. Vector
+and axial choices remain distinct static inputs. BSKLN uses ordinary
+`BreitWignerL` for every resonance and its own massive lepton currents and BRS
+pion-pole terms; it does not call the RS tau-table prescription.
+
+The advertised native KLN `NoPauliBlock` configuration fails construction:
+eight required newer BSKLN registry entries are missing. `KLN-completed`
+explicitly supplies those entries from Berger–Sehgal `Default` in memory.
+Its evidence does **not** qualify the unresolved advertised configuration.
+Likewise, `BRS-Dipole` explicitly disables the four alternative form-factor
+selectors. No GENIE XML or native source was modified.
+
+[`bskln-qualified-v1/seal.json`](../audit/full-port-execution-2026-10-31/weak-res/bskln-qualified-v1/seal.json)
+collects the five profile receipts: 2160 primary density points, 30 total
+derivative cases, and 750 additional flavor/threshold checks. All 19 unique
+continuous XML controls are exposed; the five profiles have 84 distinct
+profile/control columns, each checked at two native finite-difference steps.
+The maximum relative density/total residuals are 3.75e-13 and 1.43e-9;
+maximum scaled density/total derivative residuals are 5.56e-8 and 1.37e-5.
+Order 48→80 refinement changes total values and derivatives by at most
+5.94e-15 and 3.51e-14. The KLN native integral requires tolerance 1e-10 for
+stable finite differences; the preserved 1e-8 failure and independent
+1e-10/1e-11 comparison appear in `bskln-tolerance-v1/`.
+
+The source/registry audit in
+[`bskln-source/parameter-dispositions.json`](../audit/full-port-execution-2026-10-31/weak-res/bskln-source/parameter-dispositions.json)
+distinguishes conditional and inactive inputs. The native BSKLN weak rate uses
+the compiled Fermi constant even though it reads `FermiConstant` and
+`FineStructureConstant` into unused members; explicit overrides leave native
+results unchanged. Type II XML writes `CA50`, while the consumer reads
+`RES-CA50` and inherits 1.2. Similarly, `cII` is distinct from the consumed
+`GAcII`. Optional `RES-Mb` is active in Type II and locally inactive at Type I's
+`GAcII=0`; it is not globally discarded. Constants and PDG/resonance assets
+are separate explicit numerical inputs.
+
+The BSKLN native profile requires an open physical CC angular interval:
+exact physical Q² endpoints and floating-point ties can produce native
+effective-current 0/0. Interior configured Q²-floor endpoints remain supported.
+The 54-case domain audit separates 44 regular cases from ten such excluded
+endpoints. A further 540 native charge/isospin cases cover the opposite hit
+nucleon branch, and twelve forbidden N* endpoint cases verify native exact
+zero values and zero reverse derivatives. The implementation preserves the
+native early charge/isospin rejection before evaluating undefined inactive
+currents. Empty integration panels similarly avoid evaluating inactive
+singular expressions. Fixed Simpson-count cells and moving-node pion-branch
+restrictions remain as for the RS normalization dependency.
+
+Eleven focused BSKLN tests and twelve clean-environment eager/JIT/JVP/VJP
+cases pass. The final early-zero change has a byte-exact unchanged-active-
+branch bridge for the three alternative-profile derivative receipts, with
+fresh boundary tests and final standalone source hashes. The BRS and completed
+KLN processing were replayed against immutable cached native responses.
+Historical failed attempts and their original source identities are retained.
+
+These free RS/BSKLN slices do not complete P14. Nuclear folding, SPP routing,
+coherent nonresonant amplitudes and remaining resonance configurations remain
+separate work. The sealed helicity adapter and accepted C12 EM modules are
+unchanged by these extensions.
 
 GENIE source: `b230cbdd6b35bedcd0725cd0962a9ff57d58d695`,
 `Physics/Resonance/XSection/RSHelicityAmplModel{CC,NCp,NCn}.cxx`,
@@ -104,4 +163,5 @@ GENIE source: `b230cbdd6b35bedcd0725cd0962a9ff57d58d695`,
 `Framework/Numerical/Spline.cxx`. Spin/isospin equations are due to the GENIE
 Collaboration and Costas Andreopoulos; the BSKLN source credits its additional
 authors in the native header. GENIE/scanner and accepted C12 source stay unchanged.
-The scope above is a named free RS profile, not blanket qualification of every resonance configuration.
+The scope above consists of named free RS/BSKLN profiles, not blanket
+qualification of every resonance configuration.

@@ -4,6 +4,11 @@ The standalone conditional LocalFGM and Bodek–Ritchie histogram measures are
 implemented in `models/nuclear_general.py`. This is a first infrastructure slice,
 not a general nuclear cross-section fold or closure of P12.
 
+The subsequent [joint radial slice](NUCLEAR_RADIAL_PORT.md) adds moving LocalFGM
+shells, ordinary volume vertices and independently normalized positive-removal
+conditioning. The evidence and restrictions below describe the original
+conditional slice; the radial report records its separate qualification.
+
 The native source is GENIE `b230cbdd6b35bedcd0725cd0962a9ff57d58d695`:
 `Physics/NuclearState/LocalFGM.cxx`, `FGMBodekRitchie.cxx`, `NuclearUtils.cxx`,
 `NuclearModelI.cxx`, `FermiMomentumTable.cxx` and `FermiMomentumTablePool.cxx`.
@@ -78,8 +83,9 @@ is nonsmooth at zero; the current native derivative checks use positive offsets.
 
 Density parameters are native hardcoded service constants, not recovered XML
 controls. They are explicit optional numerical inputs for future work; no full
-derivative qualification of target densities or radius-integrated measures is
-claimed. Discrete target, model, removal and parameterization selectors are
+derivative qualification of target density coefficients is claimed. Moving
+radius-integrated measures are covered separately in the radial report.
+Discrete target, model, removal and parameterization selectors are
 separate from continuous fit coordinates.
 
 ## Native evidence
@@ -112,8 +118,9 @@ fraction; BR pmax, cutoff and the C12 proton Fermi-table entry. The comparison
 includes the full bin vector and exact second moment. Active removal-energy
 shift derivatives use native generated p/E pairs with identical seed and the
 unrejected momentum-dependent branch. The positive-removal branch has native
-p/E/support checks and an analytic moving-interval derivative test; it does not
-have an independently integrated native normalization comparison.
+p/E/support checks and an analytic moving-interval derivative test. Independent
+native normalization and all active derivatives of that conditioning are now
+covered in the separate radial qualification.
 
 [The first failed comparison](../audit/full-port-execution-2026-10-31/nuclear/qualification/)
 retains the incorrect test assumption that G21 uses the base Default kF table.

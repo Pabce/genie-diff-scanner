@@ -19,21 +19,68 @@ maximum scaled Weinberg derivative residual is 9.94e-10. Five focused tests
 pass in 1.35 seconds, including polynomial-origin derivatives and JVP/VJP.
 Receipts live in `weak-res/helicity-v1/`.
 
-The cross-section layer `models/res_weak.py` is under construction and is **not
-yet qualified** by these amplitude receipts. Its source audit preserves the
-following distinctions from the accepted C12 EM implementation:
+The free cross-section profile `models/res_weak.py` now implements native
+`ReinSehgalRESPXSec/NoPauliBlock` CC/NC for all 18 resonances, both nucleons and
+all six neutrino signs/flavors. `density` returns d²σ/(dW dQ²) in GeV^-5;
+`integral` returns σ in GeV^-2, optionally over a W bin. They are per free
+nucleon. Constants, resonance masses/widths and tau tables are separate explicit
+inputs. There are ten active XML coordinates for each current, twelve unique
+coordinates across CC/NC; every one has native two-step derivative checks.
 
-- Weak FKR prefactors use the hit-nucleon mass and oscillator exponent
-  `0.5-index`; the EM prefactor uses W and a different exponent.
+The implementation preserves these source conventions:
+
+- Weak FKR factors use the hit-nucleon mass and oscillator exponent
+  `0.5-index`; accepted EM factors use W and a different exponent.
 - Native RS Delta resonances use the radiative `BreitWignerLGamma` line shape,
-  while their normalization still integrates ordinary `BreitWignerL`.
-- `BWNorm` uses a native discrete Simpson node count. The planned pure kernel
-  keeps normalization endpoints/nodes live inside each count cell and rejects a
-  stale count; a count transition has no ordinary two-sided derivative.
-- RS tau reduction factors are explicit native tables, including the Spline
-  zero-neighbor rule and the model's return to one at/above the last knot.
-- KLN/Berger-Sehgal finite charged-lepton contractions and alternate form-factor
-  choices are separate profiles requiring their own validation.
+  while normalization still integrates ordinary `BreitWignerL`.
+- `BWNorm` uses native Simpson counts. The pure kernel recomputes all moving
+  endpoints, nodes and normalization values, and rejects stale prepared counts.
+  Ordinary derivatives require a fixed count cell **and** no Simpson-node
+  crossing of a pion branch point. These are separate restrictions.
+- RS tau reduction factors are explicit fixed native tables, including Spline's
+  zero-neighbor rule and the return to one at/above the last knot. Missing or
+  malformed assets are invalid even when the requested energy is below threshold.
+- Phase-space, Wcut and width caps are integrated explicitly. The native cap
+  chain applies the general-width cap to N=0 resonances too. No normalization
+  fit, smoothed cut or frozen parameter-dependent cache is used.
+
+[`rs-qualified-v1/summary.json`](../audit/full-port-execution-2026-10-31/weak-res/rs-qualified-v1/summary.json)
+records 432 density points, six total derivative cases and 150 additional
+flavor/threshold checks. Maximum relative density/total residuals are 7.21e-15
+and 3.19e-10. All twelve XML coordinates pass two native finite-difference steps:
+maximum scaled density/total derivative residuals are 1.59e-8 and 1.37e-5.
+Total values and derivatives refined from order 48 to 80 by at most 5.26e-14
+and 1.42e-13. An initially larger width step crossed a native moving Simpson
+node's pion threshold; the failed attempt and exact branch-cell diagnosis are
+preserved in that directory. Final width steps stay within the local smooth cell.
+This evidence does not assign ordinary derivatives at those branch transitions.
+
+[`total-refinement-v1/summary.json`](../audit/full-port-execution-2026-10-31/weak-res/total-refinement-v1/summary.json)
+adds 144 totals across all resonances, four current/nucleon/sign combinations and
+Wcut=1.7/2.8 GeV. Standalone order 48→80 refinement is at most 5.65e-12;
+unmodified native totals agree within the declared 3e-6 gate, with worst
+residual 6.92e-7. Tightening native tolerance does not remove the four worst
+P33 residuals: its original integration interval contains an interior density
+cut. A separate, source-equivalent native profile clips Wcut to the exact
+P33 cap 1.713 GeV and agrees within 2.98e-13. The original and clipped native
+results remain distinct in
+[`native-tolerance-refinement.json`](../audit/full-port-execution-2026-10-31/weak-res/total-refinement-v1/native-tolerance-refinement.json).
+The tighter clipped comparison is not a claim of unmodified-integrator parity.
+
+Twelve focused tests pass, including invalid inputs, open zero-domain
+derivatives, tau tables, stale counts, W-bin additivity and JVP/VJP. Eight
+clean-environment standalone cases pass eager/JIT/JVP/VJP without native imports,
+processes, images, environment or reference-file access; see `weak-res/standalone/`.
+Native cache identities bind active XML precedence, loaded libraries, immutable
+requests and outputs. The total-refinement identity also includes the parent
+`ReinSehgalRESXSecWithCacheFast` implementation explicitly; this extends the
+source closure of the earlier point/derivative receipts without changing any
+native binary, source or input.
+
+This free RS slice does not complete P14. Nuclear folding, SPP routing and the
+BSKLN finite-mass lepton prescriptions/alternative form factors remain separate
+profiles under development. The sealed helicity adapter and accepted C12 EM
+modules are unchanged by this extension.
 
 GENIE source: `b230cbdd6b35bedcd0725cd0962a9ff57d58d695`,
 `Physics/Resonance/XSection/RSHelicityAmplModel{CC,NCp,NCn}.cxx`,
@@ -42,4 +89,4 @@ GENIE source: `b230cbdd6b35bedcd0725cd0962a9ff57d58d695`,
 `Framework/Numerical/Spline.cxx`. Spin/isospin equations are due to the GENIE
 Collaboration and Costas Andreopoulos; the BSKLN source credits its additional
 authors in the native header. GENIE/scanner and accepted C12 source stay unchanged.
-This dependency slice does not complete P14 or qualify a weak RES integral.
+The scope above is a named free RS profile, not blanket qualification of every resonance configuration.

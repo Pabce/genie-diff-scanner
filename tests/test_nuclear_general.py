@@ -30,6 +30,10 @@ def test_histogram_measure_is_normalized_and_bins_not_fill_grid(model,p):
 def test_invalid_measure_does_not_become_zero():
     h=n.local_histogram(n.LocalParameters(),0.,n.HistogramSpec(1000))
     assert not h.valid and np.isnan(h.masses).all()
+    assert np.isnan(n.bin_probability(h,2.))
+    assert np.isnan(n.bin_probability(h,jnp.nan))
+    good=n.local_histogram(n.LocalParameters(),.22,n.HistogramSpec(1000))
+    assert np.isnan(n.bin_probability(good,jnp.nan))
     h=n.local_histogram(n.LocalParameters(pmax=1.002),.22,n.HistogramSpec(1000))
     assert not h.valid and np.isnan(h.masses).all()
 
@@ -97,7 +101,7 @@ def test_fermi_xml_reader_and_native_nearest_z(tmp_path):
 
 
 def test_saved_native_qualification_receipt():
-    path=Path(__file__).parents[1]/'audit/full-port-execution-2026-10-31/nuclear/qualification-v3/summary.json'
+    path=Path(__file__).parents[1]/'audit/full-port-execution-2026-10-31/nuclear/qualification-v4/summary.json'
     if not path.exists():pytest.skip('Native qualification has not been run')
     s=json.loads(path.read_text())
     assert s['passed'] and s['native_cases']>=30

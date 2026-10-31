@@ -66,7 +66,7 @@ separate from continuous fit coordinates.
 
 ## Native evidence
 
-[Final comparison summary](../audit/full-port-execution-2026-10-31/nuclear/qualification-v3/summary.json)
+[Final comparison summary](../audit/full-port-execution-2026-10-31/nuclear/qualification-v4/summary.json)
 records 61 native process cases. It verifies both species of He4, C12, O16,
 Ar40, Fe56 and Pb208; radii 1.3 fm for the lighter targets and 3 fm for the
 heavier targets, with additional C12 r=0 and 6 fm. Conditional source profiles
@@ -99,7 +99,7 @@ The final v3 audit reuses all 57 by exact binary/native/input/output identities,
 adds four removal-derivative cases, and completes in 3.63 s. Individual receipts
 retain timings and commands; no expensive physics artifacts were discarded.
 
-[Identity receipt](../audit/full-port-execution-2026-10-31/nuclear/qualification-v3/identity.json)
+[Identity receipt](../audit/full-port-execution-2026-10-31/nuclear/qualification-v4/identity.json)
 locks native libraries/configuration/source/PDG data, adapter and module hashes.
 [Runtime images](../audit/full-port-execution-2026-10-31/nuclear/runtime-libraries.json)
 add hashes for 102 actual loadable images observed with DYLD_PRINT_LIBRARIES,
@@ -147,3 +147,12 @@ Reproduce the native audit from the existing local linker receipt:
    by Fermi-gas approximations.
 5. Resolve tune/target manifests and independently qualify every claimed full
    XML variation and nuclear-fold domain before any tune closure promotion.
+
+## Independent integration review
+
+The P12 follow-up preserves invalid-histogram and nonfinite-momentum status in
+`bin_probability`, including lookups outside the nominal support. An invalid
+measure cannot become an apparently physical zero. The new tests cover this
+case; all 13 focused tests pass. The [v4 reanalysis](../audit/full-port-execution-2026-10-31/nuclear/qualification-v4/summary.json)
+reuses and rechecks all 61 native cases under the updated module identity in
+2.16 seconds. Their well-formed scientific values and gradients are unchanged.

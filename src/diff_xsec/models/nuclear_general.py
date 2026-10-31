@@ -139,7 +139,8 @@ def bin_probability(histogram, momentum):
     """Mass of the bin containing p, matching native Prob(p,w<0)."""
     n=histogram.masses.shape[0]
     i=jnp.floor(momentum/histogram.edges[-1]*n).astype(int)
-    return jnp.where((i>=0)&(i<n),histogram.masses[jnp.clip(i,0,n-1)],0.)
+    value=jnp.where((i>=0)&(i<n),histogram.masses[jnp.clip(i,0,n-1)],0.)
+    return jnp.where(histogram.valid&jnp.isfinite(momentum),value,jnp.nan)
 
 
 def interval_probability(histogram, lower, upper):

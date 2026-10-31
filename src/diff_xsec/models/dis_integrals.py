@@ -50,13 +50,16 @@ def effective_pdf_q(p,q2,model,structure_floor=None):
 
 
 def x_partitions(grid,p,q2,lo,hi,*,family,mass,current,model='BY',pdf_model='BYPDF',charm_pdf_model='GRV98LO',
-                 charm_off=False,assume_free_nucleon=False,phase_space=phase.Constants(),nucleon_mass=None,em_charm_subtraction=False):
+                 charm_off=False,assume_free_nucleon=False,phase_space=phase.Constants(),nucleon_mass=None,em_charm_subtraction=False,w_splits=None):
     """All PDF triangle and native discontinuity boundaries at fixed Q².
 
     BY/charm inverses keep XML-dependent cell and charm thresholds live. The
     experimental nuclear-factor clip x=.75 is a separate fixed boundary.
     """
     edges=[jnp.asarray([lo,hi,.75])]
+    if w_splits is not None:
+        denominator=jnp.atleast_1d(w_splits)**2-mass*mass+q2
+        edges.append(jnp.where(denominator>0,q2/jnp.where(denominator>0,denominator,1.),0.))
     if family=='QPM':
         sp=p['structure'];lookup_q=effective_pdf_q(p['pdf'],q2,pdf_model,sp['PDF-Q2min'])
         knots=jnp.concatenate((grid.x,diagonal_crossings(grid,lookup_q)))
@@ -84,13 +87,15 @@ def x_partitions(grid,p,q2,lo,hi,*,family,mass,current,model='BY',pdf_model='BYP
 def nodes(grid,p,energy,*,family,mass,lepton_mass,current,q2_bounds=None,x_bounds=None,y_bounds=None,w_bounds=None,
           q_order=4,x_order=4,log_panels=8,phase_space=phase.Constants(),model='BY',pdf_model='BYPDF',
           charm_pdf_model='GRV98LO',charm_off=False,assume_free_nucleon=False,nucleon_mass=None,em_charm_subtraction=False,
-          q2_splits=None):
+          q2_splits=None,w_splits=None):
     """Return flattened x,y and weights for d²σ/dxdy, plus numeric domain flag.
 
     Bounds optionally intersect x, y, W and Q² bins. Q² is outermost: native
     allowed W at fixed Q² is algebraically inverted from Q2Lim_W, retaining the
     massive EM convention. The xy Jacobian is 1/(2 M E x). Moving XML cutoffs and
     all x/PDF/charm boundaries are recomputed, including under differentiation.
+    Optional w_splits adds live stored-W surfaces to both inner partitions and
+    their outer angular/bin intersections; omitting it preserves prior rules.
     """
     if type(q_order) is not int or type(x_order) is not int or min(q_order,x_order)<2 or type(log_panels) is not int or log_panels<1:
         raise ValueError('Positive static quadrature counts required')
@@ -110,6 +115,12 @@ def nodes(grid,p,energy,*,family,mass,lepton_mass,current,q2_bounds=None,x_bound
     ql=jnp.where(nonempty,ql,1.);qh=jnp.where(nonempty,qh,1.)
     qedges=[jnp.geomspace(ql,qh,log_panels+1),grid.q2,jnp.asarray([.35,.8])]
     if q2_splits is not None:qedges.append(jnp.atleast_1d(q2_splits))
+    wr=jnp.asarray([wl,wh])
+    if w_splits is not None:
+        ws=jnp.clip(jnp.atleast_1d(w_splits),jnp.where(nonempty,wl,1.1),jnp.where(nonempty,wh,1.1))
+        wr=jnp.concatenate((wr,ws))
+        _,_,wqlo,wqhi,_=phase.dis_limits(es,ms,mls,ws,current=current,charm=family=='CHARM',constants=c)
+        qedges.extend((wqlo,wqhi))
     # Resolve integration-limit branch changes before increasing quadrature.
     # Without the fixed-x/angle crossings, a finite x bin has an interior Q²
     # kink even though every inner PDF cell has been split exactly.
@@ -118,11 +129,11 @@ def nodes(grid,p,energy,*,family,mass,lepton_mass,current,q2_bounds=None,x_bound
     if x_bounds is not None:
         xb=jnp.asarray(x_bounds);xql,xqh=q2_at_fixed_x(es,ms,mls,xb,current=current)
         qedges.extend((xql,xqh))
-        wr=jnp.asarray([wl,wh]);den=jnp.where(xb<1,1-xb,1.)
+        den=jnp.where(xb<1,1-xb,1.)
         crossings=xb[:,None]*(wr[None,:]**2-ms*ms)/den[:,None]
         qedges.append(jnp.where(xb[:,None]<1,crossings,qh).ravel())
     if y_bounds is not None:
-        yb=jnp.asarray(y_bounds);wr=jnp.asarray([wl,wh]);ml2=mls*mls
+        yb=jnp.asarray(y_bounds);ml2=mls*mls
         ss=ms*ms+2*ms*es+(ml2 if current==Current.EM else 0.);aa=ms*es/ss
         bb=ss+ml2-ms*ms-2*ms*es*yb
         yl,yh=quadratic_roots(1-2*aa,2*ml2-2*aa*(bb+ml2),ml2*ml2-2*aa*bb*ml2+4*aa*aa*ss*ml2)
@@ -154,7 +165,7 @@ def nodes(grid,p,energy,*,family,mass,lepton_mass,current,q2_bounds=None,x_bound
         xhi=jnp.minimum(xhi,q/(2*ms*es*jnp.maximum(y_bounds[0],1e-300)))
     opened=(top_w2>wl*wl)&(dlo>0)&(dhi>0)&(xhi>xlo)&(xlo>0)&nonempty
     xlo=jnp.where(opened,xlo,.2);xhi=jnp.where(opened,xhi,.2)
-    partition=lambda qq,ll,hh:x_partitions(grid,p,qq,ll,hh,family=family,mass=ms,current=current,model=model,pdf_model=pdf_model,charm_pdf_model=charm_pdf_model,charm_off=charm_off,assume_free_nucleon=assume_free_nucleon,phase_space=c,nucleon_mass=nucleon_mass,em_charm_subtraction=em_charm_subtraction)
+    partition=lambda qq,ll,hh:x_partitions(grid,p,qq,ll,hh,family=family,mass=ms,current=current,model=model,pdf_model=pdf_model,charm_pdf_model=charm_pdf_model,charm_off=charm_off,assume_free_nucleon=assume_free_nucleon,phase_space=c,nucleon_mass=nucleon_mass,em_charm_subtraction=em_charm_subtraction,w_splits=w_splits)
     edges=jax.vmap(partition)(q,xlo,xhi);dx=edges[:,1:]-edges[:,:-1]
     x=edges[:,:-1,None]+dx[:,:,None]*jnp.asarray((xn+1)/2)
     y=q[:,None,None]/(2*ms*es*x)
@@ -162,6 +173,7 @@ def nodes(grid,p,energy,*,family,mass,lepton_mass,current,q2_bounds=None,x_bound
     weights=jnp.where(opened[:,None,None],weights,0.)
     valid=jnp.isfinite(e)&(e>0)&jnp.isfinite(m)&(m>0)&jnp.isfinite(ml)&(ml>=0)
     if q2_splits is not None:valid &= jnp.all(jnp.isfinite(jnp.asarray(q2_splits)))
+    if w_splits is not None:valid &= jnp.all(jnp.isfinite(jnp.asarray(w_splits)))&jnp.all(jnp.asarray(w_splits)>=0)
     for bound in (q2_bounds,x_bounds,y_bounds,w_bounds):
         if bound is not None:valid &= jnp.all(jnp.isfinite(jnp.asarray(bound)))&(bound[1]>=bound[0])&(bound[0]>=0)
     if x_bounds is not None:valid &= x_bounds[1]<=1

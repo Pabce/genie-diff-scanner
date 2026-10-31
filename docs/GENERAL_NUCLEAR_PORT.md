@@ -175,10 +175,12 @@ Reproduce the native audit from the existing local linker receipt:
    exceeds one the accepted distribution is saturated. The intended MB density
    and this sampling prescription differ. No sampler defect is copied into a
    claimed physics kernel, and `SRC-Ermv-C/sigma` are unsupported for this branch.
-3. Port SpectralFunc1d's spline and sampler contracts, then NuclearModelMap
-   dispatch. The 2D SpectralFunc now has separate native qualification with
-   its exact external assets. No remaining model is substituted
-   by Fermi-gas approximations.
+3. Complete NuclearModelMap dispatch. The [SF1d public probability/removal
+   profile](SPECTRAL_FUNCTION_1D_PORT.md) now preserves its exact spline wrapper
+   and live cutoff/normalization, but its native generated-state measure remains
+   unqualified because the rejection ceiling is too low. The 2D SpectralFunc
+   has separate native joint-measure qualification with exact external assets.
+   No remaining model is substituted by Fermi-gas approximations.
 4. Resolve tune/target manifests and independently qualify every claimed full
    XML variation and nuclear-fold domain before any tune closure promotion.
 

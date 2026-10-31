@@ -50,7 +50,7 @@ No joint radial/cross-section-fold or full tune closure is implied.
 
 ## Native validation and separate sampler disposition
 
-The [qualification receipt](../audit/full-port-execution-2026-10-31/nuclear-spectral1d/qualification-v1/summary.json)
+The [qualification receipt](../audit/full-port-execution-2026-10-31/nuclear-spectral1d/qualification-v3/summary.json)
 locks the source, shared cubic, full XML tree, exact data, native binary and
 actual loaded images. Fifty native configurations cover both asset families,
 all cutoff/removal switches, C13/Fe54 routing, active and inactive controls.
@@ -87,3 +87,8 @@ public `Prob`; momentum/removal samples call the real generator. Long work uses
 the shared resource lock, per-configuration progress and verified atomic
 checkpoints. [Timing](../audit/full-port-execution-2026-10-31/nuclear-spectral1d/timing-v1.json)
 measures the six public-shape moments and two-column Jacobian only.
+
+The final v3 analysis reuses all 50 hash-verified native configurations after
+the independent ROOT lookup repair. SF1d does not call that histogram lookup;
+its public probability/removal values and derivatives are unchanged. The
+validator also supports `--reuse-native-from` for source-identity reanalysis.

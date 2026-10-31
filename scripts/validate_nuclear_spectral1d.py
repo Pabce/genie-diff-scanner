@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Lock native SF1d public probability, correlated removal and explicit projections."""
-import argparse,fcntl,hashlib,json,os,subprocess,time
+import argparse,fcntl,hashlib,json,os,shutil,subprocess,time
 from pathlib import Path
 import jax
 jax.config.update('jax_enable_x64',True)
@@ -25,7 +25,7 @@ def extrema(asset):
   points.extend([float(np.polynomial.polynomial.polyval(t,c)) for t in ts])
  return dict(minimum=min(points),maximum=max(points),method='All quadratic derivative roots and one-sided endpoints of each actual wrapper polynomial')
 def main():
- ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--output',type=Path,required=True);ap.add_argument('--resume',action='store_true');args=ap.parse_args()
+ ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--output',type=Path,required=True);ap.add_argument('--resume',action='store_true');ap.add_argument('--reuse-native-from',type=Path);args=ap.parse_args()
  if any(os.environ.get(k) for k in ('GXMLPATH','GENIE_REWEIGHT','GENIE_PDG_TABLE')):ap.error('Unset native overrides')
  out=args.output.resolve();binary=ROOT/'out/reference/nuclear_spectral1d';build=json.loads((ROOT/'out/reference/nuclear-spectral1d-build.json').read_text())
  if build['source_sha256']!=sha(ROOT/'reference/nuclear_spectral1d.cxx') or build['binary_sha256']!=sha(binary):ap.error('Rebuild native SF1d reference')
@@ -37,6 +37,14 @@ def main():
  if out.exists():
   if not args.resume or json.loads((out/'identity.json').read_text())!=identity:ap.error('Use fresh output or exact matching resume')
  else:out.mkdir(parents=True);write(out/'identity.json',identity)
+ seed=args.reuse_native_from.resolve() if args.reuse_native_from else None
+ if seed:
+  previous=json.loads((seed/'identity.json').read_text())
+  for key in ('build','genie_commit','xml','assets','runtime'):
+   if previous[key]!=identity[key]:ap.error('Native reuse identity mismatch: '+key)
+  for path,digest in identity['sources'].items():
+   if (path.startswith(str(GENIE)) or path.endswith('/reference/catalogue_json.h')) and previous['sources'].get(path)!=digest:ap.error('Native source reuse mismatch: '+path)
+
  records={};assets={};checks=[];fds=[]
  for a,z in ((12,6),(56,26)):assets[z]=s.load(*paths[z],n.Target(a,z))
  configs={f'{a}-c{cut}-r{rem}':dict(a=a,z=z,cut=cut,rem=rem,cutoff=.6537,removal=.0317) for a,z in ((12,6),(56,26)) for cut in (0,1) for rem in (0,1)}
@@ -53,6 +61,10 @@ def main():
   print('Waiting for SF1d native/JAX resource lock',flush=True);fcntl.flock(lock,fcntl.LOCK_EX)
   for index,(name,cfg) in enumerate(configs.items()):
    path=out/f'{name}.json';receipt=out/f'{name}.receipt.json';cmd=[str(binary),*[str(cfg[k]) for k in ('a','z','cut','rem','cutoff','removal')],str(path)]
+   if seed and not receipt.exists() and (seed/receipt.name).exists():
+    old=json.loads((seed/receipt.name).read_text())
+    if old['command'][:-1]!=cmd[:-1] or old['sha256']!=sha(seed/path.name) or any(sha(p)!=h for p,h in old['images'].items()):raise RuntimeError('Native reuse input/output/image mismatch')
+    shutil.copyfile(seed/path.name,path);shutil.copyfile(seed/f'{name}.log',out/f'{name}.log');write(receipt,dict(old,command=cmd,reused_from=str(seed)))
    if receipt.exists():
     prior=json.loads(receipt.read_text())
     if prior['command']!=cmd or prior['sha256']!=sha(path) or any(sha(p)!=h for p,h in prior['images'].items()):raise RuntimeError('Native checkpoint mismatch')

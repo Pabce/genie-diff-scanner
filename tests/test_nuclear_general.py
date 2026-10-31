@@ -155,3 +155,14 @@ def test_saved_native_qualification_receipt():
     s=json.loads(path.read_text())
     assert s['passed'] and s['native_cases']>=30
     assert s['max_bin_mass_error']<1e-13
+
+
+def test_native_root_uniform_lookup_internal_edge_rounding_eager_and_jit():
+    # ROOT 6.40 compares against width*i; .238 is below rounded .001*238.
+    hist=n.Histogram(jnp.arange(1001,dtype=jnp.float64)/1000,
+                     jnp.arange(1,1001,dtype=jnp.float64),jnp.asarray(True),jnp.asarray(1.))
+    points=jnp.array([.238,jnp.nextafter(.238,jnp.inf),-.1,1.,jnp.nan,np.nextafter(0.,-1.),-0.])
+    for lookup in (n.bin_probability,jax.jit(n.bin_probability)):
+        np.testing.assert_array_equal(np.asarray(lookup(hist,points))[:4],[238.,239.,0.,0.])
+        assert np.isnan(lookup(hist,points)[4])
+        np.testing.assert_array_equal(np.asarray(lookup(hist,points))[5:],[0.,1.])

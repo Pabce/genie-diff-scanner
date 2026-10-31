@@ -151,10 +151,23 @@ def br_histogram(p, kf, spec):
 
 
 def bin_probability(histogram, momentum):
-    """Mass of the bin containing p, matching native Prob(p,w<0)."""
+    """Mass selected by ROOT 6.40's uniform-axis FindBin, including edge ULPs."""
     n=histogram.masses.shape[0]
-    i=jnp.floor(momentum/histogram.edges[-1]*n).astype(int)
-    value=jnp.where((i>=0)&(i<n),histogram.masses[jnp.clip(i,0,n-1)],0.)
+    momentum=jnp.asarray(momentum,dtype=histogram.edges.dtype)
+    # ROOT computes the width first, then corrects a rounded quotient using
+    # comparisons to width*index. floor(p/pmax*n) differs at internal edges.
+    count=jax.lax.optimization_barrier(jnp.asarray(n,dtype=histogram.edges.dtype))
+    width=jax.lax.optimization_barrier(histogram.edges[-1]/count)
+    approximate=jnp.trunc(jnp.asarray(momentum)/width).astype(int)
+    left=jax.lax.optimization_barrier(width*approximate)
+    right=jax.lax.optimization_barrier(width*(approximate+1))
+    i=approximate-(momentum<left).astype(int)+(right<=momentum).astype(int)
+    # XLA CPU comparisons can flush subnormal inputs to signed zero. Native
+    # ROOT still treats a negative subnormal as underflow, but accepts -0.
+    bits=jax.lax.optimization_barrier(jax.lax.bitcast_convert_type(momentum,jnp.uint64 if momentum.dtype.itemsize==8 else jnp.uint32))
+    negative=bits>jnp.asarray(1<<(8*momentum.dtype.itemsize-1),dtype=bits.dtype)
+    inside=(~negative)&(momentum<histogram.edges[-1])
+    value=jnp.where(inside,histogram.masses[jnp.clip(i,0,n-1)],0.)
     return jnp.where(histogram.valid&jnp.isfinite(momentum),value,jnp.nan)
 
 

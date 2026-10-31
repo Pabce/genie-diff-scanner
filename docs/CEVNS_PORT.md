@@ -76,6 +76,13 @@ The qualified comparison profile tightens native moment integration to absolute
 nodes and 64 Q² nodes; 1024/128 rules independently check values and active
 upper-limit derivatives. The low-level routines accept explicit rules; their
 numeric status does not certify an arbitrary caller-selected quadrature order.
+Every raw fixed-rule Prediction therefore reports `errors=NaN` (unknown),
+including differential values whose density moments require quadrature. Value
+and gradient statuses assess the input/physics domain only. A coarse 16-node
+Pb208 E=.2 GeV rule differs by 129.8% from 1024/128 despite valid inputs; it
+must not be accepted as converged. No runtime refinement/acceptance wrapper is
+provided yet. Numerical acceptance here comes only from the explicit native
+comparison and stronger-rule checks over the recorded fixture domain.
 
 Native default numerical behavior is retained as separate evidence:
 
@@ -94,7 +101,7 @@ separate capabilities; numerical parity with the latter is not promoted.
 
 ## Evidence and bounded domain
 
-[Final validation summary](../audit/full-port-execution-2026-10-31/cevns/qualification-v4/summary.json)
+[Final validation summary](../audit/full-port-execution-2026-10-31/cevns/qualification-v5/summary.json)
 records 26 native configuration processes, 24 point records per process. The
 192 qualified baseline records cover He4, C12, Ar40 and Pb208 at upper multipliers
 .2 and 10; all six probe flavors at E=.03 GeV; and muon-neutrino points at
@@ -110,7 +117,7 @@ Pb208 against independent native central differences at steps 1e-4 and 3e-5,
 including point kernels and integrated values. The maximum scaled discrepancy
 is 1.81e-6 under the declared 2e-6 gate; stronger quadrature also checks gradients.
 
-Nine focused tests cover the analytic MHO moment identity, native recoil
+Ten focused tests cover the analytic MHO moment identity, native recoil
 Jacobian and inverse, implicit root derivative, active upper-limit derivatives,
 point/total invalid domains, all supported flavors, recoil/Q² bin equality,
 and refined integral convergence. The initial 256-node moment rule failed a
@@ -121,16 +128,17 @@ The initial native campaign took 17.10 s. Later identity and boundary-status
 checks reused all completed reference cases with matching inputs, native binary,
 configuration, source and output hashes. Each process receipt records actual
 DYLD-loaded image hashes, including ROOT; reuse verifies these hashes again.
-The final reanalysis took 7.29 s, including verification of loaded libraries.
-The [identity](../audit/full-port-execution-2026-10-31/cevns/qualification-v4/identity.json)
+The final reanalysis took 6.82 s, including verification of loaded libraries.
+The [identity](../audit/full-port-execution-2026-10-31/cevns/qualification-v5/identity.json)
 and individual process receipts preserve commands, source/configuration/PDG
 hashes, separate numerical profiles and timing.
 
-A [bounded CPU timing](../audit/full-port-execution-2026-10-31/cevns/timing-v2.json)
+A historical [bounded CPU timing](../audit/full-port-execution-2026-10-31/cevns/timing-v2.json)
 for Ar40 and active multiplier .2 measures repeated differential and total values
 at 25/26 microseconds, and their upper-limit derivatives at 36/38 microseconds.
 First-call compilation takes 35–79 ms. These are single-profile timing probes,
-not full-family performance qualification.
+not full-family performance qualification. Its identity predates the raw-error
+metadata correction and is retained as historical performance evidence.
 
 Reproduction:
 
@@ -157,4 +165,8 @@ all results have an explicit leading component axis `(1, ...points)`, and
 summation over points. The final v4 audit rechecks all native comparisons after
 this contract correction and the nuclear invalid-lookup fix, without rerunning
 native calculations. [Updated timing](../audit/full-port-execution-2026-10-31/cevns/timing-v2.json)
-uses this final component-aware API and records its exact module identity.
+uses that component-aware API and records its exact historical module identity.
+The subsequent v5 reanalysis reuses all 26 native configurations under the final
+raw-error metadata and nuclear service identity. All native value, gradient and
+refinement gates remain unchanged; the raw API no longer claims zero numerical
+error for unassessed rules.

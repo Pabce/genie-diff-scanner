@@ -29,7 +29,9 @@ TOTAL_MEASURE=Measure((),'GeV^-2','per_nucleus',kind='total')
 def _prediction(value,status,gradient):
     """One explicit component axis, preserving any trailing point axes."""
     values=jnp.asarray(value)[None,...]
-    return Prediction(values,jnp.broadcast_to(status,values.shape),jnp.broadcast_to(gradient,values.shape),jnp.zeros_like(values))
+    # A caller-supplied fixed rule has no a posteriori error estimate. Status
+    # marks the input/physics domain only; convergence needs separate evidence.
+    return Prediction(values,jnp.broadcast_to(status,values.shape),jnp.broadcast_to(gradient,values.shape),jnp.full_like(values,jnp.nan))
 
 
 def density_moments(p,target,rule):
@@ -78,6 +80,7 @@ def differential(p,target,mass,energy,q2,rule,*,coordinate='Q2',probe_pdg=14):
 
     GENIE's CEvNS IsAllowed checks Q2>0, not its total-integral upper bound.
     This function therefore does not silently add Q2<=4E^2 to the native kernel.
+    Fixed-rule numerical convergence is unassessed; errors are NaN, not zero.
     """
     if probe_pdg not in (12,-12,14,-14,16,-16):raise NotImplementedError('This CEvNS profile supports the six neutrino/antineutrino probes')
     if coordinate not in ('TA','Q2'):raise NotImplementedError('Native Patton coordinates are TA and Q2')
@@ -118,6 +121,7 @@ def integral(p,target,mass,energy,moment_rule,q_rule,*,lower=None,upper=None):
 
     A bin is intersected with the native total domain. The parameter-dependent
     root and integration endpoints remain inside AD. No form-factor smoothing.
+    Fixed-rule numerical convergence is unassessed; errors are NaN, not zero.
     """
     moments=density_moments(p,target,moment_rule);coeff=coefficients(p,moments)
     lo=p.q2_min if lower is None else jnp.maximum(p.q2_min,lower)

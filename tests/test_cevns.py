@@ -79,8 +79,18 @@ def test_converged_moment_and_integral_refinement(rules):
     np.testing.assert_allclose(a,b,rtol=1e-10)
 
 
+def test_raw_rule_errors_are_unassessed_not_zero(rules):
+    p=c.Parameters();t=Target(208,82)
+    coarse=c.integral(p,t,193.7,.2,gauss_legendre(16),rules[1])
+    fine=c.integral(p,t,193.7,.2,*rules)
+    assert abs(float(coarse.total/fine.total)-1)>1
+    assert np.isnan(coarse.errors).all() and np.isnan(fine.errors).all()
+    assert np.isnan(c.differential(p,t,193.7,.2,.001,rules[0]).errors).all()
+    assert np.isnan(c.recoil_bin(p,t,193.7,.2,0.,.00001,*rules).errors).all()
+
+
 def test_saved_native_cevns():
-    p=Path(__file__).parents[1]/'audit/full-port-execution-2026-10-31/cevns/qualification-v4/summary.json'
+    p=Path(__file__).parents[1]/'audit/full-port-execution-2026-10-31/cevns/qualification-v5/summary.json'
     if not p.exists():pytest.skip('Native pilot pending')
     s=json.loads(p.read_text());assert s['passed'] and s['native_point_count']>=70
 

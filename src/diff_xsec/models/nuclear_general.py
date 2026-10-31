@@ -1,0 +1,271 @@
+"""Native finite-histogram nuclear measures, independent of GENIE/ROOT.
+
+Source contract: GENIE b230cbdd, Physics/NuclearState/{LocalFGM,
+FGMBodekRitchie,NuclearUtils,FermiMomentumTable}.cxx. Equations are independently
+expressed below; upstream copyright belongs to the GENIE Collaboration.
+
+These are conditional measures at a specified radius (LocalFGM) or target kF
+(BR), not an already radius-integrated cross section. ``Prob`` in GENIE returns
+bin mass, not a density. Bin edges and fill abscissae are deliberately different.
+"""
+from dataclasses import dataclass
+from typing import NamedTuple
+import math
+import xml.etree.ElementTree as ET
+import jax.numpy as jnp
+
+
+@dataclass(frozen=True)
+class Target:
+    a: int
+    z: int
+    neutron: bool = False
+
+    def __post_init__(self):
+        if self.a < 2 or not 0 < self.z <= self.a:
+            raise ValueError('A nuclear target requires A >= 2 and 0 < Z <= A')
+        if self.count <= 0:
+            raise ValueError('Requested nucleon species is absent')
+
+    @property
+    def count(self):
+        return self.a-self.z if self.neutron else self.z
+
+    @property
+    def pdg(self):
+        return 1000000000+10000*self.z+10*self.a
+
+
+@dataclass(frozen=True)
+class HistogramSpec:
+    """Static native topology. Rebuild when int(1000*pmax) changes."""
+    nbins: int
+
+    def __post_init__(self):
+        if self.nbins < 2:
+            raise ValueError('Native histogram requires at least two bins')
+
+    @classmethod
+    def at(cls, pmax):
+        if not math.isfinite(pmax) or pmax <= 0:
+            raise ValueError('Invalid maximum momentum')
+        return cls(int(1000*pmax))
+
+
+class LocalParameters(NamedTuple):
+    pmax: float = 1.0
+    cutoff: float = .7
+    src_fraction: float = 0.0
+
+
+class BRParameters(NamedTuple):
+    pmax: float = 4.0
+    cutoff: float = .65
+
+
+class Histogram(NamedTuple):
+    edges: object
+    masses: object
+    valid: object
+    normalization: object
+
+
+def density_parameters(target):
+    """Native hardcoded density service values; they are not XML fit controls."""
+    a=target.a
+    if a>20:
+        return 'woods_saxon', {27:(3.07,.52),28:(3.07,.54),40:(3.53,.54),56:(4.10,.56),208:(6.62,.55)}.get(a,(a**.35,.54))
+    if a>4:
+        return 'mho', {7:(1.77,.327),12:(1.69,1.08),14:(1.76,1.23),16:(1.83,1.54)}.get(a,(1.75,-.4+.12*a))
+    return 'mho',(1.9/math.sqrt(2),0.)
+
+
+def density(radius, target, *, parameters=None, ring=0.):
+    """Native radial density in fm^-3 (including rounded normalization)."""
+    kind, default=density_parameters(target)
+    a,b=default if parameters is None else parameters
+    if kind=='woods_saxon':
+        norm=3/(4*jnp.pi*a**3)/(1+(jnp.pi*b/a)**2)
+        return norm/(1+jnp.exp((radius-a-jnp.minimum(ring,.75*a))/b))
+    u=(radius/(a+jnp.minimum(ring,.3*a)))**2
+    return (1+b*u)*jnp.exp(-u)/((5.568+8.353*b)*a**3)
+
+
+def local_fermi_momentum(radius, target, *, hbarc=.1973269804, parameters=None):
+    return (3*jnp.pi**2*target.count*density(radius,target,parameters=parameters))**(1/3)*hbarc
+
+
+def _histogram(raw, pmax, spec, valid):
+    norm=jnp.sum(raw)*pmax/spec.nbins
+    valid=valid&jnp.isfinite(norm)&(norm>0)&jnp.all(jnp.isfinite(raw))&jnp.all(raw>=0)
+    masses=jnp.where(valid,raw/jnp.where(norm>0,norm,1)*pmax/spec.nbins,jnp.nan)
+    return Histogram(jnp.arange(spec.nbins+1)*pmax/spec.nbins,masses,valid,norm)
+
+
+def local_histogram(p, kf, spec):
+    """Native LocalFGM conditional momentum-bin masses, including SRC tail.
+
+    A zero/empty native histogram is invalid, not a manufactured p=0 atom.
+    Native scanner empty-grid conventions belong in that scanner's adapter.
+    """
+    p=type(p)(*(jnp.asarray(v) for v in p));kf=jnp.asarray(kf)
+    x=jnp.arange(spec.nbins)*p.pmax/(spec.nbins-1)
+    safe=jnp.where(x>0,x,1.)
+    tail_den=jnp.where(p.cutoff>kf,1/kf-1/p.cutoff,1.)
+    raw=jnp.where(x<=kf,3*(1-p.src_fraction)*x*x/kf**3,
+        jnp.where(x<p.cutoff,p.src_fraction/tail_den/safe**2,0.))
+    # The final fill lands in ROOT overflow, excluded from Integral("width").
+    raw=raw.at[-1].set(0.)
+    valid=(kf>0)&(kf<p.pmax)&(p.cutoff>0)&(p.cutoff<=p.pmax)&(p.src_fraction>=0)&(p.src_fraction<=1)
+    valid=valid&((p.src_fraction==0)|(p.cutoff>kf))&(jnp.floor(1000*p.pmax)==spec.nbins)
+    return _histogram(raw,p.pmax,spec,valid)
+
+
+def br_histogram(p, kf, spec):
+    """Native Bodek-Ritchie bin masses with live kF/cutoff/maximum."""
+    p=type(p)(*(jnp.asarray(v) for v in p));kf=jnp.asarray(kf)
+    x=jnp.arange(spec.nbins)*p.pmax/(spec.nbins-1)
+    safe=jnp.where(x>0,x,1.)
+    alpha=(2*kf/jnp.pi)**2
+    raw=jnp.where(x<=kf,3*x*x/kf**3*(1-6*alpha),
+        jnp.where(x<p.cutoff,6/(1-kf/p.pmax)*alpha*kf/safe**2,0.))
+    raw=raw.at[-1].set(0.)
+    valid=(kf>0)&(kf<p.pmax)&(p.cutoff>0)&(p.cutoff<p.pmax)&(6*alpha<=1)
+    valid=valid&(jnp.floor(1000*p.pmax)==spec.nbins)
+    return _histogram(raw,p.pmax,spec,valid)
+
+
+def bin_probability(histogram, momentum):
+    """Mass of the bin containing p, matching native Prob(p,w<0)."""
+    n=histogram.masses.shape[0]
+    i=jnp.floor(momentum/histogram.edges[-1]*n).astype(int)
+    return jnp.where((i>=0)&(i<n),histogram.masses[jnp.clip(i,0,n-1)],0.)
+
+
+def interval_probability(histogram, lower, upper):
+    """Exact uniform-within-bin integral, with moving interval endpoint terms."""
+    left,right=histogram.edges[:-1],histogram.edges[1:]
+    overlap=jnp.maximum(0.,jnp.minimum(right,upper)-jnp.maximum(left,lower))
+    return jnp.where(upper>=lower,jnp.sum(histogram.masses*overlap/(right-left)),jnp.nan)
+
+
+def momentum_moment(histogram, power):
+    if not isinstance(power,int) or power<0:
+        raise ValueError('Moment power must be a nonnegative integer')
+    a,b=histogram.edges[:-1],histogram.edges[1:]
+    return jnp.sum(histogram.masses*(b**(power+1)-a**(power+1))/((power+1)*(b-a)))
+
+
+def derivative_domain(p,kf,spec,names):
+    """Reject native topology/step boundaries before requesting AD.
+
+    Between fill crossings BR cutoff derivatives are zero; LocalFGM SRC retains
+    cutoff dependence in its tail coefficient. Radius integration has moving-shell
+    contributions and
+    is deliberately not implemented by blindly differentiating fixed-r nodes.
+    """
+    known={'pmax','cutoff','kf'}|({'src_fraction'} if isinstance(p,LocalParameters) else set())
+    unknown=set(names)-known
+    if unknown:raise NotImplementedError('Unsupported nuclear dependencies: '+','.join(sorted(unknown)))
+    if int(1000*p.pmax)!=spec.nbins:raise ValueError('Histogram topology mismatch')
+    if 'pmax' in names and abs(1000*p.pmax-round(1000*p.pmax))<1e-9:
+        raise ValueError('pmax lies on native integer histogram-topology boundary')
+    fills=[i*p.pmax/(spec.nbins-1) for i in range(spec.nbins)]
+    active_tail=not isinstance(p,LocalParameters) or p.src_fraction>0
+    if set(names)&{'pmax','kf'} and min(abs(kf-x) for x in fills)<1e-12:
+        raise ValueError('kF lies on a native histogram fill crossing')
+    if active_tail and set(names)&{'pmax','cutoff'} and min(abs(p.cutoff-x) for x in fills)<1e-12:
+        raise ValueError('cutoff lies on a native histogram fill crossing')
+    return 'smooth_within_fixed_histogram_topology'
+
+
+def binding_energy_per_nucleon(target):
+    a,z=target.a,target.z
+    if z==2:return {3:.0075/3,4:.0284/4}.get(a,0.)
+    delta=11.2 if z%2==1 and a%2==1 else (-11.2 if z%2==0 and a%2==0 else 0.)
+    return .001*(15.835*a-18.33*a**.667-23.20*(a-2*z)**2/a-.714*z*z/a**.333-delta/math.sqrt(a))/a
+
+
+def parameterized_binding_energy(target):
+    x=target.a**(1/3)/target.z
+    return .05042772591+x*(-.11377355795+x*(.151598904-.08825307197*x))
+
+
+def parameterized_fermi_momentum(target):
+    x=1/target.a
+    return (.27+x*(-1.12887857491+x*(9.72670908033-39.53095724456*x)))*(2*target.count/target.a)**(1/3)
+
+
+def resolve_removal_energy(registry,target,*,model='local',use_parametrization=False):
+    """Return (live value, resolved key), preserving native first-isotope by Z.
+
+    Pass the final inherited registry; this helper does not invent XML precedence.
+    """
+    if model not in ('local','br'):raise ValueError('Unknown removal-energy model')
+    if model=='br' and use_parametrization and target.a>=6:
+        return parameterized_binding_energy(target),'NuclearUtils::BindEnergyPerNucleonParametrization'
+    prefix='RFG-NucRemovalE@Pdg='
+    for key in sorted(registry):
+        if not key.startswith(prefix):continue
+        pdg=int(key[len(prefix):]);z=(pdg//10000)%1000;a=(pdg//10)%1000
+        if z!=target.z:continue
+        if model=='local' and not (1<=z<140 and z<=a<3*z):continue
+        return jnp.maximum(registry[key],0.),key
+    return binding_energy_per_nucleon(target),'NuclearUtils::BindEnergyPerNucleon'
+
+
+def local_removal_energy(momentum,kf,mass,offset,*,momentum_dependent=False):
+    if not momentum_dependent:return offset+jnp.zeros_like(momentum)
+    return jnp.sqrt(mass*mass+kf*kf)+offset-jnp.sqrt(mass*mass+momentum*momentum)
+
+
+def positive_removal_histogram(histogram,kf,mass,offset,*,momentum_dependent=False,use_mb=False):
+    """Condition the joint deterministic-removal measure on E_removal>=0.
+
+    Returns clipped bin upper edges and renormalized masses. This is the native
+    ForcePositiveErmv rejection condition integrated exactly, not event sampling.
+    Maxwell-Boltzmann replacement is explicitly unavailable: its sampler's
+    saturated acceptance differs from its stated density and needs disposition.
+    """
+    if use_mb:raise NotImplementedError('SRC MB replacement needs a declared physics/sampler compatibility profile')
+    edge=histogram.edges
+    cap=jnp.sqrt(jnp.maximum(0.,(jnp.sqrt(mass*mass+kf*kf)+offset)**2-mass*mass)) if momentum_dependent else edge[-1]
+    hi=jnp.maximum(edge[:-1],jnp.minimum(edge[1:],cap))
+    accepted=histogram.masses*(hi-edge[:-1])/(edge[1:]-edge[:-1])
+    norm=jnp.sum(accepted)
+    valid=histogram.valid&(offset>=0)&(norm>0)
+    return edge[:-1],hi,jnp.where(valid,accepted/jnp.where(norm>0,norm,1),jnp.nan),norm
+
+
+def load_fermi_table(path,name='Default'):
+    """Portable XML asset reader; absent named tables fail rather than fallback."""
+    root=ET.parse(path).getroot()
+    if root.tag!='fermi_momentum_const':raise ValueError('Unexpected Fermi table XML root')
+    selected=[e for e in root.findall('kf_table') if e.attrib.get('name','').strip()==name]
+    if len(selected)!=1:raise ValueError('Missing or duplicate Fermi table: '+name)
+    result={}
+    for e in selected[0].findall('kf'):
+        pdg=int(e.attrib['nucleus_pdgc'])
+        if pdg in result:raise ValueError('Duplicate Fermi table nucleus')
+        result[pdg]=(float(e.findtext('p')),float(e.findtext('n')))
+    if not result or any(not math.isfinite(v) or v<=0 for row in result.values() for v in row):
+        raise ValueError('Empty or invalid Fermi table')
+    return result
+
+
+def table_fermi_momentum(table,target):
+    """Native exact-PDG match, then closest Z; sorted-PDG wins equal distances."""
+    if not table:raise ValueError('Empty Fermi momentum table')
+    key=target.pdg if target.pdg in table else min(sorted(table),key=lambda p:abs((p//10000)%1000-target.z))
+    return table[key][int(target.neutron)],key
+
+
+UNIMPLEMENTED={
+    'radius_integrated_local_measure':'Needs target-specific moving histogram-shell integration, including SRC normalization.',
+    'SRC-Ermv-C':'MB replacement requires explicit disposition of native saturated rejection acceptance.',
+    'SRC-Ermv-sigma':'MB replacement requires explicit disposition of native saturated rejection acceptance.',
+    'SpectralFunc':'Portable joint (momentum,removal-energy) assets and interpolation not implemented.',
+    'SpectralFunc1d':'Native asset parsing, target routing and joint removal prescription not implemented.',
+    'EffectiveSF':'Native parameter graph and correlated removal measure not implemented.',
+    'NuclearModelMap':'Resolved target/model dispatch not implemented.',
+}

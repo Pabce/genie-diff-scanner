@@ -89,6 +89,8 @@ def compile_free_elastic(spec, *, target_pdg=2212, probe_pdg=11, free_parameters
     Other form-factor combinations await cross-section-level closure even though
     their elementary form-factor kernels exist.
     """
+    if not jax.config.x64_enabled:
+        raise ValueError('The qualified elastic profile requires JAX x64; enable jax_enable_x64 before compilation')
     if spec['algorithm'] != 'genie::RosenbluthPXSec' or spec['form_factor_model'] != 'BBA07':
         raise NotImplementedError('Only the direct Rosenbluth/BBA07 profile is integrated')
     if spec['configuration'] != 'Default' or spec['observable'] != 'dSigma_dQ2':

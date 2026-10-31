@@ -53,3 +53,14 @@ def test_cut_zeros_are_physical_and_malformed_points_fail():
         model.jacobian(p, [[-1., .2]])
     with pytest.raises(ValueError, match='invalid prediction'):
         model.jvp(p, [[1., float('nan')]], jnp.ones(len(model.free_parameters)))
+
+
+def test_qualified_factory_rejects_implicit_float32():
+    import subprocess
+    import sys
+    code = ("import jax; jax.config.update('jax_enable_x64', False); "
+            "from diff_xsec.core import load_model_manifest; "
+            "from diff_xsec.core.elastic import compile_free_elastic; "
+            f"compile_free_elastic(load_model_manifest({str(MANIFEST)!r}))")
+    result = subprocess.run([sys.executable, '-c', code], capture_output=True, text=True)
+    assert result.returncode != 0 and 'requires JAX x64' in result.stderr

@@ -25,7 +25,9 @@ direction = jnp.zeros(len(model.free_parameters)).at[-1].set(1.)
 _, scale_jvp = model.jvp(parameters, points, direction)
 _, sum_vjp = model.vjp(parameters, points, jnp.ones(len(points)))
 print(json.dumps({'profile': model.reference_profile, 'units': 'nb/GeV^2 per nucleon',
-                  'points_E_Q2_GeV': points.tolist(), 'values': prediction.total.tolist(),
+                  'points': points.tolist(),
+                  'coordinate_units': {'energy': 'GeV', 'Q2': 'GeV^2'},
+                  'values': prediction.total.tolist(),
                   'value_status': prediction.value_status.tolist(),
                   'parameter_names': model.free_parameters, 'scale_direction_jvp': scale_jvp.tolist(),
                   'sum_vjp': sum_vjp.tolist(),

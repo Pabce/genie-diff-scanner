@@ -358,3 +358,8 @@ native positivity. [PERFORMANCE_ROUND5.md](PERFORMANCE_ROUND5.md) separates the
 fresh paired timing, identical-rule all-column equivalence and independent
 numerical/native qualification. The endpoint-sharing experiment is retained
 with an explicit default-off switch; its host overhead prevented promotion.
+
+General QPM/BY structure functions are now independently reviewed; see
+[GENERAL_DIS_PORT.md](GENERAL_DIS_PORT.md). Their XML/target/flavor/standalone evidence qualifies
+that dependency only. Full DIS/charm cross sections, integrals and tune closure
+remain separate active work; the original C12 implementation is unchanged.

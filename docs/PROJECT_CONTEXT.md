@@ -391,3 +391,8 @@ positivity and all moving dependencies remain live. Endpoint sharing is tested
 but default-off after failing to improve full-workload timing. The W-coordinate
 contraction is retained as a reference; no GENIE compatibility rule changes.
 See [DIS_X_CONTRACTION.md](DIS_X_CONTRACTION.md) and the audit for validation.
+
+General QPM/BY structure functions are now independently reviewed; see
+[GENERAL_DIS_PORT.md](GENERAL_DIS_PORT.md). Their XML/target/flavor/standalone evidence qualifies
+that dependency only. Full DIS/charm cross sections, integrals and tune closure
+remain separate active work; the original C12 implementation is unchanged.

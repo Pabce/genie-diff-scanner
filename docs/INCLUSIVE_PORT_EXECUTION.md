@@ -201,11 +201,14 @@ standalone inclusive projections.
 
 ## Remaining work and exact next task
 
-Active packages now cover remaining form factors followed by weak RES/SPP,
-SuSAv2/MEC followed by Nieves/empirical MEC, and portable spectral-function
-assets/dispatch. Root is extending general QPM/BY structure functions, including
-independent consumer cutoff dependencies, before general DIS cross sections. Completed COM, radial and IBD
-slices are recorded above; none closes a full tune.
+Active packages cover BSKLN/SPP, Nieves/empirical MEC, and nuclear NewQEL
+fixed-state and integrated folds. Immutable nuclear routing, exact histogram
+lookup and free weak RS profiles are committed. Root has sealed the reviewed
+[general DIS structure dependency](GENERAL_DIS_PORT.md) and is qualifying full
+QPM/Aivazis charm cross sections before moving-boundary integrals and AGKY joins.
+The [structure seal](../audit/full-port-execution-2026-10-31/dis-general/structure-seal.json)
+records137 native XML configurations,734points per model and12 isolated cases.
+None of these dependency/family slices closes a full tune.
 
 The [task queue](../audit/full-port-execution-2026-10-31/task-queue.json) retains
 nuclear cross-section folds; DIS/HEDIS beyond C12; remaining coherent/diffractive,

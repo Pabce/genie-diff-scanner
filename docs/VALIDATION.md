@@ -349,3 +349,8 @@ No gate or native compatibility constraint changes. See
 All 253 tests pass. Five PDF renders were inspected, retaining conditional local
 chi2/dof diagnostics. Nominal plot values agree with the same-rule baseline
 within 7.13e-15 error units; timed active-node counts are identical.
+
+General QPM/BY structure functions are now independently reviewed; see
+[GENERAL_DIS_PORT.md](GENERAL_DIS_PORT.md). Their XML/target/flavor/standalone evidence qualifies
+that dependency only. Full DIS/charm cross sections, integrals and tune closure
+remain separate active work; the original C12 implementation is unchanged.

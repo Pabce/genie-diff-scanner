@@ -8,6 +8,7 @@ the PDF queries, spline coefficients/knots and nuclear probabilities stay live.
 The staged x-outer and p-outer folds are independent numerical references.
 """
 from dataclasses import dataclass,asdict
+from typing import NamedTuple
 import jax
 import jax.numpy as jnp
 import numpy as np
@@ -42,10 +43,17 @@ class Topology:
     panels: int
 
 
+class EndpointMap(NamedTuple):
+    """Fixed histogram indices plus shared live (x-node, endpoint) pairs."""
+    lookup: object
+    feature_x: object
+    feature_ids: object
+
+
 class FusedDisXFold:
     component='dis'
 
-    def __init__(self,model,bound,rule=Rules(),shared_factory=None,chunk=8192):
+    def __init__(self,model,bound,rule=Rules(),shared_factory=None,chunk=8192,*,compact_endpoints=False,contraction='x'):
         if not isinstance(rule,Rules):rule=Rules(**asdict(rule))
         for control in bound.controls:
             if control.canonical.startswith('inelastic.nuclear.') and control.canonical!='inelastic.nuclear.r0':
@@ -61,6 +69,9 @@ class FusedDisXFold:
         angular_rule=f.rules(2,rule.x,rule.phi,rule.normalization)
         self.shared_factory=shared_factory or SharedParameters(bound,angular_rule.normalization)
         self.chunk=chunk
+        self.compact_endpoints=compact_endpoints
+        if contraction not in ('x','w'):raise ValueError('Unknown DIS contraction')
+        self.contraction=contraction
         n=bound.fixed.inelastic.nuclear
         peak=n.density_a*np.sqrt(max(0.,1-1/n.density_alpha))
         top=float(nuclear_c12.fermi_momentum(n,peak))+.002
@@ -96,6 +107,9 @@ class FusedDisXFold:
         def selected(p,point,x,n,join,xi,ids):
             # Rebuild only the two selected endpoints of each inner panel.
             # Ordering and support decisions came from this exact vector.
+            if isinstance(ids,EndpointMap):
+                features=selected(p,point,x,n,join,ids.feature_x,ids.feature_ids[:,None]).ravel()
+                return jnp.concatenate([self.pgrid,features])[ids.lookup]
             q2=b.lab_kinematics(p.common,*point)[4];pdg=mass(p.common,n)
             floor=p.common.neutron_mass+p.common.charged_pion_mass
             wo=jnp.r_[floor+.001,p.common.wcut,join.x];length=len(self.pgrid)
@@ -120,6 +134,7 @@ class FusedDisXFold:
             q2=b.lab_kinematics(p.common,*point)[4];join=shared.joins[int(n)]
             # Exactly one structure-function evaluation per outer x node.
             structure=jax.vmap(lambda xx:jnp.asarray(dis_em.structure_functions(pdf,p.dis,p.common,xx,q2,n)))(x)
+            if contraction=='x':structure*=b.nuclear_factor(p.nuclear_dis,x)[:,None]
             geometry_join=jax.tree.map(jax.lax.stop_gradient,join) if rule.derivative=='leibniz' else join
             endpoints=selected(geometry_p,point,x,n,geometry_join,xi,ids)
             low=endpoints[:,0];width=endpoints[:,1]-low
@@ -134,6 +149,18 @@ class FusedDisXFold:
                 pn=low[:,None]+width[:,None]*self.pr.nodes
                 pw=width[:,None]*self.pr.weights
             index=jnp.clip(jnp.floor(pn*1000).astype(int)-1,0,len(shared.weights)-1)
+            if contraction=='x':
+                # The exact dp/p measure cancels the log-coordinate p factor.
+                pw_over_p=logwidth[:,None]*self.pr.weights if rule.momentum_coordinate=='log' else pw/pn
+                weight=pw_over_p*1000*shared.weights[index]*xw[xi,None]/x[xi,None]
+                xx=jnp.broadcast_to(x[xi,None],pn.shape)
+                sf=jnp.broadcast_to(structure[xi,None,:],pn.shape+(3,))
+                values=jax.vmap(lambda pp,xxx,ss:angular.dis_x_moment(p,point,pp,xxx,n,angular_rule,join,ss))(
+                    pn.ravel(),xx.ravel(),sf.reshape((-1,3))).reshape(pn.shape)
+                c=p.common;d=p.dis;_,kf,_,q3,_,_=b.lab_kinematics(c,*point)
+                from diff_xsec.models.tensor_em import GEV2_TO_NB
+                factor=3*c.alpha**2*jnp.pi*kf*d.scale*GEV2_TO_NB/(2*jnp.sin(d.weinberg_angle)**4*mass(c,n)*q2*q2*q3)
+                return factor*jnp.sum(jnp.where(weight!=0,weight*values,0.))
             weight=pw*1000*shared.weights[index]*xw[xi,None]
             xx=x[xi,None];w=jnp.sqrt(mass_squared(p,pn,n)+q2*(1/xx-1))
             sf=jnp.broadcast_to(structure[xi,None,:],pn.shape+(3,))
@@ -208,7 +235,27 @@ class FusedDisXFold:
         # Coincident endpoints make padded panels exactly zero at every vector.
         xi=np.r_[xi,np.full(capacity-size,xi[0])]
         ids2=np.r_[ids2,np.full((capacity-size,2),ids2[0,0])]
-        return Topology(jnp.asarray(padded),jnp.asarray(xi),jnp.asarray(ids2),size)
+        if self.compact_endpoints:
+            # Histogram edges are fixed. Only distinct moving roots need the
+            # nonlinear reconstruction/AD; repeated uses gather their values
+            # and sum their cotangents. These identities are rebuilt at z.
+            length=len(self.pgrid);mask=ids2>=length
+            stride=length+len(shared.values.joins[int(n)].x)+7
+            keys=np.broadcast_to(xi[:,None],ids2.shape)[mask]*stride+ids2[mask]
+            # In sorted panels, the right endpoint of one interval and the
+            # left endpoint of the next are adjacent. A linear run encoding
+            # shares these uses without sorting another host-side key array.
+            first=np.r_[True,keys[1:]!=keys[:-1]] if len(keys) else np.empty(0,dtype=bool)
+            unique=keys[first];inverse=np.cumsum(first)-1
+            lookup=ids2.copy();lookup[mask]=length+inverse
+            if len(unique):
+                capacity=2**int(np.ceil(np.log2(len(unique))))
+                unique=np.pad(unique,(0,capacity-len(unique)),mode='edge')
+            ids2=EndpointMap(jnp.asarray(lookup,dtype=jnp.int32),
+                             jnp.asarray(unique//stride,dtype=jnp.int32),
+                             jnp.asarray(unique%stride,dtype=jnp.int32))
+        else:ids2=jnp.asarray(ids2)
+        return Topology(jnp.asarray(padded,dtype=jnp.int32),jnp.asarray(xi,dtype=jnp.int32),ids2,size)
 
     def evaluate(self,z,point,gradient=True,shared=None):
         z=np.asarray(z);e,ep,co=map(float,point);c=self.bound.fixed.inelastic.common

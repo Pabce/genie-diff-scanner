@@ -9,11 +9,14 @@ import numpy as np
 
 ap=argparse.ArgumentParser(description=__doc__)
 ap.add_argument('--runs',type=Path,required=True);ap.add_argument('--out',type=Path,required=True)
+ap.add_argument('--baseline-label',default='Previous direct DIS, 6 workers')
+ap.add_argument('--candidate-label',default='Fused x-outer DIS, 6 workers')
+ap.add_argument('--identical-quadrature',action='store_true')
 a=ap.parse_args();a.out.mkdir(parents=True,exist_ok=True)
 read=lambda p:json.loads((a.runs/p).read_text())
 plt.rcParams.update({'font.size':10,'axes.spines.top':False,'axes.spines.right':False})
-cases=[('Previous direct DIS, 6 workers','baseline-fit','#805d46','--'),
-       ('Fused x-outer DIS, 6 workers','optimized-fit','#247c79','-')]
+cases=[(a.baseline_label,'baseline-fit','#805d46','--'),
+       (a.candidate_label,'optimized-fit','#247c79','-')]
 fig,axes=plt.subplots(1,2,figsize=(12,5.1),layout='constrained');diagnostics=[]
 reference=None
 for label,name,color,style in cases:
@@ -37,13 +40,14 @@ for ax in axes:
 axes[0].set_xlabel('Recorded step (step 1 re-solves the three amplitudes)')
 axes[1].set_xlabel('Cumulative descent work [s], including rejected trials')
 axes[1].legend(loc='lower left',fontsize=8)
-fig.suptitle('Matched Gauss-Newton continuation: same 250 points, all 36 XML controls\nSame starting vector, reset controller and GENIE constraints; independently checked quadrature',fontsize=11)
+quadrature_note='identical quadrature' if a.identical_quadrature else 'independently checked quadrature'
+fig.suptitle('Matched Gauss-Newton continuation: same 250 points, all 36 XML controls\nSame starting vector, reset controller and GENIE constraints; '+quadrature_note,fontsize=11)
 fig.supxlabel('Local-linear dof conditional on active constraints; all three profiled amplitudes included.\nCompilation, initial/periodic refinement and independent validation are separate from descent work.',fontsize=9)
 for suffix in ('pdf','png'):fig.savefig(a.out/('optimizer-comparison.'+suffix),dpi=180)
 plt.close(fig)
 
 names=['baseline-full','candidate-full']
-labels=['Previous direct DIS\n6 workers','Fused x-outer DIS\n6 workers']
+labels=[a.baseline_label.replace(', ','\n',1),a.candidate_label.replace(', ','\n',1)]
 reports=[read(n+'/summary.json') for n in names]
 if not all(r['passed'] and r['points']==250 and r['columns']==36 for r in reports):raise ValueError('Invalid benchmark')
 medians=[r['median_seconds'] for r in reports]
@@ -60,7 +64,7 @@ ax.text(.98,.98,rf'Fixed vector: $\chi^2/\nu={old["chi2"]:.2f}/{old["effective_d
         transform=ax.transAxes,ha='right',va='top',fontsize=8,
         bbox=dict(boxstyle='round,pad=.3',facecolor='white',edgecolor='#bbbbbb'))
 ax.set(ylim=(0,max(medians)*1.34),ylabel='Seconds per fresh value + all-36-column evaluation',
-       title='Identical parameter vector; local float64 CPU, qualified integration rules')
+       title='Identical parameter vector; local float64 CPU, '+quadrature_note)
 ax.grid(axis='y',alpha=.18);ax.set_axisbelow(True)
 fig.supxlabel('Medians of three fresh repetitions per case; dots show individual calls.\nIncludes topology, tensors, host work and checkpoint I/O; compilation and warm-up excluded.',fontsize=9)
 for suffix in ('pdf','png'):fig.savefig(a.out/('fresh-evaluation-timing.'+suffix),dpi=180)

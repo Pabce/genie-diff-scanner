@@ -20,9 +20,10 @@ def bound():
 
 
 @pytest.mark.parametrize('cut,r0',[(1.7,1.4),(1.3,.8)])
-def test_fused_values_all_columns_and_counts_match_staged(cut,r0):
+@pytest.mark.parametrize('compact',[False,True])
+def test_fused_values_all_columns_and_counts_match_staged(cut,r0,compact):
     b=bound();model=c12.Model(None,None,grid());rule=Rules(x=2,momentum=2,phi=2,join_stride=64,histogram_stride=32)
-    old=DisXFold(model,b,rule);new=FusedDisXFold(model,b,rule,shared_factory=old.shared_factory)
+    old=DisXFold(model,b,rule);new=FusedDisXFold(model,b,rule,shared_factory=old.shared_factory,compact_endpoints=compact)
     z=np.zeros(36);z[0]=(cut-1.7)/.17;z[-1]=(r0-1.4)/.14
     pt=np.array([1.5,.8,.7933533402912352]);shared=old.shared_factory.prepare(z,True)
     a,ga,ca=old.evaluate(z,pt,True,shared=shared);v,g,c=new.evaluate(z,pt,True,shared=shared)

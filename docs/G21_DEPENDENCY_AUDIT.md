@@ -427,3 +427,10 @@ including the exact logarithmic momentum Jacobian. Shared native spline and
 nuclear-probability derivatives remain live. The alternative continuous-volume
 plus Wcut-flux derivative is explicit and experimental; failed coarse self-FD
 checks prevent its selection for the performance continuation.
+
+The [direct x-coordinate contraction](DIS_X_CONTRACTION.md) changes algebra,
+not the reviewed parameter set or quadrature. PDF/nuclear factors and the full
+finite-mass angular density remain live; W/x and dp/p factors are cancelled
+before ordinary AD. No analytic physics derivative, detached cache or inactive
+XML coordinate is introduced. Optional endpoint sharing preserves the same
+chain rule but is not selected after the timing comparison.

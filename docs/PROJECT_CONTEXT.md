@@ -343,3 +343,19 @@ were not promoted when their checks failed. See [DIS_X_FUSED.md](DIS_X_FUSED.md)
 for the derivative distinction and the audit for successful and failed receipts.
 Native GENIE/scanner references, all 36 XML controls, the optimizer and the Wcut
 compatibility restriction are unchanged.
+
+## Direct x-coordinate contraction (2026-10-31)
+
+[PERFORMANCE_ROUND5.md](PERFORMANCE_ROUND5.md) records an algebraic optimization
+at unchanged quadrature: fresh full-250/all-36 evaluation 2.885 -> 2.399 s,
+matched ten-step descent 33.197 -> 27.051 s, both at six workers. The median
+nonlinear step is 2.660 s. Complete short commands take 128.183/121.527 s because
+setup/refinement dominate. The histories agree to roundoff, ending at
+chi2=526.247362 (conditional local dof 221), with all trial decisions unchanged.
+
+The fused fold contracts the finite-mass angular density directly in x and
+cancels W/x and log-momentum Jacobian factors before ordinary AD. Native
+positivity and all moving dependencies remain live. Endpoint sharing is tested
+but default-off after failing to improve full-workload timing. The W-coordinate
+contraction is retained as a reference; no GENIE compatibility rule changes.
+See [DIS_X_CONTRACTION.md](DIS_X_CONTRACTION.md) and the audit for validation.

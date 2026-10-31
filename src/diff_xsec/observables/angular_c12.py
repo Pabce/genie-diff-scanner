@@ -182,3 +182,41 @@ def dis_node(grid,p,point,pn,w,neutron,rule,join,*,certified=False):
     x=jnp.clip(g.q2/(w*w-g.mass*g.mass+g.q2),0.,1.)
     structure=dis_em.structure_functions(grid,p.dis,c,x,g.q2,neutron)
     return dis_node_from_structure(p,point,pn,w,neutron,rule,join,structure,certified=certified)
+
+
+def dis_x_moment(p,point,pn,x,neutron,rule,join,structure):
+    """Reduced x-coordinate DIS density with the unchanged finite-mass angles.
+
+    ``structure`` already includes the live nuclear factor at x. Multiplying
+    this result by 3*alpha^2*pi*kf*scale*nb/(2*sin(thetaW)^4*M*Q^4*q3)
+    and dp/p * dx/x gives the nuclear integral. Cancelling the W-change-of-
+    variable factors before AD avoids reconstructing x from W at every node.
+    Positivity, native support and the six (or configured) angle nodes remain.
+    """
+    c=p.common;d=p.dis;e,ep,co=point
+    ki,kf,q0,q3,q2,qvec=b.lab_kinematics(c,e,ep,co)
+    en=nuclear_c12.bound_energy(p.nuclear,pn,neutron)
+    m2=en*en-pn*pn;m=jnp.sqrt(m2);nu=q2/(2*m*x)
+    w=jnp.sqrt(m2+q2*(1/x-1));pdg=mass(c,neutron)
+    t=jnp.clip((2*en*q0-q2/x)/(2*pn*q3),-1.,1.)
+    cosq=qvec[2]/q3;sinq=f._positive_sqrt(1-cosq*cosq)
+    aa=(en*e-pn*t*cosq*ki)/m;bb=pn*f._positive_sqrt(1-t*t)*sinq*ki/m
+    emin=b.minimum_energy(c,m,w,q2,neutron,True)
+    low=jnp.where(bb>0,f._acos_clipped((aa-emin)/jnp.where(bb>0,bb,1.)),
+                  jnp.where(aa>emin,0.,jnp.pi))
+    energy=aa-bb*jnp.cos(low+(jnp.pi-low)*rule.phi.nodes)
+    f1,f2,f5=structure;ml2=c.electron_mass**2
+    c1=-nu*f2-ml2/(2*pdg)*f5
+    c2=nu*(x*nu+ml2/(2*pdg))*f1-(pdg*x*nu/2+ml2/4)*f2
+    polynomial=f2+c1/energy+c2/(energy*energy)
+    # maximum retains the native half derivative at an exactly zero term.
+    integral=jnp.sum(jnp.maximum(polynomial,0.)*
+                     jnp.sqrt(jnp.maximum(energy*energy-ml2,0.))*rule.phi.weights)
+    wo=jnp.sqrt(pdg*pdg+pdg/m*q2*(1/x-1))
+    suppression=jnp.where(wo<c.wcut,d.nrb_scale*dis_join.evaluate(join,wo),1.)
+    floor=c.neutron_mass+c.charged_pion_mass
+    result=m2*(1-low/jnp.pi)*integral*suppression
+    support=(wo>floor+.001)&(w>=floor)
+    interior=(x>=0)&(x<=1)&jnp.all((nu/energy>=0)&(nu/energy<=1))
+    empty=(low>=jnp.pi)|(w<floor)
+    return jnp.where(empty,0.,jnp.where(interior,jnp.where(support,result,0.),jnp.nan))

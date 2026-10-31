@@ -337,3 +337,12 @@ momentum bins. The selected mode uses full discrete AD and remains an explicit
 provably zero support panels. [The matched trial](PERFORMANCE_ROUND4.md) keeps
 the optimizer, full XML subset and native guards unchanged; the continuous
 derivative experiment is retained separately with its failed self checks.
+
+## Algebraic DIS contraction
+
+[DIS_X_CONTRACTION.md](DIS_X_CONTRACTION.md) keeps the selected x-outer numerical
+rule and simplifies the density before AD, retaining finite electron mass and
+native positivity. [PERFORMANCE_ROUND5.md](PERFORMANCE_ROUND5.md) separates the
+fresh paired timing, identical-rule all-column equivalence and independent
+numerical/native qualification. The endpoint-sharing experiment is retained
+with an explicit default-off switch; its host overhead prevented promotion.

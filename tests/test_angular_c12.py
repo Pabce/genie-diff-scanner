@@ -79,3 +79,26 @@ def test_dis_empty_support_and_fallback_remain_physical_zeros():
             actual=angular.dis_node(g,p,point,.18,w,False,rule,join,certified=certified)
             np.testing.assert_array_equal(actual,expected)
             assert actual==0
+
+
+@pytest.mark.parametrize('neutron',[False,True])
+@pytest.mark.parametrize('sign',[1.,-1.])
+def test_direct_x_density_preserves_finite_mass_values_and_all_derivatives(neutron,sign):
+    bound=binding();table=grid();rule=f.rules(2,2,6,64)
+    point=jnp.array([1.5,.8,.7933533402912352])
+    def both(vector):
+        p=bound.unpack(vector[:36]).inelastic;pn,x=vector[-2:];c=p.common
+        en=angular.nuclear_c12.bound_energy(p.nuclear,pn,neutron);m2=en*en-pn*pn
+        _,kf,_,q3,q2,_=angular.b.lab_kinematics(c,*point)
+        w=jnp.sqrt(m2+q2*(1/x-1));join=dis_join.build_polynomial(p.dis,c,neutron)
+        structure=jnp.asarray(dis_em.structure_functions(table,p.dis,c,x,q2,neutron))*sign
+        reference=angular.dis_node_from_structure(p,point,pn,w,neutron,rule,join,structure,certified=True)*q2/(2*w*x*x)
+        factor=3*c.alpha**2*jnp.pi*kf*p.dis.scale*angular.GEV2_TO_NB/(2*jnp.sin(p.dis.weinberg_angle)**4*angular.mass(c,neutron)*q2*q2*q3)
+        actual=angular.dis_x_moment(p,point,pn,x,neutron,rule,join,structure*angular.b.nuclear_factor(p.nuclear_dis,x))*factor/(pn*x)
+        return jnp.array([actual,reference])
+    vector=jnp.r_[jnp.linspace(-.03,.03,36).at[20].set(.1),.18,.4]
+    value=jax.jit(both)(vector);jac=jax.jit(jax.jacrev(both))(vector)
+    np.testing.assert_allclose(value[0],value[1],rtol=5e-13,atol=1e-9)
+    np.testing.assert_allclose(jac[0],jac[1],rtol=3e-10,atol=1e-7)
+    if sign<0:np.testing.assert_array_equal(value,0.)
+    else:assert value[0]>0

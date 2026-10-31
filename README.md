@@ -30,6 +30,11 @@ known-tail policy; MEC and PDF loading are strict. No GitHub remote is configure
 
 ## Start here
 
+- [Direct x-coordinate contraction](docs/PERFORMANCE_ROUND5.md): an algebraic
+  simplification at identical quadrature reduces the fresh full-Jacobian
+  benchmark from 2.88 to 2.40 seconds and matched descent work by 18.5%, with
+  all 36 controls live and unchanged gradient/native compatibility gates.
+
 - [Fused DIS integration](docs/PERFORMANCE_ROUND4.md): a direct x-outer fold,
   logarithmic momentum integration and fully differentiated moving quadrature.
   The local all-36-column benchmark improves from 4.87 to 3.10 seconds at six

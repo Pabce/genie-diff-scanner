@@ -309,3 +309,26 @@ samples; sampled scanner endpoint RES/DIS differences are at most
 0.00539%/0.00312%. Nominal plot values agree with the saved direct baseline within
 1.97e-5 error units. Five PDF renders were inspected, including the shared-
 parameter and conditional-constraint interpretation of the chi2/dof boxes.
+
+## Direct x-coordinate contraction (2026-10-31)
+
+At identical quadrature, the full-250/all-36 benchmark agrees with the preserved
+implementation within 1.62e-14 value and 2.21e-14 derivative error units, with
+5.43e-14 whole-gradient relative change. Matched ten-step histories differ by
+at most 3.34e-13 in chi2 and 4.22e-14 in scaled coordinates; all 11 nonlinear
+trial decisions match. The endpoint-sharing alternative is tested but remains
+off by default because it offers no measured gain.
+
+Stronger independent p-outer endpoint quadrature passes within 4.97e-5 value/
+0.008252 derivative units and 0.371% whole-gradient difference. All 36 self-FD
+columns at both endpoints pass the original 0.002 gate (maximum 0.000482 units),
+three raw directions pass within 2.19e-9, and three full-data profiled directions
+within 1.11e-5. Full-Jacobian recombination is within 9.81e-15. Native KNO passes
+4,956 samples; both observed native cap prescriptions agree on 4,986 samples.
+Three scanner endpoint RES/DIS differences are at most 0.00960%/0.00307%.
+No gate or native compatibility constraint changes. See
+[PERFORMANCE_ROUND5.md](PERFORMANCE_ROUND5.md) and its audit for the receipts.
+
+All 253 tests pass. Five PDF renders were inspected, retaining conditional local
+chi2/dof diagnostics. Nominal plot values agree with the same-rule baseline
+within 7.13e-15 error units; timed active-node counts are identical.

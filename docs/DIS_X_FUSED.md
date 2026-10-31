@@ -79,3 +79,9 @@ The four-spectrum performance/validation receipts are documented in
 `--dis-x-rules`; omitting it preserves the existing generic default. Other tunes,
 targets, data or parameter regions need their own qualification. The native PDF
 assets and local physics tables are not distributed by this change.
+
+The subsequent [direct x-coordinate contraction](DIS_X_CONTRACTION.md) cancels
+the W-change-of-variable factors before AD and reuses the nuclear x-dependent
+factor. It preserves this selected quadrature and differentiates the same
+finite-mass angular sum. Endpoint sharing is available as a tested experiment,
+but remains off by default after full-workload timing showed no gain.

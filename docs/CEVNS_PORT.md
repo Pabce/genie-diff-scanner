@@ -80,9 +80,11 @@ Every raw fixed-rule Prediction therefore reports `errors=NaN` (unknown),
 including differential values whose density moments require quadrature. Value
 and gradient statuses assess the input/physics domain only. A coarse 16-node
 Pb208 E=.2 GeV rule differs by 129.8% from 1024/128 despite valid inputs; it
-must not be accepted as converged. No runtime refinement/acceptance wrapper is
-provided yet. Numerical acceptance here comes only from the explicit native
-comparison and stronger-rule checks over the recorded fixture domain.
+must not be accepted as converged. The separate
+[checked integration wrappers](CEVNS_INTEGRALS_PORT.md) now assess density and
+transfer refinement at runtime, while this raw module and its evidence remain
+unchanged. Those wrappers qualify values and the named upper-limit XML
+derivative separately; a successful value never certifies every derivative.
 
 Native default numerical behavior is retained as separate evidence:
 

@@ -19,8 +19,11 @@ def validate_native_environment(genie, environ=None):
     environ = os.environ if environ is None else environ
     if Path(environ.get("GENIE", "/missing")).resolve() != Path(genie).resolve():
         raise ValueError("Source the pinned GENIE setup before native resolution")
-    unexpected = [key for key in ("GXMLPATH", "GXMLPATHS", "GALGCONF", "GENIE_REWEIGHT", "GUSERPHYSOPT")
+    unexpected = [key for key in ("GXMLPATH", "GXMLPATHS", "GALGCONF", "GUSERPHYSOPT")
                   if environ.get(key)]
+    # Native LoadMasterConfigs checks getenv presence, including an empty value.
+    if "GENIE_REWEIGHT" in environ:
+        unexpected.append("GENIE_REWEIGHT")
     if unexpected:
         raise ValueError(f"Named-tune inventory rejects ambient configuration overrides: {unexpected}; explicitly unset them")
 

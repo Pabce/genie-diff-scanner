@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "algorithm": "genie::StrumiaVissaniIBDPXSec",
+  "configuration": "Default",
+  "reference_profile": "G21_11a_00_000 direct StrumiaVissani Default",
+  "parameters": {
+    "AnomMagnMoment-N": -1.913042,
+    "AnomMagnMoment-P": 2.793,
+    "CabibboAngle": 0.227780466682,
+    "QEL-FA0": -1.267,
+    "QEL-Ma": 0.99,
+    "QEL-Mv": 0.84
+  },
+  "assets": [],
+  "constants": {
+    "alpha": 0.007297352533285885,
+    "electron_mass": 0.0005109989461,
+    "gf": 1.16639e-05,
+    "neutron_mass": 0.939565413,
+    "pion_mass": 0.13957018,
+    "proton_mass": 0.938272081
+  },
+  "phase_space": {
+    "electron_mass": 0.0005109989461,
+    "neutron_mass": 0.939565413,
+    "proton_mass": 0.938272081,
+    "q2_min": 1e-10
+  },
+  "numerical_assertion_epsilon": 1e-10,
+  "qualification": {
+    "receipt": "audit/full-port-execution-2026-10-31/ibd/qualification-v2/summary.json",
+    "scope": "Sampled free nu_e neutron and anti_nu_e proton; six XML controls; not full tune"
+  },
+  "parameter_definitions": [
+    {
+      "consumer": "genie::StrumiaVissaniIBDPXSec/Default",
+      "key": "CabibboAngle",
+      "source_layer": "CommonParamList/CKM"
+    },
+    {
+      "consumer": "genie::StrumiaVissaniIBDPXSec/Default",
+      "key": "QEL-FA0",
+      "source_layer": "CommonParamList/QuasiElastic"
+    },
+    {
+      "consumer": "genie::StrumiaVissaniIBDPXSec/Default",
+      "key": "QEL-Ma",
+      "source_layer": "CommonParamList/QuasiElastic"
+    },
+    {
+      "consumer": "genie::StrumiaVissaniIBDPXSec/Default",
+      "key": "QEL-Mv",
+      "source_layer": "CommonParamList/QuasiElastic"
+    },
+    {
+      "consumer": "genie::StrumiaVissaniIBDPXSec/Default",
+      "key": "AnomMagnMoment-P",
+      "source_layer": "CommonParamList/MagnMoments"
+    },
+    {
+      "consumer": "genie::StrumiaVissaniIBDPXSec/Default",
+      "key": "AnomMagnMoment-N",
+      "source_layer": "CommonParamList/MagnMoments"
+    }
+  ]
+}

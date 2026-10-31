@@ -10,6 +10,8 @@ conditioning. The evidence and restrictions below describe the original
 conditional slice; the radial report records its separate qualification.
 [EffectiveSF's histogram, channel and binding slice](EFFECTIVE_SF_PORT.md) is
 also available with its own native fixtures and derivative scope.
+[The 2D spectral-function slice](SPECTRAL_FUNCTION_PORT.md) adds exact C12/Fe56
+external assets and the normalized correlated momentum/removal measure.
 
 The native source is GENIE `b230cbdd6b35bedcd0725cd0962a9ff57d58d695`:
 `Physics/NuclearState/LocalFGM.cxx`, `FGMBodekRitchie.cxx`, `NuclearUtils.cxx`,
@@ -173,8 +175,9 @@ Reproduce the native audit from the existing local linker receipt:
    exceeds one the accepted distribution is saturated. The intended MB density
    and this sampling prescription differ. No sampler defect is copied into a
    claimed physics kernel, and `SRC-Ermv-C/sigma` are unsupported for this branch.
-3. Port SpectralFunc and SpectralFunc1d with their joint asset and parameter
-   contracts, then NuclearModelMap dispatch. They are not substituted
+3. Port SpectralFunc1d's spline and sampler contracts, then NuclearModelMap
+   dispatch. The 2D SpectralFunc now has separate native qualification with
+   its exact external assets. No remaining model is substituted
    by Fermi-gas approximations.
 4. Resolve tune/target manifests and independently qualify every claimed full
    XML variation and nuclear-fold domain before any tune closure promotion.

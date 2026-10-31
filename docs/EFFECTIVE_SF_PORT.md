@@ -103,8 +103,9 @@ No cross-section kernel, rejection efficiency or final-state event fraction is
 inferred from these initial-state checks. Final source identities were replayed
 from verified native artifacts without new native processes.
 
-Unsupported downstream folds and full tune composition remain separate tasks. The next P12 measure work is portable SF1d/SF assets and native
-NuclearModelMap target routing.
+Unsupported downstream folds and full tune composition remain separate tasks.
+The [2D spectral-function assets and joint measure](SPECTRAL_FUNCTION_PORT.md)
+now have a separate qualification. SF1d and NuclearModelMap routing remain next.
 
 [Focused tests](../audit/full-port-execution-2026-10-31/nuclear-effective/focused-tests-v2.log)
 cover 32 conditional/effective cases, including compiled rounded-endpoint values,

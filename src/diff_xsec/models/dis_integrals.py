@@ -83,7 +83,8 @@ def x_partitions(grid,p,q2,lo,hi,*,family,mass,current,model='BY',pdf_model='BYP
 
 def nodes(grid,p,energy,*,family,mass,lepton_mass,current,q2_bounds=None,x_bounds=None,y_bounds=None,w_bounds=None,
           q_order=4,x_order=4,log_panels=8,phase_space=phase.Constants(),model='BY',pdf_model='BYPDF',
-          charm_pdf_model='GRV98LO',charm_off=False,assume_free_nucleon=False,nucleon_mass=None,em_charm_subtraction=False):
+          charm_pdf_model='GRV98LO',charm_off=False,assume_free_nucleon=False,nucleon_mass=None,em_charm_subtraction=False,
+          q2_splits=None):
     """Return flattened x,y and weights for d²σ/dxdy, plus numeric domain flag.
 
     Bounds optionally intersect x, y, W and Q² bins. Q² is outermost: native
@@ -108,6 +109,7 @@ def nodes(grid,p,energy,*,family,mass,lepton_mass,current,q2_bounds=None,x_bound
     es=jnp.where(nonempty,e,10.);ms=jnp.where(m>0,m,.938272081);mls=jnp.where(ml>=0,ml,0.)
     ql=jnp.where(nonempty,ql,1.);qh=jnp.where(nonempty,qh,1.)
     qedges=[jnp.geomspace(ql,qh,log_panels+1),grid.q2,jnp.asarray([.35,.8])]
+    if q2_splits is not None:qedges.append(jnp.atleast_1d(q2_splits))
     # Resolve integration-limit branch changes before increasing quadrature.
     # Without the fixed-x/angle crossings, a finite x bin has an interior Q²
     # kink even though every inner PDF cell has been split exactly.
@@ -159,6 +161,7 @@ def nodes(grid,p,energy,*,family,mass,lepton_mass,current,q2_bounds=None,x_bound
     weights=qweight[:,None,None]*dx[:,:,None]*jnp.asarray(xw/2)/(2*ms*es*x)
     weights=jnp.where(opened[:,None,None],weights,0.)
     valid=jnp.isfinite(e)&(e>0)&jnp.isfinite(m)&(m>0)&jnp.isfinite(ml)&(ml>=0)
+    if q2_splits is not None:valid &= jnp.all(jnp.isfinite(jnp.asarray(q2_splits)))
     for bound in (q2_bounds,x_bounds,y_bounds,w_bounds):
         if bound is not None:valid &= jnp.all(jnp.isfinite(jnp.asarray(bound)))&(bound[1]>=bound[0])&(bound[0]>=0)
     if x_bounds is not None:valid &= x_bounds[1]<=1

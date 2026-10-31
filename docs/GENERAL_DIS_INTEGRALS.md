@@ -42,3 +42,9 @@ GENIE's `DISXSec::Integral` is a separate contract: its fresh path forces
 no-nuclear-correction and skip-process bits, and its default integrator is
 adaptive. Its cached spline and existing spline-list branches are also distinct.
 The direct-density finite-bin evidence here does not qualify those totals.
+
+The low-level node builder also accepts explicit outer Q² splits for separately
+qualified projections. The [second source bridge](../audit/full-port-execution-2026-10-31/dis-general/integral-geometry-bridge-v2/summary.json)
+checks that the existing direct-bin values and all30 represented derivative
+columns remain bit-identical with the default geometry; eight focused tests
+pass. This optional input does not promote the developing fresh-total integral.

@@ -126,6 +126,13 @@ records 93 ms warm value and 471 ms warm five-column Jacobian at radial order
 16; cold compilation plus first execution takes 0.29 s and 0.71 s respectively.
 These timings are for the seven joint moments, not a folded scattering kernel.
 
+The later [positive-removal clipping bridge](../audit/full-port-execution-2026-10-31/nuclear-positive-clip/qualification-v1/seal.json)
+adds operation-order barriers in the shared conditional helper to preserve
+exactly empty clipped bins under compiled AD. The radial source and its
+moving-shell formulas are unchanged; current focused tests include this
+dependency update. The timings above remain historical, with their original
+source hashes, and are not new performance measurements.
+
 [EffectiveSF's histogram and channel-dependent binding](EFFECTIVE_SF_PORT.md)
 now have a separate native-qualified slice. Portable spectral-function assets,
 interpolation, NuclearModelMap routing and cross-section-fold consumers remain

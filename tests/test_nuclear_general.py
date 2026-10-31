@@ -166,3 +166,23 @@ def test_native_root_uniform_lookup_internal_edge_rounding_eager_and_jit():
         np.testing.assert_array_equal(np.asarray(lookup(hist,points))[:4],[238.,239.,0.,0.])
         assert np.isnan(lookup(hist,points)[4])
         np.testing.assert_array_equal(np.asarray(lookup(hist,points))[5:],[0.,1.])
+
+
+def test_compiled_ad_clipped_empty_bins_remain_exactly_empty():
+    spec=n.HistogramSpec.at(1.0005);kf=.2600265256263232;mass=.9382720813
+    def moment(v):
+        hist=n.local_histogram(n.LocalParameters(*v[:3]),kf,spec)
+        low,high,prob,accept=n.positive_removal_histogram(hist,kf,mass,v[3],momentum_dependent=True)
+        value=jnp.sum(prob*(low*low+low*high+high*high)/3)
+        return value,jnp.array([jnp.min(high-low),jnp.min(prob),jnp.sum((high==low)&(prob!=0)),accept])
+    v=jnp.array([1.0005,.70037,.2,.0317])
+    forward,aux=jax.jit(jax.jacfwd(moment,has_aux=True))(v)
+    reverse,rev_aux=jax.jit(jax.grad(moment,has_aux=True))(v)
+    assert float(aux[0])==0 and float(aux[1])==0 and float(aux[2])==0
+    np.testing.assert_array_equal(aux,rev_aux)
+    assert np.all(np.isfinite(forward)) and np.all(np.isfinite(reverse))
+    np.testing.assert_allclose(forward,reverse,rtol=2e-12,atol=2e-14)
+    for i in range(4):
+        step=np.zeros(4);step[i]=3e-7
+        fd=(float(moment(v+step)[0])-float(moment(v-step)[0]))/(2*step[i])
+        assert float(forward[i])==pytest.approx(fd,rel=3e-7,abs=3e-9)

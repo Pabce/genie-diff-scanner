@@ -215,3 +215,21 @@ proves that every other definition consumed by the radial, EffectiveSF, SF1d
 and CEvNS kernels is unchanged. Original C12 modules are untouched. The cited
 conditional-array timings above are historical measurements of the unchanged
 histogram construction; they do not benchmark the new lookup.
+
+## Positive-removal clipping under compiled AD
+
+Two operation-order barriers now keep the clipped endpoints separate from
+their subtraction. Previously, JIT compilation of reverse AD could reassociate
+an exactly empty clipped interval into a negative width of order 5.4e-17 GeV
+and a negative bin mass of order 1.8e-17. Strict downstream measure validation
+correctly rejected those results. This repair preserves exactly empty bins;
+it does not clamp a signed density or change the conditioning law.
+
+The [source bridge and reproduction](../audit/full-port-execution-2026-10-31/nuclear-positive-clip/qualification-v1/seal.json)
+prove that every other module definition is unchanged and that removing only
+the two barriers reproduces the previous helper's AST. The cached 75-case
+native conditional replay passes, and 48 focused conditional/radial/Gaussian
+quadrature tests pass. Historical native histogram and lookup receipts retain
+their original source identities; the bridge binds them to the new module.
+The [Gaussian histogram rule](NUCLEAR_HISTOGRAM_QUADRATURE.md) separately
+checks the live conditioned measure and its smooth-control derivatives.

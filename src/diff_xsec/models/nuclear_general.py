@@ -261,9 +261,12 @@ def positive_removal_histogram(histogram,kf,mass,offset,*,momentum_dependent=Fal
     saturated acceptance differs from its stated density and needs disposition.
     """
     if use_mb:raise NotImplementedError('SRC MB replacement needs a declared physics/sampler compatibility profile')
-    edge=histogram.edges
+    # Keep clipping and endpoint subtraction as separate floating operations.
+    # Fused AD compilation can otherwise turn max(edge,cap)-edge into tiny
+    # signed residuals, violating the exact zero-width rejected-bin measure.
+    edge=jax.lax.optimization_barrier(histogram.edges)
     cap=jnp.sqrt(jnp.maximum(0.,(jnp.sqrt(mass*mass+kf*kf)+offset)**2-mass*mass)) if momentum_dependent else edge[-1]
-    hi=jnp.maximum(edge[:-1],jnp.minimum(edge[1:],cap))
+    hi=jax.lax.optimization_barrier(jnp.maximum(edge[:-1],jnp.minimum(edge[1:],cap)))
     accepted=histogram.masses*(hi-edge[:-1])/(edge[1:]-edge[:-1])
     norm=jnp.sum(accepted)
     valid=histogram.valid&jnp.isfinite(offset)&(offset>=0)&jnp.isfinite(norm)&(norm>0)

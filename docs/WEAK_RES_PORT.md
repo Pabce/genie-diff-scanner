@@ -156,6 +156,28 @@ coherent nonresonant amplitudes and remaining resonance configurations remain
 separate work. The sealed helicity adapter and accepted C12 EM modules are
 unchanged by these extensions.
 
+The legacy `ReinSehgalSPPPXSec/Default` route has now been checked directly.
+Construction fails at the missing `UsePauliBlockingForRES` read in its selected
+`ReinSehgalRESPXSec/Default` child; that child configuration also lacks an
+integrator by source inspection. An explicit diagnostic parent registry
+selecting the child's `NoPauliBlock` configuration constructs successfully, but
+all 126 no-skip rows return zero: the SPP state fails generic kinematics and the
+RS child requires a resonant process. The 504-row predicate audit varies the
+two skip flags separately, across all 14 channels and three lepton flavors.
+Positive results require the explicitly labeled skip-both diagnostic.
+
+[`spp-predicate-v2/summary.json`](../audit/full-port-execution-2026-10-31/weak-res/spp-predicate-v2/summary.json)
+also records 378 diagnostic composition checks. `models/res_spp.py` exposes
+only this numerical composition helper: an unselected resonance sum uses the
+PDG two-body Nπ branching fractions and isospin weights, while a selected,
+listed resonance bypasses both weights. An unlisted selection returns zero;
+ordered duplicate list entries are retained. This helper does not repair or
+qualify the unresolved native route. Legacy cached energy totals, including
+their knot construction, evaluation cap and stochastic node integrations,
+remain a separate unimplemented numerical profile. The earlier failed global
+selector attempt is retained in `spp-predicate-v1/`; the successful diagnostic
+uses an isolated parent registry and changes no native files.
+
 GENIE source: `b230cbdd6b35bedcd0725cd0962a9ff57d58d695`,
 `Physics/Resonance/XSection/RSHelicityAmplModel{CC,NCp,NCn}.cxx`,
 `ReinSehgalRESPXSec.cxx`, `BSKLNBaseRESPXSec2014.cxx`,

@@ -99,13 +99,10 @@ QPM cold value/Jacobian compilation and execution take about 1.04/2.19 seconds.
 Preparation, JVP and VJP timings are stored separately. These are elementary
 kernel measurements, not inclusive-observable or fit throughput.
 
-`models.dis_integrals` is a new, unqualified projection prototype. It integrates
-in Q² then x and carries the xy Jacobian explicitly. PDF-cell boundaries,
-Bodek–Yang inverses, slow-charm thresholds and PDF floors remain live under AD.
-It must pass independent native quadrature, moving-boundary derivatives and
-value/gradient refinement before use. Its deterministic projection is separate
-from GENIE's configured total integrator (the pinned default is adaptive).
-KNO/AGKY suppression, HEDIS and full nuclear folding remain separate required work.
+[Finite-bin integration](GENERAL_DIS_INTEGRALS.md) now has independently reviewed
+native-node, moving-boundary derivative and refinement evidence for two CC
+bins. Other bins, full totals and outgoing-lepton projections remain separate
+required work, as do KNO/AGKY suppression, HEDIS and full nuclear folding.
 
 The native DISXSec total contract needs separate verification. In its fresh
 integration path it forces `kINoNuclearCorrection` and `kISkipProcessChk` on the

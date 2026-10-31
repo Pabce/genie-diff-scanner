@@ -187,3 +187,53 @@ Collaboration and Costas Andreopoulos; the BSKLN source credits its additional
 authors in the native header. GENIE/scanner and accepted C12 source stay unchanged.
 The scope above consists of named free RS/BSKLN profiles, not blanket
 qualification of every resonance configuration.
+
+The free `MKSPPPXSec2020/NoPauliBlock` angular profile now has independent
+native value and XML-derivative evidence in
+[`mk-angular-seal-v1/seal.json`](../audit/full-port-execution-2026-10-31/weak-res/mk-angular-seal-v1/seal.json).
+The pure JAX implementation retains coherent complex resonant and nonresonant
+amplitudes, helicity phases and interference, all 18 listed resonances, all
+14 pion-charge channels and the source's massive CC currents. The selected
+providers are `MKFFCC/Default` and `MKFFEM/Default`, using `Galster/MK` and
+`DipoleAxial/MK`. Their shared XML coordinates remain linked to the parent
+controls; internal PDG masses, widths and Nπ branching fractions are separate
+explicit inputs. The native construction and active XML/runtime namespace are
+recorded for each immutable native configuration.
+
+Sixty angular native points cover all channels and six neutrino signs/flavors;
+the largest relative difference is 7.55e-14. The derivative campaign checks
+29 unique XML controls at two finite-difference steps, across 32 four-dimensional
+points and four explicitly pion-integrated W/Q² densities. Its maximum scaled
+derivative error is 3.19e-7. The pion-cosine quadrature refinement from 32 to 64
+nodes changes values by at most 1.11e-14 relative and scaled derivatives by
+1.80e-9. A further 252 single-resonance points and 140 author-prescription/azimuth
+points pass, including 28 exact four-azimuth Fourier integration checks. The
+alternative `UseAuthorCode=true` prescription has value evidence only; its XML
+derivatives are not promoted. Six focused tests and ten native-free
+eager/JIT/JVP/VJP cases pass.
+
+`density` returns d³σ/(dW dQ² dcosθπ) when `phi=None`, and
+d⁴σ/(dW dQ² dcosθπ dφπ) when a pion azimuth is supplied.
+`inclusive_density` explicitly integrates the remaining pion cosine and
+returns d²σ/(dW dQ²). All three use GeV^-5 per free hit nucleon, with angular
+coordinates dimensionless and φ measured in radians. The pion angles and
+currents use the source's isospin-mean nucleon and pion masses. There is no
+extra 2π in the three-dimensional or pion-integrated result.
+
+Qualification is local to the recorded regular angular domains and named
+provider choices. Singular currents, endpoint ties and parameter singularities
+are excluded. The exact final-CM-momentum equality repair has an explicit
+unchanged-interior source bridge, and the final module-docstring update has
+an executable-AST identity bridge. Pointwise zero derivatives of `MK-WMax`
+and the background switching endpoints do not qualify moving W-integral
+boundaries. Full W/Q² totals, outgoing-lepton bin projections, alternative
+form-factor providers, nuclear/Pauli folding and cached energy-spline totals
+are separate work. In particular, native fresh SPP totals bypass `MK-WMax`
+and use a distinct integrator `Wcut`; the observed NC total square-root
+failure is not silently continued by the supported-density profile.
+
+MK source attribution: GENIE `MKSPPPXSec2020.cxx`, `KPhaseSpace.cxx` SPP_iso
+methods and the selected MK/Galster/axial providers at the pinned commit above.
+The native headers credit the GENIE Collaboration, I. Kakorin, V. Naumov,
+M. Kabirnezhad and C. Andreopoulos. This transcription adds no native callback
+or runtime dependence on GENIE, ROOT or their XML files.

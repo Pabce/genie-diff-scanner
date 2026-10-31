@@ -126,6 +126,7 @@ records 93 ms warm value and 471 ms warm five-column Jacobian at radial order
 16; cold compilation plus first execution takes 0.29 s and 0.71 s respectively.
 These timings are for the seven joint moments, not a folded scattering kernel.
 
-The next P12 slices are EffectiveSF's histogram and channel-dependent binding,
-portable spectral-function assets/interpolation, and NuclearModelMap routing.
-These and cross-section-fold consumers remain separate acceptance work.
+[EffectiveSF's histogram and channel-dependent binding](EFFECTIVE_SF_PORT.md)
+now have a separate native-qualified slice. Portable spectral-function assets,
+interpolation, NuclearModelMap routing and cross-section-fold consumers remain
+separate acceptance work.

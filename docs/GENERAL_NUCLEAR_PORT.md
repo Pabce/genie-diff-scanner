@@ -8,6 +8,8 @@ The subsequent [joint radial slice](NUCLEAR_RADIAL_PORT.md) adds moving LocalFGM
 shells, ordinary volume vertices and independently normalized positive-removal
 conditioning. The evidence and restrictions below describe the original
 conditional slice; the radial report records its separate qualification.
+[EffectiveSF's histogram, channel and binding slice](EFFECTIVE_SF_PORT.md) is
+also available with its own native fixtures and derivative scope.
 
 The native source is GENIE `b230cbdd6b35bedcd0725cd0962a9ff57d58d695`:
 `Physics/NuclearState/LocalFGM.cxx`, `FGMBodekRitchie.cxx`, `NuclearUtils.cxx`,
@@ -162,21 +164,19 @@ Reproduce the native audit from the existing local linker receipt:
 
 ## Remaining P12 tasks
 
-1. Integrate the joint radius/momentum measure with moving histogram-shell
-   boundaries and radius-dependent SRC normalization. Blind AD of fixed radial
-   nodes is not qualified; the existing C12 uncorrelated fold remains intact.
-2. Qualify positive-removal normalization and its derivatives against independent
-   native integrals, then connect binding/boost/Pauli rules to model-specific
-   nuclear folds. A conditional histogram does not establish a complete fold.
-3. Resolve MB replacement physics explicitly. Native `MaxwellBoltzmannRemovalE`
+1. Connect the qualified radial and EffectiveSF initial measures to model-specific
+   binding/boost/Pauli rules and nuclear cross-section folds. The separate radial
+   slice now covers moving shells and independent positive-removal normalization;
+   these measures alone do not establish a complete fold.
+2. Resolve MB replacement physics explicitly. Native `MaxwellBoltzmannRemovalE`
    compares a dimensionful peaked expression to a unit-uniform variate; when it
    exceeds one the accepted distribution is saturated. The intended MB density
    and this sampling prescription differ. No sampler defect is copied into a
    claimed physics kernel, and `SRC-Ermv-C/sigma` are unsupported for this branch.
-4. Port SpectralFunc, SpectralFunc1d and EffectiveSF with their joint asset and
-   parameter contracts, then NuclearModelMap dispatch. They are not substituted
+3. Port SpectralFunc and SpectralFunc1d with their joint asset and parameter
+   contracts, then NuclearModelMap dispatch. They are not substituted
    by Fermi-gas approximations.
-5. Resolve tune/target manifests and independently qualify every claimed full
+4. Resolve tune/target manifests and independently qualify every claimed full
    XML variation and nuclear-fold domain before any tune closure promotion.
 
 ## Independent integration review

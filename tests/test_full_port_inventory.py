@@ -6,7 +6,7 @@ import pytest
 
 from diff_xsec.inventory.ledger import (read_candidates, tune_candidates,
                                        verify_planning_identity, sha256)
-from diff_xsec.inventory.native import atomic_json, checked_checkpoint
+from diff_xsec.inventory.native import atomic_json, checked_checkpoint, validate_native_environment, verify_nominal_xml_precedence
 
 
 def test_native_tune_name_controls_parent_directory():
@@ -65,6 +65,26 @@ def test_checkpoint_rejects_identity_and_content_drift(tmp_path):
     output.write_text('{"changed":true}')
     with pytest.raises(ValueError, match="output mismatch"):
         checked_checkpoint(tmp_path, "locked")
+
+
+def test_base_config_gxmlpath_is_not_nominal_tune_precedence(tmp_path):
+    validate_native_environment(tmp_path, {"GENIE": str(tmp_path)})
+    with pytest.raises(ValueError, match="rejects ambient configuration overrides"):
+        validate_native_environment(tmp_path, {"GENIE": str(tmp_path), "GXMLPATH": str(tmp_path / "config")})
+
+
+def test_native_xml_precedence_detects_base_first_and_uses_tuned_overlay(tmp_path):
+    config = tmp_path / "config"
+    tune = "G18_02a_02_11b"
+    tuned = config / "G18_02a" / tune
+    tuned.mkdir(parents=True)
+    base = config / "CommonParam.xml"
+    overlay = tuned / base.name
+    base.write_text("base")
+    overlay.write_text("tuned")
+    assert verify_nominal_xml_precedence(tmp_path, tune, {base.name: str(overlay)}) == 1
+    with pytest.raises(ValueError, match="Wrong nominal XML precedence"):
+        verify_nominal_xml_precedence(tmp_path, tune, {base.name: str(base)})
 
 
 def test_committed_ledger_accounts_for_pinned_classes_and_no_promotion():

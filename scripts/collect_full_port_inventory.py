@@ -8,13 +8,13 @@ import argparse
 import json
 import os
 from pathlib import Path
-import re
 import subprocess
 
 from diff_xsec.inventory.ledger import (capability_ledger, identity, sha256,
     source_parameter_ledger, summarize, tune_candidates, verify_planning_identity,
     xml_parameter_ledger)
-from diff_xsec.inventory.native import atomic_json, atomic_gzip_json, collect_native, import_native
+from diff_xsec.inventory.native import (atomic_json, atomic_gzip_json, collect_native,
+    import_native, read_gzip_json, validate_native_environment, verify_nominal_xml_precedence)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -30,6 +30,11 @@ def main():
     parser.add_argument("--native-timeout", type=int, default=120)
     args = parser.parse_args()
     genie, out = args.genie.resolve(), args.output.resolve()
+    if args.native_tune or args.all_native_tunes:
+        try:
+            validate_native_environment(genie)
+        except ValueError as error:
+            parser.error(str(error))
     planning = json.loads((args.planning / "inventory.json").read_text())
     planning_hashes = json.loads((args.planning / "source-hashes.json").read_text())
     assignments = json.loads((args.planning / "work-packages.json").read_text())["candidates"]
@@ -64,19 +69,8 @@ def main():
         parser.error(f"Unknown tune candidates: {sorted(unknown)}")
     binary = ROOT / "out/reference/export_genie_catalogue"
     if native_tunes:
-        if Path(os.environ.get("GENIE", "/missing")).resolve() != genie:
-            parser.error("Source the pinned GENIE setup before requesting native resolution")
         if not binary.is_file():
             parser.error("Build out/reference/export_genie_catalogue with scripts/build_reference.py first")
-        # This snapshot owns the pinned GENIE config tree and its native tune
-        # overlays. Refuse unrecorded user/reweight overlays instead of pretending
-        # the root-tree hashes identify their effective registry values.
-        for variable in ("GXMLPATH", "GXMLPATHS", "GALGCONF"):
-            for entry in re.split(r"[:;,]", os.environ.get(variable, "")):
-                if entry and Path(os.path.expandvars(entry)).expanduser().resolve() != genie / "config":
-                    parser.error(f"{variable} contains an untracked overlay; snapshot its sources before native export")
-        if os.environ.get("GENIE_REWEIGHT") or os.environ.get("GUSERPHYSOPT"):
-            parser.error("Reweight/user physics overlays are outside this pinned configuration snapshot")
         names = {Path(p).name for p in xml_hashes}
         names.update(e["filename"] for e in planning["master_entries"])
         names_file = out / "xml-names.txt"
@@ -110,6 +104,8 @@ def main():
             if index == 1 or index % 10 == 0 or index == len(tunes):
                 print(f"Importing native registry provenance {index}/{len(tunes)}", flush=True)
             info = import_native(directory)
+            row["nominal_xml_precedence_checked"] = verify_nominal_xml_precedence(genie, row["id"],
+                read_gzip_json(directory / "native.json.gz")["resolved_xml"])
             row["registry_summary"] = dict(counts=info["counts"],
                 resolution_failures=info["resolution_failures"],
                 unresolved_configured_references=info["unresolved_configured_references"],
@@ -121,6 +117,8 @@ def main():
     atomic_json(out / "tunes.json", tunes)
     from collections import Counter
     summary["native_configuration_states"] = dict(Counter(r["configuration_state"] for r in tunes))
+    summary["reference_profile"] = ("nominal_tune_xml_precedence_verified_no_ambient_overlays"
+        if any("nominal_xml_precedence_checked" in row for row in tunes) else "static_discovery_no_native_profile")
     summaries = [r["registry_summary"] for r in tunes if "registry_summary" in r]
     summary["native_parameter_occurrences"] = sum(s["counts"]["occurrences"] for s in summaries)
     summary["declarative_generator_list_graphs"] = sum(s["configured_generator_lists"] for s in summaries)

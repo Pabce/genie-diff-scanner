@@ -10,6 +10,41 @@ from diff_xsec.parameters.catalogue import build, configured_graph
 from .ledger import identity, sha256
 
 
+def validate_native_environment(genie, environ=None):
+    """Named tune precedence requires no ambient configuration overlay.
+
+    Even GXMLPATH=$GENIE/config places base XML before tune-specific XML. Never
+    silently unset it, or treat that base-first result as nominal tune closure.
+    """
+    environ = os.environ if environ is None else environ
+    if Path(environ.get("GENIE", "/missing")).resolve() != Path(genie).resolve():
+        raise ValueError("Source the pinned GENIE setup before native resolution")
+    unexpected = [key for key in ("GXMLPATH", "GXMLPATHS", "GALGCONF", "GENIE_REWEIGHT", "GUSERPHYSOPT")
+                  if environ.get(key)]
+    if unexpected:
+        raise ValueError(f"Named-tune inventory rejects ambient configuration overrides: {unexpected}; explicitly unset them")
+
+
+def verify_nominal_xml_precedence(genie, tune, resolved_xml):
+    """Check native resolution against existing tune/CMC/base files.
+
+    This catches the base-first ambient path failure independently of registry
+    values. Non-config auxiliary files remain recorded without guessing a path.
+    """
+    genie = Path(genie)
+    cmc, parameter_set, _ = tune.rsplit("_", 2)
+    roots = ([genie / "config" / cmc / tune] if parameter_set != "00" else [])
+    roots += [genie / "config" / cmc, genie / "config"]
+    checked = 0
+    for name, actual in resolved_xml.items():
+        expected = next((root / name for root in roots if (root / name).is_file()), None)
+        if expected is not None:
+            if not actual or Path(actual).resolve() != expected.resolve():
+                raise ValueError(f"Wrong nominal XML precedence for {tune}/{name}: {actual}; expected {expected}")
+            checked += 1
+    return checked
+
+
 def atomic_json(path, value):
     path = Path(path)
     encoded = (json.dumps(value, indent=2, sort_keys=True, allow_nan=False) + "\n").encode()

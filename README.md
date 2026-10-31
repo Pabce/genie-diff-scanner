@@ -240,7 +240,10 @@ for the original direct fixed-radius trial. The common chi2/N<=2.8 target takes
 **18.43 s instead of 58.50 s**. All 36 controls remain fitted. Setup/refinement
 are separate costs; batching and exact PDF slicing remain optional.
 
-General QPM/BY structure functions are now independently reviewed; see
-[GENERAL_DIS_PORT.md](docs/GENERAL_DIS_PORT.md). Their XML/target/flavor/standalone evidence qualifies
-that dependency only. Full DIS/charm cross sections, integrals and tune closure
-remain separate active work; the original C12 implementation is unchanged.
+General QPM/BY structure functions and direct QPM/Aivazis densities are
+independently reviewed; see [DIS densities](docs/GENERAL_DIS_CROSS_SECTIONS.md).
+All represented XML controls, PDF aliases, off-shell masses and standalone
+execution have bounded evidence. [Two CC finite bins](docs/GENERAL_DIS_INTEGRALS.md)
+also pass native-node, derivative and refinement checks. Full totals, outgoing
+projections, nuclear folds and tune closure remain active work. The original
+C12 implementation and its 36 controls are unchanged.

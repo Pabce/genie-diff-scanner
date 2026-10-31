@@ -55,7 +55,10 @@ explicit source/asset dependencies; the initial identity is not qualification.
   scaling, 22 required and 51 optional XML columns, finite-bin projections and
   standalone checks. The weak tensor uses a separately identified diagnostic
   asset because the native reader fails on the nominal file; this is not
-  nominal G21 qualification. Nieves/empirical and general SuSAv2 QE remain open.
+  nominal G21 qualification. [Nieves MEC](NIEVES_MEC_PORT.md) now has direct
+  density and bounded projection evidence, including an explicit signed-response
+  diagnostic for a native negative region. Optional W maps, empirical MEC and
+  general SuSAv2 QE remain active.
 - [Patton CEvNS](CEVNS_PORT.md): direct-model neutron-density moments, recoil/Q²
   measures and integrals under a tightened native numerical profile. Native
   default moment/total settings are explicitly unpromoted. Raw fixed-rule results
@@ -201,14 +204,20 @@ standalone inclusive projections.
 
 ## Remaining work and exact next task
 
-Active packages cover BSKLN/SPP, Nieves/empirical MEC, and nuclear NewQEL
-fixed-state and integrated folds. Immutable nuclear routing, exact histogram
-lookup and free weak RS profiles are committed. Root has sealed the reviewed
-[general DIS structure dependency](GENERAL_DIS_PORT.md) and is qualifying full
-QPM/Aivazis charm cross sections before moving-boundary integrals and AGKY joins.
-The [structure seal](../audit/full-port-execution-2026-10-31/dis-general/structure-seal.json)
-records137 native XML configurations,734points per model and12 isolated cases.
-None of these dependency/family slices closes a full tune.
+Active packages cover BSKLN/SPP/MK, optional/empirical MEC, and nuclear NewQEL
+angular/state folds. [Fixed-state NewQEL](NUCLEAR_QEL_COM_PORT.md) now passes
+42 XML and seven geometry-coordinate checks, and its
+[COM angular map](NUCLEAR_QEL_ANGLES_PORT.md) matches 972 native points.
+Free RS has an independent review and exact tau-knot/Omega-zero source bridges.
+
+Root has sealed [general DIS densities](GENERAL_DIS_CROSS_SECTIONS.md):
+185 native receipts, complete represented XML coordinates, shared-PDF aliases,
+off-shell mass separation,13 focused tests and20 isolated execution cases.
+[Two CC finite-bin pilots](GENERAL_DIS_INTEGRALS.md) also have independent
+native-node, derivative and refinement evidence. Full totals, outgoing-lepton
+projections, AGKY/HEDIS and nuclear folding remain open; the native total path
+sets flags that change the integrand and is being verified separately.
+None of these family slices closes a full tune.
 
 The [task queue](../audit/full-port-execution-2026-10-31/task-queue.json) retains
 nuclear cross-section folds; DIS/HEDIS beyond C12; remaining coherent/diffractive,

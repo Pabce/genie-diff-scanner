@@ -10,8 +10,11 @@ Read AGENTS.md, docs/FULL_GENIE_PORT_PLAN.md, docs/VALIDATION.md and the plannin
 inventory at audit/full-port-plan-2026-10-31/ before changing physics. The plan
 is authorized: execute it rather than returning another plan.
 
-Use subagents for independent packages. Keep one root integrator and use up to
-three concurrent agents if four slots are available. Adapt to actual tool limits.
+Use subagents for independent packages. The user explicitly authorizes expanded
+parallel delegation: there is no project-imposed three-subagent cap. Keep one
+root integrator and use as many subagents as the runtime supports and independent
+ready packages justify, including additional validation/review agents. Respect
+the runtime's enforced limit; schedule further agents in waves when necessary.
 Give agents isolated worktrees or explicitly disjoint files; root owns shared
 interfaces, integration and the heavy-compute resource lock. Review each port
 against native GENIE, not just its own tests. Do not change subagent model settings

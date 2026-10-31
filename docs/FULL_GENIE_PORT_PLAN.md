@@ -297,9 +297,13 @@ These data-scaled gates are not universal tolerances for unrelated channels.
 
 ## 8. Weekend execution and handoff
 
-Use the [ready-to-paste handoff](WEEKEND_PORT_HANDOFF.md). The next thread should
-explicitly authorize parallel agents. With four available slots, one integrator
-coordinates at most three implementation agents; adapt to actual availability.
+Use the [ready-to-paste handoff](WEEKEND_PORT_HANDOFF.md). The user subsequently
+authorized launching the Ultra thread with expanded subagent delegation. There
+is no project-imposed three-subagent cap: one integrator coordinates as many
+agents as the runtime supports and independent ready packages justify, including
+additional validation/review agents. Respect enforced tool limits; use successive
+waves when capacity is lower. The three-lane schedule below is an illustrative
+minimum layout, not a cap on concurrency.
 Use isolated worktrees/file ownership, stable small contracts and family-scoped
 commits. Integrate a native-validated vertical slice early, then repeat.
 
@@ -348,8 +352,9 @@ report must distinguish qualified capabilities from code written and blockers.
    snapshot. Resolve duplicate tune-directory names and placeholder dispositions.
 3. Finalize small P01 contracts and the generic oracle request/receipt format.
    Include explicit total-only and distribution-valued capabilities from day one.
-4. Launch the three Wave A agents with exclusive ownership. Root handles shared
-   interfaces, integration, resource scheduling and independent review.
+4. Launch ready Wave A agents with exclusive ownership; split independent audits,
+   reference cases and reviews into additional agents as capacity permits. Root
+   handles shared interfaces, integration, resource scheduling and independent review.
 5. Deliver one new end-to-end free-target EM/weak case and one generalized nuclear
    case before broad formula transcription. Reuse their receipts for later tune
    composition. Preserve the C12 prediction/Jacobian baseline.

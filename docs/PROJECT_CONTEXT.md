@@ -21,6 +21,10 @@ availability/activity and full parameter closure remain the first execution
 tasks. GENIE and scanner sources stayed read-only. Preserve the validated
 36-control C12 branch while broadening the library incrementally.
 
+The user then authorized starting the new thread at Ultra reasoning and expanded
+subagent delegation. The handoff has no project-imposed three-subagent cap;
+runtime limits and local heavy-compute coordination still apply.
+
 ## User decisions
 
 The user has a student fitting inclusive electron data using numerical

@@ -400,10 +400,9 @@ also pass native-node, derivative and refinement checks. Full totals, outgoing
 projections, nuclear folds and tune closure remain active work. The original
 C12 implementation and its 36 controls are unchanged.
 
-The latest bounded additions are [BSKLN and legacy SPP dispositions](WEAK_RES_PORT.md),
-[fixed-state nuclear angular integrals](NUCLEAR_QEL_ANGULAR_INTEGRAL_PORT.md),
-and [optional MEC W-map finite bins](MEC_MAP_INTEGRALS.md). The
-[fresh DIS total-path density](DIS_NATIVE_TOTAL_CONTRACT.md) has separate
-27-coordinate evidence; full totals remain unqualified after numerical refinement
-failures. See the [execution ledger](INCLUSIVE_PORT_EXECUTION.md) for
-current boundaries. No full tune is qualified.
+The latest bounded additions include [live nuclear histogram quadrature](NUCLEAR_HISTOGRAM_QUADRATURE.md),
+[empirical MEC shape](EMPIRICAL_MEC_PORT.md), and MK angular/massless-current
+profiles in the [weak resonance report](WEAK_RES_PORT.md). Fixed-radius nuclear
+folds, empirical rate closure, MK full integrals and general DIS/AGKY/KNO
+qualification are active. Native DIS total-integrator failures remain separate
+from the pure integral's refinement. No full tune is qualified.

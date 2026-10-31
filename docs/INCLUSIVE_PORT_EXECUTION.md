@@ -206,6 +206,11 @@ standalone inclusive projections.
 ## Remaining work and exact next task
 
 Active packages cover MK, empirical MEC, and nuclear NewQEL state folds.
+[Live histogram Gaussian quadrature](NUCLEAR_HISTOGRAM_QUADRATURE.md) now has
+native histograms, endpoint/mass derivatives and an independent exact-moment
+review. [Empirical MEC shape](EMPIRICAL_MEC_PORT.md) is sealed separately from
+its selected-QE rate normalization. MK angular and massless-NC derivative profiles
+are sealed; full integrals and outgoing bins remain active.
 [BSKLN](WEAK_RES_PORT.md) now has five explicit profiles with19 unique XML
 controls. Legacy SPP composition and process diagnostics preserve the unresolved
 advertised configuration and do not qualify a positive native no-skip density.
@@ -227,8 +232,9 @@ projections, AGKY/HEDIS and nuclear folding remain open. The
 [native total path](DIS_NATIVE_TOTAL_CONTRACT.md) sets flags that change the
 integrand; its separate density now passes27-coordinate checks. Native total
 refinement failed and the status observer records evaluation-cap failures,
-including an inconsistent EM zero. Pure full-support CC quadrature matches native
-at its nodes but has not yet passed value refinement. No full total is promoted.
+including an inconsistent EM zero. Pure full-support CC quadrature now passes nominal value/gradient refinement
+after splitting slow-charm support intersections. Its all-coordinate native XML
+campaign remains active, so no full total is promoted.
 None of these family slices closes a full tune.
 
 The [task queue](../audit/full-port-execution-2026-10-31/task-queue.json) retains

@@ -1,5 +1,12 @@
 # Validation contract
 
+The [full inclusive-port plan](FULL_GENIE_PORT_PLAN.md) applies this contract
+per model/configuration/probe/target/observable and distinguishes forward,
+gradient, nuclear/projection, native-total and tune-composition qualification.
+New families need declared domains and accuracy budgets before promotion.
+Existing C12 data-scaled thresholds remain unchanged; they are not universal
+tolerances for unrelated observables. Planning/inventory work is not validation.
+
 This document defines physics acceptance work. Completed evidence includes the
 runtime audit, analytic moving-boundary prototype, [C12 QE](QE_C12.md),
 [C12 MEC and QE regression](MEC_C12.md), [elementary RES/DIS](RES_DIS.md), and

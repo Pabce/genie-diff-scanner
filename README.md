@@ -2,7 +2,14 @@
 
 A standalone differentiable framework for inclusive lepton–nucleus cross
 sections, starting with G21 electron scattering and its QE, MEC, RES and DIS
-contributions. The intended numerical backend is JAX with double precision.
+contributions. The numerical backend is JAX with double precision.
+
+**Programme expansion, 2026-10-31:** the next implementation programme covers
+all inclusive cross-section models/tunes in a pinned GENIE inventory, retaining
+the XML-configurable phase-one boundary. See the
+[full-port plan](docs/FULL_GENIE_PORT_PLAN.md) and
+[weekend implementation handoff](docs/WEEKEND_PORT_HANDOFF.md). This is planned
+scope; current validated physics coverage is still the C12 branch below.
 
 The architecture must expose every continuous parameter of each implemented
 model. A fit chooses a subset; that subset must never define the physics API.
@@ -29,6 +36,9 @@ It is still improving at its 100-recorded-step budget. The QE assets require the
 known-tail policy; MEC and PDF loading are strict. No GitHub remote is configured.
 
 ## Start here
+
+- [All-model inclusive port plan](docs/FULL_GENIE_PORT_PLAN.md): model inventory,
+  shared contracts, parallel work packages, validation gates and tune closure.
 
 - [Direct x-coordinate contraction](docs/PERFORMANCE_ROUND5.md): an algebraic
   simplification at identical quadrature reduces the fresh full-Jacobian

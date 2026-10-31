@@ -1,5 +1,11 @@
 # Implementation plan
 
+**Programme update, 2026-10-31:** [FULL_GENIE_PORT_PLAN.md](FULL_GENIE_PORT_PLAN.md)
+is the governing plan for expansion to all inclusive models/tunes in the pinned
+GENIE inventory. The sections below retain the original G21 milestones and
+their historical evidence. The phase-one XML boundary and existing numerical
+contracts remain; this planning change does not promote any additional physics.
+
 ## Objective and completion levels
 
 Build an independently executable differentiable inclusive-cross-section

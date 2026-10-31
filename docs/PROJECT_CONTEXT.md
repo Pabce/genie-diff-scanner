@@ -2,6 +2,25 @@
 
 Established 2026-10-29, Europe/Zurich.
 
+## Current programme decision (2026-10-31)
+
+The user requested a plan to port all GENIE models/tunes relevant to inclusive
+cross sections, for implementation in a later Ultra thread over the weekend.
+The [full-port plan](FULL_GENIE_PORT_PLAN.md) now governs that expansion;
+[WEEKEND_PORT_HANDOFF.md](WEEKEND_PORT_HANDOFF.md) contains the execution prompt.
+XML-configurable controls remain phase one, internal-only knobs phase two.
+The scope is a pinned inventory, not all historical/future releases. Include
+optional/high-energy/exotic inclusive kernels in the backlog, with explicit
+dispositions for event-only code, native placeholders and total-only providers.
+
+The planning pass made no physics changes and ran no new fits. Its bounded
+[source inventory](../audit/full-port-plan-2026-10-31/README.md) found 55
+cross-section interface descendants and 43 model-configuration directories;
+these include shared implementations, wrappers and placeholders. Runtime
+availability/activity and full parameter closure remain the first execution
+tasks. GENIE and scanner sources stayed read-only. Preserve the validated
+36-control C12 branch while broadening the library incrementally.
+
 ## User decisions
 
 The user has a student fitting inclusive electron data using numerical

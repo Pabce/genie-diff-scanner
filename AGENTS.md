@@ -7,8 +7,9 @@ docs/VALIDATION.md consistent when scientific behavior or scope changes.
 ## Scope and ownership
 
 - This is an independent differentiable inclusive-cross-section library.
-  G21 electron scattering is the first complete benchmark, not a hard-coded
-  eight-parameter product. No intermediate surrogate acceleration project.
+  The programme now covers all inclusive models/tunes in a pinned GENIE
+  inventory; see docs/FULL_GENIE_PORT_PLAN.md. G21 electron scattering remains
+  the regression benchmark. No intermediate surrogate acceleration project.
 - Expose all continuous parameters of implemented models; fitted subsets belong
   in fit specifications. Preserve explicit dependence of derived quantities,
   quadrature boundaries, nuclear measures, normalizations and tables.

@@ -38,9 +38,12 @@ def configuration_snapshot(genie,tune):
 
 
 class DirectCampaign:
-    def __init__(self, output, binary, sources, *, genie, tune='G21_11a_00_000', timeout=120):
+    def __init__(self, output, binary, sources, *, genie, tune='G21_11a_00_000', timeout=120,
+                 native_profile='fresh_process_direct_calls_no_skip_bits'):
         self.output, self.binary, self.genie = Path(output).resolve(), Path(binary).resolve(), Path(genie).resolve()
         self.tune, self.timeout = tune, timeout
+        if not isinstance(native_profile, str) or not native_profile.strip():
+            raise ValueError('An explicit nonempty native profile identity is required')
         validate_native_environment(self.genie)
         if os.environ.get('GENIE_PDG_TABLE'):
             raise ValueError('An explicit PDG override requires a separate reviewed profile')
@@ -53,7 +56,7 @@ class DirectCampaign:
             files={str(p.resolve()):sha(p) for p in paths if p.is_file()},
             environment={k:os.environ.get(k) for k in ('GENIE','ROOTSYS','DYLD_LIBRARY_PATH','GXMLPATH','GENIE_REWEIGHT','GENIE_PDG_TABLE')},
             tune=tune, configuration_namespace=configuration_snapshot(self.genie,tune),
-            native_profile='fresh_process_direct_calls_no_skip_bits')
+            native_profile=native_profile)
         if self.identity['genie_commit'] != 'b230cbdd6b35bedcd0725cd0962a9ff57d58d695':
             raise ValueError('Pinned native source commit changed')
         ip = self.output/'identity.json'

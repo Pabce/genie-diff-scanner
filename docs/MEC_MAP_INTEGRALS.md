@@ -93,3 +93,10 @@ and atomically checkpoints each successful column. Native request caches are
 reused only under matching source/configuration/runtime identities. Native
 libraries/configs/assets are read-only; production integration uses JAX arrays
 and the caller's explicitly loaded tensor assets.
+
+The subsequent nuclear clipping fix changes only
+`nuclear_general.positive_removal_histogram`, which this MEC path does not call.
+The imported `Target` definition and every other definition are AST-identical.
+`map-integrals-standalone-nuclear-d7990d55/source-bridge.json` records that bridge;
+its fresh isolated value/JVP/VJP run is exactly equal to the prior result and
+records the current shared-module hash. No native campaign was repeated.

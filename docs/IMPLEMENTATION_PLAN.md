@@ -1,5 +1,8 @@
 # Implementation plan
 
+The [execution report](INCLUSIVE_PORT_EXECUTION.md) tracks implementation against
+the full-port plan, with separate native-value, XML-gradient and tune states.
+
 **Programme update, 2026-10-31:** [FULL_GENIE_PORT_PLAN.md](FULL_GENIE_PORT_PLAN.md)
 is the governing plan for expansion to all inclusive models/tunes in the pinned
 GENIE inventory. The sections below retain the original G21 milestones and

@@ -1,5 +1,9 @@
 # Validation contract
 
+The [active execution report](INCLUSIVE_PORT_EXECUTION.md) records shared contracts,
+isolated native-oracle pilots and incremental family evidence. Each family's
+domain/receipts govern its qualification; none implies all-tune closure.
+
 The [full inclusive-port plan](FULL_GENIE_PORT_PLAN.md) applies this contract
 per model/configuration/probe/target/observable and distinguishes forward,
 gradient, nuclear/projection, native-total and tune-composition qualification.

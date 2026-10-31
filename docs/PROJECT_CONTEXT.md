@@ -4,6 +4,11 @@ Established 2026-10-29, Europe/Zurich.
 
 ## Current programme decision (2026-10-31)
 
+Implementation began in the authorized execution chat. The
+[execution report](INCLUSIVE_PORT_EXECUTION.md) and durable task queue record
+incremental packages, reference identities and exact remaining work. The planning
+narrative below remains decision context.
+
 The user requested a plan to port all GENIE models/tunes relevant to inclusive
 cross sections, for implementation in a later Ultra thread over the weekend.
 The [full-port plan](FULL_GENIE_PORT_PLAN.md) now governs that expansion;

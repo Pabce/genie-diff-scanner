@@ -11,6 +11,10 @@ the XML-configurable phase-one boundary. See the
 [weekend implementation handoff](docs/WEEKEND_PORT_HANDOFF.md). This is planned
 scope; current validated physics coverage is still the C12 branch below.
 
+Implementation has started: [execution state and oracle contracts](docs/INCLUSIVE_PORT_EXECUTION.md).
+Inventory and model packages have separate qualification states; a registry
+export does not certify a tune. Existing C12 gates remain unchanged.
+
 The architecture must expose every continuous parameter of each implemented
 model. A fit chooses a subset; that subset must never define the physics API.
 Phase one focuses on XML-configurable controls; internal-only and microscopic

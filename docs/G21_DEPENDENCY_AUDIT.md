@@ -1,5 +1,8 @@
 # G21 dependency audit
 
+The [active inclusive-port execution](INCLUSIVE_PORT_EXECUTION.md) preserves this
+G21 evidence and adds independently scoped interfaces/oracles and model families.
+
 The [2026-10-31 full-port plan](FULL_GENIE_PORT_PLAN.md) expands the programme
 to the pinned GENIE inclusive-model inventory. This document remains the G21
 evidence record; its C12/36-control qualification does not certify other tunes.

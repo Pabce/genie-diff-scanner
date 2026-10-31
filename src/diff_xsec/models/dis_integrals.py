@@ -50,7 +50,7 @@ def effective_pdf_q(p,q2,model,structure_floor=None):
 
 
 def x_partitions(grid,p,q2,lo,hi,*,family,mass,current,model='BY',pdf_model='BYPDF',charm_pdf_model='GRV98LO',
-                 charm_off=False,assume_free_nucleon=False,phase_space=phase.Constants(),nucleon_mass=None):
+                 charm_off=False,assume_free_nucleon=False,phase_space=phase.Constants(),nucleon_mass=None,em_charm_subtraction=False):
     """All PDF triangle and native discontinuity boundaries at fixed Q².
 
     BY/charm inverses keep XML-dependent cell and charm thresholds live. The
@@ -66,7 +66,7 @@ def x_partitions(grid,p,q2,lo,hi,*,family,mass,current,model='BY',pdf_model='BYP
             edges.append(inverse_scaling(sp,knots/slow,q2,model))
             delta=(mass+dis_structure.Constants().lightest_charm_hadron_mass)**2-mass*mass
             edges.append(inverse_scaling(sp,jnp.asarray([q2/(q2+delta),1/slow]),q2,model))
-        use_charm=current==Current.CC and not assume_free_nucleon
+        use_charm=(current==Current.CC or (em_charm_subtraction and current==Current.EM)) and not assume_free_nucleon
         cp,pp=p['charm'],p['charm_pdf'];cpdf=charm_pdf_model
     elif family=='CHARM':use_charm=current==Current.CC;cp,pp=p['charm'],p['pdf'];cpdf=pdf_model
     else:raise ValueError('QPM or CHARM density required')
@@ -83,7 +83,7 @@ def x_partitions(grid,p,q2,lo,hi,*,family,mass,current,model='BY',pdf_model='BYP
 
 def nodes(grid,p,energy,*,family,mass,lepton_mass,current,q2_bounds=None,x_bounds=None,y_bounds=None,w_bounds=None,
           q_order=4,x_order=4,log_panels=8,phase_space=phase.Constants(),model='BY',pdf_model='BYPDF',
-          charm_pdf_model='GRV98LO',charm_off=False,assume_free_nucleon=False,nucleon_mass=None):
+          charm_pdf_model='GRV98LO',charm_off=False,assume_free_nucleon=False,nucleon_mass=None,em_charm_subtraction=False):
     """Return flattened x,y and weights for d²σ/dxdy, plus numeric domain flag.
 
     Bounds optionally intersect x, y, W and Q² bins. Q² is outermost: native
@@ -94,6 +94,8 @@ def nodes(grid,p,energy,*,family,mass,lepton_mass,current,q2_bounds=None,x_bound
     if type(q_order) is not int or type(x_order) is not int or min(q_order,x_order)<2 or type(log_panels) is not int or log_panels<1:
         raise ValueError('Positive static quadrature counts required')
     if family not in ('QPM','CHARM'):raise ValueError('QPM/CHARM family required')
+    if not isinstance(em_charm_subtraction,bool):raise ValueError('Native EM-charm selector is discrete')
+    if em_charm_subtraction and family!='QPM':raise ValueError('EM charm subtraction is a QPM total-profile dependency')
     if family=='CHARM' and current==Current.EM:raise ValueError('Charm is weak only')
     for bound in (q2_bounds,x_bounds,y_bounds,w_bounds):
         if bound is not None and len(bound)!=2:raise ValueError('Two bin endpoints required')
@@ -127,7 +129,7 @@ def nodes(grid,p,energy,*,family,mass,lepton_mass,current,q2_bounds=None,x_bound
     if family=='QPM':
         qedges.append(jnp.asarray([p['structure']['PDF-Q2min'],p['structure']['LowQ2CutoffF1F2']]))
         if pdf_model=='BYPDF':qedges.append(jnp.atleast_1d(p['pdf']['PDF-Q2min']))
-    use_charm=current==Current.CC and (family=='CHARM' or not assume_free_nucleon)
+    use_charm=(current==Current.CC or (em_charm_subtraction and current==Current.EM)) and (family=='CHARM' or not assume_free_nucleon)
     if use_charm:
         mn=ms if nucleon_mass is None else nucleon_mass
         ratio=ms/mn
@@ -150,7 +152,7 @@ def nodes(grid,p,energy,*,family,mass,lepton_mass,current,q2_bounds=None,x_bound
         xhi=jnp.minimum(xhi,q/(2*ms*es*jnp.maximum(y_bounds[0],1e-300)))
     opened=(top_w2>wl*wl)&(dlo>0)&(dhi>0)&(xhi>xlo)&(xlo>0)&nonempty
     xlo=jnp.where(opened,xlo,.2);xhi=jnp.where(opened,xhi,.2)
-    partition=lambda qq,ll,hh:x_partitions(grid,p,qq,ll,hh,family=family,mass=ms,current=current,model=model,pdf_model=pdf_model,charm_pdf_model=charm_pdf_model,charm_off=charm_off,assume_free_nucleon=assume_free_nucleon,phase_space=c,nucleon_mass=nucleon_mass)
+    partition=lambda qq,ll,hh:x_partitions(grid,p,qq,ll,hh,family=family,mass=ms,current=current,model=model,pdf_model=pdf_model,charm_pdf_model=charm_pdf_model,charm_off=charm_off,assume_free_nucleon=assume_free_nucleon,phase_space=c,nucleon_mass=nucleon_mass,em_charm_subtraction=em_charm_subtraction)
     edges=jax.vmap(partition)(q,xlo,xhi);dx=edges[:,1:]-edges[:,:-1]
     x=edges[:,:-1,None]+dx[:,:,None]*jnp.asarray((xn+1)/2)
     y=q[:,None,None]/(2*ms*es*x)

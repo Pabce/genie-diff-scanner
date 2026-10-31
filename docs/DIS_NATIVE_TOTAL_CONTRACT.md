@@ -37,7 +37,33 @@ identity; the literal default and existing cache identities are unchanged.
 checks that separation. A profile label does not prove its semantics; the
 adapter source and receipts provide that evidence.
 
-Pure fresh-total-compatible densities and support-split quadrature are being
-validated. The flag check alone qualifies neither their values nor numerical
-integrated totals. The reviewed direct densities and two CC finite bins retain
-their own definitions and evidence.
+`models.dis_native_total.qpm_fresh_integrand` now has bounded native-value
+and XML evidence. The [39-point pilot](../audit/full-port-execution-2026-10-31/dis-general/total-integrand-pilot-v1/summary.json)
+checks both the complete density and its separate charm child, including
+EM/CC/NC, charged-lepton signs, off-shell mass, quark masks and support zeros.
+The [XML profile](../audit/full-port-execution-2026-10-31/dis-general/total-integrand-xml-v3/summary.json)
+checks all 27 represented consumer coordinates at two steps over 32 points.
+Its explicit SF/PDF floors separate otherwise inherited consumer occurrences.
+
+One coarse SF Charm-Mass difference crossed a genuine ROOT PDF triangle.
+The failed difference is retained; accepted smaller steps verify unchanged
+slow-PDF cell/triangle topology, without changing the gradient gate. A nominal
+floor-alias fixture was also retained with its correctly rejected independent
+consumer mutation. Neither diagnostic is promoted.
+
+The [source review](../audit/full-port-execution-2026-10-31/review-dis-native-total/source-review.json)
+checks the distinct native equations and flags. The
+[isolated execution check](../audit/full-port-execution-2026-10-31/dis-general/total-integrand-standalone-v1/result.json)
+passes 12 eager/JIT/JVP/VJP cases without native imports, images, calls or
+reference-tree reads. Eight focused tests cover direct-bin helpers and the new
+fresh-total profile. An [exact bridge](../audit/full-port-execution-2026-10-31/dis-general/integral-geometry-bridge-v1/summary.json)
+shows that the existing two CC finite-bin values and all their XML gradients
+are bit-identical after adding optional EM-charm partition geometry.
+
+`models.dis_native_total_integrals` is an unqualified raw quadrature prototype.
+It uses the fresh-total integrand and explicitly adds its EM-charm PDF/support
+partitions. Full totals and their derivatives still require independent numerical
+qualification. An initial native scaled-tolerance experiment failed refinement
+(including a returned zero total) and is retained in `native-totals-v1`; native
+integrator status must be inspected before that profile can supply a reference.
+The ordinary direct densities and finite bins retain their own definitions.

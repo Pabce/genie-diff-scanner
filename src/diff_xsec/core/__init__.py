@@ -4,3 +4,5 @@ from .contracts import (
     Qualification, Status, Target, complete_total, load_model_manifest,
     validate_parameter_selection,
 )
+from .compiled import CompiledModel, Numerics, compile_model
+from .composition import CompiledSum, compile_sum

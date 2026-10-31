@@ -7,7 +7,11 @@ Established 2026-10-29, Europe/Zurich.
 Implementation began in the authorized execution chat. The
 [execution report](INCLUSIVE_PORT_EXECUTION.md) and durable task queue record
 incremental packages, reference identities and exact remaining work. The planning
-narrative below remains decision context.
+narrative below remains decision context. The user explicitly requested continuing
+until the full work is completed. Successive family packages and independent
+reviews continue; no complete nominal or full-XML-variation tune is qualified.
+[Common model adapters](COMPILED_MODELS.md) now provide selected operators and
+explicit component sums alongside the unchanged C12 interface.
 
 The user requested a plan to port all GENIE models/tunes relevant to inclusive
 cross sections, for implementation in a later Ultra thread over the weekend.

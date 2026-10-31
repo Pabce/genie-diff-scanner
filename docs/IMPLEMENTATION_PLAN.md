@@ -2,6 +2,9 @@
 
 The [execution report](INCLUSIVE_PORT_EXECUTION.md) tracks implementation against
 the full-port plan, with separate native-value, XML-gradient and tune states.
+[Common model/operator adapters](COMPILED_MODELS.md) are now implemented for
+initial standalone families; remaining family adapters and native tune closure
+continue incrementally.
 
 **Programme update, 2026-10-31:** [FULL_GENIE_PORT_PLAN.md](FULL_GENIE_PORT_PLAN.md)
 is the governing plan for expansion to all inclusive models/tunes in the pinned

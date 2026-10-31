@@ -3,6 +3,12 @@
 The [active execution report](INCLUSIVE_PORT_EXECUTION.md) records shared contracts,
 isolated native-oracle pilots and incremental family evidence. Each family's
 domain/receipts govern its qualification; none implies all-tune closure.
+The [common adapter contract](COMPILED_MODELS.md) adds per-component value and
+derivative refinement checks. Shared-parameter VJP checks occur before consumer
+summation; missing components and incompatible input-bin coordinates fail.
+[Independent review](../audit/full-port-execution-2026-10-31/review-compiled-models/REVIEW.md)
+and [integration evidence](../audit/full-port-execution-2026-10-31/compiled-models/integration.json)
+cover the initial adapters without expanding the family qualification domains.
 
 The [full inclusive-port plan](FULL_GENIE_PORT_PLAN.md) applies this contract
 per model/configuration/probe/target/observable and distinguishes forward,

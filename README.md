@@ -15,6 +15,9 @@ domains are recorded in the execution report. Full tune coverage is incomplete.
 Implementation has started: [execution state and oracle contracts](docs/INCLUSIVE_PORT_EXECUTION.md).
 Inventory and model packages have separate qualification states; a registry
 export does not certify a tune. Existing C12 gates remain unchanged.
+The [common model interface](docs/COMPILED_MODELS.md) provides values, selected
+operators and explicit component sums for the first standalone family adapters.
+Run `.venv/bin/python examples/inclusive_models.py` for IBD and H3 examples.
 
 The architecture must expose every continuous parameter of each implemented
 model. A fit chooses a subset; that subset must never define the physics API.

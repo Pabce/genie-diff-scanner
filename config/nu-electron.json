@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "algorithm": "genie::NuElectronPXSec",
+  "configuration": "Default",
+  "reference_profile": "G21_11a_00_000 direct NuElectron Default",
+  "parameters": {
+    "WeinbergAngle": 0.501716712132
+  },
+  "assets": [],
+  "constants": {
+    "electron_mass": 0.0005109989461,
+    "fermi_constant": 1.16639e-05,
+    "final_lepton_mass": 0.0005109989461,
+    "epsilon": 1e-06
+  }
+}

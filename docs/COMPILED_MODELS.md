@@ -1,0 +1,68 @@
+# Common standalone model and component interfaces
+
+`diff_xsec.core.compile_model` now adapts three explicit family profiles to
+values, selected Jacobians and matrix-free JVP/VJP. It consumes an immutable
+manifest, typed `Interaction`, requested observable, `Numerics` and optional
+active-parameter selection. Unsupported models, selectors, targets, processes,
+observables or coordinates fail explicitly. It requires JAX x64. The existing
+free Rosenbluth adapter and C12 APIs remain available unchanged.
+
+```sh
+.venv/bin/python examples/inclusive_models.py
+```
+
+Supported initial adapters:
+
+| Native family | Observables | Active XML coordinates |
+| --- | --- | --- |
+| StrumiaVissaniIBDPXSec | Raw native or supported dσ/dQ², total, Q² bin, total-lepton-energy bin | Six named IBD controls |
+| NuElectronPXSec | dσ/dy, native or full-support total, recoil-energy/angle rectangle | WeinbergAngle |
+| H3AMNuGammaPXSec | Total-only requested hit-species contribution | AMNuGamma-Gw |
+
+Measures carry natural GeV units and explicit per-nucleon, per-nucleus or
+per-electron normalization. H3's input coordinate names struck-nucleon-rest
+energy; it does not apply a nuclear boost. SV supports stationary free p/n only,
+with its physical and raw-native support contracts kept distinct. NuElectron
+keeps native total-provider cuts separate from the full raw-support integral.
+For an explicit electron target, the native total provider loses the free-target
+bit and uses Z=0. The common adapter rejects that diagnostic `native_total`
+request; `full_support_total` provides the physical free-electron integral.
+No two-dimensional delta measure or total-only placeholder is relabeled as an
+ordinary differential density. See the family documents for exact domains.
+
+`evaluate(parameters, points)` returns one component, numeric value/gradient
+statuses and refinement diagnostics. A finite numerical result does not extend
+the model's receipt-backed qualification domain. Scalar XML leaves are always
+converted to float64, including integer spellings. Parameters must exactly match
+the resolved active dependencies; inherited inactive constants cannot be selected
+as apparently supported fit controls. Constant or empty fit selections are
+permitted, with a correctly shaped zero-coordinate Jacobian.
+
+IBD integrals compare the requested quadrature order with twice that order.
+Results exceeding the explicit absolute/relative tolerances carry
+`NONCONVERGED`; `Prediction.total` then returns NaN. Jacobian/JVP/VJP calls check
+their corresponding derivative at both orders and reject failed refinement.
+These differences are convergence diagnostics, not rigorous error bounds or
+physics uncertainties. Algebraic integrals have zero quadrature error. Every
+derivative request rejects invalid predictions and nonfinite derivative results.
+
+`compile_sum` takes named components and an exact required-component list.
+Missing, duplicate or coordinate/measure/target/probe-incompatible components
+fail before evaluation. Default parameter identities are `(component, XML key)`;
+sharing requires an explicit per-consumer binding. Equal XML spellings do not
+establish shared physics. Evaluation retains every component, and a total
+requires each to be finite and valid. Numerical and derivative refinement checks
+operate before component summation, so cancellation cannot conceal failures.
+
+The sum is an explicit recipe, **not automatic native tune closure**. The caller
+must supply physically nonoverlapping channels; alternative models are not
+automatically recognized as overlapping. `native_tune_qualified` remains false.
+General flux averaging, mixtures, native hybrid routing, remaining family
+adapters and complete tune manifests remain P19 work.
+
+The tests compare compiled SV points/totals and NuElectron points/totals against
+the independent native fixtures, compare the H3 species sum against native
+species values, exercise operator duality and selected finite differences, and
+recover one identifiable positive H3 coupling in a bounded synthetic fit. The
+positive fit bound removes the fourth-power sign degeneracy; no experimental
+fit or full-tune qualification is implied.

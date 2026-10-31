@@ -46,6 +46,22 @@ def test_running_axial_mass_only_a_greater_than_two():
     assert float(axial_form_factor('MArun',p,.4,energy=.7,target_a=12))<float(axial_form_factor('Dipole',p,.4))
 
 
+def test_dipole_zero_mass_has_native_value_and_smooth_ad_limit():
+    from diff_xsec.models.elastic_form_factors import _dipole
+    q = jnp.array([1e-4, .1, 1.])
+    fn = lambda mass: _dipole(q, mass)
+    for evaluate in (fn, jax.jit(fn)):
+        np.testing.assert_array_equal(evaluate(0.), jnp.zeros(3))
+        np.testing.assert_array_equal(jax.jacfwd(evaluate)(0.), jnp.zeros(3))
+        np.testing.assert_array_equal(jax.jacrev(evaluate)(0.), jnp.zeros(3))
+    assert np.isnan(float(_dipole(0., 0.)))
+    assert np.isnan(float(jax.jit(_dipole)(0., 0.)))
+    axial = dict(params('axial', 'Dipole'), **{'QEL-Ma': 0.})
+    np.testing.assert_array_equal(axial_form_factor('Dipole', axial, q), jnp.zeros(3))
+    elastic = dict(params('elastic', 'Dipole'), **{'QEL-Mv': 0.})
+    np.testing.assert_array_equal(elastic_form_factors('Dipole', elastic, q, .938272081), jnp.zeros((3,4)))
+
+
 def test_transverse_zero_amplitude_has_live_derivative():
     ff=jnp.array([1.,2.793,0.,-1.913042]);q=.3;b=.4
     ad=jax.jacfwd(lambda a:transverse_enhancement(ff,q,a,b))(0.)

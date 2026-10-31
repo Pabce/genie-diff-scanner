@@ -60,7 +60,10 @@ def validate_parameters(parameters: Mapping[str, float], keys: tuple[str, ...]) 
 
 
 def _dipole(q2, mass):
-    return (1 + q2 / mass**2) ** -2
+    # Equivalent native ratio with its smooth mass=0, Q²>0 limit inside AD.
+    # The joint mass=Q²=0 singularity stays undefined (0/0).
+    mass2 = jnp.asarray(mass)**2
+    return (mass2 / (mass2 + q2))**2
 
 
 def _lagrange7(x, coefficients):

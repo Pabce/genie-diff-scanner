@@ -120,7 +120,7 @@ def _raw(p,c,energy,w,q2,*,current,probe,hit,resonance,norm,tau_table):
     v=(w*w-m*m+q2)/(2*m);qq=v*v+q2;q=jnp.sqrt(qq)
     u=(2*energy-v+q)/(2*energy);vv=(2*energy-v-q)/(2*energy)
     go=(1+q2/(4*m*m))**(.5-ir);gv=go/(1+q2/p['RES-Mv']**2)**2;ga=go/(1+q2/p['RES-Ma']**2)**2
-    d=(w+m)**2+q2;root=jnp.sqrt(2/p['RES-Omega']);mq=m*q/w;lam=root*mq;zeta=p['RES-Zeta'];nomg=ir*p['RES-Omega']
+    d=(w+m)**2+q2;root=jnp.sqrt(2/jnp.asarray(p['RES-Omega']));mq=m*q/w;lam=root*mq;zeta=p['RES-Zeta'];nomg=ir*p['RES-Omega']
     tv=gv/(3*w*root);rv=jnp.sqrt(2.)*mq*(w+m)*gv/d;s=q2/qq*(3*w*m-q2-m*m)*gv/(6*m*m)
     ta=2/3*zeta/root*mq*ga/d;ra=jnp.sqrt(2.)/6*zeta*ga/w*(w+m+2*nomg*w/d)
     b=zeta/(3*w*root)*(1+(w*w-m*m-q2)/d)*ga

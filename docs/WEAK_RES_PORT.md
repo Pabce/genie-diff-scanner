@@ -80,6 +80,11 @@ RS tests and an unchanged native tau-total bridge in
 Earlier off-knot values and XML derivatives remain in scope; those historic
 receipts are not relabeled with the corrected source hash. BSKLN does not call
 the tau-table helper.
+A subsequent validity-only change makes a plain Python `RES-Omega=0` input
+return NaN consistently instead of raising before the validity mask. The
+nonzero division and its XML derivatives are unchanged; the nine-test native
+fixture/AD bridge is recorded in
+[`omega-zero-v1/summary.json`](../audit/full-port-execution-2026-10-31/weak-res/omega-zero-v1/summary.json).
 
 Native cache identities bind active XML precedence, loaded libraries, immutable
 requests and outputs. The total-refinement identity also includes the parent

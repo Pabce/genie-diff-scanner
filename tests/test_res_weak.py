@@ -85,3 +85,11 @@ def test_tau_exact_interior_knots_use_native_previous_interval():
     table=([0.,1.,2.,3.,4.],[0.,1.,0.,2.,2.])
     np.testing.assert_allclose([rs.tau_reduction(e,table) for e in (.5,1.,1.5,2.,2.5,3.)],[.5,1.,.5,1.,1.,2.])
     assert jax.grad(lambda e:rs.tau_reduction(e,TABLES['16']))(4.)==.807
+
+
+def test_zero_oscillator_parameter_is_invalid_without_python_exception():
+    bad={**P['CC'],'RES-Omega':0.}
+    args=dict(current='CC',probe=14,hit=2112,resonance=0,counts=COUNTS,constants=C)
+    point=lambda:rs.density(bad,5.,1.3,.2,**args)
+    total=lambda:rs.integral(bad,5.,**args)
+    for fn in (point,total):assert jnp.isnan(fn()) and jnp.isnan(jax.jit(fn)())

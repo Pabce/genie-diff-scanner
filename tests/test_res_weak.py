@@ -77,3 +77,11 @@ def test_live_w_bound_bin_additivity_and_total_jvp_vjp():
     fn=lambda vector:rs.integral(dict(zip(keys,vector)),5.,**args)
     _,jvp=jax.jvp(fn,(x,),(direction,));_,pull=jax.vjp(fn,x)
     np.testing.assert_allclose(jvp,jnp.dot(direction,pull(jnp.array(1.))[0]),rtol=2e-12,atol=1e-27)
+
+
+def test_tau_exact_interior_knots_use_native_previous_interval():
+    # Native zero-neighbor interpolation is asymmetric, so interval choice
+    # changes values for a nonzero-to-zero pair, not just a knot derivative.
+    table=([0.,1.,2.,3.,4.],[0.,1.,0.,2.,2.])
+    np.testing.assert_allclose([rs.tau_reduction(e,table) for e in (.5,1.,1.5,2.,2.5,3.)],[.5,1.,.5,1.,1.,2.])
+    assert jax.grad(lambda e:rs.tau_reduction(e,TABLES['16']))(4.)==.807

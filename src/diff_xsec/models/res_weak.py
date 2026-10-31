@@ -83,7 +83,7 @@ def tau_reduction(energy,table):
     """
     x,y=map(jnp.asarray,table)
     if x.ndim!=1 or y.shape!=x.shape or x.size<4:raise ValueError('Tau reduction table must have >=4 matching knots')
-    i=jnp.clip(jnp.searchsorted(x,energy,side='right')-1,0,x.size-2)
+    i=jnp.clip(jnp.searchsorted(x,energy,side='left')-1,0,x.size-2)
     fraction=(energy-x[i])/(x[i+1]-x[i])
     zero=(y[i]==0)|(y[i+1]==0)
     linear=jnp.where(y[i]==0,y[i+1],y[i])*fraction

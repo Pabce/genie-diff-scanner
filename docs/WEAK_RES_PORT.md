@@ -71,6 +71,16 @@ Twelve focused tests pass, including invalid inputs, open zero-domain
 derivatives, tau tables, stale counts, W-bin additivity and JVP/VJP. Eight
 clean-environment standalone cases pass eager/JIT/JVP/VJP without native imports,
 processes, images, environment or reference-file access; see `weak-res/standalone/`.
+An independent review found the native `TSpline3::FindX` interval at an exact
+interior tau-table knot is the preceding interval. The correction uses that
+interval for the asymmetric zero-neighbor rule, with independent native custom
+table values, an exact first-nonzero-knot derivative regression, eight passing
+RS tests and an unchanged native tau-total bridge in
+[`tau-knot-v1/summary.json`](../audit/full-port-execution-2026-10-31/weak-res/tau-knot-v1/summary.json).
+Earlier off-knot values and XML derivatives remain in scope; those historic
+receipts are not relabeled with the corrected source hash. BSKLN does not call
+the tau-table helper.
+
 Native cache identities bind active XML precedence, loaded libraries, immutable
 requests and outputs. The total-refinement identity also includes the parent
 `ReinSehgalRESXSecWithCacheFast` implementation explicitly; this extends the

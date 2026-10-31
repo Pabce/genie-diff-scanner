@@ -97,7 +97,7 @@ Native configuration processes are isolated and checkpointed with source,
 binary, XML, PDG and loaded-library identities. Ambient XML/PDG overlays are
 rejected, and G21 `CommonParam.xml` resolution is checked against nominal tune
 precedence. Failed attempts remain in the evidence directory. The warm
-294-value NuElectron JAX batch measured about 18 microseconds on this host;
+294-value NuElectron JAX batch measured about 5.3 microseconds on the final replay;
 this excludes compilation and is not a whole-tune performance claim.
 
 ## Reproduction

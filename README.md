@@ -254,3 +254,9 @@ profiles in the [weak resonance report](docs/WEAK_RES_PORT.md). Fixed-radius nuc
 folds, empirical rate closure, MK full integrals and general DIS/AGKY/KNO
 qualification are active. Native DIS total-integrator failures remain separate
 from the pure integral's refinement. No full tune is qualified.
+
+The latest bounded qualifications add the [full-support CC DIS profile](docs/GENERAL_DIS_FULL_INTEGRALS.md),
+[empirical weak MEC reweighting](docs/EMPIRICAL_MEC_REWEIGHT_PORT.md), MK outgoing-lepton
+point projection, and [separately checked CEvNS integrals](docs/CEVNS_INTEGRALS_PORT.md).
+Native adaptive DIS totals, other profiles, nuclear folds and full-tune closure
+retain their separate open status.

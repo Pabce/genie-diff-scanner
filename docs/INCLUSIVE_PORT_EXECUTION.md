@@ -232,9 +232,11 @@ projections, AGKY/HEDIS and nuclear folding remain open. The
 [native total path](DIS_NATIVE_TOTAL_CONTRACT.md) sets flags that change the
 integrand; its separate density now passes27-coordinate checks. Native total
 refinement failed and the status observer records evaluation-cap failures,
-including an inconsistent EM zero. Pure full-support CC quadrature now passes nominal value/gradient refinement
-after splitting slow-charm support intersections. Its all-coordinate native XML
-campaign remains active, so no full total is promoted.
+including an inconsistent EM zero. The [first full-support CC profile](GENERAL_DIS_FULL_INTEGRALS.md) passes value/
+gradient refinement and all27 XML checks, with113 verified native records and
+independent review. It integrates fresh-total density; it does not certify the
+native adaptive Integral result. AGKY point/finite-W checks pass; uncached/cached
+KNO XML and finite-bin comparisons remain active.
 None of these family slices closes a full tune.
 
 The [task queue](../audit/full-port-execution-2026-10-31/task-queue.json) retains
@@ -248,3 +250,10 @@ take about 12–20 microseconds for values and 33–78 microseconds for selected
 Jacobians; the 294-point NuElectron batch takes about 5.3 microseconds. These are
 kernel measurements in their receipts, not end-to-end inclusive or fit performance.
 The new weak profiles have validation timings but no production-throughput claim.
+
+The [empirical weak reweight projection](EMPIRICAL_MEC_REWEIGHT_PORT.md) is now
+sealed with all four active XML controls and independent moving-Q3-limit checks.
+Normal empirical NC rate closure remains active. MK outgoing-lepton point
+projection is sealed; full integral/bin replay follows a moving-boundary repair.
+[Checked CEvNS integration](CEVNS_INTEGRALS_PORT.md) now refines density moments
+and transfer integrals separately, with explicit named-derivative acceptance.

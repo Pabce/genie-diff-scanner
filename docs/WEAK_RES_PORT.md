@@ -255,3 +255,19 @@ fails at the required `UsePauliBlockingForRES` read, and source/XML inspection
 also finds no `XSec-Integrator`. The named `NoPauliBlock` configuration used
 above supplies the required controls; no native XML is repaired or overridden
 to make the advertised `Default` appear qualified.
+
+The [MK outgoing-lepton point projection](../audit/full-port-execution-2026-10-31/weak-res/mk-projection-v1/summary.json)
+integrates both pion angles and uses the mean nucleon mass from native
+`SPPEventGenerator`, which temporarily puts the struck nucleon on that mass
+shell. It returns d²σ/(dE′ dcosθ_l) in GeV^-3 per free hit nucleon. Its Jacobian
+is `2 M E p′/W`; division by `2π` converts to a per-steradian density.
+Twelve native isobar-boost comparisons cover all six neutrino signs/flavors
+and both currents. Projected values agree to 7.52e-14 relative, and the
+independent numerical inverse Jacobian agrees to 6.39e-9. Four projected
+fixtures preserve the prior 29-control native XML derivative evidence, with
+maximum scaled change 3.50e-12. Three focused tests and three isolated
+native-free eager/JIT/JVP/VJP cases pass. Exact zero outgoing momentum is
+excluded because the coordinate map is not invertible there; finite points
+outside physical support return zero and malformed inputs return NaN.
+This is a point density. Finite energy/angle bins and full W/Q² integrals
+remain separately named numerical profiles with their own closure evidence.

@@ -91,10 +91,16 @@ GeV^-2 for integrated bins or dσ/dcosine. The latter includes azimuth; divide
 by 2*pi for dσ/dΩ.
 
 Checked evaluation returns physical zero outside native support. Malformed
-inputs return NaN, not zero. An explicit unchecked kernel is available only as
+inputs return NaN, not zero. A follow-up fixes nonfinite bin coordinates
+previously masked as an empty interval; finite checks cover all energies, masses,
+bounds, couplings, scales and cuts before an empty interval is accepted. An explicit unchecked kernel is available only as
 a formula diagnostic; its forward singularity and exact massless backward
 endpoint are not qualified. Negative rate scales are outside the declared
-physical adapter domain. Coefficient poles, BBA03 join coincidences, BBA07
+physical adapter domain. A zero proton magnetic moment preserves the native undefined Gmn in BBA07
+and the undefined high-Q² Gep branch in BBA03 (q>Q2Max only), rather than
+continuing cancelled algebra through 0/0. The independent review probe is
+[retained](../audit/full-port-execution-2026-10-31/review-core/mup-zero-native.jsonl).
+Coefficient poles, BBA03 join coincidences, BBA07
 Q²-coordinate derivatives at zero, and competing bin-boundary coincidences
 need separate domain treatment. Native total `Integral()` parity is unqualified.
 

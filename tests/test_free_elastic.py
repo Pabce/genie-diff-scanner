@@ -54,3 +54,13 @@ def test_native_q2_support_is_not_the_massless_endpoint():
     assert np.all(vals[[2,3,4]]>0)
     assert np.isnan(rosenbluth_dq2(1.,.2,M,ff[0],proton=True,alpha=ALPHA,scale=-1))
     assert np.isnan(rosenbluth_bin('Dipole',P,2.,3.,4.,.2,.9,M,proton=True,alpha=ALPHA,scale=-1))
+
+
+
+def test_nonfinite_bin_inputs_are_invalid_even_with_empty_support():
+    defaults=dict(energy=2.,ep_lower=.1,ep_upper=.5,cosine_lower=-1.,cosine_upper=1.,mass=M,alpha=ALPHA,scale=1.,q2_min=.02,lepton_mass=.0005109989461)
+    for key in defaults:
+        for value in (float('inf'),float('-inf'),float('nan')):
+            inputs=dict(defaults,**{key:value})
+            assert np.isnan(rosenbluth_bin('Dipole',P,proton=True,**inputs)),(key,value)
+    assert np.isnan(rosenbluth_bin('Dipole',P,2.,.1,.5,-1.,1.,M,proton=True,alpha=ALPHA,lepton_mass=-1.))

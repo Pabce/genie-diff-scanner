@@ -73,3 +73,14 @@ def test_fresh_native_oracle_regression(family,model):
     else:
         actual=jnp.stack([axial_form_factor(model,p,r['q2'],energy=r['energy'],target_a=12 if r['target']==1000060120 else 1) for r in rows])[:,None]
     np.testing.assert_allclose(actual,[r['value'] for r in rows],rtol=5e-10,atol=3e-11)
+
+
+
+def test_native_zero_proton_moment_singularities_are_not_cancelled_away():
+    p=params('elastic','BBA07');p['AnomMagnMoment-P']=0.
+    f=elastic_form_factors('BBA07',p,.2,.939565413)
+    assert np.isfinite(f[:3]).all() and np.isnan(f[3])
+    p=params('elastic','BBA03');p['AnomMagnMoment-P']=0.;cut=p['BBA03-Q2Max']
+    assert np.isfinite(elastic_form_factors('BBA03',p,cut,.939565413)).all()
+    assert np.isnan(elastic_form_factors('BBA03',p,cut+.1,.939565413)[0])
+    assert np.isfinite(elastic_form_factors('BBA03',p,cut+.1,.939565413)[1:]).all()

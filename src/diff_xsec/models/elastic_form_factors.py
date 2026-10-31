@@ -128,6 +128,9 @@ def elastic_form_factors(model: str, p, q2, hit_mass, *, isoscalar: bool = False
             return 1/(1+sum(p[f"BBA03-{g}-a{2*i}"]*value**i for i in range(1, 7)))
         qmax = p["BBA03-Q2Max"]
         gp = jnp.where(q2 > qmax, fit("Gmp", q2)*fit("Gep", qmax)/fit("Gmp", qmax), fit("Gep", q2))
+        # Native high-Q² ratio contains 0/0 when the proton moment is zero.
+        # Do not promote the algebraically cancelled extension at that point.
+        gp = jnp.where((q2 > qmax)&(p["AnomMagnMoment-P"] == 0), jnp.nan, gp)
         tau = q2/(4*hit_mass**2)
         gn = -p["AnomMagnMoment-N"]*p["BBA03-Gen-a"]*tau*_dipole(q2,p["EL-Mv"])/(1+p["BBA03-Gen-b"]*tau)
         values = (gp, p["AnomMagnMoment-P"]*fit("Gmp", q2), gn, p["AnomMagnMoment-N"]*fit("Gmn", q2))
@@ -145,7 +148,7 @@ def elastic_form_factors(model: str, p, q2, hit_mass, *, isoscalar: bool = False
         def rational(g):
             return (1+p[f"BBA07-{g}-a1"]*tp)/(1+sum(p[f"BBA07-{g}-b{i}"]*tp**i for i in range(1,4)))
         gp, mp = corr("Gep",xp)*rational("Gep"), corr("Gmp",xp)*rational("Gmp")
-        values = (gp,p["AnomMagnMoment-P"]*mp,corr("Gen",xn)*gp*1.7*tn/(1+3.3*tn),p["AnomMagnMoment-N"]*corr("Gmn",xn)*mp)
+        values = (gp,p["AnomMagnMoment-P"]*mp,corr("Gen",xn)*gp*1.7*tn/(1+3.3*tn),jnp.where(p["AnomMagnMoment-P"] == 0,jnp.nan,p["AnomMagnMoment-N"]*corr("Gmn",xn)*mp))
     elif model == "ZExp":
         values = tuple(_z_value(q2,jnp.stack([p[f"QEL-Z_{group}-{i}"] for i in range(kmax)]),p[f"QEL-{g}0"],p["QEL-T0"],p["QEL-Tcut"],q4_limit)
                        for g, group in zip(("Gep","Gmp","Gen","Gmn"),("AP","BP","AN","BN")))

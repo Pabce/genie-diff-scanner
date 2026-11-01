@@ -48,3 +48,24 @@ n2=1 extension needed when transformed nodes round to that endpoint; this
 provides no endpoint-derivative or n2=0 qualification. The initial unsplit
 amplitude-root and coarse adaptive-tau failures remain preserved. Full outer
 integration and fresh native total calculations require separate evidence.
+
+## Reviewed deterministic full-chart integrals
+
+All 11 recorded GLRES/HENuEl channels now have a separate
+[outer-integral seal](../audit/full-port-execution-2026-10-31/he-lepton/outer-seal-v1/seal.json)
+and [independent saved-result review](../audit/full-port-execution-2026-10-31/review-he-lepton-outer-qualification/results-v2/result.json).
+These are C12 full dn1 dn2 deterministic projections at E=6.32e6 GeV for
+GLRES and E=1e4 GeV for HENuEl, with fixed Born/PDG constants. They qualify
+15 coordinate occurrences (11 log-energy and four Wmin) with 30 two-step
+native finite differences, maximum scaled error 5.985e-7. All 11 raw JVP/VJP
+arrays pass in three isolated groups. The seal binds 1,174 identities and
+145 selected native vectors (146 cached vectors), with 102 loaded images.
+
+Outer 8→16 and inner 128→256 value/full-gradient refinements are checked,
+alongside independent nested adaptive native integrations. The original native
+cap failure and the coarse .001 log-energy stencil failure are preserved.
+The separately reviewed .00025/.0000625 continuation passes unchanged gates;
+nominal scientific checkpoints were reused with exact identities. These checks
+do not make quadrature error estimates rigorous, prove broad-energy convergence,
+or qualify the literal stochastic native Integral. Locally zero Wmin derivatives
+remain local statements; complete high-energy tunes remain open.

@@ -745,3 +745,10 @@ with ten fresh nuclear checks and two actual nuclear isolated proofs.
 The [expanded microscopic QE finite bins](QEL_CRPA_INTEGRALS_PORT.md) add three
 HF/linear/blend profiles, all 17 selected XML occurrences and 34 native checks.
 Both packages passed independent review within their recorded domains.
+
+The [deterministic high-energy full-chart integrals](HE_LEPTON_PORT.md) now
+qualify all 11 recorded channels, 15 energy/Wmin coordinate occurrences and
+30 native derivative checks. Both quadrature refinements and three isolated
+groups with all raw operators passed independent review. Fixed constants,
+one energy per channel and the distinction from native stochastic totals remain
+explicit; the earlier cap and coarse-stencil failures are preserved.

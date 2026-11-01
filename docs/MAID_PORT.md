@@ -29,7 +29,9 @@ own vector-factor convention, parity and separate BaryonResUtils pole masses.
 The density module has passed a bounded value pilot: 3,360 native rows in
 seven named configurations, with maximum relative density difference
 5.97e-15 and partial-width/line-shape differences below 7.27e-15. Its XML
-derivative campaign is still in progress. It exposes a
+derivative campaign has completed the ordinary Default profile in
+[MAID_DEFAULT_DENSITY_PORT.md](MAID_DEFAULT_DENSITY_PORT.md); other profiles
+remain in progress. It exposes a
 stationary free p/n density in dW dQ², GeV⁻⁵ per hit nucleon, for the six
 charged-lepton signs/flavors. Native EM KPhaseSpace uses the actual final mass;
 the owning Hand-flux formula still uses its literal massless angular relation.
@@ -76,8 +78,8 @@ not certify a moving-boundary integral.
 
 All 380 regular Default-density forward derivative columns are saved. Separate
 native-free proton and neutron value/JIT/JVP/VJP proofs passed, each using the
-entire 380-coordinate vector. These runtime proofs do not replace the still
-running native two-step derivative comparisons. The other 48 controls remain
+entire 380-coordinate vector. All 760 native two-step derivative comparisons now pass for this profile,
+with maximum scaled discrepancy 1.6361e-5. The other 48 controls remain
 explicit provider-availability boundary exclusions.
 
 The separate RS-provider density composition has passed 1,920 owning native

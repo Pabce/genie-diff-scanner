@@ -36,7 +36,10 @@ tests check composition and unsuccessful-child propagation. The
 [independent source review](../audit/full-port-execution-2026-10-31/review-maid-nuclear-projection/source.json)
 checks the once-only count, masses, native observer derivations and status
 propagation. The final sealer binds every new fixture to exact native
-request/output bytes and both prior immutable seals.
+request/output bytes and both prior immutable seals. The
+[independent saved-result review](../audit/full-port-execution-2026-10-31/review-maid-nuclear-projection/results-v1/result.json)
+rechecks all inherited and fresh stencils, the exact transported Jacobian and
+both raw operator arrays without new scientific runs.
 
 Raw gradients remain unqualified outside these receipts. The ordinary
 `Default` and other three RS selectors currently have value evidence only in

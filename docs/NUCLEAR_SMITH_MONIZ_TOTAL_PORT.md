@@ -1,76 +1,81 @@
-# Developing Smith–Moniz nuclear total
+# Smith–Moniz nuclear total: bounded C12 qualification
 
-The complete regular nuclear total is under numerical qualification. Existing
-fixed-Q² transfer, momentum projection, equation-defined threshold and regular
-finite-box qualifications remain separate. No result here promotes the native
-default adaptive `Integral`, its finite-tolerance threshold minimizer, or a
-general total gradient.
+The regular C12 total at E=8 GeV, SuSA Fermi table, removal energy 0.02 GeV,
+and both muon-neutrino signs now has native value evidence and qualification
+of all 46 represented partial derivatives. This is a narrow recorded profile.
+The raw `nuclear_smith_moniz_total.integral` API continues to return
+`UNQUALIFIED` gradient status and unavailable numerical errors; it does not
+perform a runtime convergence check for arbitrary calls.
 
-`nuclear_smith_moniz_total.integral` integrates the unchanged public 2D
-Smith–Moniz density in `dQ² dnu`, with the native 96-point momentum projection
-by default. The child supplies species count and XML normalization once. The
-outer coordinate is logarithmic Q², including its live Jacobian; inner transfer
-panels retain native max/min bounds, the occupancy/angular branch joins and the
-zero-momentum cusp. Ordinary below-threshold zeros require valid model inputs.
-Malformed children remain invalid, signed/unqualified children remain
-unqualified, and raw numerical errors are unavailable.
+The kernel integrates the public two-dimensional Smith–Moniz density in
+`dQ² dnu`, using the native 96-point momentum projection. The child supplies
+species count and XML normalization once. The outer log-Q² Jacobian, native
+transfer bounds, occupancy/angular joins, zero-momentum cusp and outer locations
+where those joins meet the transfer endpoints remain live. The scalar domain
+requires positive regular endothermic nuclear inputs, A>=4, positive kF and
+lepton mass, and positive effective bound-nucleon invariant. Exact tangencies,
+constraint coincidences, native fallback/optimizer behavior and light/free
+branches remain outside the ordinary derivative contract. Invalid children
+remain invalid and signed/unqualified children remain unsuccessful.
 
-The scalar scope requires positive regular endothermic nuclear inputs with
-`A>=4`, positive kF and lepton mass, and positive effective bound-nucleon
-invariant. Exact root tangencies, physical constraint coincidences, native
-fallback/optimizer behavior and light/free nuclear branches are outside the
-ordinary derivative contract. Raw gradients remain unqualified.
+The independent observer uses the linked public two-dimensional `XSec`, actual
+native Q²/transfer utilities and an independently constructed unsplit outer
+Newton–Gauss rule. It exports every node, weight and density, actual masses,
+residual mass, binding, Fermi table, species count and registries. Mode zero is
+only a diagnostic of the literal owning native adaptive `Integral`; the
+qualified evidence uses mode one. No equivalence to the default adaptive
+integrator or its threshold minimizer is claimed.
 
-The developing native observer calls the linked public 2D `XSec` at independent
-Newton–Gauss nodes and uses the actual native Q²/transfer utility. It exports
-resolved masses, residual mass, binding energy, Fermi table, species count,
-registry and every node/weight/value. Its unsplit outer log-Q² rule is a
-separate numerical reference requiring refinement. Mode zero exposes the
-literal owning native `Integral` only as a diagnostic; current pilots use mode
-one and make no owning-integrator equivalence claim.
+`audit/full-port-execution-2026-10-31/nuclear-smith-moniz-total/seal-v1/seal.json`
+binds 36 native vectors, 68 integral rows and 10,460,288 native density nodes,
+102 runtime images and all 498 configuration XML members. Nominal independent
+native 512→1024 value refinement is 3.233e-8 and 4.224e-8 for the two signs;
+agreement with the pure 24/32/96 values is 5.241e-9 and 1.622e-9. Nominal native-node
+agreement is at most 1.283e-10 under the original 3e-10 point gate.
 
-The first pilot is preserved under
-`audit/full-port-execution-2026-10-31/nuclear-smith-moniz-total/pilot-v1`.
-All six rules matched their independent native point densities within
-5.854e-14, but pure and native total refinement remained as large as
-9.486e-5 and 1.970e-4, above the unchanged 3e-7 gate. Those failed numerical
-profiles and exact source snapshots remain available.
+The final `derivatives-v4` evidence refines every represented partial with
+pure rules 16/24/96→24/32/96: maximum scaled gradient change is 8.947e-9 and
+value change is 2.341e-10. All four nuclear/energy controls—both selected kF
+cells, removal energy and incident energy—have direct independent integrated
+native finite differences at two steps. Four additional direct controls span
+normalization, vector shape, axial mass and nonlinear magnetic normalization:
+`QEL-CC-XSecScale`, `BBA07-Gep-p4`, `QEL-Ma` and `AnomMagnMoment-P`. Their
+16 two-step comparisons use native outer order 2048 and pass the unchanged
+3e-6 gate, with maximum scaled discrepancy 1.040e-6.
 
-The endpoint-geometry helper now supplies the additional outer Q² locations
-where inner joins enter or leave the transfer interval. Independent polynomial
-root checks, all-input finite differences and JVP/VJP tests passed; the
-complete-volume/moving-energy and invalid-child regressions also pass after
-composition. `endpoint-partitions-v1/source-bridge.json` records the exact
-partition-only source change. The fresh `pilot-v2` compares pure orders
-8/16/24 with independent native unsplit outer orders 64/128/256 and reuses
-the two verified unchanged native 64/16 payloads. Its pure 16→24 value refinement passed, while independent native 128→256
-refinement and fine-rule agreement still failed the unchanged 3e-7 gate.
+The remaining form-factor/model evidence is compositional. Independent review
+`review-nuclear-smith-moniz-total-ff-composition/result.json` establishes that
+all 42 such controls are absent from geometric bounds, joins, weights and
+physical occupation masks. It links the already qualified elementary and
+momentum-projected controls to this exact source. This statement is conditional
+on the finite, accepted regular neighborhood with positive scale and axial
+mass, nonzero MuP and positive BBA denominator coefficients. Numerical validity
+and final sign checks are not globally parameter independent. All 42 integrated
+partials nevertheless undergo the explicit paired-rule refinement above;
+direct full-integral finite differences and transported evidence remain
+separate claims.
 
-The separate `native-refinement-v1` continuation preserves the original
-adapter and binary, increasing only the outer numerical-order guard in a new
-observer. Native 512→1024 refinement is 3.233e-8 for νμ and 4.224e-8 for
-anti-νμ; agreement with the source-identical pure 24/32 checkpoints is
-5.241e-9 and 1.622e-9. Pure 16→24 refinement is 4.559e-11 and 2.341e-10.
-Every independent native node agrees within 1.283e-10 under the original
-3e-10 point gate. These results qualify values only for C12, E=8 GeV,
-SuSA kF table, fixed 96-point momentum projection and the two muon signs.
-They do not promote integrated derivatives, general targets/energies, or the
-literal owning native adaptive `Integral`. All 42 FF/model partials plus both
-selected Fermi cells, removal energy and incident energy remain under separate
-integrated refinement and direct/compositional derivative qualification.
+Both signs pass isolated eager/JIT and full 46-coordinate JVP/VJP proofs,
+including saved adjoint arrays and native-value fixtures, with no native
+images/modules or reference-repository reads. The three total structural tests
+remain tied to the current total source in `endpoint-partitions-v1/tests.json`.
+The later exact-primal occupation-JVP repair has its own independent source and
+cached point/finite-bin derivative bridge; it changes no native occupation
+value.
 
-The exact-primal occupation derivative repair is independently reviewed in
-`review-nuclear-smith-moniz-total-ff-composition/occupation-resolution.json`. It preserves literal native occupation values
-while evaluating the same analytic derivative without overflow. The fresh
-`derivatives-v3` campaign passed all 46 pure 16→24 gradient refinements, with
-maximum scaled difference 8.947e-9. Its first independent native moving-kF
-finite difference failed the unchanged 3e-6 gate: the 1024-point unsplit outer
-reference gives 4.811e-6 at the first step and 4.810e-6 at the smaller step.
-Those failed comparisons and all completed Jacobians are preserved. The separate
-`derivative-native-refinement-v1` diagnostic passes both unchanged stencils at
-native order 2048: 6.066e-7 and 6.080e-7. The 1024→2048 derivative change is
-5.418e-6; it is recorded as reference sensitivity, not a separate 3e-6
-convergence certificate. A fresh processing identity explicitly reuses the
-four source-identical pure Jacobians and those immutable native receipts while
-continuing the other direct coordinates at order 2048. Integrated derivatives
-remain unpromoted until that campaign and isolated execution checks complete.
+Failed numerical profiles remain preserved. The original unsplit pilots failed
+value refinement, motivating additional mathematical partitions and independent
+native order refinement. The initial native-1024 moving-kF derivative differs
+by 4.811e-6 and fails the unchanged 3e-6 gate. The successful native-2048
+continuation reuses immutable pure Jacobians and recorded native diagnostic
+outputs with explicit source/identity bridges. The 1024→2048 derivative change
+of 5.418e-6 is retained as reference sensitivity, not an additional derivative
+convergence certificate. No gates were relaxed.
+
+The final derivative native outputs remain locally available. To avoid duplicate
+large raw blobs in version control, `derivatives-v4/native-output-parts.json`
+records a lossless archive split into transportable parts. Its restoration
+command reconstructs the exact archive and raw paths; the manifest and seal
+verify every original byte. No calculation must be repeated to restore these
+receipts. Wider targets, energies, support topologies, totals involving other
+nuclear models and a checked runtime convergence wrapper remain separate work.

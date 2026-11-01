@@ -42,10 +42,25 @@ share the lower endpoint tangent. This changes only quadrature panels.
 Seven structural tests and an independent algebra/source review pass. Reusing
 the same two native LFG vectors, the split order64/128 neutrino rules differ
 by 1.656e-9 relative and the finer rule agrees with native within 8.87e-11;
-the antineutrino finer rule agrees within 6.61e-11. A fresh processing pilot
-uses rules64/128 for all four original profiles and retains the old failure.
+the antineutrino finer rule agrees within 6.61e-11. The fresh processing pilot
+passes rules64/128 for all four original profiles and retains the old failure.
 Its native receipts are reused only with identical native build/config/profile
 identities. Delta/complex branch coverage and integrated derivatives remain
 separate requirements; the raw API still does not report a quadrature error.
 The source review is
 [911548f86](../audit/full-port-execution-2026-10-31/review-nieves-stationary-medium/lindhard-panels-v1/result.json).
+
+The completed four-state [value receipt](../audit/full-port-execution-2026-10-31/nuclear-nieves-stationary-medium/pilot-v2/summary.json)
+has maximum native disagreement 8.87e-11, pure refinement 1.66e-9 and native
+tolerance refinement 2.54e-9. The two old LFG native vectors are reused with
+their original identities; the two BR vectors are new. These are value checks,
+not derivative qualification.
+
+A separate XML observer now exports and asserts PauliBlocker's actual global
+empty-target LocalFGM branch. This is distinct from Nieves' selected
+IntegralNuclearModel, which may be BR. Radius derivatives must therefore move
+the local Pauli momentum even for the BR Lindhard profile. The new observer
+preserves all original angular arithmetic and retains the old binary and
+receipts. Its [exact source bridge](../audit/full-port-execution-2026-10-31/nuclear-nieves-stationary-medium/pauli-provenance-v1/source-bridge.json)
+and subsequent bounded 47-coordinate campaign keep this distinction explicit.
+Integrated derivative and isolated-operator acceptance remain pending.

@@ -23,8 +23,8 @@ UseMEC off/on. All 208 represented XML coordinates pass two native steps at
 E=10 GeV, four W/Q² points per target, e-minus/proton-hit and UseMEC=true;
 maximum scaled discrepancy is 2.503e-6 against the 2e-5 gate. Three focused
 tests and three isolated groups (12 values, all 208 JVP/VJP coordinates) pass.
-The outgoing projection has its own 96-value pilot and its XML closure is
-still in progress. Neither seal qualifies tune routing or other observables.
+The outgoing projection is separately sealed below. These receipts do not
+qualify tune routing or other observables.
 
 The inputs preserve the native distinctions:
 
@@ -79,10 +79,17 @@ box integral as a native total.
 The outgoing projection uses the actual stationary hit, incident and final
 lepton masses in the W/Q² ↔ Eprime/cosine transformation. These physical masses
 remain independent of all four fit masses. Its measure is GeV⁻³ per nucleus
-per unit cosine; divide by 2π for per steradian. The 208-coordinate XML bridge
-is prepared to transport each independently verified native density stencil
-through the native Jacobian and check the projected pure derivatives. It has
-not yet completed. There is no outgoing finite-bin or moving-target claim.
+per unit cosine; divide by 2π for per steradian. Its
+[separate seal](../audit/full-port-execution-2026-10-31/bosted-christy/nuclear-projection-seal-v1/seal.json)
+accepts 96 native values (maximum relative discrepancy 1.90e-12), plus all
+208 XML columns at two steps at the same E=10 GeV selected density points.
+The bridge verifies 833 prior native receipts and transports their stencils
+through the independently checked native Jacobian; no new native XML calls
+are needed because the coordinate map has no represented XML dependence.
+Maximum scaled FD discrepancy is 2.503e-6, and the separate pure-AD chain
+check is 9.76e-12. Two focused geometry/status tests and three isolated groups
+(12 values, all 208 JVP/VJP coordinates) pass. There is no outgoing finite-bin,
+general energy or physical-mass derivative, or moving-target claim.
 
 A separate regular-box integral has passed its bounded pilot; the full XML
 closure remains in progress. At E=10

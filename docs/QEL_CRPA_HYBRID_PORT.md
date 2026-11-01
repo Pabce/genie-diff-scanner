@@ -73,7 +73,7 @@ scaled discrepancy 4.01e-10. Native value agreement is at most 3.22e-15.
 Four additional isolated Ca40 anti-muon-neutrino points lie inside the linear
 interval at q0=.0832 GeV; their full eleven-coordinate JIT/JVP/VJP results
 match the accepted values and saved gradients with only the declared original
-tensor inputs. The seal verifies 171 native vectors/1,368 rows, seven existing
+tensor inputs. The seal verifies 180 native vectors/1,440 rows, seven existing
 focused tests and these four isolated proofs. This does not qualify arbitrary
 blend endpoints, signed-span topology, finite bins, totals or a tune. The
 separate exponential/PW/blend continuation remains outside this linear seal.

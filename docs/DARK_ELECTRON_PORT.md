@@ -28,3 +28,18 @@ unknown error and unqualified gradients.
 The native total provider copies its interaction and does not preserve the
 free-electron bit in this reference. Its integration limits and numerical policy
 are separate from the raw density contract; total equivalence is not inferred.
+
+The [finite/native-YLim integral seal](../audit/full-port-execution-2026-10-31/dark-electron/integral-seal-v1/seal.json)
+now covers32 C12 integrals in the two declared chiral velocity modes, with both
+signed probes at energies.2/1/10/100GeV. All six XML coordinates, energy and
+both finite-bin endpoints pass36 two-step native derivative checks; maximum
+scaled discrepancy is2.21×10⁻¹⁰. Order16→32 refinement is below1.60×10⁻¹⁵ for
+values and6.29×10⁻¹⁵ for all nine derivatives. Two isolated forward/reverse
+proofs pass. Independent adaptive integration and the checked-observer bridge
+are recorded separately;64 bridge rows are bit-identical.
+
+The [independent review](../audit/full-port-execution-2026-10-31/review-dark-electron-integrals/qualified-results-v1/result.json)
+verifies152 native vectors and2,432 rows; the seal verifies1,341 files. PDG masses
+remain fixed at.1/.3GeV. These are projections of the native density over finite
+or native YLim domains. The native `Integral` provider's Interaction-copy and
+numerical settings, mass derivatives and complete dark tunes remain separate.

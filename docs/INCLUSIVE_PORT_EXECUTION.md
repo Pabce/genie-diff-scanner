@@ -570,3 +570,13 @@ seal for all eleven channels: 110 C12 states, 52 native derivative checks,
 independent adaptive integration and three isolated execution groups. Exact
 amplitude-zero panels and the rounded n2=1 value extension are explicit.
 The repaired outer pilot passes three cases; full outer qualification continues.
+
+The [Bertuzzo dark-neutrino density](DARK_NEUTRINO_PORT.md) now qualifies324
+values and all eight common XML controls in two explicit four-element mixing
+profiles. Three tests and two isolated proofs pass; the native three-element
+configuration issue and independent mass-consumer variations remain explicit.
+
+The [dark-electron finite/native-YLim integrals](DARK_ELECTRON_PORT.md) now
+qualify all six XML controls, energy and finite endpoints at32 states. All36
+native derivative checks and two isolated proofs pass. Both new packages have
+independent saved-result reviews; full dark-tune closure remains unfinished.

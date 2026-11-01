@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+"""Compare fresh pure LO table construction to already acquired native tables."""
+import argparse,fcntl,gzip,json,threading
+from pathlib import Path
+import jax
+jax.config.update('jax_enable_x64',True)
+import numpy as np
+from diff_xsec.assets import lhagrid
+from diff_xsec.models import hedis_lo as he
+from diff_xsec.inventory.native import atomic_json
+from direct_native_campaign import sha
+ROOT=Path(__file__).resolve().parents[1]
+
+
+def main():
+    ap=argparse.ArgumentParser();ap.add_argument('--native',type=Path,required=True);ap.add_argument('--output',type=Path,required=True)
+    args=ap.parse_args();out=args.output.resolve();out.mkdir(parents=True,exist_ok=True)
+    native_dir=args.native.resolve();summary=json.loads((native_dir/'summary.json').read_text());header=summary['header']
+    for file,digest in summary['table_hashes'].items():assert sha(file)==digest,file
+    for path in (native_dir/'cache').glob('*.json'):
+        receipt=json.loads(path.read_text());archive=path.with_suffix('.json.gz')
+        assert sha(archive)==receipt['output_sha256']
+        payload=json.loads(gzip.decompress(archive.read_bytes()))
+        if len(payload)==361:break
+    else:raise ValueError('Expected360-row native request')
+    acquisition=json.loads((ROOT/'audit/full-port-execution-2026-10-31/hedis/source-plan-v1/cteq6-acquisition.json').read_text())
+    member=next(r for r in acquisition['files'] if r['path'].endswith('.dat'))
+    grid=lhagrid.prepare(lhagrid.load(member['path'],expected_sha256=member['sha256'],force_positive=1,interpolator='logcubic'))
+    channels=tuple(c for probe in (12,-12) for hit in (2212,2112) for current in ('CC','NC') for c in he.channels(current,probe,hit))
+    parameters={key:float(header['registry'][key]['value']) for key in he.KEYS}
+    expected=[]
+    for c in channels:
+        name='QrkSF_LO_'+('nu_' if c.probe>0 else 'nubar_')+c.current.lower()+'_'+('p_' if c.hit==2212 else 'n_')+f'iq{c.initial}'+('sea_' if c.sea else 'val_')+f'fq{c.final}.dat'
+        data=np.fromstring((Path(header['table_directory'])/name).read_text(),sep=' ')
+        assert data.size==3*16*16
+        expected.append(data.reshape(3,16,16).transpose(1,2,0))
+    expected=np.array(expected)
+    sources={str(p):sha(p) for p in (Path(__file__),ROOT/'src/diff_xsec/models/hedis_lo.py',ROOT/'src/diff_xsec/assets/lhagrid.py',native_dir/'summary.json')}
+    atomic_json(out/'identity.json',sources)
+    build=jax.jit(lambda p:he.structure_tables(p,grid,channels,serialization='continuous'))
+    print('Build pure continuous HEDIS120channel tables',flush=True)
+    continuous=build(parameters);actual=np.asarray(continuous.values)
+    assert bool(continuous.defined)
+    np.testing.assert_allclose(continuous.x,header['x_knots'],rtol=2e-14,atol=0)
+    np.testing.assert_allclose(continuous.q2,header['q2_knots'],rtol=2e-14,atol=0)
+    rounded=jax.jit(lambda p:he.structure_tables(p,grid,channels,serialization='native_text6'))(parameters)
+    literal=np.asarray(rounded.values);scale=np.maximum(np.max(abs(expected),axis=(1,2),keepdims=True),1e-15)
+    error=float(np.max(abs(literal-expected)/scale));unrounded=float(np.max(abs(actual-expected)/scale))
+    arrays=out/'table-values.npz';np.savez_compressed(arrays,native=expected,continuous=actual,native_text6=literal)
+    atomic_json(out/'table-check.json',{'literal_max_scaled':error,'continuous_max_scaled':unrounded,'cells':expected.size,'array_sha256':sha(arrays)})
+    assert error<3e-12,('literal table mismatch',error)
+    # Physical Q2,x interpolation uses the native text6 values. For each of120
+    # channels, the oracle sampled the same three coordinates.
+    x=np.array([.001,.1,.6]);q2=np.array([3.,200.,3000.])
+    values=np.asarray(jax.jit(he.evaluate_tables)(rounded,x,q2)).transpose(1,0,2)
+    target=np.array([row['sf'] for row in payload[1:]]).reshape(120,3,3)
+    denominator=np.maximum(np.max(abs(target),axis=(1,2),keepdims=True),1e-15)
+    interpolation_error=float(np.max(abs(values-target)/denominator))
+    assert interpolation_error<3e-12,interpolation_error
+    measure_errors=[]
+    for row,point in zip(payload[1:],summary['rows']):
+        if row['value_xq2']>0:
+            expected_xy=row['value_xq2']*2*row['nucleon_mass']*point[4]*point[5]
+            measure_errors.append(abs(row['value_xy']/expected_xy-1))
+    assert max(measure_errors)<2e-14
+    assert sources=={path:sha(path) for path in sources}
+    atomic_json(out/'summary.json',dict(passed=True,channels=len(channels),table_cells=int(expected.size),literal_max_scaled=error,
+        continuous_vs_serialized_max_scaled=unrounded,interpolation_max_scaled=interpolation_error,native_measure_max_relative=max(measure_errors),
+        sources=sources,table_array_sha256=sha(arrays),native_calls=0,
+        scope='Nominal LO16x16 cteq6 channel tables and physical-coordinate interpolation only; continuous profile is distinct. XML gradients, thresholds1..3, massive density, support, integrals, standalone and tune closure remain unqualified.'))
+    print('HEDIS nominal table comparison passed',error,interpolation_error,flush=True)
+
+
+if __name__=='__main__':
+    stop=threading.Event()
+    def pulse():
+        while not stop.wait(15):print('HEDIS tables waiting/running; native inputs already checkpointed',flush=True)
+    threading.Thread(target=pulse,daemon=True).start()
+    try:
+        with (ROOT/'out/full-port-heavy.lock').open('a+') as lock:
+            print('HEDIS tables waiting for shared slot',flush=True);fcntl.flock(lock,fcntl.LOCK_EX);main()
+    finally:stop.set()

@@ -337,3 +337,8 @@ retained as a separate source finding; total/integral qualification is underway.
 [The narrow cached-KNO integral](GENERAL_AGKY_KNO.md) now has its own all66-XML seal, native
 value/derivative refinement and isolated execution checks. Broader bins, full
 totals and tune/nuclear composition remain separate work.
+
+[HEDIS LO density](HEDIS_PORT.md) now has a bounded all17-XML continuous-profile seal,
+six discrete value profiles and four isolated operator cases. The ledger also
+indexes stationary nuclear RS/BRS integrals and separate muon/tau diffraction
+totals. HEDIS integrals/NLO and complete-tune closure remain open.

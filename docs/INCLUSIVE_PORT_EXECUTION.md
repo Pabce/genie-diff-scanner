@@ -100,10 +100,12 @@ explicit source/asset dependencies; the initial identity is not qualification.
 
 The [build inventory](../audit/full-port-execution-2026-10-31/build-availability/summary.json)
 checks the same ROOT dictionary lookup used by AlgFactory: 79/90 inventoried
-cross-section/dependency classes have dictionaries. The other 11 are exact
-reference-profile blockers, including the optional dark-scattering families,
-event-library provider and several placeholders. Dictionary presence alone is
-not concrete LoadConfig or runtime qualification. Generic driver pilots also
+cross-section/dependency classes have dictionaries. The other 11 were absent in that original installed-library profile.
+The subsequent [isolated optional builds](OPTIONAL_REFERENCE_BUILD.md) provide
+twelve explicitly loaded dictionaries across BDM, dark neutrinos and the
+event-library provider, including two derived LinkDef additions. This is a
+separate reference profile; it does not change the original inventory count.
+Dictionary presence alone is not concrete LoadConfig or runtime qualification. Generic driver pilots also
 retain the G18 CEvNS configuration failure separately from direct Patton evidence.
 
 The original [253-test C12 regression](../audit/full-port-execution-2026-10-31/c12-regression-v1/summary.json)

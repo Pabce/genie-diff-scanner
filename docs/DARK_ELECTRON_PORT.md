@@ -43,3 +43,9 @@ verifies152 native vectors and2,432 rows; the seal verifies1,341 files. PDG mass
 remain fixed at.1/.3GeV. These are projections of the native density over finite
 or native YLim domains. The native `Integral` provider's Interaction-copy and
 numerical settings, mass derivatives and complete dark tunes remain separate.
+
+## Actual fresh native totals
+
+The [fresh-total seal](../audit/full-port-execution-2026-10-31/dark-electron/total-seal-v1/seal.json) adds the actual `DMElectronPXSec::Integral`/`DMElectronXSec` path at 32 positive C12 totals in the two recorded chiral velocity profiles. All six XML coordinates and log energy pass 28 two-step native checks; maximum scaled derivative discrepancy is 1.105e-10 and native value discrepancy is 1.77e-15. The 16→32 rule refinement and both isolated seven-coordinate proofs pass. [Independent saved-result review](../audit/full-port-execution-2026-10-31/review-dark-electron-totals-results/result.json) verifies all 114 native vectors, 1,824 rows and the exact prior-integral value/Jacobian bridge. It verifies the isolated proof receipts and stored metrics; it does not claim a new AD replay.
+
+The native integrator copies the Interaction and drops the incoming assume-free-electron bit. Both input-bit choices therefore retain target Z and give bit-identical totals in this profile. The separate `dark_electron_totals` wrapper preserves that behavior, while the density and ordinary finite-bin APIs keep their own bit semantics. The native numerical settings remain the resolved Default settings; prior independently refined YLim integrals establish the bounded numerical comparison. Fixed PDG masses are .1/.3 GeV. Near-mass limits, PDG-mass derivatives, alternative numerical algorithms, cache histories and complete dark tunes remain unqualified. A reviewed bounded scheduler resumed exact saved work; the original logs, all 331 pre-resume artifacts and recovery receipts are preserved.

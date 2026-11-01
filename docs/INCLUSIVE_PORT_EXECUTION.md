@@ -629,3 +629,9 @@ qualifies its two recorded Ar40 weak/EM states and16 selected XML occurrences.
 The32 native derivative checks and two isolated proofs passed independent
 review. This deterministic integral remains distinct from native stochastic
 integrators and their cache histories.
+
+The [actual fresh dark-electron totals](DARK_ELECTRON_PORT.md) now have an
+independently reviewed seal for32 C12 states, all six XML controls and energy.
+All28 derivative checks and two isolated proofs pass; the native Interaction
+copy drops the incoming free-electron bit, which the new wrapper preserves.
+PDG-mass derivatives, near-threshold limits and full dark tunes remain separate.

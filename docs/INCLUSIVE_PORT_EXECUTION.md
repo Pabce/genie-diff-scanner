@@ -799,3 +799,20 @@ review. The [ordinary Default nuclear MAID density](MAID_NUCLEAR_PORT.md)
 also passed review of all 380 regular XML controls, ten fresh nuclear checks
 and both full operators. Target counts and provider-availability exclusions
 remain explicit; neither package qualifies a moving-target nuclear average.
+
+The [ordinary single-kaon densities](STRANGE_KAON_PORT.md) now qualify all
+three reactions, 5,184 values and all six owning XML controls at the recorded
+C12 states. All 36 derivative checks and three full operators passed review.
+Outgoing projections, bins and full totals remain separate.
+
+The [physical RES child composition](RES_LINEAR_COMPOSITION_PORT.md) now has
+independent review of all 47 coordinate occurrences, 94 native checks and both
+complete operators. Its shared Breit-Wigner width bindings reflect the native
+cache and are explicit in the recipe. The
+[AR full-support geometry](COHERENT_AR_TOTALS_PORT.md) is independently
+checked as a dependency only; it does not qualify a full cross section.
+
+The [ordinary Default nuclear MAID outgoing projection](MAID_NUCLEAR_PROJECTION_PORT.md)
+also passed review for all 380 regular XML controls, inherited and fresh nuclear
+checks, and both actual nuclear full operators. The 48 provider-availability
+coordinates remain excluded from that regular derivative domain.

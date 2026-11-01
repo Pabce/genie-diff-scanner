@@ -382,3 +382,13 @@ form-factor choices with and without Pauli blocking, outgoing projections and
 24 supported finite bins including tau cases. Four XML controls pass two-step
 native derivative checks. The missing Default child and native undefined
 low-W algebra remain explicit limitations, not successful zero predictions.
+
+The [isolated Nieves Coulomb potential](NUCLEAR_COULOMB_PORT.md) now passes
+75 values and12 two-step XML stencils against a refined native-integrand
+projection. The default native quadrature differs by up to0.17218% and remains
+a separate unqualified numerical profile. Full Nieves cross sections remain open.
+
+The [Bosted–Christy response helpers](BOSTED_CHRISTY_PORT.md) now qualify141
+XML coordinates,120 values and three isolated operator cases. The named Fit
+profile is explicit; the missing Default child and undefined native Integral
+remain documented. Free/nuclear cross-section layers are separate work.

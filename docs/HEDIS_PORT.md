@@ -107,6 +107,7 @@ The NLO dependency work now has the exact HERAPDF1.5 and NNPDF3.1sx central
 members plus an isolated APFEL3.1.1 reference build, without changing GENIE.
 The optional observer reproduces the LO reference bit-for-bit and has generated
 a bounded CSMS native pilot. These are reference prerequisites, not a production
-NLO port. APFEL convolution, alpha_s, multi-subgrid interpolation and live
-construction-grid derivatives remain separate work. A frozen coefficient basis
+NLO port. The bounded alpha_s and massless coefficient prerequisites are now
+[separately sealed](HEDIS_NLO_PRIMITIVES.md). APFEL convolution, multi-subgrid
+interpolation and live construction-grid derivatives remain separate work. A frozen coefficient basis
 cannot establish full XML closure.

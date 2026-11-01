@@ -159,7 +159,8 @@ def integral(parameters,state,spec,energy,*,lindhard_kf_initial,lindhard_kf_fina
         cosine=(region.q2_center-transfer)/region.q2_slope
         children=jax.vmap(lambda c:point.differential(parameters,state.fixed(),spec,energy,c,.71,**args))(cosine)
         statuses=children.value_status[:,0];accepted=(statuses==Status.OK)|(statuses==Status.PHYSICAL_ZERO)
-        child_status=jnp.max(jnp.where(accepted,Status.OK,statuses))
+        child_status=jnp.where(jnp.any(statuses==Status.INVALID_INPUT),Status.INVALID_INPUT,
+            jnp.max(jnp.where(accepted,Status.OK,statuses)))
         value=jnp.sum(weights*jacobian*(2*jnp.pi/region.q2_slope)*children.values[:,0])
         return value,child_status
     value,child_status=jax.lax.cond(valid&supported&region.nonempty,active,

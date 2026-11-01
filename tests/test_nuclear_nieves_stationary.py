@@ -95,3 +95,17 @@ def test_active_child_failure_is_not_hidden_by_quadrature(monkeypatch):
     monkeypatch.setattr(s.point,'differential',child)
     result=s.integral({},state,spec,2.,lindhard_kf_initial=.2,lindhard_kf_final=.2,order=4)
     assert result.value_status[0]==Status.UNQUALIFIED and jnp.isnan(result.total)
+
+
+def test_mixed_invalid_and_unqualified_children_preserve_invalid_precedence(monkeypatch):
+    state,spec=fixture()
+    def child(parameters,state,spec,energy,cosine,phi,**kwargs):
+        status=jnp.where(cosine==.23,Status.OK,
+            jnp.where(cosine<0,Status.INVALID_INPUT,Status.UNQUALIFIED))
+        return Prediction(jnp.array([1.]),jnp.atleast_1d(status),
+                          jnp.atleast_1d(status),jnp.array([jnp.nan]))
+    monkeypatch.setattr(s.point,'differential',child)
+    result=s.integral({},state,spec,2.,lindhard_kf_initial=.2,lindhard_kf_final=.2,
+                      order=8,coordinate='linear_q2')
+    assert result.value_status[0]==Status.INVALID_INPUT
+    assert result.gradient_status[0]==Status.INVALID_INPUT and jnp.isnan(result.total)

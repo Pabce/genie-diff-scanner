@@ -26,9 +26,14 @@ exactly zero below-threshold derivative with active invalid-input propagation.
 The independent
 [source review](../audit/full-port-execution-2026-10-31/review-nuclear-nieves-averaged-provider/source.json)
 finds no mismatch in the moment carry or inherited composition. The isolated
-native observer builds successfully. A 72-state value pilot is queued after
+native observer builds successfully. The completed 72-state value pilot passes after
 the averaged-tensor helper prerequisite. The pilot covers six
 neutrino signs/flavors on C12, Ar40 and Pb208 at E=8 GeV, four BR Default/SuSA
 RPA/Coulomb profiles, and `UseNuclearModel` binding. Its native default potential
-is supplied explicitly. No values, derivatives, averages or totals are yet
-qualified by this new composition.
+is supplied explicitly. The maximum relative native discrepancy is 2.369e-13 under the unchanged
+3e-11 gate. Actual provider/table/FF selectors, ordered Fermi momenta, bound-state
+inputs and native public-density reconstruction are checked for every profile.
+`pilot-v1/closure.json` binds all four native vectors, 72 saved pure comparisons
+and runtime/source identities. This qualifies only the recorded values;
+derivatives, initial-state averages, integrals and wider profiles remain
+unqualified.

@@ -20,9 +20,10 @@ records 120 values at scaled error 2.25e-15 and all 141 coordinates at two
 native central-difference steps. Maximum scaled derivative error is 1.90e-6
 against the unchanged 2e-5 gate. Three focused identity tests and three isolated
 native-free value/JIT/JVP/VJP cases over all 141 inputs pass. This response-helper seal alone does not qualify differential XSec, nuclear smearing,
-finite-integral, tune-routing or full-family qualification. The remaining nuclear
-Fit controls include mass roles AM/MD, the deuterium MEC term, nuclear
-removal/kF/p18 maps, nuclear fit/EMC vectors, The separate free layer below additionally represents PM and four optional W/Q² bounds.
+finite-integral, tune-routing or full-family qualification. The separate nuclear layer represents mass roles AM/MD, the deuterium MEC
+term, nuclear removal/kF/p18 maps and nuclear fit/EMC vectors; see
+[BOSTED_CHRISTY_NUCLEAR_PORT.md](BOSTED_CHRISTY_NUCLEAR_PORT.md). The free
+layer below additionally represents PM and four optional W/Q² bounds.
 
 The pinned source contains limitations that must remain visible:
 
@@ -94,9 +95,9 @@ The raw density retains UNQUALIFIED gradient status. Its external receipts
 cover only those local parameter neighborhoods. The native low-W uninitialized
 branch and zero denominators remain rejected without algebraic continuations;
 malformed inputs, physical zeros and unsupported arithmetic are distinct.
-No nuclear smearing, native Integral, Default construction, tune dispatch or
-full-family closure is claimed. A supported-box integral with live cut controls
-is under separate development and does not change this seal's scope.
+This free-density seal does not claim nuclear smearing, native Integral,
+Default construction, tune dispatch or full-family closure. The separately
+qualified supported-box integral below has its own live-cut evidence.
 
 The stationary outgoing-lepton projection is separately accepted in the
 [projection seal](../audit/full-port-execution-2026-10-31/bosted-christy/projection-seal-v1/seal.json).
@@ -142,7 +143,10 @@ The dynamic-input comparison uses the existing2e-13 standalone roundoff gate.
 
 This supported box is never labelled the native `Integral`, which remains
 undefined by its uninitialized integrator member. It does not establish all
-possible boxes, outgoing finite bins or nuclear/deuterium smearing. The latter
-now have separate unqualified literal20/200/99-bin helper prototypes and a
-bounded value pilot; their XML derivatives and complete nuclear density are
-still unfinished.
+possible boxes or outgoing finite bins. The separately qualified nuclear
+20/200/99-node helpers, density, projection and regular box are documented in
+[BOSTED_CHRISTY_NUCLEAR_PORT.md](BOSTED_CHRISTY_NUCLEAR_PORT.md).
+
+The additional fixed-state muon/tau point and outgoing profiles, including
+the conditional XML derivative transport, are documented in
+[BOSTED_CHRISTY_CHARGED_PORT.md](BOSTED_CHRISTY_CHARGED_PORT.md).

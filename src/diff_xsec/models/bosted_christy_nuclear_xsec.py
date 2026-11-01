@@ -48,7 +48,7 @@ def density(parameters,energy,w,q2,*,mass_number,charge,probe,use_mec,constants,
     The source's per-nucleus composition is included once, with no extra hit
     count. Nuclear A=2 uses its own20/200-node branch; A>2 uses99 nodes.
     """
-    if probe not in (11,-11):raise NotImplementedError('Explicit e-/e+ nuclear profile only')
+    if probe not in (11,-11,13,-13,15,-15):raise NotImplementedError('Explicit charged-lepton nuclear electromagnetic profile required')
     if not FIXED_KEYS.issubset(parameters) or any(k not in FIXED_KEYS and not k.startswith(MAP_PREFIXES) for k in parameters):raise ValueError('All fixed nuclear XML coordinates and explicit recognized A-maps required')
     if any(jnp.shape(parameters[response.PREFIX+k])!=(n,) for k,n in nucleus.NUCLEAR_VECTORS.items()):raise ValueError('Native nuclear vector dimensions required')
     e,w,q=jnp.broadcast_arrays(jnp.asarray(energy),jnp.asarray(w),jnp.asarray(q2));p=lambda k:jnp.asarray(parameters[response.PREFIX+k]);c=constants

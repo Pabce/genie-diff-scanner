@@ -1,6 +1,6 @@
 # Named Bosted–Christy nuclear profile
 
-This developing layer ports the pinned `BostedChristyEMPXSec/Fit` nuclear
+This layer ports the pinned `BostedChristyEMPXSec/Fit` nuclear
 branches. It is an inclusive alternative, not an additional RES channel. The
 owning reference is GENIE `b230cbdd6b35bedcd0725cd0962a9ff57d58d695`,
 `Physics/Resonance/XSection/BostedChristyEMPXSec.cxx`, by Igor Kakorin / GENIE,
@@ -119,3 +119,8 @@ inputs and gates. Locally zero columns remain represented. These receipts do
 not qualify boxes crossing discrete surfaces, unrestricted kinematic or
 physical-mass derivatives, outgoing finite bins, other targets/configurations,
 or the undefined native Integral.
+
+The stationary charged-lepton selector extension and its separate value, XML
+transport and isolated proofs are documented in
+[BOSTED_CHRISTY_CHARGED_PORT.md](BOSTED_CHRISTY_CHARGED_PORT.md). The electron
+regular-box certificate above retains its original scope.

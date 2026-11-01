@@ -58,7 +58,7 @@ def density(parameters,energy,w,q2,*,target_z,probe,constants):
     This is an inclusive fit alternative, not an additive exclusive RES term.
     """
     if set(parameters)!=PARAMETER_KEYS:raise ValueError('All represented free Bosted scalar/vector XML controls required')
-    if probe not in (-11,11):raise NotImplementedError('Initial free profile is electron/positron only')
+    if probe not in (-11,11,-13,13,-15,15):raise NotImplementedError('Explicit charged-lepton electromagnetic profile required')
     if type(target_z) is not int or target_z not in (0,1):raise ValueError('Static A=1 target Z must be0 or1')
     if any(jnp.shape(parameters[response.PREFIX+k])!=(n,) for k,n in response.RESPONSE_VECTORS.items()):raise ValueError('Native seven-resonance/vector dimensions required')
     p=lambda key:jnp.asarray(parameters[response.PREFIX+key]);c=constants

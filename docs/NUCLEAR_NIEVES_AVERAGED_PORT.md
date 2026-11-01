@@ -9,14 +9,21 @@ The standalone helper takes explicit `t0`, `r00`, form factors and polarization.
 It retains the six native tensor entries, metric signs, antisymmetric term,
 and signed finite results. The owning caller must apply the native `imU >
 kASmallNum` veto and resolve provider ordering, support and RPA reset. This is
-not a cross section or a state average. Values, derivatives and production
-composition are not yet qualified.
+not a cross section or a state average. The bounded native value pilot below
+passes; derivatives and production composition are not yet qualified.
 
 The independent source review found no moment, contraction or observer mismatch
 in this restricted branch. Three structural checks pass: the zero-variance
 stationary limit, the affine moment dependence with JVP/VJP, and malformed
 versus finite signed moments. The separate native observer builds successfully;
-its four-profile, 64-point native value pilot is pending.
+its four-profile, 64-point native value pilot passes with maximum scaled
+difference 7.106e-13 under the unchanged 3e-10 gate. The fixtures cover
+LocalFGM/Default with RPA off/on and BR/Default or BR/SuSA with RPA on,
+C12/Ar40, both species/sign orderings and four explicit synthetic transfers.
+The [value receipt](../audit/full-port-execution-2026-10-31/nuclear-nieves-averaged/pilot-v1/summary.json)
+does not promote a physical cross section. A separate 45-coordinate campaign
+is running for the 40 FF controls, four selected C12/Ar40 table cells and
+radius, followed by isolated proofs and integrity sealing.
 
 The native observer calls linked `CNCTCLimUcalc` and `LmunuAnumu` for bound
 nuclei with `assume_free=false`. It records actual LocalFGM/BR selectors,

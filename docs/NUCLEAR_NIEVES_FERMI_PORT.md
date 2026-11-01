@@ -40,7 +40,14 @@ C12/N14/Ar40/Pb208, both CC species/sign orderings and three radii/transfers.
 Maximum scaled native difference is 4.795e-13 under the fixed 3e-10 gate.
 Both pure and native local-branch outputs are bit-identical under Default/SuSA
 table selection. Receipts are under
-`audit/full-port-execution-2026-10-31/nuclear-nieves-fermi`. Active table-cell
-derivatives, additional branch domains and isolated execution remain separate
-acceptance work. Existing sealed local-density and Coulomb profiles are
-unchanged.
+`audit/full-port-execution-2026-10-31/nuclear-nieves-fermi`.
+
+The selected-cell campaign now passes all six C12/Ar40/Pb208 table cells and
+radius in each Default/SuSA profile, at 18 states per profile. All 28 two-step
+native finite-difference comparisons pass the unchanged 3e-6 gate; the largest
+scaled difference is 1.558e-8. The forward comparison is 1.003e-12 under the
+3e-10 gate. This evidence is in
+[xml-v1/summary.json](../audit/full-port-execution-2026-10-31/nuclear-nieves-fermi/xml-v1/summary.json).
+Six isolated execution proofs and final integrity sealing are pending.
+Additional branch domains and downstream cross sections remain separate
+acceptance work. Existing sealed local-density and Coulomb profiles are unchanged.

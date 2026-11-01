@@ -150,10 +150,13 @@ changes the total by 3.102e-7. It took 1,068 seconds of compute, saved in
 numerical sensitivity; those sampled radii do not replace a complete
 refinement. A new p64 diagnostic uses the six largest current weighted-error
 radii plus three probability quantiles. It reuses five prior p64 values and
-computes four new ones; its largest p32→64 point change is 6.210e-8. A full
-p64 pass is continuing with all 13 available native-free p64 radius values
-reused and bounded lock handoffs. No value or gradient acceptance is implied
-by these diagnostics.
+computes four new ones; its largest p32→64 point change is 6.210e-8. The
+[full r4/p64 pass](../audit/full-port-execution-2026-10-31/nuclear-qel-radial/momentum64-full-v1/summary.json)
+then completed, reusing all 13 available radius values. Its total
+is `1.1946367463037654e-10`, a 2.955e-8 change from r4/p32. The separate r8/p64
+continuation has 3,128 radial nodes and preserves bounded checkpoint handoffs.
+No value or gradient acceptance is implied by these diagnostics; the radial
+order comparison is still pending.
 
 Still required are stronger radial-order and inner-rule refinement,
 independent native numerical closure, active nuclear XML finite differences including R0,

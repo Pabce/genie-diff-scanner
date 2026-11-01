@@ -1,0 +1,45 @@
+# Stationary nuclear MAID outgoing point density
+
+[`maid_nuclear_projection.outgoing_density`](../src/diff_xsec/models/maid_nuclear_projection.py)
+applies the native hit-species count once to the stationary physical-mass
+outgoing density. The measure is d²σ/(dE′ dcosθ), GeV⁻³ per nucleus; divide by
+2π for a density per steradian. This profile has no Pauli effect, nuclear
+momentum or binding average, or RS fallback. The physical coordinate map and
+its determinant `2 M p_in p_out / W` remain independent of fitted resonance
+and helicity-provider masses.
+
+The [bounded seal](../audit/full-port-execution-2026-10-31/maid/nuclear-projection-seal-v1/seal.json)
+checks 3,000 actual native outgoing point values across C12, Ar40 and Fe56,
+both hit species, and the explicit `Default`, `DirectAS-RSOriginal`,
+`DirectAS-RSOriginalP33`, `RSOriginalP33` and `RSOriginalP33-QStar` profiles.
+Each profile includes all six charged-lepton signs/flavors at 10 GeV for four
+representative resonances, plus 56 matched E=4 GeV electron states per target.
+The native normal-target and same-state assume-free values verify the count.
+Maximum outgoing-value disagreement is `6.905e-13` relative; the native
+Jacobian agrees within `1.410e-14`.
+
+Only `DirectAS-RSOriginal` has XML derivative closure in this seal. Its 92
+coordinates at the 168 matched E=4 states use two immutable prerequisites:
+the [stationary nuclear point seal](../audit/full-port-execution-2026-10-31/maid/nuclear-rs-seal-v1/seal.json)
+and the [free outgoing projection seal](../audit/full-port-execution-2026-10-31/maid/rs-projection-seal-v1/seal.json).
+The exact static count and XML-independent physical-mass Jacobian transport
+all 184 inherited native stencil comparisons and ten additional selected
+nuclear comparisons. The maximum scaled discrepancy is `1.634e-5`, below
+the unchanged `2e-5` gate. This transport retains the prerequisites' regular
+support and provider branches; it does not differentiate new moving geometry.
+
+Two isolated proofs exercise the actual nuclear outgoing entry point for
+Ar40 protons and Fe56 neutrons. Each checks all 92 live coordinates through
+JIT, JVP and every VJP component against the transported full Jacobian, with
+no native libraries, processes or repository reads. Two focused analytic
+tests check composition and unsuccessful-child propagation. The
+[independent source review](../audit/full-port-execution-2026-10-31/review-maid-nuclear-projection/source.json)
+checks the once-only count, masses, native observer derivations and status
+propagation. The final sealer binds every new fixture to exact native
+request/output bytes and both prior immutable seals.
+
+Raw gradients remain unqualified outside these receipts. The ordinary
+`Default` and other three RS selectors currently have value evidence only in
+this projection seal. No arbitrary target, physical-mass or kinematic
+derivative, finite bin, total, nuclear fold or tune-dispatch qualification is
+implied.

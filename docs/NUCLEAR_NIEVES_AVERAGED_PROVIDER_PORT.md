@@ -21,7 +21,13 @@ source replacements are recorded in
 [source-v1](../audit/full-port-execution-2026-10-31/nuclear-nieves-averaged-provider/source-v1/source-bridge.json).
 No native source, layout or ABI is changed.
 
-Structural tests and a 72-state value pilot are queued. The pilot covers six
+Two structural tests pass, including the rejected undefined branch and an
+exactly zero below-threshold derivative with active invalid-input propagation.
+The independent
+[source review](../audit/full-port-execution-2026-10-31/review-nuclear-nieves-averaged-provider/source.json)
+finds no mismatch in the moment carry or inherited composition. The isolated
+native observer builds successfully. A 72-state value pilot is queued after
+the averaged-tensor helper prerequisite. The pilot covers six
 neutrino signs/flavors on C12, Ar40 and Pb208 at E=8 GeV, four BR Default/SuSA
 RPA/Coulomb profiles, and `UseNuclearModel` binding. Its native default potential
 is supplied explicitly. No values, derivatives, averages or totals are yet

@@ -79,3 +79,11 @@ command reconstructs the exact archive and raw paths; the manifest and seal
 verify every original byte. No calculation must be repeated to restore these
 receipts. Wider targets, energies, support topologies, totals involving other
 nuclear models and a checked runtime convergence wrapper remain separate work.
+
+The [independent saved-result review](../audit/full-port-execution-2026-10-31/review-smith-moniz-total/results-v1/result.json)
+checks all 36 native vectors/68 integrals, all 46 refined partials, the 16 direct
+finite differences and both complete isolated VJP arrays. It re-sums four
+nominal node arrays and verifies hashes covering all 10,460,288 native node
+records and archive parts; it does not reparse every derivative-node JSON row.
+The conditional 42-control composition proof and the native-reference sensitivity
+limits remain explicit and unchanged.

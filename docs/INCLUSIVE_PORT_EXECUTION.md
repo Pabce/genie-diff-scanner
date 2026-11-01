@@ -715,3 +715,16 @@ SuSAv2 child. All 22 parent/child coordinate occurrences and 44 native checks
 pass independent review. The two isolated proofs verify directional JVP and
 VJP products against the saved full gradients; they do not export separate
 VJP components. Literal stochastic/cached child totals and tunes remain open.
+
+The [bounded Smith–Moniz total](NUCLEAR_SMITH_MONIZ_TOTAL_PORT.md) now qualifies
+the recorded C12 E8 muon-sign pair. All 46 pure partials refine, eight coordinates
+have 16 direct native integrated checks, and the remaining form-factor/model
+controls retain an explicit conditional composition proof. Both isolated
+all-coordinate proofs passed independent review; the native Default integral
+and other support domains remain separate.
+
+The [ordinary coherent-photon density](PHOTON_COHERENT_PORT.md) now qualifies
+216 signed-flavor values and four energy/chart derivatives at nine positive-probe
+states. Its native Born helpers, eight derivative checks, five tests and isolated
+raw operator proof passed independent review. It has no owning continuous XML
+controls; finite integrals, constants variations and full tunes remain open.

@@ -617,3 +617,9 @@ The [DirectAS-RSOriginal MAID density](MAID_RS_DENSITY_PORT.md) now qualifies
 480 native values and all92 resolved XML controls at its recorded interior
 points, with two isolated proofs and independent saved-result review. Other
 RS profiles, projections, nuclear motion and full tune closure remain active.
+
+The [Bosted nuclear regular-box integrals](BOSTED_CHRISTY_NUCLEAR_PORT.md) now
+qualify three recorded D/C12/Ar40 cases and all208 XML controls. Independent
+adaptive values,416 derivative checks and three isolated operator proofs pass,
+with a separate saved-result review. Native Integral remains undefined in this
+implementation; the finite-box certificate does not invent that observable.

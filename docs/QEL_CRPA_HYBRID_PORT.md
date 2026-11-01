@@ -1,0 +1,60 @@
+# Developing microscopic and hybrid QE profiles
+
+`qel_crpa_hybrid` is a separate raw pure implementation of the native
+`SuSAv2QELPXSec` configurations CRPA, HF, CRPAPW, HFPW, their SuSAv2 hybrids
+and SuSAv2Blend (Model-Config 2–10). All nine named point profiles pass
+432 values across nominal/optional-shifter configurations. CRPA and HF each pass their nine selected XML coordinates at two native
+finite-difference steps. The other seven profiles and four linear-hybrid
+profiles remain in derivative qualification. No full model or tune
+qualification is claimed.
+
+The unshifted native guard q0 selects Low below .060 GeV, Medium below .150 GeV,
+and High above. The table interpolation receives the live removal/Q-value
+translation only after that selection. Reference targets are C12 for A<15,
+exact Ar40 for A40/Z18, and O16 otherwise. Signed Ar40 blend assets remain
+separate. Missing selected tensors are explicit missing inputs.
+
+Microscopic and blend tables are per atom. Dividing by reference active N/Z
+precedes target species multiplication and the native proton-kF reference/target
+ratio when the reference differs. Target/reference removal energies and selected
+optional QvalueShifter are live, including cancellation for an exact target.
+Hybrids use either source-order linear q0 mixing or separate sin²/cos² weights
+from the unshifted guard q3 logistic angle. Their selected XML start/end or
+reference/width controls are explicit. Signed nonzero spans/widths retain the
+native branch order; zero spans/widths are outside this regular numerical profile.
+
+The model returns scalar d²σ/dTl/dcos, GeV^-3 per nucleus. Value diagnostics
+preserve finite signed densities; gradient status remains `UNQUALIFIED` and
+numerical error is NaN. All tensor content and XML-derived quantities stay in
+the pure graph. Original assets and strict loaders are used; no native callback,
+asset repair or fitted normalization is introduced.
+
+Seven focused tests pass, covering target/species normalization, q0 routing,
+missing and invalid inputs, active blend derivatives and signed-width policy.
+A failed eager Python-bool status test is retained under the family audit;
+conversion to a JAX boolean repairs status composition before any native pilot.
+The [CRPA/HF value pilot](../audit/full-port-execution-2026-10-31/qel-crpa-hybrid/point-pilot-v1/summary.json)
+contains 96 nominal/optional values across C12/O16/Ar40/Ca40 and both muon signs,
+three unshifted q0 selectors, with maximum relative discrepancy 4.55e-15. The [remaining seven named profiles](../audit/full-port-execution-2026-10-31/qel-crpa-hybrid/point-pilot-expanded-v1/summary.json)
+add 336 values on the same recorded states, with maximum discrepancy 5.49e-15.
+
+Finite weak guard-bin projections are being qualified separately; their numerical and XML derivative scope is not included in the point seal.
+
+[Nine isolated point executions](../audit/full-port-execution-2026-10-31/qel-crpa-hybrid/standalone-points-v1/summary.json)
+pass native-value comparison and JVP/VJP consistency without native libraries or
+reference access beyond the explicitly declared original tensor files.
+
+The [bounded point seal](../audit/full-port-execution-2026-10-31/qel-crpa-hybrid/microscopic-point-seal-v1/seal.json)
+verifies 92 native vectors with 1,024 rows, 1,383 file identities, the nine
+isolated executions and seven tests. Its CRPA/HF derivative proof covers eight
+recorded C12/O16/Ar40/Ca40 signed-muon states per model, with nine selected XML
+coordinates and 36 two-step checks in total; maximum scaled discrepancy is
+3.99e-10. The point-value scope remains the separate 432 recorded points across
+all nine named profiles. Later hybrid/PW/blend derivative campaigns are excluded.
+
+The [short-phase continuation](../audit/full-port-execution-2026-10-31/qel-crpa-hybrid/short-phase-resume-v1/stopped.json)
+stopped only waiting owned workers after obtaining the shared compute lock and
+confirming no native child was active. A separately hashed wrapper then resumed
+the unchanged scientific driver and exact processing/request identities. It
+batches at most four short phases before releasing the lock; completed native
+vectors and pure derivatives were not recalculated.

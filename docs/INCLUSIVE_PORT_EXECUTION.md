@@ -519,3 +519,9 @@ unsplit adaptive integration agrees within 2.09e-10; 12→20 refinement and two
 isolated 22-coordinate proofs pass. The failed 8→12 rule remains preserved.
 Both new seals passed independent saved-result reviews. Complete nominal and
 full-XML tunes remain unqualified.
+
+The [MAID RS helicity provider](MAID_RS_PORT.md) now has six bounded proton/
+neutron configurations, 1,296 native points and all five scalar coordinates
+at two native steps. Four tests and six isolated JVP/VJP proofs pass. This
+provider seal does not qualify the ongoing ordinary MAID or RS density,
+projection and total calculations.

@@ -63,3 +63,42 @@ def test_q3max_is_inactive_below_native_domain_switch():
     assert fn(1.2) > 0
     assert jax.grad(fn)(1.2) == 0.
 
+
+
+def test_redundant_shape_cut_at_q2_floor_preserves_derivative():
+    rule=gauss_legendre(12)
+    options={**OPTIONS,'current':'NC','final_mass':0.,'recoil_mass':OPTIONS['cluster_mass']}
+    fn=jax.jit(lambda mq:m.integral({**P,'NSV-Q3Max':2.,'EmpiricalMEC-Mq2d':mq},3.,rule,rule,**options).value)
+    ad=jax.grad(fn)(.001);h=5e-9;fd=(fn(.001+h)-fn(.001-h))/(2*h)
+    assert abs(ad-fd)*.001/abs(fn(.001))<1e-7
+
+
+def test_duplicate_artificial_edges_cancel_continuous_boundary_terms():
+    rule=gauss_legendre(3)
+    def integral(cut):
+        edges=m._ordered_edges(jnp.array([.1,.9,.4,cut]))
+        widths=jnp.diff(edges);x=edges[:-1,None]+widths[:,None]*rule.nodes
+        weights=widths[:,None]*rule.weights
+        return jnp.sum(jnp.where(weights!=0,weights*x*x,0.))
+    fn=jax.jit(integral)
+    np.testing.assert_allclose(fn(.4),(.9**3-.1**3)/3,rtol=1e-14)
+    assert abs(jax.grad(fn)(.4))<1e-14
+
+
+def test_near_angular_root_artificial_cut_is_numerically_unqualified_for_ad():
+    rule=gauss_legendre(12)
+    options=dict(cluster_mass=1.8778,recoil_mass=1.8766,final_mass=.1056583745,current='CC')
+    params={**P,'EmpiricalMEC-Mq2d':1.1983816678050607}
+    fn=lambda p:m.integral(p,3.,rule,rule,**options)
+    for result in (fn(params),jax.jit(fn)(params)):
+        assert result.value_status==Status.OK and np.isfinite(result.value)
+        assert result.gradient_status==Status.UNQUALIFIED
+
+
+def test_physical_boundary_status_precedes_numerical_ad_exclusion(monkeypatch):
+    rule=gauss_legendre(2)
+    nodes=m.Nodes(jnp.array([2.15]),jnp.array([.1]),jnp.array([1.]),True,True,True,True)
+    monkeypatch.setattr(m,'quadrature_nodes',lambda *args,**kwargs:nodes)
+    result=m.integral(P,3.,rule,rule,**OPTIONS)
+    assert result.value_status==Status.OK
+    assert result.gradient_status==Status.UNDEFINED_DERIVATIVE

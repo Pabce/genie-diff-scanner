@@ -108,3 +108,23 @@ The remaining full normal-total dependency is explicit. The G21-selected
 nuclear Ahrens NC total is not covered by the existing free-state weak
 provider. CC and EM select Hybrid/SuSAv2 QE children. None is replaced here
 by a free-nucleon total or a fixed scalar advertised as full child closure.
+
+The numerical panel correction is recorded separately in
+`empirical-reweight-panel-seal-v2.json`. Strict endpoint placement and a shared
+tangent for exact duplicate numerical edges prevent discarded zero-width
+panels from losing boundary terms. A preserved `Mq2d=.001` lower-Q²-cut
+reproducer had scaled AD/FD discrepancy 2.4991e-2; after the correction it is
+about 1e-10 at refined rules. The corresponding four accepted nominal values
+and their derivatives are replayed against the original native receipts in
+`empirical-reweight-panel-bridge-v4`; the original seal remains historical
+source evidence, with exact old sources retained.
+
+A separate reproduced coincidence between an artificial shape cut and an
+interior physical angular root is sensitive to floating-point root
+conditioning. Values and physical geometry remain unchanged. The gradient
+status is now `UNQUALIFIED` when the cut is within 16 machine epsilons times
+the quadratic coefficient-conditioning scale of that root. This is a
+numerical derivative exclusion, not a claim that the underlying physical
+integral is nondifferentiable. Eager/JIT tests cover the recorded case;
+`interior-panel-coincidence-v1` retains the failed AD/FD evidence. A robust
+numerical rule for that excluded geometry remains work within the full scope.

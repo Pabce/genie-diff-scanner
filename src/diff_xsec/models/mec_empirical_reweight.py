@@ -21,6 +21,23 @@ class Nodes(NamedTuple):
     valid: object
     supported: object
     boundary: object
+    unqualified_gradient: object
+
+
+def _panel_cuts(cuts, lower, upper):
+    # At equality a redundant cut follows the actual bound. A half-tangent
+    # from clip loses boundary motion after the zero-width panel is discarded.
+    return jnp.where(cuts <= lower, lower, jnp.where(cuts >= upper, upper, cuts))
+
+
+def _ordered_edges(cuts):
+    """Give duplicate numerical panels a common edge and common tangent."""
+    edges = jnp.sort(cuts, stable=True)
+    def follow(previous, cut):
+        edge = jnp.where(cut == previous, previous, cut)
+        return edge, edge
+    _, tail = jax.lax.scan(follow, edges[0], edges[1:])
+    return jnp.concatenate((edges[:1], tail))
 
 
 def rectangle(energy, final_mass, q3max):
@@ -103,7 +120,7 @@ def quadrature_nodes(parameters, energy, w_rule, q2_rule, *, cluster_mass,
     qcut = jnp.asarray(1e-4)  # Native kMinQ2Limit, no optional weak XML read.
     cut_angles = jax.vmap(lambda c: _cut_crossings(e, mass, ml, qcut, c))(cosines).ravel()
     cut_energies = shape._sqrt(mass*mass-qcut+2*mass*(e-jnp.array([low_el, high_el])))
-    edges = jnp.sort(jnp.concatenate((jnp.array([lower, upper]), jnp.clip(jnp.concatenate((
+    edges = _ordered_edges(jnp.concatenate((jnp.array([lower, upper]), _panel_cuts(jnp.concatenate((
         peak+width*jnp.array([-39., -8., -4., 0., 4., 8., 39.]), corners, tangents,
         cut_angles, cut_energies)), lower, upper))))
     dw = jnp.diff(edges)
@@ -130,24 +147,40 @@ def quadrature_nodes(parameters, energy, w_rule, q2_rule, *, cluster_mass,
         roots = (-cb+jnp.array([-1., 1.])*shape._sqrt(disc))/(2*ca)
         roots = jnp.where((cmin >= 0)&(disc >= 0), roots, lo)
         qshape = jnp.where(valid, pp['EmpiricalMEC-Mq2d'], .4)*jnp.array([.1, 1., 4., 16.])
-        qs = jnp.sort(jnp.concatenate((jnp.array([lo, hi]), jnp.clip(roots, lo, hi),
-                                      jnp.clip(qshape, lo, hi))))
+        # A nearly coincident numerical shape cut and physical angular root
+        # can leave a few-ulp panel whose midpoint rounds onto the root. Its
+        # inside/outside classification then loses a boundary tangent. Keep
+        # the value geometry unchanged; this numerical AD exclusion is not a
+        # claim that the underlying physical integral is nondifferentiable.
+        separation = jnp.abs(qshape[:, None]-roots[None, :])
+        # The quadratic subtraction can amplify ulps of its coefficients.
+        # Include that root-conditioning scale rather than only |root| ulps.
+        root_disc = shape._sqrt(disc)
+        root_roundoff = (jnp.abs(cb)+root_disc+(cb*cb+jnp.abs(4*ca*cc))
+                         /jnp.where(root_disc > 0,root_disc,1.))/(2*jnp.abs(ca))
+        tolerance = 16*jnp.finfo(jnp.float64).eps*jnp.maximum(1.,root_roundoff)
+        near_root = jnp.any((separation <= tolerance)&(qshape[:, None] > lo)&(qshape[:, None] < hi)
+                           &(roots[None, :] > lo)&(roots[None, :] < hi))
+        near_root &= active&(cmin >= 0)&(disc >= 0)
+        qs = _ordered_edges(jnp.concatenate((jnp.array([lo, hi]), _panel_cuts(roots, lo, hi),
+                                      _panel_cuts(qshape, lo, hi))))
         dq = jnp.diff(qs); middle = (qs[1:]+qs[:-1])/2
         lepton = a-b*middle; momentum = shape._sqrt(lepton*lepton-ml*ml)
         numerator = aa-bb*middle
         inside = (cmin < 0) | (numerator >= cmin*2*e*momentum)
         weights = jnp.where(active&inside, dq, 0.)[:, None]*q2_rule.weights
         qn = qs[:-1, None]+dq[:, None]*q2_rule.nodes
-        return qn, weights
+        return qn, weights, near_root
 
-    qn, qw = jax.vmap(at_w)(wn.ravel())
+    qn, qw, near_root = jax.vmap(at_w)(wn.ravel())
     ww = (dw[:, None]*mapped_weights).ravel()
     weights = ww[:, None, None]*qw
     wvalues = jnp.broadcast_to(wn.ravel()[:, None, None], qn.shape)
     eps = 16*jnp.finfo(jnp.float64).eps
     boundary = (jnp.abs(e-qmax) <= eps*jnp.maximum(1., jnp.maximum(e, qmax)))
     boundary |= (jnp.abs(e-threshold) <= eps*jnp.maximum(1., jnp.maximum(e, threshold)))
-    return Nodes(wvalues.ravel(), qn.ravel(), weights.ravel(), valid, supported, boundary)
+    unqualified_gradient = jnp.any((ww != 0)&near_root)
+    return Nodes(wvalues.ravel(), qn.ravel(), weights.ravel(), valid, supported, boundary, unqualified_gradient)
 
 
 def integral(parameters, energy, w_rule, q2_rule, *, cluster_mass, recoil_mass,
@@ -159,4 +192,7 @@ def integral(parameters, energy, w_rule, q2_rule, *, cluster_mass, recoil_mass,
     values = jax.vmap(lambda w, q: shape.shape_wq2(pp, energy, w, q, cluster_mass=cluster_mass,
         final_mass=final_mass, current=current).value)(nodes.w, nodes.q2)
     value = jnp.sum(jnp.where(nodes.weights != 0, nodes.weights*values, 0.))
-    return shape._result(value, nodes.valid, nodes.supported, nodes.boundary)
+    result = shape._result(value, nodes.valid, nodes.supported, nodes.boundary)
+    gradient = jnp.where(nodes.unqualified_gradient&(result.gradient_status <= Status.PHYSICAL_ZERO),
+                         Status.UNQUALIFIED, result.gradient_status)
+    return result._replace(gradient_status=gradient)

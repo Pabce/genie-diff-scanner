@@ -816,3 +816,11 @@ The [ordinary Default nuclear MAID outgoing projection](MAID_NUCLEAR_PROJECTION_
 also passed review for all 380 regular XML controls, inherited and fresh nuclear
 checks, and both actual nuclear full operators. The 48 provider-availability
 coordinates remain excluded from that regular derivative domain.
+
+The [three additional RS-provider MAID P33 fresh totals](MAID_RS_REGULAR_TOTAL_PORT.md)
+passed independent review: 60 XML coordinate occurrences, 120 native derivative
+checks, twelve adaptive comparisons and six full operators. All four named RS
+profiles now have these bounded E4 totals; cached native integrals remain open.
+The [empirical MEC pair/flavor extension](EMPIRICAL_MEC_TENSOR_PORT.md) adds
+21 reviewed values, including ten physical zeros, with no new derivative or
+standalone-domain claim.

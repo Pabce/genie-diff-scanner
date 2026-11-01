@@ -66,5 +66,11 @@ while evaluating the same analytic derivative without overflow. The fresh
 maximum scaled difference 8.947e-9. Its first independent native moving-kF
 finite difference failed the unchanged 3e-6 gate: the 1024-point unsplit outer
 reference gives 4.811e-6 at the first step and 4.810e-6 at the smaller step.
-Those failed comparisons and all completed Jacobians are preserved. A separate
-native-order diagnostic is underway; integrated derivatives remain unpromoted.
+Those failed comparisons and all completed Jacobians are preserved. The separate
+`derivative-native-refinement-v1` diagnostic passes both unchanged stencils at
+native order 2048: 6.066e-7 and 6.080e-7. The 1024→2048 derivative change is
+5.418e-6; it is recorded as reference sensitivity, not a separate 3e-6
+convergence certificate. A fresh processing identity explicitly reuses the
+four source-identical pure Jacobians and those immutable native receipts while
+continuing the other direct coordinates at order 2048. Integrated derivatives
+remain unpromoted until that campaign and isolated execution checks complete.

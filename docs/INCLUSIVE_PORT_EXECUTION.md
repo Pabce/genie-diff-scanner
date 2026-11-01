@@ -777,3 +777,10 @@ the two recorded C12 E1 CC/NC bins and all five energy/bin coordinates. Value
 and gradient refinement, 20 native derivative checks and both full operator
 proofs passed independent review. Earlier failed coarse rules remain recorded;
 full totals and arbitrary-bin/flavor coverage are still open.
+
+The [ordinary photon-resonance density](PHOTON_RESONANCE_PORT.md) now qualifies
+2,304 density values and 36,000 spline probes over the twelve exact external
+SF assets. All three XML controls plus energy/chart derivatives at 24 C12 states
+and the isolated full operator proof passed independent review. Broad species
+transport and locally inactive cuts are explicit; active-cut integrals and full
+tunes retain separate qualification requirements.

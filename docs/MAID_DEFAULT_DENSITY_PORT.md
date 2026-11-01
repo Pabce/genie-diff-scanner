@@ -31,7 +31,10 @@ reconstructs each native difference from verified request/output bytes,
 active XML precedence and loaded-image identities: 1,524 native vectors and
 85,768 rows are retained in two immutable archives. The
 [independent density source review](../audit/full-port-execution-2026-10-31/review-maid-density/source-review.json)
-includes the repaired nonfinite-response status propagation.
+includes the repaired nonfinite-response status propagation. The
+[independent saved-result review](../audit/full-port-execution-2026-10-31/review-maid-density/default-results-v1/result.json)
+checks all archived native vectors, all 760 stencils and both complete
+380-component isolated VJPs without new scientific runs.
 
 These are point-density receipts. They do not qualify moving Wcut integrals,
 physical-mass or arbitrary kinematic derivatives, other ordinary/RS provider

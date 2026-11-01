@@ -2,7 +2,7 @@
 
 `qel_tensor_totals` projects the named SuSAv2 or microscopic/hybrid owning
 density over the literal `MECXSec` outgoing-lepton rectangle. Its raw API keeps
-derivatives unqualified. Two recorded SuSAv2 config1 profiles now have native XML derivative qualification; two microscopic/hybrid profiles have passed value/refinement pilots and remain in derivative continuation. No stochastic native-total or tune equivalence is claimed.
+derivatives unqualified. Two recorded SuSAv2 config1 profiles and two microscopic/hybrid profiles now have native XML derivative qualification. No stochastic native-total or tune equivalence is claimed.
 
 `NSV-Q3Max` is a live XML coordinate. For E below it, native integration spans
 Tl from zero to E−ml and cosine from −1 to 1. For E greater than or equal to
@@ -62,4 +62,4 @@ still requires finite errors, successful status, cap headroom and refinement.
 
 The two [microscopic isolated proofs](../audit/full-port-execution-2026-10-31/qel-tensor-totals/microscopic-standalone-v1/summary.json)
 now pass full JIT/JVP/VJP against the refined saved profiles with only declared
-original tensor inputs. Their native XML derivative continuation remains open.
+original tensor inputs. The [microscopic seal](../audit/full-port-execution-2026-10-31/qel-tensor-totals/seal-v1/microscopic-seal.json) verifies all 15 selected XML-coordinate occurrences at two native steps (30 checks), including moving NSV-Q3Max and the optional selected shifts. Maximum scaled FD discrepancy is 7.914e-6 at the unchanged 3e-5 gate. It verifies 64 native vectors, 102 loaded images and 842 file identities. These qualifications apply only to the two recorded profiles; the broader HF rectangle remains unqualified.

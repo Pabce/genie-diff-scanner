@@ -506,3 +506,16 @@ RPA-on composition and nuclear averaging remain active work.
 The [Alvarez–Ruso outgoing projection](COHERENT_AR_PROJECTION_PORT.md) passes
 three coordinate derivatives, polar-rule refinement and isolated forward/reverse
 execution at its two recorded CC/NC points. Full bins and totals remain open.
+
+The [GLRES/HENuEl radiative densities](HE_LEPTON_PORT.md) now have a bounded
+seal for all eleven generated channels: 1,188 nominal values, 396 C12 derivative
+points and 74 two-step native checks. Three isolated groups cover every channel.
+Open-square support, fixed Born constants and locally zero Wmin point partials
+remain explicit; projections, photon channels and full totals are separate.
+
+The [live massless NLO finite-bin profile](HEDIS_NLO_INTEGRALS.md) now qualifies
+all 17 XML controls plus energy and four bin edges at two native steps. Native
+unsplit adaptive integration agrees within 2.09e-10; 12→20 refinement and two
+isolated 22-coordinate proofs pass. The failed 8→12 rule remains preserved.
+Both new seals passed independent saved-result reviews. Complete nominal and
+full-XML tunes remain unqualified.

@@ -641,3 +641,8 @@ recorded full-range/finite-bin states and all11 XML/energy/endpoint coordinates.
 All44 native derivative checks and two isolated proofs passed independent
 review. Coarse-stencil and cancelled-dot failures remain recorded; the actual
 skip-check native total and distinct mass consumers have separate work.
+
+The [microscopic QE rectangle total-domain slice](QEL_TENSOR_TOTALS_PORT.md)
+now adds its recorded CRPA Ca40 and HF-hybrid Ar40 profiles, with all15 selected
+XML occurrences,30 native derivative checks and two isolated proofs independently
+reviewed. The earlier HF cap failure remains preserved and outside the seal.

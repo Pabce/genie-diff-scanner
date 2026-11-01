@@ -607,3 +607,13 @@ replayed from saved evidence; fresh full-total derivatives continue.
 Developing HE outer and dark-neutrino integral pilots passed independent native
 adaptive comparisons. Their broader derivatives and isolated execution remain
 active requirements; the pilots do not qualify full models or tunes.
+
+The [microscopic QE finite-bin slice](QEL_CRPA_INTEGRALS_PORT.md) now qualifies
+two recorded CRPA/HF-hybrid weak bins and all13 selected XML coordinates,
+with independent native integration,26 derivative checks and two isolated proofs.
+The failed broader box remains unqualified.
+
+The [DirectAS-RSOriginal MAID density](MAID_RS_DENSITY_PORT.md) now qualifies
+480 native values and all92 resolved XML controls at its recorded interior
+points, with two isolated proofs and independent saved-result review. Other
+RS profiles, projections, nuclear motion and full tune closure remain active.

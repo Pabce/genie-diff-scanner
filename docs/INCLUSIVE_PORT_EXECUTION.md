@@ -445,3 +445,10 @@ responses. All five XML controls pass two native derivative steps, with
 independent adaptive checks and four isolated cases. Earlier coarse/refinement
 and adaptive-cap failures remain preserved; other domains and literal native
 default totals are not qualified by these fixtures.
+
+The [Smith–Moniz regular Q² overlap](NUCLEAR_SMITH_MONIZ_PORT.md) now
+qualifies144 native bounds across three targets, six flavors and two energies.
+All eleven numeric/selected-XML coordinates pass two-step checks with unchanged
+endpoint topology. Four tests and the isolated twelve-fixture proof pass. The
+failed larger mass stencil remains preserved; threshold/fallback behavior and
+full totals remain outside this certificate.

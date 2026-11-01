@@ -580,3 +580,16 @@ The [dark-electron finite/native-YLim integrals](DARK_ELECTRON_PORT.md) now
 qualify all six XML controls, energy and finite endpoints at32 states. All36
 native derivative checks and two isolated proofs pass. Both new packages have
 independent saved-result reviews; full dark-tune closure remains unfinished.
+
+The [microscopic QE point slice](QEL_CRPA_HYBRID_PORT.md) now qualifies all nine
+named config2–10 profiles, with 432 values, 36 native derivative checks and nine
+isolated proofs. Other configurations, finite bins and total domains continue.
+
+The [literal free RS EM density](RS_EM_PORT.md) now covers 684 values, all13
+resolved model controls and two isolated proofs. Its fixed Simpson mesh/count
+contract is explicit; full MAID fallback composition remains separate.
+
+The [native dispatch wrappers](NATIVE_DISPATCH_PORT.md) now pass independent
+review for 68 states, 408 outputs and four continuous coordinates using actual
+native Norm/Linear/Hybrid wrappers with instrumented children. Physical child
+composition and complete nominal/full-XML tunes remain unfinished.

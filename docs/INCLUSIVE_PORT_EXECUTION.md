@@ -728,3 +728,20 @@ The [ordinary coherent-photon density](PHOTON_COHERENT_PORT.md) now qualifies
 states. Its native Born helpers, eight derivative checks, five tests and isolated
 raw operator proof passed independent review. It has no owning continuous XML
 controls; finite integrals, constants variations and full tunes remain open.
+
+The [ordinary dark-DIS density](DARK_DIS_PORT.md) now qualifies 288 native values
+and all 28 XML controls at each of two recorded chiral profiles. All 112 native
+derivative checks and both full raw operator proofs passed independent review.
+Nuclear motion, broad masses/providers, finite observables and tunes remain open.
+
+The [ordinary Default MAID density](MAID_DEFAULT_DENSITY_PORT.md) now qualifies
+480 values and 380 regular XML controls, with 760 derivative checks and two
+all-coordinate isolated proofs. The 48 provider-availability boundary controls
+remain excluded, and the actual G21_11m namespace is explicit.
+
+The [stationary nuclear MAID outgoing projection](MAID_NUCLEAR_PROJECTION_PORT.md)
+adds 3,000 values and the first RS profile's conditional all-92 XML transport,
+with ten fresh nuclear checks and two actual nuclear isolated proofs.
+The [expanded microscopic QE finite bins](QEL_CRPA_INTEGRALS_PORT.md) add three
+HF/linear/blend profiles, all 17 selected XML occurrences and 34 native checks.
+Both packages passed independent review within their recorded domains.

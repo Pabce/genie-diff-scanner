@@ -1,0 +1,12 @@
+#!/usr/bin/env python3
+"""Build only the separate SuSAv2 QE observer against unchanged GENIE."""
+from pathlib import Path
+import json,subprocess
+from validate_coherent_ar_dependencies import Slot
+ROOT=Path(__file__).resolve().parents[1]
+command=json.loads((ROOT/'out/reference/build-command.json').read_text())
+command=[s.replace('/reference/export_genie_runtime.cxx','/reference/qel_susav2_general.cxx').replace('/out/reference/export_genie_runtime','/out/reference/qel_susav2_general') for s in command]
+with Slot():
+    print('Building separate SuSAv2 QE native observer',flush=True)
+    subprocess.run(command,check=True)
+    (ROOT/'out/reference/qel-susav2-general-build-command.json').write_text(json.dumps(command,indent=2)+'\n')

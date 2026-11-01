@@ -1,4 +1,4 @@
-# HEDIS NLO finite-bin development
+# HEDIS NLO finite-bin profile
 
 The raw `hedis_nlo_integrals` adapter integrates the complete live massless
 NLO channel density over finite W and Q² rectangles. It shares the qualified
@@ -20,11 +20,18 @@ all 22 derivatives are at most 1.68×10⁻⁸. Direct native density projections
 agree within 1.18×10⁻¹¹. Nine guard tests and two isolated eager/JIT/JVP/VJP
 cases pass; the latter load no native physics runtime.
 
-All 17 XML coordinates plus energy and four bin edges are undergoing fresh
-native finite-difference checks. Independent unsplit adaptive integration of
-the native density is also in progress. No integral scientific seal or complete
-tune qualification is claimed yet. Raw gradient status remains unqualified and
-the reported quadrature error remains unknown.
+All 17 XML coordinates plus energy and four bin edges pass 44 two-step native
+finite-difference checks, with maximum scaled discrepancy 3.27×10⁻⁷ against
+the fixed 2×10⁻⁵ gate. Independent unsplit adaptive integration of the native
+density passes at three tolerances; the final discrepancy is 2.09×10⁻¹⁰,
+with native status zero and about 400,000 evaluations per channel. The
+[bounded seal](../audit/full-port-execution-2026-10-31/hedis/NLO-integral-seal-v1/seal.json)
+verifies 13,764 files and 97 unique native vectors. An
+[independent saved-result review](../audit/full-port-execution-2026-10-31/review-hedis-nlo-integral-results/result.json)
+reconstructed the numerical checks and runtime provenance without repeating
+the calculations. This qualifies only the stated continuous massless profile.
+Massive schemes, full totals and complete tunes remain open. Raw gradient
+status remains unqualified and the reported quadrature error remains unknown.
 
 The [development checkpoint](../audit/full-port-execution-2026-10-31/hedis/NLO-integral-development-v1/result.json)
 records completed artifacts. Independent source reviews cover the

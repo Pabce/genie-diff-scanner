@@ -20,6 +20,16 @@ AUDIT=ROOT/'audit/full-port-execution-2026-10-31'
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 
+def verify_xml_namespace(root, locked):
+    """Reject added/removed XML candidates before native use or cached resume."""
+    root=Path(root)
+    expected={str(Path(p)) for p in locked if Path(p).suffix=='.xml' and Path(p).is_relative_to(root)}
+    current={str(p) for p in root.rglob('*.xml') if p.is_file()}
+    if current!=expected:
+        raise RuntimeError('Native XML namespace changed: added='+repr(sorted(current-expected))+' removed='+repr(sorted(expected-current)))
+    return sorted(current)
+
+
 def main():
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--output',type=Path,required=True);ap.add_argument('--resume',action='store_true');ap.add_argument('--reuse-native',type=Path);args=ap.parse_args();out=args.output.resolve()
     build_path=ROOT/'out/reference/nuclear-coulomb-build.json';build=json.loads(build_path.read_text());binary=ROOT/'out/reference/nuclear_coulomb'
@@ -28,6 +38,7 @@ def main():
     external={p:v for group in ('xml','pdg') for p,v in runtime[group].items()}
     external.update({str(GENIE/p):sha(GENIE/p) for p in ('src/Physics/QuasiElastic/XSection/NievesQELCCPXSec.cxx','src/Physics/QuasiElastic/XSection/NievesQELCCPXSec.h','src/Physics/NuclearState/NuclearUtils.cxx','src/Framework/Conventions/Constants.h','src/Framework/Conventions/Units.h')})
     assert all(sha(p)==v for p,v in external.items())
+    verify_xml_namespace(GENIE/'config',external)
     paths=[Path(__file__),build_path,ROOT/'src/diff_xsec/models/nuclear_coulomb.py',ROOT/'src/diff_xsec/models/nuclear_general.py',ROOT/'src/diff_xsec/numerics/moving_boundary.py',ROOT/'src/diff_xsec/core/contracts.py',ROOT/'uv.lock']
     cases=[(a,z,r) for a,z in ((4,2),(12,6),(40,18),(56,26),(208,82)) for r in (0.,.4,1.3,20.)]
     profiles=[('VertexGenerator',.7),('VertexGenerator',1.4),('Nieves',.7)]

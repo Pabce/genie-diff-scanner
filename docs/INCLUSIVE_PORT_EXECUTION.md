@@ -391,9 +391,19 @@ a separate unqualified numerical profile. Full Nieves cross sections remain open
 The [Bosted–Christy response helpers](BOSTED_CHRISTY_PORT.md) now qualify141
 XML coordinates,120 values and three isolated operator cases. The named Fit
 profile is explicit; the missing Default child and undefined native Integral
-remain documented. Free/nuclear cross-section layers are separate work.
+remain documented. The free-target density has separate evidence below; nuclear layers remain open.
 
 [APFEL massless coefficient construction](HEDIS_APFEL_CONVOLUTION.md) now has
 separate continuous and literal-storage evidence:1,810 values/four native
 derivative stencils,35,328 bit-identical SC scalars,11 tests and four isolated
 cases. Operator, structure-function and full HEDIS NLO closure remain open.
+
+The [Bosted–Christy free-target density](BOSTED_CHRISTY_PORT.md) now qualifies
+40 p/n electron/positron states and146 XML coordinates, with four isolated
+execution cases. Live-cut finite bins and nuclear smearing remain separate work.
+
+The [Smith–Moniz density and momentum projection](NUCLEAR_SMITH_MONIZ_PORT.md)
+now pass both43-coordinate two-step native campaigns. The96→192 projection
+refinement covers all43 gradients, and84 utility cases cover target/table
+choices. The seal verifies356 native receipts and exact XML namespace membership.
+Full phase-space integration, thresholds and native totals remain open.

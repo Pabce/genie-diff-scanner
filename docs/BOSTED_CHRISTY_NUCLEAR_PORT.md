@@ -45,9 +45,12 @@ The inputs preserve the native distinctions:
   selection of the first map key not below A, and final-key fallback. kF and
   separation energy are clipped at zero; p18 remains signed. The selected
   native entries are exported and checked per comparison.
-  Current comparisons contain positive ion keys only. An independently found
-  negative-key parser mismatch is outside this profile and awaits a static
-  rejection guard after the frozen numerical campaigns finish.
+  Current comparisons contain positive ion keys only. Negative ion keys are
+  explicitly rejected before selection: Python's floor division would not
+  reproduce the native signed-integer parser. The
+  [guard-only bridge](../audit/full-port-execution-2026-10-31/bosted-christy/negative-ion-schema-guard-v1/result.json)
+  proves unchanged accepted positive-key selection and numerical source;
+  it does not add a negative-ion profile.
 - The seven fixed smearing arrays are explicit input assets, extracted with
   their source hash. They retain their native normalization. Their internal
   cells are separate from phase-one XML controls.

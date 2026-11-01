@@ -47,7 +47,9 @@ def selected_map(parameters,prefix,a,*,positive_clip):
     by_a={}
     for key in sorted(parameters):
         if key.startswith(prefix):
-            pdg=int(key[len(prefix):]);mass_number=(pdg//10)%1000
+            pdg=int(key[len(prefix):])
+            if pdg<0:raise ValueError('Negative ion keys are outside the declared Bosted A-map schema')
+            mass_number=(pdg//10)%1000
             if pdg!=0 and mass_number!=0:by_a.setdefault(mass_number,key)
     if not by_a:raise ValueError('Explicit nonempty native XML A-map required')
     candidates=sorted(by_a);selected=next((x for x in candidates if a<=x),candidates[-1]);value=jnp.asarray(parameters[by_a[selected]])

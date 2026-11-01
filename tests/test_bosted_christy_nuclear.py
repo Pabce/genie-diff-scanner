@@ -54,3 +54,13 @@ def test_batched_nuclear_smearing_controls_keep_node_axis(monkeypatch):
     assert result.f1p.shape==(2,) and jnp.isfinite(result.f1p).all()
     separate=[n.smear_a(p,q,w,pf,er,constants=c.response,tables=tables,alpha=c.alpha).f1p for q,w,pf,er in ((.2,1.5,0.,0.),(.3,1.6,.01,.02))]
     np.testing.assert_allclose(result.f1p,separate,rtol=2e-15)
+
+
+def test_A_map_rejects_negative_ion_schema_before_selection():
+    import pytest
+    for prefix in ('BostedChristy-SeparationE@Pdg=', 'BostedChristy-FermiMomentum@Pdg=', 'BostedChristy-p18@Pdg='):
+        parameters={prefix+'-1000060120':7.,prefix+'1000060120':.02}
+        for a in (12,100):
+            with pytest.raises(ValueError,match='Negative ion keys'):
+                n.selected_map(parameters,prefix,a,positive_clip=True)
+        assert n.selected_map({prefix+'0':7.,prefix+'1000060120':.02},prefix,100,positive_clip=False)==.02

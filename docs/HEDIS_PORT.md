@@ -122,3 +122,7 @@ cross section.
 The [supplied-input APFEL SF algebra](HEDIS_APFEL_STRUCTURE_FUNCTIONS.md)
 records rotation, double contraction and joined-accessor checks. Complete NLO
 construction and observable qualification remain separate unfinished work.
+
+The [fresh massless NLO graph](HEDIS_NLO_MASSLESS.md) now has a completed
+eight-profile literal-table value campaign. Wider domain, derivative and
+observable qualification remain unfinished.

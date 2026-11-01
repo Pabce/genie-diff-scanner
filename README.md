@@ -313,3 +313,7 @@ differences per profile, plus 18 isolated cases. The native-QK31 density matches
 1,296 native points. The broad converged-profile boundary discrepancy and the
 limited scalar native-adaptive comparison remain explicit; complete tune closure
 is still open.
+
+The latest bounded nuclear QE, stationary nuclear RES, MK-bin and diffraction
+seals are indexed in [the execution report](docs/INCLUSIVE_PORT_EXECUTION.md). They add distinct value/derivative/operator evidence;
+state averages and complete-tune qualification remain separate gates.

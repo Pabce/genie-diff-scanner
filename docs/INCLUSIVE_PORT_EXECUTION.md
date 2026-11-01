@@ -75,7 +75,9 @@ explicit source/asset dependencies; the initial identity is not qualification.
   262 native configurations, 13 tests and four isolated execution cases. The
   42-case total value domain covers all 14 pion channels and six flavors/signs at
   recorded energies. Nuclear composition, alternative providers, author-code
-  totals/bins, cached totals and the separate 24-bin value extension are open.
+  totals/bins and cached totals remain open. A separately sealed24-bin value
+  extension covers all14 pion channels, signed flavors and tau physical zeros;
+  it does not expand the XML derivative domain.
 - [Patton CEvNS](CEVNS_PORT.md): direct-model neutron-density moments, recoil/Q²
   measures and integrals under a tightened native numerical profile. Native
   default moment/total settings are explicitly unpromoted. Raw fixed-rule results
@@ -309,3 +311,25 @@ differences per profile, plus 18 isolated cases. The native-QK31 density matches
 1,296 native points. The broad converged-profile boundary discrepancy and the
 limited scalar native-adaptive comparison remain explicit; complete tune closure
 is still open.
+
+## Additional nuclear and diffraction seals
+
+The [fixed-radius LocalFGM integral](NUCLEAR_QEL_LOCAL_PORT.md) now qualifies its
+C12 nu_mu E=0.8 GeV, r=1.3 fm profile:20 native finite-difference stencils,
+all42 provider and six nuclear gradient refinements, and194 verified receipts.
+The [stationary nuclear QE integral](NUCLEAR_QEL_STATIONARY_PORT.md) separately
+qualifies30 native states and all42 XML controls plus energy, removal energy and
+interior radius at two steps. Its200 receipts, six tests and four isolated
+execution cases are sealed. Neither result is a vertex or momentum average.
+
+Stationary nuclear RES now has separate [factor and density evidence](WEAK_RES_PORT.md).
+The factor seal covers156 family/table coordinate checks at two steps and11520
+states in636 native configurations. The complete density seal covers58 elementary
+family coordinates at two steps and576 additional domain states, with235 native
+configurations. Native RS/BSKLN and MK Pauli formulas retain their distinct source
+behavior. Nuclear integrals and momentum folds remain separate work.
+
+The [Rein diffraction point profile](DIFFRACTIVE_REIN_PORT.md) qualifies192 fresh-state
+H1 CC/NC states and all three XML derivatives at two steps. Its13 native requests,
+six tests and isolated execution are sealed. The native stale-W history defect is
+retained as a separate source finding; total/integral qualification is underway.

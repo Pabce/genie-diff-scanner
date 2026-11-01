@@ -541,3 +541,9 @@ The latter distinguishes the default native potential from the independently
 refined potential; their sampled density difference reaches0.4503%. Signed
 negative responses retain UNQUALIFIED status. No full nuclear average or total
 is promoted by either slice.
+
+The [three named MAID RSOriginal-BW profiles](MAID_RS_BW_PORT.md) now qualify
+312 native values and the three BW normalization-width controls in fixed Simpson
+count and mesh cells. Eighteen two-step comparisons, three focused tests and six
+isolated execution proofs pass. This bounded slice does not qualify the full
+431/95 consumer maps, projections, totals or a complete MAID tune.

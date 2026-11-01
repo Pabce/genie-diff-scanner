@@ -4,8 +4,8 @@
 `SuSAv2QELPXSec` configurations CRPA, HF, CRPAPW, HFPW, their SuSAv2 hybrids
 and SuSAv2Blend (Model-Config 2–10). All nine named point profiles pass
 432 values across nominal/optional-shifter configurations. CRPA and HF each pass their nine selected XML coordinates at two native
-finite-difference steps. The other seven profiles and four linear-hybrid
-profiles remain in derivative qualification. No full model or tune
+finite-difference steps. The other seven named profiles remain in derivative qualification. Four explicit
+linear-hybrid profiles now have a separate bounded derivative seal. No full model or tune
 qualification is claimed.
 
 The unshifted native guard q0 selects Low below .060 GeV, Medium below .150 GeV,
@@ -62,3 +62,18 @@ vectors and pure derivatives were not recalculated.
 The [independent saved-result review](../audit/full-port-execution-2026-10-31/review-qel-crpa-hybrid/microscopic-results-v1/result.json)
 recomputed all accepted values and finite differences, checked the runtime/XML
 and standalone provenance, and found no issue in this bounded scope.
+
+The [linear-hybrid point seal](../audit/full-port-execution-2026-10-31/qel-crpa-hybrid/linear-point-seal-v1/seal.json)
+qualifies CRPA, HF, CRPAPW and HFPW SuSAv2 hybrids with explicit Blend-Mode=1
+and live q0 blend start/end .02/.12 GeV. Each uses eight recorded E=1 GeV
+C12/O16/Ar40/Ca40 signed-muon points and eleven selected XML coordinates,
+including the target-specific optional shifts and represented proton-kF entries.
+All 44 coordinate occurrences pass two native steps (88 checks), with maximum
+scaled discrepancy 4.01e-10. Native value agreement is at most 3.22e-15.
+Four additional isolated Ca40 anti-muon-neutrino points lie inside the linear
+interval at q0=.0832 GeV; their full eleven-coordinate JIT/JVP/VJP results
+match the accepted values and saved gradients with only the declared original
+tensor inputs. The seal verifies 171 native vectors/1,368 rows, seven existing
+focused tests and these four isolated proofs. This does not qualify arbitrary
+blend endpoints, signed-span topology, finite bins, totals or a tune. The
+separate exponential/PW/blend continuation remains outside this linear seal.

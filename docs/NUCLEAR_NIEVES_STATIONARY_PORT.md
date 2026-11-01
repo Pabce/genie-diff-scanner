@@ -1,4 +1,4 @@
-# Developing stationary Nieves angular integral
+# Bounded stationary Nieves angular integral
 
 `nuclear_nieves_stationary` is a new raw zero-spatial-momentum reduction of the
 ordinary Nieves angular density. It currently excludes RPA, Coulomb, Q-value
@@ -20,8 +20,8 @@ do not establish numerical acceptance. Eight structural tests pass in 4.85
 seconds, checking the algebraic residual identity, monotonicity, both implicit
 roots and derivatives, COM support masks, the constant-integrand angular
 measure, malformed/empty distinctions and explicit invalid-child precedence.
-Moving-boundary and XML derivatives still require integrated evidence. Raw
-errors are NaN and successful raw gradients remain unqualified.
+Raw errors are NaN and successful raw gradients remain unqualified; the
+bounded numerical qualification is recorded separately below.
 
 The ordered Lindhard inputs are explicit and separate from the binding and
 Pauli services. The native antineutrino swap is retained. The kernel does not
@@ -46,11 +46,30 @@ receipts and source/runtime hashes are in `nuclear-nieves-stationary/pilot-v1`.
 This qualifies only these recorded values, not the owning stochastic native
 Integral or a nuclear-state expectation.
 
-The next nominal paired-sign campaign refines all 42 form-factor/model
-partials plus the two selected Fermi table cells, removal and energy, and
-compares all 46 with direct two-step native integrated finite differences.
-It remains in progress. The independent conditional source proof shows the
-42 form-factor/model controls do not move support or quadrature geometry in
-a finite, nonsingular accepted neighborhood; global status independence is
-not claimed. Active-root derivative fixtures and isolated operators remain
-separate requirements.
+The [bounded seal](../audit/full-port-execution-2026-10-31/nuclear-nieves-stationary/seal-v1/seal.json)
+now closes the two nominal BR/Default, Pauli-off signed-muon states. All 42
+form-factor/model controls, both selected Fermi table cells, removal and energy
+have direct two-step native integrated finite differences: 92 checks, maximum
+scaled discrepancy 2.372e-8 under the unchanged 3e-6 gate. All 46 pure partials
+refine from order32 to64 within 4.366e-14; the nominal native values agree
+within 7.442e-13. Two isolated production processes check eager/JIT values,
+all46 JVPs and every VJP component without native images, modules, subprocesses
+or reference-repository access.
+
+The original coarse KF stencil crossed a nearby Lindhard support boundary:
+its scaled discrepancy .0869 and native outputs are preserved. Explicit
+support classifications show that the replacement fractions 1e-6 and 3e-7
+stay within the same open nominal branch, where both selected table-cell
+partials are exactly zero in pure and native calculations. The original 42
+completed XML checks and both full46 pure rules were reused unchanged. This
+is evidence of local inactivity, not a global zero-gradient claim. Removal
+and energy use the original two steps. The seal includes 195 native vectors /
+386 integral rows, including the failed crossing diagnostic, and 102 runtime
+image identities.
+
+The independent conditional source proof remains valid: the 42 form-factor
+controls do not move support or quadrature geometry within the finite,
+nonsingular accepted neighborhood. Direct integrated FD now checks those
+columns as well. Active-root derivative fixtures, other target/energy/flavor
+domains, RPA/Coulomb/shift/debug/OnShell, the owning stochastic native Integral
+and a nuclear-state expectation remain separate work.

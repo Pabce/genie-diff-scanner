@@ -61,7 +61,8 @@ independently reviewed in
 [the guard resolution](../audit/full-port-execution-2026-10-31/review-maid-integrals/guard-resolution.json).
 
 Raw gradient status and numerical error remain unqualified/NaN. Selected
-receipts are required for any derivative or convergence claim. Muon/tau,
-other resonance and RS-provider pilot extensions are separate ongoing work;
-neither general phase-space boundaries nor all advertised MAID selectors are
-covered by this initial total slice.
+receipts are required for any derivative or convergence claim. The separate
+[DirectAS-RSOriginal P33 total](MAID_RS_REGULAR_TOTAL_PORT.md) now has its own
+20-coordinate qualification. Muon/tau, other resonances and the remaining
+RS-provider extensions are ongoing work; neither general phase-space boundaries
+nor all advertised MAID selectors are covered by these bounded total slices.

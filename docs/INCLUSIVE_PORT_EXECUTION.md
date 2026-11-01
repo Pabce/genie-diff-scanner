@@ -752,3 +752,10 @@ qualify all 11 recorded channels, 15 energy/Wmin coordinate occurrences and
 groups with all raw operators passed independent review. Fixed constants,
 one energy per channel and the distinction from native stochastic totals remain
 explicit; the earlier cap and coarse-stencil failures are preserved.
+
+The [combined microscopic QE point profiles](QEL_CRPA_HYBRID_PORT.md) now
+include all nine named profiles and four recorded linear variants: 133 XML
+coordinate occurrences, 266 derivative checks, 563 native vectors and 13
+isolated proofs. Independent review verifies the seven-profile continuation
+and the exact inactive other-target columns in its reused Ca40 proofs. Arbitrary
+blend topology and complete tune closure remain open.

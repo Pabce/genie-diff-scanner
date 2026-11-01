@@ -553,3 +553,8 @@ fermion/scalar modes and all six XML controls. Its 768-value domain retains 324
 negative native responses as unqualified diagnostics. Native derivatives, four
 tests and two isolated proofs pass; integrals, PDG-mass controls and full dark
 tunes remain separate work.
+
+The [Nieves fixed-state Coulomb qualification](NUCLEAR_NIEVES_COULOMB_QUALIFICATION.md)
+adds all 46 XML controls and radius with 94 native checks, plus six isolated
+execution groups. The converged-potential profile remains distinct from native
+default-vcr numerical gradients; nuclear averaging and totals stay open.

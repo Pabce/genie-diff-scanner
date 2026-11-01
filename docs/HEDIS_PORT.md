@@ -100,8 +100,9 @@ native vectors/30,240 rows, current and preserved source identities, every table
 hash, runtime/configuration closure, all34 saved derivative checks and isolated
 fixture/worker/asset identities. Independent result review is recorded in
 [review-hedis-lo-result](../audit/full-port-execution-2026-10-31/review-hedis-lo-result/REVIEW.md).
-Threshold3, moving support, global derivative domains, converged integrals and
-projections, default400-grid profiles and tune composition remain open.
+Threshold3, moving support, global derivative domains, default400-grid profiles
+and tune composition remain open. Two bounded continuous-profile
+[finite-bin integrals](HEDIS_LO_INTEGRALS.md) now have their own all17-XML seal.
 
 The NLO dependency work now has the exact HERAPDF1.5 and NNPDF3.1sx central
 members plus an isolated APFEL3.1.1 reference build, without changing GENIE.

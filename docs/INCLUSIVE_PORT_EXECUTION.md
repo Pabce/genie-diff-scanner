@@ -341,7 +341,9 @@ totals and tune/nuclear composition remain separate work.
 [HEDIS LO density](HEDIS_PORT.md) now has a bounded all17-XML continuous-profile seal,
 six discrete value profiles and four isolated operator cases. The ledger also
 indexes stationary nuclear RS/BRS integrals and separate muon/tau diffraction
-totals. HEDIS integrals/NLO and complete-tune closure remain open.
+totals. Two [HEDIS LO finite-bin integrals](HEDIS_LO_INTEGRALS.md) now pass all17
+XML controls,34 native derivative checks and isolated execution; NLO and
+complete-tune closure remain open.
 
 The [high-energy retained-removal QE profile](NUCLEAR_QEL_HIGH_ENERGY_PORT.md)
 now has a separate seal: 64 native stationary states, 42 composed form-factor
@@ -349,3 +351,8 @@ gradients, five nuclear/energy gradient refinements and 18 direct native
 finite-difference checks. Its two isolated execution cases reproduce the
 deterministic radius-zero latent-removal expectation with physical momentum
 set to zero. This does not qualify a stochastic native total or radial average.
+
+[Independent diffraction caps](DIFFRACTIVE_REIN_CAP_BINDING.md) now have separate
+muon-CC evidence for both strict cap orderings. All four coordinates pass two
+derivative steps in each profile; equal-cap derivatives and general geometry
+remain unqualified.

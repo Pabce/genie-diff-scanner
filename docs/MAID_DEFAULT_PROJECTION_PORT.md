@@ -40,3 +40,5 @@ No E′/cosine or physical-mass derivative, finite bin, total, nuclear fold,
 other-provider XML or tune-dispatch qualification is implied. The other six
 ordinary profiles have point-value evidence here. Raw gradients remain
 unqualified outside the explicitly selected regular neighborhoods.
+
+The [independent saved-result review](../audit/full-port-execution-2026-10-31/review-maid-projection/results-v1/result.json) verifies all 1,523 inherited XML vectors, seven fresh projection vectors / 3,668 rows, the 56×380 Jacobian and both full 380-coordinate operator proofs. No qualification scope is expanded by that review.

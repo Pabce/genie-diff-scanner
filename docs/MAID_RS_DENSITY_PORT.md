@@ -51,3 +51,5 @@ boundaries or native cache history. Such observables require their own
 receipts. All raw gradient statuses remain unqualified until an explicit
 selected-profile receipt is applied. The established C12 modules are
 unchanged.
+
+The [independent additional-profile saved review](../audit/full-port-execution-2026-10-31/review-maid-rs-density/additional-results-v1/result.json) verifies all three new profiles: 1,110 native vectors / 63,432 rows, 552 finite-difference checks and six full 92-coordinate operator proofs, with no finding or new scientific run.

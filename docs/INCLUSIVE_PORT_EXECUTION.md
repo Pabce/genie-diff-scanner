@@ -458,3 +458,8 @@ now qualify144 scalar values and48 real coordinate-derivative comparisons,
 with five tests and four isolated fixtures. The corrected Gaussian-rule
 normalization preserves the failed attempt and reuses its exact native rows.
 Full currents, densities and integrals remain separate work.
+
+The [Bosted nuclear helpers](BOSTED_CHRISTY_NUCLEAR_PORT.md) now qualify336
+native scalar values and all191 represented XML coordinates at two derivative
+steps, with five tests and four isolated helper groups. This certificate uses
+positive ion-map keys; full nuclear densities and integrals continue separately.

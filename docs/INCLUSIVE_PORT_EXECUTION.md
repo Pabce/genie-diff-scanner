@@ -396,11 +396,13 @@ remain documented. The free-target density has separate evidence below; nuclear 
 [APFEL massless coefficient construction](HEDIS_APFEL_CONVOLUTION.md) now has
 separate continuous and literal-storage evidence:1,810 values/four native
 derivative stencils,35,328 bit-identical SC scalars,11 tests and four isolated
-cases. Operator, structure-function and full HEDIS NLO closure remain open.
+cases. The separate operator-input comparison below extends the value evidence;
+structure-function and full HEDIS NLO closure remain open.
 
 The [Bosted–Christy free-target density](BOSTED_CHRISTY_PORT.md) now qualifies
 40 p/n electron/positron states and146 XML coordinates, with four isolated
-execution cases. Live-cut finite bins and nuclear smearing remain separate work.
+execution cases. The supported live-cut W–Q² boxes below extend this evidence;
+nuclear smearing remains separate work.
 
 The [Smith–Moniz density and momentum projection](NUCLEAR_SMITH_MONIZ_PORT.md)
 now pass both43-coordinate two-step native campaigns. The96→192 projection
@@ -412,3 +414,20 @@ The [stationary Bosted outgoing projection](BOSTED_CHRISTY_PORT.md) now has
 40 native values, a146-coordinate derivative bridge and four isolated cases.
 Its GeV^-3 per unit-cosine measure uses physical geometry masses separately
 from fitted PM/MP. Finite outgoing bins and moving targets remain open.
+
+The [APFEL component operators](APFEL_ZM_OPERATORS.md) now match68,040
+native binary32 numerical values across45 configurations. Nonzero entries
+match bitwise;4,068 signed-zero differences are retained explicitly. Four
+tests and four isolated continuous AD self-consistency cases pass. Coefficient
+inputs are supplied, so this does not qualify native derivatives or an NLO
+structure function.
+
+The [Bosted supported W–Q² boxes](BOSTED_CHRISTY_PORT.md) now qualify all146
+XML controls, including four moving cuts, for the declared E10 p/n boxes.
+Independent native adaptive values agree within2.74e-11. Five tests and two
+isolated cases pass; arbitrary boxes and native `Integral` remain unqualified.
+
+The [Smith–Moniz transfer bounds](NUCLEAR_SMITH_MONIZ_PORT.md) now qualify216
+regular fixed-Q² intervals and48 empty cases, with two-step derivatives for
+nine low-level and three selected XML coordinates. Global Q² limits,
+thresholds and full totals remain separate unfinished work.

@@ -492,3 +492,17 @@ check and two isolated execution proofs. Its polar projection remains active.
 The [Bosted nuclear outgoing projection](BOSTED_CHRISTY_NUCLEAR_PORT.md) now
 qualifies96 values and all208 represented XML coordinates at two steps, with
 three isolated cases. Finite-bin integrals continue separately.
+
+The [regular Smith–Moniz equation threshold](NUCLEAR_SMITH_MONIZ_THRESHOLD_PORT.md)
+and [finite Q² bins](NUCLEAR_SMITH_MONIZ_INTEGRALS_PORT.md) now have separate
+seals, including13 and48 derivative coordinates respectively. Their default
+native numerical thresholds and unrestricted totals remain outside those scopes.
+
+The [Nieves fixed-state calculation](NUCLEAR_NIEVES_PORT.md) now qualifies
+all42 represented XML controls with RPA and Coulomb disabled. The separately
+sealed [RPA helpers](NUCLEAR_NIEVES_RPA_PORT.md) cover12 input derivatives;
+RPA-on composition and nuclear averaging remain active work.
+
+The [Alvarez–Ruso outgoing projection](COHERENT_AR_PROJECTION_PORT.md) passes
+three coordinate derivatives, polar-rule refinement and isolated forward/reverse
+execution at its two recorded CC/NC points. Full bins and totals remain open.

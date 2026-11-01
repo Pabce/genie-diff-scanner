@@ -547,3 +547,9 @@ The [three named MAID RSOriginal-BW profiles](MAID_RS_BW_PORT.md) now qualify
 count and mesh cells. Eighteen two-step comparisons, three focused tests and six
 isolated execution proofs pass. This bounded slice does not qualify the full
 431/95 consumer maps, projections, totals or a complete MAID tune.
+
+The [bounded dark-electron density](DARK_ELECTRON_PORT.md) now qualifies both
+fermion/scalar modes and all six XML controls. Its 768-value domain retains 324
+negative native responses as unqualified diagnostics. Native derivatives, four
+tests and two isolated proofs pass; integrals, PDG-mass controls and full dark
+tunes remain separate work.

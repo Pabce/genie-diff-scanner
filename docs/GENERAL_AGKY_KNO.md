@@ -66,24 +66,39 @@ NRB0.8, and structure/PDF floors0.91/0.86. Its value is
 0.0030965593741741305 GeV^-2. Orders8/12 differ by2.30e-7 relatively in value
 and2.80e-5 in the largest scaled gradient. Nine selected native XML coordinates
 pass two FD steps with maximum scaled discrepancy1.62e-8. These historical numerical gates
-are not rigorous error bounds; their current-geometry bridge remains pending. Independent cut partials at coincident physical
+are not rigorous error bounds; their current-geometry bridge now verifies bit-identical values and all66 gradients at orders8/12. Independent cut partials at coincident physical
 discontinuities are not covered; a shared XML alias is a distinct path.
 
-Cached cross-section integrals, broader finite-bin profiles, full KNO totals,
-complete XML integral coverage and tune/nuclear composition remain open. The
-new W-panel cached-integral implementation is a development candidate only;
-its original rules were not converged. Explicit frozen-PDF-Q/W crossing cuts
-now give4→8 value2.14e-15 and scaled-gradient1.05e-12 changes in the narrow
-W=[1.4,1.405] pilot. A native-clamp eligibility repair preserves its value and
-all66 gradients bitwise; eight tests pass. Native integral/FD checks are still
-required before that cached integral can be promoted. Independent source review found
-and closed an empty-bin configuration defect: nonpositive top Wcut or an
-undefined cache now stays invalid instead of becoming a zero. Two focused tests
-pass, preserving valid empty-bin zeros; this is not an integral accuracy claim. All evidence lives under
-`audit/full-port-execution-2026-10-31/dis-general/`, with the independent review
-under `review-agky-general/` and `review-kno-cached/`.
+The narrow cached cross-section integral is now separately sealed for the same
+C12/proton EM E=10 profile, Q²=[0.15,0.75], W=[1.4,1.405], independent
+cuts1.75/1.65 and structure/PDF floors0.91/0.86. Its value is
+1.4257137948390984e-5 GeV^-2 per nucleus. Orders4/8 differ by2.14e-15 in value
+and1.06e-12 in the largest scaled gradient. All66 XML coordinates pass two native
+finite-difference steps, with maximum scaled discrepancy4.37e-8. Its isolated
+eager/JIT/JVP/VJP case reproduces the exact qualified rule and all66 gradients
+without native runtime access. The uncached12-order integral likewise passes
+its separate isolated execution check; its all66 native integral extension is
+still running.
+
+The first cached rules failed refinement and remain preserved. The accepted
+rule splits live cache-W panels and their frozen-effective-PDF-Q triangle
+intersections. The raw lookup must stay constant or remain within one constant
+native clamp branch; equal transformed endpoints across the native0.8 jump do
+not establish this. Independent review and eight tests close that eligibility
+repair, and the accepted nominal value/all66 gradients remain bit-identical.
+Two further tests ensure invalid top cuts or an undefined cache cannot become
+physical zeros through an empty bin.
+
+The [cached integral seal](../audit/full-port-execution-2026-10-31/dis-general/kno-cached-integral-seal.json)
+verifies267 native request/output receipts and1,986,193 native rows,266 scalar
+checkpoints, runtime/configuration identities, source/status bridges and isolated
+execution. Its large native caches remain local and ignored by Git; the seal
+records their hashes. Broader bins, nonconstant effective PDF-Q, full KNO totals,
+complete uncached XML integral coverage and tune/nuclear composition remain open.
+Independent coincident discontinuity partials are not certified by this result.
 
 The [bounded package seal](../audit/full-port-execution-2026-10-31/dis-general/agky-kno-seal.json)
 verifies733 native request/output receipts and679,298 native rows, source/runtime
 identities, the two status-only source bridges,14 AGKY and24 KNO isolated cases.
-It does not promote either cached cross-section integrals or complete tune closure.
+That earlier histogram/point seal does not include cross-section integral evidence;
+the newer cached integral seal above has its own narrow scope. Neither closes a tune.

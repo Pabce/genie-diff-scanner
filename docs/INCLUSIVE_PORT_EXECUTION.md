@@ -333,3 +333,7 @@ The [Rein diffraction point profile](DIFFRACTIVE_REIN_PORT.md) qualifies192 fres
 H1 CC/NC states and all three XML derivatives at two steps. Its13 native requests,
 six tests and isolated execution are sealed. The native stale-W history defect is
 retained as a separate source finding; total/integral qualification is underway.
+
+[The narrow cached-KNO integral](GENERAL_AGKY_KNO.md) now has its own all66-XML seal, native
+value/derivative refinement and isolated execution checks. Broader bins, full
+totals and tune/nuclear composition remain separate work.

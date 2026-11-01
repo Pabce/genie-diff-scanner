@@ -417,3 +417,7 @@ is still open.
 The latest bounded nuclear QE, stationary nuclear RES, MK-bin and diffraction
 seals are indexed in [the execution report](INCLUSIVE_PORT_EXECUTION.md). They add distinct value/derivative/operator evidence;
 state averages and complete-tune qualification remain separate gates.
+
+[The narrow cached-KNO integral](GENERAL_AGKY_KNO.md) now has its own all66-XML seal, native
+value/derivative refinement and isolated execution checks. Broader bins, full
+totals and tune/nuclear composition remain separate work.

@@ -1,0 +1,28 @@
+# Defined bound-nucleus Nieves averaged-tensor composition
+
+This developing fixed-state module enables the native `PrintDebugData=true`
+tensor law while retaining the ordinary provider's kinematics, binding,
+Coulomb correction, Qvalue shift, Pauli veto, normalization and species count.
+It carries `t0` and `r00` from the same ordered Lindhard pair into the separate
+averaged tensor helper. RPA-off resets the polarization coefficients but retains
+these moments, as the native source does.
+
+The free/OnShell debug branch has uninitialized moments in the pinned native
+source. This API rejects it before evaluation. Its initial scope requires a
+bound nucleus with A >= 4 and both species. The explicit potential is an input;
+this module does not assess potential quadrature convergence or integrate an
+initial nuclear state. Raw gradients remain unqualified and errors unavailable.
+
+The new observer enables the selector in a separate linked native process,
+initializes diagnostic-only logging fields, and rejects undefined states.
+It preserves the ordinary observer's native public-density reconstruction,
+actual provider/table/FF readbacks and separate potential projections. Exact
+source replacements are recorded in
+[source-v1](../audit/full-port-execution-2026-10-31/nuclear-nieves-averaged-provider/source-v1/source-bridge.json).
+No native source, layout or ABI is changed.
+
+Structural tests and a 72-state value pilot are queued. The pilot covers six
+neutrino signs/flavors on C12, Ar40 and Pb208 at E=8 GeV, four BR Default/SuSA
+RPA/Coulomb profiles, and `UseNuclearModel` binding. Its native default potential
+is supplied explicitly. No values, derivatives, averages or totals are yet
+qualified by this new composition.

@@ -652,3 +652,9 @@ C12 states and all6/10 XML controls in its two PDF profiles. All32 native
 derivative checks, five tests and two isolated proofs passed independent
 review. This preserves the literal native QAG prescription; it does not certify
 PDF-integral convergence, nuclear motion or full charm totals.
+
+The [Pais strange density](STRANGE_PAIS_PORT.md) now qualifies1,305 recorded
+states and all43 XML controls for its BBA07/Dipole profile. All86 native
+derivative checks and three isolated proofs passed independent review. The
+threshold-only native density, its selected species count and the limits of
+the saved operator evidence remain explicit; nuclear motion and totals continue.

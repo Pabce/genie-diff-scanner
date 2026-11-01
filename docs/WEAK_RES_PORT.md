@@ -226,9 +226,9 @@ are excluded. The exact final-CM-momentum equality repair has an explicit
 unchanged-interior source bridge, and the final module-docstring update has
 an executable-AST identity bridge. Pointwise zero derivatives of `MK-WMax`
 and the background switching endpoints do not qualify moving W-integral
-boundaries. Full W/Q² totals, outgoing-lepton bin projections, alternative
-form-factor providers, nuclear/Pauli folding and cached energy-spline totals
-are separate work. In particular, native fresh SPP totals bypass `MK-WMax`
+boundaries. Full W/Q² totals and outgoing-lepton bin projections have separate
+qualification records below. Alternative form-factor providers, nuclear/Pauli
+folding and cached energy-spline totals remain separate work. Native fresh SPP totals bypass `MK-WMax`
 and use a distinct integrator `Wcut`; the observed NC total square-root
 failure is not silently continued by the supported-density profile.
 
@@ -271,3 +271,104 @@ excluded because the coordinate map is not invertible there; finite points
 outside physical support return zero and malformed inputs return NaN.
 This is a point density. Finite energy/angle bins and full W/Q² integrals
 remain separately named numerical profiles with their own closure evidence.
+
+The bounded [full-integral XML campaign](../audit/full-port-execution-2026-10-31/weak-res/mk-quadrature-v3/xml-summary.json)
+qualifies two distinct deterministic operators in `res_mk_integrals.py`:
+
+- CC `native_total` integrates the fresh native SPP integrand with both native
+  skip bits, a separate integrator `Wcut`, and inactive model `MK-WMax`.
+- NC `supported_integral` integrates the ordinary supported density, retains
+  `MK-WMax`, and declares the analytic massless Q² lower limit zero. The literal
+  pinned native NC total has negative roundoff-scale Q² limits and undefined
+  square roots; `native_total` explicitly rejects NC. This supported-density
+  operator is not promoted as the failing native GSL total.
+
+The XML fixtures use E=1.5 GeV, integrator `Wcut=1.7` GeV and model
+`MK-WMax=1.55` GeV. All 30 distinct XML coordinates (29 model/provider controls
+and the integrator cutoff) pass two independent native finite-difference steps;
+the maximum scaled derivative error is 1.70e-7. Native inactive coordinates
+are retained as such for each current. The independent C++ oracle constructs
+its own Gaussian nodes and calls native XSec, including live overridden
+geometry; production contains no native callback. Uniform 24→40 rules refine
+the two values by at most 4.99e-9 and scaled XML derivatives by at most 8.55e-8.
+These are refinement observations, not rigorous error bounds.
+
+The [42-case domain campaign](../audit/full-port-execution-2026-10-31/weak-res/mk-integral-domain-v2/summary.json)
+covers all 14 pion channels, six neutrino signs/flavors, and open below- and
+near-threshold cases at the explicit recorded energies. Native order-24
+agreement is within 1.21e-11 relative, and 24→40 value refinement is within
+6.84e-9. This does not establish arbitrary-energy or alternative-provider
+coverage. The return unit is GeV^-2 per free hit nucleon. Numerical order
+defaults do not carry an automatic convergence certificate.
+
+The separate [GSL observation](../audit/full-port-execution-2026-10-31/weak-res/mk-total-pilot-v1/native-total-pilot.json)
+retains the native CC adaptive result and its status/error/evaluation count,
+its agreement with actual native `Integral`, and the failed NC observation.
+The deterministic XML qualification does not certify all native GSL settings
+or the optional energy-spline cache.
+
+An artificial quadrature knot exactly coincident with a live background
+boundary initially gave an incorrect derivative despite correct values. The
+original source and mismatch remain in `mk-integral-topology-v1`. The repair
+removes only redundant artificial knots and gives absent cuts the endpoint's
+tangent. Independent analytic polynomial JVP/VJP tests cover both sides and
+exact coincidences. [Fresh native differences](../audit/full-port-execution-2026-10-31/weak-res/mk-integral-topology-native-v2/summary.json)
+at three such XML coincidences pass with maximum scaled error 1.46e-9.
+All six nominal rules retain bitwise-identical values and all 30 derivatives
+in the [source bridge](../audit/full-port-execution-2026-10-31/weak-res/mk-quadrature-v3/nominal-source-bridge.json).
+Coincident independent physical discontinuities, such as two equal active
+hard upper cutoffs, are not granted an ordinary derivative by this repair.
+
+The independent [total source and receipt review](../audit/full-port-execution-2026-10-31/review-mk-integrals/review.md)
+checks the declared native profiles and retained physical boundary terms;
+its scope excludes the pending full-bin campaign. Four
+[isolated execution cases](../audit/full-port-execution-2026-10-31/weak-res/mk-integrals-standalone-v1/summary.json)
+also pass eager/JIT values and JVP/VJP transport with GENIE/ROOT environment,
+files, imports and child processes excluded. They cover CC and NC total
+operators, an NC bin and a two-branch tau CC bin. Their deliberately coarse
+rules are execution proofs, not numerical convergence certificates. Cold
+case timings include compilation and are not warm evaluation benchmarks.
+
+The [outgoing-bin XML campaign](../audit/full-port-execution-2026-10-31/weak-res/mk-bins-xml-v1/summary.json)
+now qualifies three explicit E=5 GeV bins of the ordinary supported density:
+
+| Probe/current, native pion channel | E′ interval (GeV) | cosθ_l interval | Final uniform rule |
+| --- | --- | --- | --- |
+| νμ CC, channel 2 | [4,4.3] | [0.985,0.999] | 40 |
+| νμ NC, channel 4 | [4,4.3] | [0.985,0.999] | 40 |
+| ντ CC, channel 2 | [1.8,4.5] | [0.998,0.9995] | 64 |
+
+All 29 model/provider XML coordinates pass both native finite-difference
+steps, with maximum scaled error 1.13e-6. Here the scale is
+`max(abs(parameter),1e-4)/max(abs(bin_value),1e-25)`. The independent native
+adapter constructs the E′/cosine geometry and quadrature itself and calls
+the native pion-angle density. The massive tau case retains both physical
+energy roots of the fixed-W/cosine map.
+
+The [final refinement](../audit/full-port-execution-2026-10-31/weak-res/mk-bins-refined-v1/summary.json)
+uses 24→40 for the muon bins and 40→64 for the tau bin. Maximum relative
+value refinement is 1.56e-8 and maximum scaled gradient refinement is
+4.83e-7. The earlier tau 24→40 gradient result failed the declared gate;
+that result and the targeted higher-order diagnostic are preserved. No
+tolerance was relaxed. Return values are finite integrals in GeV^-2 per
+free hit nucleon, not energy/angle averages. These fixtures do not qualify
+arbitrary bin shapes, energies, numerical orders or nuclear targets.
+
+Independent constant-integrand tests reproduced and repaired half-tangents
+of mapped artificial cuts at both energy/cosine bin endpoints, with the
+original failures retained in `mk-mapped-topology-v1`. At the removable
+artificial W knots, continuity is required only across that artificial split;
+the distinct moving physical background jump remains present with its boundary
+term. The helper's current `continuous_panels` name/docstring must be read in
+that restricted sense. Exact coincidences of independently moving physical
+discontinuities and genuine massive-root tangencies remain outside ordinary
+derivative qualification.
+
+The [combined seal](../audit/full-port-execution-2026-10-31/weak-res/mk-integral-seal-v1/seal.json)
+binds these bounded total/bin operators to native requests, active XML
+precedence, loaded libraries, source hashes, 13 focused tests and the four
+isolated execution cases above. The 24-bin value-only flavor/channel extension
+is still in progress and is excluded from this seal. Historical `seconds`
+fields in the early bin pilot measure the value phase only; they exclude the
+Jacobian work and are not complete operator benchmarks. The final tau64
+record reports its separate full elapsed time.

@@ -137,7 +137,55 @@ preserves the failure and verifies earlier valid RS rules.
 
 The low-level integral remains a raw numerical rule: its finite `valid` flag
 is not a derivative certificate and its numerical error is NaN. Exact
-physical boundary ties, other resonance/provider/table profiles, stationary
-MK integrals and nuclear-state convolutions remain separate work. Archived
+physical boundary ties, other resonance/provider/table profiles and
+nuclear-state convolutions remain separate work. Archived
 native caches have byte-verified manifests; the factor seal's
 `restore-cache.py CAMPAIGN_DIR` restores them for replay without recomputation.
+
+## Bounded stationary MK integrals
+
+`models/res_nuclear_mk_integrals.py` now separately integrates the blocked
+three-dimensional `dW dQ² dcos(theta_pi)` density. The
+[MK integral seal](../audit/full-port-execution-2026-10-31/weak-res/nuclear-mk-seal-v1/seal.json)
+binds the pure implementation, native density oracle, XML derivatives,
+refinement, domain cases and standalone execution. Values are GeV⁻² per nucleus.
+The native mean nucleon/pion masses, live Pauli Q² joins, species factor and
+coherent pion-angle density are retained. This is a stationary on-shell
+profile, without a nuclear momentum, removal-energy or radius convolution.
+
+Two C12 cases at E = 1.5 GeV are derivative-qualified: CC neutron channel 2
+uses the fresh-total integrand with Wcut = 1.7 GeV, while NC proton channel 4
+uses the supported density with MK-WMax = 1.55 GeV. The latter uses its
+analytic Q² lower bound of zero. Literal native NC fresh totals remain
+unsupported because the source's square root of a roundoff-negative Q²
+minimum can be undefined. The two profiles are deliberately distinct.
+
+All 32 represented XML coordinates pass two native finite-difference steps:
+29 elementary coordinates, integrator Wcut and the two selected C12 SuSA
+cells. The maximum value-normalized derivative error is 1.044e-6 against the
+unchanged 2e-5 gate. Local zero columns do not establish universal inactivity.
+Pure rules 24/32/32 → 40/48/48 refine values by at most 4.95e-9. The small
+FermiConstant coordinate additionally uses a 56/64/64 scalar rule after
+verifying actual reverse AD equals the exact quadratic identity 2σ/GF;
+all-column value-normalized derivative refinement is at most 1.36e-7.
+The original coarse-refinement failure and tiny-GF native finite-difference
+cancellation are retained. Larger GF central steps are exact for its quadratic
+dependence; other stencils and all acceptance gates remain unchanged.
+
+A separate 16-case value matrix covers all 14 SPP channels at E = 5 GeV,
+all six signed probes over C12, Ar40 and C13, plus two E = 2 GeV tau CC
+zeros. Maximum native relative error is 9.43e-11 and value refinement is
+6.47e-9. Its exact fixtures are in the seal. This does not
+extend the derivative scope to energy, masses, arbitrary targets or physical
+boundary ties. Two focused tests and two isolated native-free
+value/JIT/JVP/VJP cases pass. The independent
+[source review](../audit/full-port-execution-2026-10-31/review-res-nuclear-mk-integrals/result.json)
+found no new measure, Pauli-interface or support defect.
+
+The oracle performs independent deterministic quadrature of unchanged native
+XSec, with native XML inputs active at every node. It does not call or certify
+an adaptive GSL Integral, cached total or spline. Numerical error remains NaN
+in the raw rule. The native four-dimensional azimuthal density is unblocked,
+so integrating it over pion azimuth is not identified with this blocked
+three-dimensional integral. Other form-factor/table choices and nuclear-state
+convolutions remain separate work.

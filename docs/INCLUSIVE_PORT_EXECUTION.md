@@ -646,3 +646,9 @@ The [microscopic QE rectangle total-domain slice](QEL_TENSOR_TOTALS_PORT.md)
 now adds its recorded CRPA Ca40 and HF-hybrid Ar40 profiles, with all15 selected
 XML occurrences,30 native derivative checks and two isolated proofs independently
 reviewed. The earlier HF cap failure remains preserved and outside the seal.
+
+The [Kovalenko charm density](CHARM_KOVALENKO_PORT.md) now qualifies24 recorded
+C12 states and all6/10 XML controls in its two PDF profiles. All32 native
+derivative checks, five tests and two isolated proofs passed independent
+review. This preserves the literal native QAG prescription; it does not certify
+PDF-integral convergence, nuclear motion or full charm totals.

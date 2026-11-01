@@ -99,8 +99,11 @@ density into dEprime dcos, GeV⁻³ per nucleon; divide by 2π for per sr. The
 projection preserves child failure statuses and excludes zero lepton momentum.
 The independent owning native projection pilot passed 3,668 points in seven
 ordinary profiles, with maximum relative difference 8.17e-13 and Jacobian
-difference 1.41e-14. The full native XML transport and final projection seal
-remain open; source geometry alone does not supply derivative evidence.
+difference 1.41e-14. The ordinary Default projection now has all380 regular XML columns and
+760 transported native comparisons sealed in
+[MAID_DEFAULT_PROJECTION_PORT.md](MAID_DEFAULT_PROJECTION_PORT.md); the other
+six ordinary profiles retain value-only projection evidence. Physical-mass
+and outgoing-coordinate derivatives and finite bins remain separate.
 
 The current pole manifest follows each actual resolved construction schema:
 absent `Mass@P33`, `Width@P33` and `Xr@P33` use the separate model Delta

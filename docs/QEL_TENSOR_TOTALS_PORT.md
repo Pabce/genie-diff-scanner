@@ -39,7 +39,7 @@ of −.03. Its neutrino-neutron and electron-proton projections agree with the
 independent native adaptive density integral within 3.56e-13. Gauss4→8
 value and all-eight-coordinate gradient refinement are at most 2.03e-13.
 Two [isolated executions](../audit/full-port-execution-2026-10-31/qel-tensor-totals/standalone-v1/summary.json)
-verify native-free JIT/JVP/VJP with the original tensor input. The [config1 seal](../audit/full-port-execution-2026-10-31/qel-tensor-totals/seal-v1/seal.json) verifies all 16 selected XML-coordinate occurrences at two native steps (32 checks), including the moving NSV-Q3Max and applied EM Q² cut. Maximum scaled FD discrepancy is 5.285e-6 at the unchanged 3e-5 gate. It checks 68 native vectors, 102 loaded images and 812 file identities. The EM cut uses the
+verify native-free JIT/JVP/VJP with the original tensor input. The [config1 seal](../audit/full-port-execution-2026-10-31/qel-tensor-totals/seal-v1/seal.json) verifies all 16 selected XML-coordinate occurrences at two native steps (32 checks), including the moving NSV-Q3Max and applied EM Q² cut. Maximum scaled FD discrepancy is 5.285e-6 at the unchanged 3e-5 gate. It checks 68 native vectors, 102 loaded images and 812 file identities. An independent [saved-result review](../audit/full-port-execution-2026-10-31/review-qel-tensor-totals/results-v1/result.json) recomputes all 32 FD checks and both isolated derivative proofs with no finding. The EM cut uses the
 explicit optional Kinematics registry, as in the qualified config1 point/bin
 profile; it is not a nominal tune XML read.
 

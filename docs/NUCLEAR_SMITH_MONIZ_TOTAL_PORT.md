@@ -31,9 +31,17 @@ one and make no owning-integrator equivalence claim.
 
 The first pilot is preserved under
 `audit/full-port-execution-2026-10-31/nuclear-smith-moniz-total/pilot-v1`.
-Native-node agreement and integrated convergence are tested separately.
-The developing endpoint-geometry helper supplies the additional outer Q²
-locations where inner joins enter or leave the transfer interval. Its
-independent polynomial/implicit-derivative tests and source review are
-dependencies for a subsequent refined total profile; the active initial pilot
-does not consume that helper.
+All six rules matched their independent native point densities within
+5.854e-14, but pure and native total refinement remained as large as
+9.486e-5 and 1.970e-4, above the unchanged 3e-7 gate. Those failed numerical
+profiles and exact source snapshots remain available.
+
+The endpoint-geometry helper now supplies the additional outer Q² locations
+where inner joins enter or leave the transfer interval. Independent polynomial
+root checks, all-input finite differences and JVP/VJP tests passed; the
+complete-volume/moving-energy and invalid-child regressions also pass after
+composition. `endpoint-partitions-v1/source-bridge.json` records the exact
+partition-only source change. The fresh `pilot-v2` compares pure orders
+8/16/24 with independent native unsplit outer orders 64/128/256 and reuses
+the two verified unchanged native 64/16 payloads. It is still developing,
+with no total convergence or gradient promotion.

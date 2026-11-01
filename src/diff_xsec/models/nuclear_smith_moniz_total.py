@@ -15,6 +15,7 @@ from . import nuclear_smith_moniz_q2 as qgeometry
 from . import nuclear_smith_moniz_phase as phase
 from . import nuclear_smith_moniz_total_geometry as outer
 from . import nuclear_smith_moniz_inner_geometry as inner
+from . import nuclear_smith_moniz_endpoint_geometry as endpoint
 from .res_mk_panels import continuous_panels
 
 MEASURE=Measure((),'GeV^-2','per_nucleus',support_description='Raw regular equation-defined nuclear Smith-Moniz Q2/nu integral; native96 momentum projection by default')
@@ -51,7 +52,11 @@ def integral(parameters,medium,spec,energy,residual_mass,*,constants=sm.Constant
     work=geometry_work&supported
     qlow=jnp.where(work,qrange.low,.3);qhigh=jnp.where(work,qrange.high,.6)
     cuts=outer.outer_switches(m,sr,se,qlow,qhigh)
-    edges=continuous_panels(qlow,qhigh,cuts.cuts,jnp.empty(0))
+    extra=endpoint.endpoint_switches(m,sr,se,qlow,qhigh)
+    all_cuts=jnp.concatenate((cuts.cuts,extra.cuts));active=jnp.concatenate((cuts.active,extra.active))
+    coincident=jnp.any((all_cuts[:,None]==all_cuts[None,:])&active[:,None]&active[None,:]
+                       &jnp.triu(jnp.ones((22,22),dtype=bool),1))
+    edges=continuous_panels(qlow,qhigh,all_cuts,jnp.empty(0))
     z,zw=gauss_legendre(q_order);v,vw=gauss_legendre(nu_order)
     def qpoint(q):
         bounds=phase.transfer_bounds(m,sr,se,q)
@@ -77,7 +82,7 @@ def integral(parameters,medium,spec,energy,residual_mass,*,constants=sm.Constant
         return jax.lax.cond(hi>lo,compute,lambda _:(jnp.asarray(0.),jnp.asarray(True),jnp.asarray(False),jnp.asarray(False)),None)
     def compute(_):
         values,good,bad,tie=jax.lax.map(jax.checkpoint(qpanel),jnp.stack((edges[:-1],edges[1:]),axis=1))
-        return jnp.sum(values),cuts.valid&jnp.all(good),jnp.any(bad),cuts.tie|jnp.any(tie)
+        return jnp.sum(values),cuts.valid&extra.valid&jnp.all(good),jnp.any(bad),cuts.tie|extra.tie|coincident|jnp.any(tie)
     value,good,bad,tie=jax.lax.cond(work,compute,lambda _:(jnp.asarray(0.),jnp.asarray(True),jnp.asarray(False),jnp.asarray(False)),None)
     accepted=input_valid&~bad&threshold.valid&(below|(supported&good&jnp.isfinite(value)&(value>=0)))
     status=jnp.where(~input_valid|bad,Status.INVALID_INPUT,jnp.where(~accepted,Status.UNQUALIFIED,

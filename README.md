@@ -293,3 +293,9 @@ four regular-coordinate derivative stencils, eight focused tests and four isolat
 eager/JIT/JVP/VJP cases. It covers the exact external cteq6 member0 single-Q-subgrid
 logcubic/ForcePositive1 profile in-grid. HEDIS and full high-energy tune closure
 remain separate work.
+
+[General AGKY and KNO](docs/GENERAL_AGKY_KNO.md) now have a sealed bounded package:
+all37 AGKY,66 uncached-KNO and39 cached-factor XML controls, finite-W histogram
+integrals, source/status bridges and38 isolated cases. The seal verifies733 native
+configurations and679,298 rows. Cached cross-section integrals and full tune
+composition remain open.

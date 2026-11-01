@@ -362,3 +362,10 @@ all66-XML integral seal and independent review, with268 native vectors and the
 separate isolated12-order calculation. [Berger–Sehgal non-FM coherent pion
 points](COHERENT_BS_PORT.md) are also sealed across both pion-response choices,
 including positive CC tau states; their total-integral work is separate.
+
+The [stationary nuclear MK integral](WEAK_RES_PORT.md) now has a separate seal
+for two C12 E=1.5 GeV profiles, all32 coordinates at two finite-difference
+steps,16 domain cases and two isolated execution cases. The CC fresh-total
+integrand and NC supported-density integral retain distinct contracts. Native
+adaptive totals, NC literal fresh-total behavior and nuclear momentum averages
+remain unqualified.

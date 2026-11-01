@@ -1,11 +1,12 @@
-# Developing microscopic and hybrid QE profiles
+# Microscopic and hybrid QE point profiles
 
 `qel_crpa_hybrid` is a separate raw pure implementation of the native
 `SuSAv2QELPXSec` configurations CRPA, HF, CRPAPW, HFPW, their SuSAv2 hybrids
 and SuSAv2Blend (Model-Config 2–10). All nine named point profiles pass
-432 values across nominal/optional-shifter configurations. CRPA and HF each pass their nine selected XML coordinates at two native
-finite-difference steps. The other seven named profiles remain in derivative qualification. Four explicit
-linear-hybrid profiles now have a separate bounded derivative seal. No full model or tune
+432 values across nominal/optional-shifter configurations. All nine named
+profiles and four explicit linear variants now pass their selected XML
+coordinates at two native finite-difference steps. Their combined scope is
+133 coordinate occurrences and 266 checks. No full model or tune
 qualification is claimed.
 
 The unshifted native guard q0 selects Low below .060 GeV, Medium below .150 GeV,
@@ -38,19 +39,19 @@ contains 96 nominal/optional values across C12/O16/Ar40/Ca40 and both muon signs
 three unshifted q0 selectors, with maximum relative discrepancy 4.55e-15. The [remaining seven named profiles](../audit/full-port-execution-2026-10-31/qel-crpa-hybrid/point-pilot-expanded-v1/summary.json)
 add 336 values on the same recorded states, with maximum discrepancy 5.49e-15.
 
-Finite weak guard-bin projections are being qualified separately; their numerical and XML derivative scope is not included in the point seal.
+Finite weak guard-bin projections have separate bounded [bin seals](QEL_CRPA_INTEGRALS_PORT.md); their numerical and XML derivative scope is not included in the point seal.
 
 [Nine isolated point executions](../audit/full-port-execution-2026-10-31/qel-crpa-hybrid/standalone-points-v1/summary.json)
 pass native-value comparison and JVP/VJP consistency without native libraries or
 reference access beyond the explicitly declared original tensor files.
 
-The [bounded point seal](../audit/full-port-execution-2026-10-31/qel-crpa-hybrid/microscopic-point-seal-v1/seal.json)
+The earlier [CRPA/HF point seal](../audit/full-port-execution-2026-10-31/qel-crpa-hybrid/microscopic-point-seal-v1/seal.json)
 verifies 92 native vectors with 1,024 rows, 1,383 file identities, the nine
 isolated executions and seven tests. Its CRPA/HF derivative proof covers eight
 recorded C12/O16/Ar40/Ca40 signed-muon states per model, with nine selected XML
 coordinates and 36 two-step checks in total; maximum scaled discrepancy is
 3.99e-10. The point-value scope remains the separate 432 recorded points across
-all nine named profiles. Later hybrid/PW/blend derivative campaigns are excluded.
+all nine named profiles. That earlier seal excludes the later hybrid/PW/blend derivative campaigns.
 
 The [short-phase continuation](../audit/full-port-execution-2026-10-31/qel-crpa-hybrid/short-phase-resume-v1/stopped.json)
 stopped only waiting owned workers after obtaining the shared compute lock and
@@ -82,3 +83,5 @@ The [independent linear-profile review](../audit/full-port-execution-2026-10-31/
 verifies all 180 native vectors, 88 reconstructed finite differences, preserved
 pre-resume records and the four isolated proofs against their exact nominal
 rows and eleven-coordinate Jacobians. It introduces no additional domain.
+
+The [combined point seal](../audit/full-port-execution-2026-10-31/qel-crpa-hybrid/point-seal-v1/seal.json) adds the completed seven-profile exponential/PW/blend XML campaign: 71 selected occurrences and 142 two-step checks, on the same eight recorded signed-muon states per profile. Maximum new scaled FD discrepancy is 5.72e-10. Together with the separately reviewed CRPA/HF and linear campaigns, it verifies 563 native records containing 4,792 rows, 102 loaded images, 3,631 file identities, all 13 isolated point proofs and seven focused tests. The nominal point maximum remains 5.49e-15. All original pre-resume receipts are retained, and no completed native vector or AD block was recomputed for scheduling convenience. The accepted domains remain these recorded points, selected XML coordinates and explicit tensor assets; arbitrary thresholds, geometry derivatives, tensor-production controls, total cross sections and complete tune dispatch remain outside this point package.

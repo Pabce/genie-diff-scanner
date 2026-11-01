@@ -690,3 +690,9 @@ for 32 states and all 9/11 shared or separate mass-consumer coordinates. All
 80 derivative checks and four isolated proofs passed independent review. The
 93-call native numerical procedure is qualified within this recorded domain;
 integral convergence and error-estimator equivalence are explicitly unqualified.
+
+The [slow-rescaling charm finite bins](CHARM_SLOW_PORT.md) now qualify four
+recorded C12 integrals across GRV98LO/BYPDF, including all XML controls, energy
+and four moving edges. All 40 derivative checks, value/gradient refinement,
+independent adaptive comparisons and two isolated proofs passed the recorded
+gates and review. The native total and broader nuclear/flavor domains remain open.

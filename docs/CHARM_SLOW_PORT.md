@@ -26,6 +26,35 @@ every saved derivative stencil. Its explicit topology-asset continuity check
 is included in the 914-file seal. The pre-run observer override repair and
 source-path bookkeeping failure remain preserved.
 
-Kinematic derivatives, finite bins, native totals, moving nuclear states and
-complete tunes remain unfinished. The separate `charm_slow_integrals` module
-is under qualification and is not covered by this density seal.
+Native totals, moving nuclear states and complete tunes remain unfinished.
+Finite-bin evidence has its own scope below and does not extend the broad
+density domain to arbitrary kinematic derivatives.
+
+## Finite W/Q² bins
+
+The [finite-integral seal](../audit/full-port-execution-2026-10-31/charm-slow/integral-seal-v1/seal.json)
+covers stationary C12 proton contributions for muon neutrinos at E=20 GeV:
+W=[3,4] GeV with Q²=[.2,1.2] or [2,4] GeV², separately for GRV98LO and BYPDF
+with its explicit .91 GeV² floor. The pure `charm_slow_integrals` calculation
+retains the native dxdy-to-dWdQ² measure, PDF interpolation crossings, physical
+support and species multiplicity. Results are GeV⁻² per selected C12 species.
+
+All three/seven XML controls, log energy and four finite-bin edges pass 40
+two-step five-point native derivative checks. The largest scaled discrepancy
+is 1.966e-6 against the unchanged 3e-5 gate. Order 32→64 value refinement is
+at most 3.655e-10; all-coordinate gradient refinement is at most 1.438e-6
+against a 2e-6 gate. The failed coarser refinement campaigns remain preserved.
+Independent native adaptive integration at three successively tighter
+tolerances passes its status, error-budget and evaluation-cap checks; final
+nominal pure/native discrepancy is at most 1.802e-9.
+
+Three focused tests and two isolated all-coordinate eager/JIT/JVP/VJP harnesses
+pass. Their saved Jacobians and scalar dot products are independently checked;
+raw isolated operator arrays were not exported, so there is no independent
+componentwise VJP claim. The [saved-result review](../audit/full-port-execution-2026-10-31/review-charm-slow/integral-qualified-results-v1/result.json)
+fully reconstructs the 172 small adaptive/derivative vectors (332 rows),
+checks runtime/XML identities and re-sums 1,704,128 saved native-node ordinates.
+It verifies the three preserved native-node archives and member hashes without
+decoding every large node JSON record a second time. The seal binds 1,000 files
+and preserves these review limits. Other flavors, targets, bin geometries,
+native total integrators and nuclear-motion averages remain separate work.

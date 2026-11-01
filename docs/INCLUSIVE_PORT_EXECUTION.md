@@ -784,3 +784,18 @@ SF assets. All three XML controls plus energy/chart derivatives at 24 C12 states
 and the isolated full operator proof passed independent review. Broad species
 transport and locally inactive cuts are explicit; active-cut integrals and full
 tunes retain separate qualification requirements.
+
+The [regular PhotonRES finite bins](PHOTON_RESONANCE_PORT.md) now qualify
+two active-cut profiles, all eight coordinates per bin and 32 native derivative
+checks. Both full operator proofs and native adaptive comparisons passed review.
+The [stationary Nieves angular integral](NUCLEAR_NIEVES_STATIONARY_PORT.md)
+also passed review for its two nominal 46-coordinate neighborhoods; the
+selected Fermi cells are locally inactive and the earlier crossing failure
+remains recorded. Nuclear averaging and full tune closure remain separate.
+
+The [stationary nuclear MAID P33 fresh totals](MAID_NUCLEAR_REGULAR_TOTAL_PORT.md)
+qualify two target states and all 20 selected XML controls after independent
+review. The [ordinary Default nuclear MAID density](MAID_NUCLEAR_PORT.md)
+also passed review of all 380 regular XML controls, ten fresh nuclear checks
+and both full operators. Target counts and provider-availability exclusions
+remain explicit; neither package qualifies a moving-target nuclear average.

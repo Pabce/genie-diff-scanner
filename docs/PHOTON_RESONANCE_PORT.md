@@ -36,6 +36,23 @@ The selected native resonance/interference formula and normalization were unchan
 Values use GeV⁻² per nucleus per dn1 dn2. The literal native Integral,
 other SF assets, pole or mass-branch regions, broad topology derivatives,
 full totals and complete high-energy tunes remain unqualified.
-A separate regular finite-bin implementation and active-cut pilots are in progress;
-its physical cut/table discontinuity coincidences do not inherit derivative
+Physical cut/table discontinuity coincidences do not inherit derivative
 qualification from numerical partition merging.
+
+The [regular finite-bin seal](../audit/full-port-execution-2026-10-31/photon-res/integral-seal-v1/seal.json)
+now qualifies two C12 E=1e5 GeV bins, n1=[-.5,.4], n2=[.3,.45].
+The pion profile has active Wmin=8 GeV; the charged profile has active
+Xmin=3e-4. All three owning XML controls, log-energy and four bin edges
+have 32 two-step native derivative checks, maximum discrepancy 1.162e-9.
+Pure 8/4 to 16/8 value and full-gradient refinement, four independent
+adaptive comparisons, two isolated full-eight-coordinate operator proofs
+and six tests pass. The seal binds 132 native integrals and 1,021 identities.
+[Independent review](../audit/full-port-execution-2026-10-31/review-photon-res-integrals/results-v1/result.json)
+reconstructs all saved evidence without rerunning science. The original
+test-fixture and reviewer-bookkeeping failures are preserved.
+
+Live XML cuts, table knots and resonance partitions carry their ordinary
+derivatives. A nonempty bin reaching the native pole or outgoing-mass branch
+is explicitly unsupported; an empty cut intersection is a physical zero.
+This qualification uses fixed masses and the twelve pinned SF assets. It
+does not extend to cut/table-jump coincidences, general full totals or tunes.

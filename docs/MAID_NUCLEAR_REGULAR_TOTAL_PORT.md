@@ -42,3 +42,5 @@ This result does not qualify other targets, energies, flavors, providers,
 resonances, resonance sums, moving-target folds, outgoing bins, arbitrary
 support coincidences or physical-mass derivatives. The established C12
 implementation is unchanged.
+
+[Independent saved-result review verifies all 92 vectors, 40 stencils, both refinements, four adaptive comparisons and both complete raw operators.](../audit/full-port-execution-2026-10-31/review-maid-nuclear-integrals/results-v1/result.json)

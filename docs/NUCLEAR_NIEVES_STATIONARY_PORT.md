@@ -73,3 +73,5 @@ nonsingular accepted neighborhood. Direct integrated FD now checks those
 columns as well. Active-root derivative fixtures, other target/energy/flavor
 domains, RPA/Coulomb/shift/debug/OnShell, the owning stochastic native Integral
 and a nuclear-state expectation remain separate work.
+
+[Independent saved-result review verifies all 195 vectors, 92 stencils, full-gradient refinement and both complete raw operators, retaining the coarse KF crossing failure.](../audit/full-port-execution-2026-10-31/review-nieves-stationary/results-v1/result.json)

@@ -43,5 +43,18 @@ complete-volume/moving-energy and invalid-child regressions also pass after
 composition. `endpoint-partitions-v1/source-bridge.json` records the exact
 partition-only source change. The fresh `pilot-v2` compares pure orders
 8/16/24 with independent native unsplit outer orders 64/128/256 and reuses
-the two verified unchanged native 64/16 payloads. It is still developing,
-with no total convergence or gradient promotion.
+the two verified unchanged native 64/16 payloads. Its pure 16→24 value refinement passed, while independent native 128→256
+refinement and fine-rule agreement still failed the unchanged 3e-7 gate.
+
+The separate `native-refinement-v1` continuation preserves the original
+adapter and binary, increasing only the outer numerical-order guard in a new
+observer. Native 512→1024 refinement is 3.233e-8 for νμ and 4.224e-8 for
+anti-νμ; agreement with the source-identical pure 24/32 checkpoints is
+5.241e-9 and 1.622e-9. Pure 16→24 refinement is 4.559e-11 and 2.341e-10.
+Every independent native node agrees within 1.283e-10 under the original
+3e-10 point gate. These results qualify values only for C12, E=8 GeV,
+SuSA kF table, fixed 96-point momentum projection and the two muon signs.
+They do not promote integrated derivatives, general targets/energies, or the
+literal owning native adaptive `Integral`. All 42 FF/model partials plus both
+selected Fermi cells, removal energy and incident energy remain under separate
+integrated refinement and direct/compositional derivative qualification.

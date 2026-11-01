@@ -89,8 +89,55 @@ is retained as a failed harness receipt; the corrected x64 run passes.
 The [independent source review](../audit/full-port-execution-2026-10-31/review-res-nuclear-xsec/result.json)
 found no additional support, mass or measure mismatch in this composition.
 
-Stationary RS/BRS supported-density integrals are under separate numerical
-qualification in `res_nuclear_integrals.py`. Their source geometry retains
-the charged-pion Pauli jump in W and both live Pauli Q² interfaces. No
-integral acceptance follows from the point-density seal. Nuclear-state
-convolutions and cached native total/spline behavior remain separate work.
+## Bounded stationary RS/BRS integrals
+
+`models/res_nuclear_integrals.py` now has a separate
+[integral seal](../audit/full-port-execution-2026-10-31/weak-res/nuclear-integral-seal-v1/seal.json).
+It integrates the supported W/Q² density in GeV⁻² per nucleus, retaining the
+charged-pion Pauli jump in W and both live Pauli Q² interfaces. The source
+inversion, physical versus mean masses and native measure were
+[independently reviewed](../audit/full-port-execution-2026-10-31/review-res-nuclear-integrals/result.json).
+
+Four C12-neutron delta-resonance integrals at E = 1.5 GeV cover RS and BRS,
+CC and NC. All named elementary controls plus the selected SuSA neutron cell
+are compared to native central differences at two steps: 13 RS and 18 BRS
+coordinates, 62 checks. Maximum value-normalized derivative error is
+7.99e-07 against the fixed 2e-5 gate. Independent 24→48 rules change
+values by at most 6.37e-09 and gradients by 8.74e-08 in the same normalization.
+Native normalization counts remain in their stated local cells; zero columns
+at this resonance do not establish global inactivity or every cap-dominance
+regime.
+
+The value-only domain matrix contains 28 cases: at E = 5 GeV, C12 electron,
+Ar40 muon and C13 tau beams, both signs and currents, for both families;
+four additional E = 2 GeV tau CC cases are physical zeros. The maximum
+native relative discrepancy is 8.09e-09, and 32→64 value refinement is
+2.62e-10. Six focused tests and four isolated native-free
+value/JIT/JVP/VJP execution cases pass.
+
+The native reference calls actual `Integral` with bare caching disabled and
+an empty spline list, and separately records the source-equivalent adaptive
+observer's value, error, status and evaluation count. Every accepted native
+record is finite, status zero and nonexhausted. This does not qualify the
+default cached/spline execution or turn its reported error into a rigorous
+bound.
+
+The initial coarse Wcut stencil failed the derivative gate at native adaptive
+tolerances 1e-11 and 1e-12. Both original stencils pass at 1e-13; two finer
+stencils also pass at 1e-11. The
+[numerical diagnostic](../audit/full-port-execution-2026-10-31/weak-res/nuclear-integral-wcut-diagnostic-v1/summary.json)
+and failed stencils are retained. No gate was relaxed and no universal
+derivative of adaptive execution is claimed.
+
+An initial JIT-only BRS failure came from artificial ULP-width panels between
+aliases of the same forward Q² endpoint. Exact alias barriers and complete
+safe inactive kinematics fix it without smoothing or extending the native
+endpoint density. The [repair bridge](../audit/full-port-execution-2026-10-31/weak-res/nuclear-integral-empty-panel-repair-v1/source-bridge.json)
+preserves the failure and verifies earlier valid RS rules.
+
+The low-level integral remains a raw numerical rule: its finite `valid` flag
+is not a derivative certificate and its numerical error is NaN. Exact
+physical boundary ties, other resonance/provider/table profiles, stationary
+MK integrals and nuclear-state convolutions remain separate work. Archived
+native caches have byte-verified manifests; the factor seal's
+`restore-cache.py CAMPAIGN_DIR` restores them for replay without recomputation.

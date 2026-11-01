@@ -35,8 +35,11 @@ cells and public `FindClosestKF` values, and calls the linked native
 XML, libraries and object layout remain unchanged.
 
 Three structural tests and an independent source review pass. The initial
-native value pilot covers four provider/table profiles, C12/N14/Ar40/Pb208,
-both CC species/sign orderings and three radii/transfers. Receipts are under
+native value pilot passed 288 points across four provider/table profiles,
+C12/N14/Ar40/Pb208, both CC species/sign orderings and three radii/transfers.
+Maximum scaled native difference is 4.795e-13 under the fixed 3e-10 gate.
+Both pure and native local-branch outputs are bit-identical under Default/SuSA
+table selection. Receipts are under
 `audit/full-port-execution-2026-10-31/nuclear-nieves-fermi`. Active table-cell
 derivatives, additional branch domains and isolated execution remain separate
 acceptance work. Existing sealed local-density and Coulomb profiles are

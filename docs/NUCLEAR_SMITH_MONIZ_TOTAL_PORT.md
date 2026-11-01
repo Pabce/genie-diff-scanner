@@ -58,3 +58,13 @@ They do not promote integrated derivatives, general targets/energies, or the
 literal owning native adaptive `Integral`. All 42 FF/model partials plus both
 selected Fermi cells, removal energy and incident energy remain under separate
 integrated refinement and direct/compositional derivative qualification.
+
+The exact-primal occupation derivative repair is independently reviewed in
+`review-nuclear-smith-moniz-total-ff-composition/occupation-resolution.json`. It preserves literal native occupation values
+while evaluating the same analytic derivative without overflow. The fresh
+`derivatives-v3` campaign passed all 46 pure 16→24 gradient refinements, with
+maximum scaled difference 8.947e-9. Its first independent native moving-kF
+finite difference failed the unchanged 3e-6 gate: the 1024-point unsplit outer
+reference gives 4.811e-6 at the first step and 4.810e-6 at the smaller step.
+Those failed comparisons and all completed Jacobians are preserved. A separate
+native-order diagnostic is underway; integrated derivatives remain unpromoted.

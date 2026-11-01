@@ -463,3 +463,8 @@ The [Bosted nuclear helpers](BOSTED_CHRISTY_NUCLEAR_PORT.md) now qualify336
 native scalar values and all191 represented XML coordinates at two derivative
 steps, with five tests and four isolated helper groups. This certificate uses
 positive ion-map keys; full nuclear densities and integrals continue separately.
+
+The [Alvarez–Ruso direct current](COHERENT_AR_CURRENT_PORT.md) now qualifies
+four C12 points and20 scalar coordinate-derivative comparisons, with four tests
+and two isolated proofs. This uses the current-state wavefunction profile;
+native cache history, the Interaction wrapper and integrals remain separate.

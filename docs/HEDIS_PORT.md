@@ -110,5 +110,6 @@ The optional observer reproduces the LO reference bit-for-bit and has generated
 a bounded CSMS native pilot. These are reference prerequisites, not a production
 NLO port. The bounded alpha_s and massless coefficient prerequisites are now
 [separately sealed](HEDIS_NLO_PRIMITIVES.md). The [multi-subgrid PDF reader](LHAGRID_PORT.md) is also sealed. APFEL convolution
-and live construction-grid derivatives remain separate work. A frozen coefficient basis
+is still in development; [live construction grids and bases](HEDIS_APFEL_GRID.md)
+now have separate bounded value/derivative evidence. A frozen coefficient basis
 cannot establish full XML closure.

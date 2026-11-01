@@ -48,7 +48,8 @@ failed before value comparison and is preserved; only an actually zero endpoint
 can use the existing coefficient-roundoff allowance. APFEL grid locking also
 changes topology as XGrid-Min moves. The source-derived
 [grid-lock supplement](../audit/full-port-execution-2026-10-31/review-hedis-nlo-closure/grid-lock-supplement.md)
-does not substitute for live construction or native perturbation checks.
+is now complemented by the separately [sealed live grid and basis profile](HEDIS_APFEL_GRID.md),
+including native perturbations and explicit topology/gradient guards.
 
 The literal APFEL coefficient tables and weak-charge-weighted operator tables
 use single-precision storage, despite double-precision evaluation and final

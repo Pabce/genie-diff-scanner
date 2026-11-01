@@ -55,3 +55,9 @@ The other three RS selectors, massive charged-lepton totals, other resonances,
 resonance sums, nuclear totals, outgoing-lepton bins, arbitrary boundary and
 physical-mass derivatives remain separate work. Their developing campaigns
 do not extend this seal.
+
+The [independent saved-result review](../audit/full-port-execution-2026-10-31/review-maid-rs-integral-results/result.json)
+verifies the 92 native vectors and 172 rows, all 40 derivative checks, both
+refinements, four adaptive comparisons and both isolated operator arrays
+against the exact fine-rule Jacobian. No additional selector, resonance or
+cached-integrator scope is inferred.

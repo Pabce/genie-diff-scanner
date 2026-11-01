@@ -673,3 +673,20 @@ The [Nieves Fermi-table dependency](NUCLEAR_NIEVES_FERMI_PORT.md) now qualifies
 288 pilot values and six selected table cells plus radius in both Default/SuSA
 profiles. All28 derivative checks and six isolated proofs passed independent
 review. Full nuclear cross sections and averages continue separately.
+
+The [linear microscopic QE hybrids](QEL_CRPA_HYBRID_PORT.md) now add four
+recorded Blend-Mode=1 profiles, 44 XML coordinate occurrences and 88 native
+derivative checks. Their 180 native vectors and four isolated proofs passed
+independent review; arbitrary blend topology, bins and totals remain separate.
+
+The [RS-provider MAID fresh P33 total](MAID_RS_REGULAR_TOTAL_PORT.md) now qualifies
+the recorded DirectAS-RSOriginal free-p/electron and free-n/positron E4 states.
+All 20 selected XML controls, 40 derivative checks, adaptive comparisons and
+two isolated proofs passed independent review. Other selectors and the literal
+native cached total retain separate scope.
+
+The [literal dark-neutrino Default total](DARK_NEUTRINO_PORT.md) now has a seal
+for 32 states and all 9/11 shared or separate mass-consumer coordinates. All
+80 derivative checks and four isolated proofs passed independent review. The
+93-call native numerical procedure is qualified within this recorded domain;
+integral convergence and error-estimator equivalence are explicitly unqualified.

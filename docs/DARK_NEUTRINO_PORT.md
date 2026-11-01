@@ -39,3 +39,33 @@ The [integral seal](../audit/full-port-execution-2026-10-31/dark-neutrino/integr
 All eight common XML controls, log energy and both finite endpoints pass 44 native finite-difference checks. The largest scaled discrepancy is 3.316e-6, below the unchanged 3e-5 gate. Independent native outgoing-energy adaptive integration agrees within4.86e-11; 16→32 value and all-coordinate gradient refinement pass. Both isolated11-coordinate forward/reverse proofs pass. The original coarse lower-endpoint stencil failure is preserved; smaller steps reduce the discrepancy to6.94e-8. The original cancelled-relative dot check is also retained. Its replacement uses the independently saved Jacobian's absolute term sum, with unchanged2e-10 tolerance, and an additional componentwise reverse-product comparison; this method and the saved results have separate [independent review](../audit/full-port-execution-2026-10-31/review-dark-neutrino-integrals/qualified-results-v1/result.json).
 
 This profile integrates the ordinary kinematically checked density with shared model, PDG and integrator masses. Native `COHDNuXSec::Integral` instead copies the interaction, skips both checks, and has a distinct default numerical tolerance contract. That actual total, independent mass-consumer variation, arbitrary geometries and complete tunes are not promoted by this seal.
+
+## Literal native Default totals
+
+The separate [literal-total seal](../audit/full-port-execution-2026-10-31/dark-neutrino/total-seal-v1/seal.json)
+qualifies the recorded native `COHDNuXSec/Default` procedure for 32 C12/Ar40
+states at E=1/4 GeV and both muon-neutrino signs. It retains the skipped process
+and kinematics checks, transformed integration range, and native QAG settings:
+relative tolerance 1e-5, absolute tolerance `DBL_MAX`, and maximum 200 evaluations.
+Every recorded nominal and perturbed case takes 93 evaluations. The pure result
+is in GeV⁻² per nucleus; the observer records the native 10⁻³⁸ cm² conversion.
+
+Four profiles separate unitarity-constrained and independent four-element
+mixings from shared and independently varied model, PDG-threshold and integrator
+masses. All 9/11 coordinates per profile, including log energy, pass 80 two-step
+five-point native checks; maximum scaled discrepancy is 1.444e-6 against the
+unchanged 3e-5 gate. Nominal values agree within 6.59e-16. Four focused tests and
+four isolated eager/JIT/JVP/VJP proofs pass, with raw operator arrays retained.
+The [independent saved-result review](../audit/full-port-execution-2026-10-31/review-dark-neutrino/total-qualified-results-v1/result.json)
+reconstructs all stencils and operator products and checks 324 native vectors,
+2,592 rows, 103 loaded images, source identities and active XML precedence.
+
+This is equivalence to the recorded numerical procedure, not integral
+convergence. Against the separately refined ordinary-density calculation,
+the two common profiles differ by about 0.30949% and 0.024816%. The original
+native-error-estimator equivalence check failed its 2e-11 gate (maximum
+1.124e-10); its diagnostic and failure remain preserved and unqualified. A
+reviewed status-only guard leaves all 32 values and complete Jacobians bitwise
+unchanged and recognizes the local saturation branch; it does not certify all
+branch topologies. The explicit four-element mixing and PDG-extension conditions
+still apply. Broader domains and complete dark tunes remain open.

@@ -77,3 +77,8 @@ tensor inputs. The seal verifies 180 native vectors/1,440 rows, seven existing
 focused tests and these four isolated proofs. This does not qualify arbitrary
 blend endpoints, signed-span topology, finite bins, totals or a tune. The
 separate exponential/PW/blend continuation remains outside this linear seal.
+
+The [independent linear-profile review](../audit/full-port-execution-2026-10-31/review-qel-crpa-linear-results/result.json)
+verifies all 180 native vectors, 88 reconstructed finite differences, preserved
+pre-resume records and the four isolated proofs against their exact nominal
+rows and eleven-coordinate Jacobians. It introduces no additional domain.

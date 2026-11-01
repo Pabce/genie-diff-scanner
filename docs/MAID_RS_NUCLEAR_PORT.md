@@ -38,6 +38,10 @@ and child-status propagation. The final seal binds fixture and derivative
 inputs to the already immutable elementary seal and the new native cache;
 later profiles appended to a shared progress file cannot change that identity.
 
+The [independent saved-result review](../audit/full-port-execution-2026-10-31/review-maid-rs-nuclear-results/result.json)
+checks all fresh native rows, inherited stencils and both full-coordinate
+operator arrays against that sealed identity.
+
 Raw gradient status remains unqualified. The numerical receipts apply to the
 listed profiles and matched states only. They do not cover nuclear momentum,
 binding, Pauli effects, sampled or deterministic nuclear averaging, nuclear

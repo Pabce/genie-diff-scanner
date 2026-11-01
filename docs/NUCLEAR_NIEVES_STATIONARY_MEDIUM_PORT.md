@@ -30,3 +30,22 @@ fixed-state kernels remain unchanged.
 
 The independent source review is recorded in
 [review-nieves-stationary-medium](../audit/full-port-execution-2026-10-31/review-nieves-stationary-medium/source.json).
+
+The preserved diagnostic identified a real-Lindhard logarithm interface just
+above the Pauli cut. A separate live geometry helper now splits at both roots
+of each exact Fermi-surface polynomial
+`(2 sigma EF u - T)^2 - 4 kF^2 (u^2+T)`, where
+`T=2 mi u+mi^2-mf^2`. Both signs in the native logarithm factors remain
+represented. Simple roots use implicit polynomial derivatives; inactive cuts
+share the lower endpoint tangent. This changes only quadrature panels.
+
+Seven structural tests and an independent algebra/source review pass. Reusing
+the same two native LFG vectors, the split order64/128 neutrino rules differ
+by 1.656e-9 relative and the finer rule agrees with native within 8.87e-11;
+the antineutrino finer rule agrees within 6.61e-11. A fresh processing pilot
+uses rules64/128 for all four original profiles and retains the old failure.
+Its native receipts are reused only with identical native build/config/profile
+identities. Delta/complex branch coverage and integrated derivatives remain
+separate requirements; the raw API still does not report a quadrature error.
+The source review is
+[911548f86](../audit/full-port-execution-2026-10-31/review-nieves-stationary-medium/lindhard-panels-v1/result.json).

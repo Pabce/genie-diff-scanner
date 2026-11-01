@@ -525,3 +525,17 @@ neutron configurations, 1,296 native points and all five scalar coordinates
 at two native steps. Four tests and six isolated JVP/VJP proofs pass. This
 provider seal does not qualify the ongoing ordinary MAID or RS density,
 projection and total calculations.
+
+The [slow-rescaling charm density](CHARM_SLOW_PORT.md) now qualifies800 nominal
+values and all3/7 XML coordinates in its two PDF profiles. Twenty two-step
+native derivative checks and two isolated proofs pass; the independent review
+includes the fixed PDF-topology asset. Integrals and nuclear folding stay open.
+
+Nieves fixed-state evidence now additionally covers the
+[RPA-on/Coulomb-off profile](../audit/full-port-execution-2026-10-31/nuclear-nieves/medium-seal-v1/seal.json),
+with all42 XML controls and an isolated72-state JVP/VJP proof, and
+[864 Coulomb/Qvalue value states](../audit/full-port-execution-2026-10-31/nuclear-nieves/coulomb-values-seal-v1/seal.json).
+The latter distinguishes the default native potential from the independently
+refined potential; their sampled density difference reaches0.4503%. Signed
+negative responses retain UNQUALIFIED status. No full nuclear average or total
+is promoted by either slice.

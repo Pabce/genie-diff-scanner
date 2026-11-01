@@ -407,3 +407,8 @@ now pass both43-coordinate two-step native campaigns. The96→192 projection
 refinement covers all43 gradients, and84 utility cases cover target/table
 choices. The seal verifies356 native receipts and exact XML namespace membership.
 Full phase-space integration, thresholds and native totals remain open.
+
+The [stationary Bosted outgoing projection](BOSTED_CHRISTY_PORT.md) now has
+40 native values, a146-coordinate derivative bridge and four isolated cases.
+Its GeV^-3 per unit-cosine measure uses physical geometry masses separately
+from fitted PM/MP. Finite outgoing bins and moving targets remain open.

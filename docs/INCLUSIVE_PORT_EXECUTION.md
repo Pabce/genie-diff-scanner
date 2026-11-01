@@ -564,3 +564,9 @@ density and finite-bin seal, with independent review. The explicit optional
 Kinematics registry controls the tested EM cut; the earlier ineffective-cut
 claim is withdrawn and preserved in the evidence. Eight tests and four isolated
 proofs pass. CRPA/HF/hybrid profiles and total-domain integration continue.
+
+The [HE inner n2 projection](HE_LEPTON_PORT.md) now has an independently reviewed
+seal for all eleven channels: 110 C12 states, 52 native derivative checks,
+independent adaptive integration and three isolated execution groups. Exact
+amplitude-zero panels and the rounded n2=1 value extension are explicit.
+The repaired outer pilot passes three cases; full outer qualification continues.

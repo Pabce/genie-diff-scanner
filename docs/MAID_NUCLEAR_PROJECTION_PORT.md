@@ -58,3 +58,8 @@ Raw gradients remain unqualified outside these receipts. The other three RS
 selectors currently have value evidence only in these projection seals. No arbitrary target, physical-mass or kinematic
 derivative, finite bin, total, nuclear fold or tune-dispatch qualification is
 implied.
+
+The ordinary Default 380-coordinate outgoing closure has an independent
+[saved-result review](../audit/full-port-execution-2026-10-31/review-maid-nuclear-projection/default-results-v1/result.json),
+which verifies the inherited native stencils, projection payloads, full
+Jacobian transport and both actual isolated operators without new science runs.

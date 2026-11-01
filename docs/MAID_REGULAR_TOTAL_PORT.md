@@ -60,9 +60,19 @@ The guard-only repair leaves accepted ordinates exactly unchanged and is
 independently reviewed in
 [the guard resolution](../audit/full-port-execution-2026-10-31/review-maid-integrals/guard-resolution.json).
 
+A separate [massive-lepton seal](../audit/full-port-execution-2026-10-31/maid/integral-massive-p33-seal-v1/seal.json)
+adds a muon on a free proton at 4 GeV and an antitau on a free neutron at
+12 GeV, with the same Default P33-only contract. Its 156 native vectors contain
+300 integral rows. All 36 selected XML controls pass two native steps
+(maximum scaled error 8.69e-8); 20×32 to 32×48 refinement changes values by at
+most 1.92e-9 and derivatives by 1.51e-7. Four independent adaptive comparisons
+pass the status, error and evaluation-cap checks, and both complete
+36-coordinate isolated JVP/VJP proofs pass. These two massive-lepton fixtures
+do not qualify arbitrary masses, energies or threshold derivatives.
+
 Raw gradient status and numerical error remain unqualified/NaN. Selected
 receipts are required for any derivative or convergence claim. The separate
-[DirectAS-RSOriginal P33 total](MAID_RS_REGULAR_TOTAL_PORT.md) now has its own
-20-coordinate qualification. Muon/tau, other resonances and the remaining
-RS-provider extensions are ongoing work; neither general phase-space boundaries
-nor all advertised MAID selectors are covered by these bounded total slices.
+[four named RS-provider P33 totals](MAID_RS_REGULAR_TOTAL_PORT.md) each have a
+20-coordinate qualification. Other resonances and unrepresented flavor/energy
+profiles remain open; neither general phase-space boundaries nor all advertised
+MAID selectors are covered by these bounded total slices.

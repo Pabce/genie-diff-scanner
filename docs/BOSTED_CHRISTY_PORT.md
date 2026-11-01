@@ -1,0 +1,79 @@
+# Bosted–Christy electromagnetic response profile
+
+The isolated `models/bosted_christy.py` response helpers transcribe the pinned
+GENIE BostedChristyEMPXSec implementation into pure JAX. They are dependencies
+of an inclusive electromagnetic fit, an alternative to exclusive RES/SPP
+composition. They must not be added to overlapping resonance descriptions.
+
+The first bounded slice is the named `Fit` profile's proton transverse and
+longitudinal, and deuterium transverse responses. `sigma_resonance` and
+`sigma_nonresonance` return GeV^-2; the fitted microbarn normalization is an
+explicit constant supplied from the resolved native observer. The deuterium
+selector forces transverse response, as native. Every one of the 141 scalar
+or vector XML coordinates consumed by these helpers is an explicit numerical
+input. The native angular momenta, damping and other internal fit constants
+are separate inputs. Raw helper calls are unchecked; point thresholds and
+singular parameter configurations require an explicit declared domain.
+
+The [response seal](../audit/full-port-execution-2026-10-31/bosted-christy/response-seal-v1/seal.json)
+records 120 values at scaled error 2.25e-15 and all 141 coordinates at two
+native central-difference steps. Maximum scaled derivative error is 1.90e-6
+against the unchanged 2e-5 gate. Three focused identity tests and three isolated
+native-free value/JIT/JVP/VJP cases over all 141 inputs pass. This is not
+yet a complete differential XSec, nuclear smearing,
+finite-integral, tune-routing or full-family qualification. The remaining
+Fit controls include mass roles PM/AM/MD, the deuterium MEC term, nuclear
+removal/kF/p18 maps, nuclear fit/EMC vectors, and four optional W/Q² bounds.
+
+The pinned source contains limitations that must remain visible:
+
+- `Integral` dereferences `fXSecIntegrator`, which neither constructor nor
+  `LoadConfig` initializes. The observer never calls this undefined path.
+  A future deterministic supported-density integral is a separate observable.
+- The A<2 branch with W²<=1.155 leaves W1 and R uninitialized. Those free-target
+  points are excluded explicitly, with no fabricated physical zero.
+- The free p/n choice uses actual target Z, not the selected hit PDG. The
+  observer uses ion-encoded A=1 targets and exports actual A/Z.
+- `ValidKinematics` checks configured W/Q² bounds only. It does not impose
+  generic RES energy or charged-lepton support. The response contraction uses
+  massless electron kinematics; future projections must preserve the distinct
+  configured fit masses and actual interaction mass.
+- UseMEC controls only the deuterium extra contribution. The A>2 MEC2009 term
+  is unconditional in the owning XSec implementation.
+
+Source attribution remains with Igor Kakorin, the GENIE Collaboration and the
+Christy–Bosted fits. The native observer calls the linked owning helper code
+and exports its actual resolved arrays; it does not reimplement the reference
+responses. Source/configuration inventory is under
+`audit/full-port-execution-2026-10-31/bosted-christy/source-plan-v1`.
+
+
+The exact helper grid uses W = 1.1, 1.232, 1.5, 1.7 and 2.5 GeV, and
+Q² = 0.01, 0.3, 2 and 8 GeV², with six response components at each point.
+Value errors are normalized by the largest response magnitude at that point;
+derivative errors use that normalization and the coordinate scale. Five
+columns are locally zero at the nominal fit: Resbp[6], ResbD[6], ResAL0[1],
+Resd[1] and Rese[1]. They remain explicit inputs and were checked natively;
+these local zeros are not global inactivity claims.
+
+The original coarse MP stencil failed. A separate native step study found
+errors 2.75e-4, 1.72e-5, 1.08e-6 and 6.72e-8 under successive fourfold step
+reductions, consistent with central-difference curvature. The accepted
+campaign uses fixed fractions 1.25e-5 and 3.125e-6 for all coordinates, with
+the original gate and unchanged production source. Its saved complete
+Jacobian and native cache were reused only after source/identity checks.
+The failed attempt and all four diagnostic stencils remain archived.
+
+The advertised native `Default` separately fails construction on missing
+`NBostedChristyFitEM-ResAT0ps`. This is distinct from the named `Fit` response
+profile and from the uninitialized integrator pointer. No native Integral
+was called. The [independent source review](../audit/full-port-execution-2026-10-31/review-bosted-response/source-review.json)
+checks the literal resonance widths, amplitudes, branching residuals,
+deuterium special damping and nonresonance formulas without broadening the
+bounded numeric scope.
+
+A separate free-target density layer is in development.
+Its presence does not extend the helper seal to a complete cross section;
+it keeps PM distinct from MP, target-Z selection, native cuts and singular
+free-target domains explicit. Nuclear smearing and separately declared
+supported-density integrals remain unfinished.

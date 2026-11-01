@@ -41,8 +41,20 @@ request/output bytes and both prior immutable seals. The
 rechecks all inherited and fresh stencils, the exact transported Jacobian and
 both raw operator arrays without new scientific runs.
 
-Raw gradients remain unqualified outside these receipts. The ordinary
-`Default` and other three RS selectors currently have value evidence only in
-this projection seal. No arbitrary target, physical-mass or kinematic
+The separate [ordinary Default seal](../audit/full-port-execution-2026-10-31/maid/nuclear-default-projection-seal-v1/seal.json)
+adds all 380 regular XML coordinates at the same 168 matched E=4 GeV
+stationary nuclear states. It binds the immutable
+[Default nuclear density seal](../audit/full-port-execution-2026-10-31/maid/nuclear-default-seal-v1/seal.json)
+and [Default free outgoing seal](../audit/full-port-execution-2026-10-31/maid/default-projection-seal-v1/seal.json),
+reconstructing all 760 inherited and ten fresh selected nuclear stencil
+comparisons through the exact native Jacobian. Maximum scaled discrepancy is
+`1.6361e-5`, below the unchanged `2e-5` gate. Two additional isolated Ar40-proton
+and Fe56-neutron proofs exercise the actual nuclear outgoing entry point,
+checking all 380 JVP/VJP components against the transported full Jacobian.
+The 48 availability coordinates remain excluded. This seal reuses the five
+verified native projection vectors and adds no new scientific native calls.
+
+Raw gradients remain unqualified outside these receipts. The other three RS
+selectors currently have value evidence only in these projection seals. No arbitrary target, physical-mass or kinematic
 derivative, finite bin, total, nuclear fold or tune-dispatch qualification is
 implied.

@@ -97,3 +97,21 @@ malformed inputs, physical zeros and unsupported arithmetic are distinct.
 No nuclear smearing, native Integral, Default construction, tune dispatch or
 full-family closure is claimed. A supported-box integral with live cut controls
 is under separate development and does not change this seal's scope.
+
+The stationary outgoing-lepton projection is separately accepted in the
+[projection seal](../audit/full-port-execution-2026-10-31/bosted-christy/projection-seal-v1/seal.json).
+`bosted_christy_projection.outgoing_density` returns GeV^-3 per target per unit
+cosine; divide by 2π for per sr. Its exact incident/final electron masses and
+physical hit-nucleon mass are explicit geometry inputs. They do not replace,
+or move with, the fit XML masses PM/MP. The Jacobian is 2 M p_in p_out/W.
+
+The same forty W/Q² images pass native Tl/cosine comparison at 4.78e-12.
+All 146 projected XML partials agree with the transformed prior native
+finite-difference stencils (maximum scaled error1.36e-6); 585 prior native
+receipts were verified and reused with no fresh finite-difference calls,
+because the physical coordinate map has no represented XML dependence.
+The separately computed projected AD agrees with transformed point AD at
+2.85e-11. Three independent massive-map/measure tests and four isolated
+native-free value/JIT/JVP/VJP cases pass. A source-only independent review
+checks the mass signs, determinant and native KineUtils branch. This does
+not qualify outgoing finite bins, moving nuclear targets or native totals.

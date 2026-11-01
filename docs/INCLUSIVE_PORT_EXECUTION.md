@@ -759,3 +759,21 @@ coordinate occurrences, 266 derivative checks, 563 native vectors and 13
 isolated proofs. Independent review verifies the seven-profile continuation
 and the exact inactive other-target columns in its reused Ca40 proofs. Arbitrary
 blend topology and complete tune closure remain open.
+
+The [ordinary MAID outgoing projection](MAID_DEFAULT_PROJECTION_PORT.md)
+now adds 3,668 values across seven profiles, with all 380 regular Default XML
+controls and two actual all-coordinate operator proofs independently reviewed.
+The [three additional RS-provider MAID densities](MAID_RS_DENSITY_PORT.md)
+also passed review: 1,440 values, 552 derivative checks and six full-92 proofs.
+Other-profile XML and observable scopes remain explicit in each package.
+
+The [optional averaged Nieves tensor helper](NUCLEAR_NIEVES_AVERAGED_PORT.md)
+now has independent review of all 45 controls, 90 derivative checks and four
+all-coordinate isolated groups. This is a dependency qualification; physical
+nuclear-state averages and totals retain their separate requirements.
+
+The [AR coherent finite-lepton bins](COHERENT_AR_INTEGRALS_PORT.md) now qualify
+the two recorded C12 E1 CC/NC bins and all five energy/bin coordinates. Value
+and gradient refinement, 20 native derivative checks and both full operator
+proofs passed independent review. Earlier failed coarse rules remain recorded;
+full totals and arbitrary-bin/flavor coverage are still open.

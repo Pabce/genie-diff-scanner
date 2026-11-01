@@ -593,3 +593,17 @@ The [native dispatch wrappers](NATIVE_DISPATCH_PORT.md) now pass independent
 review for 68 states, 408 outputs and four continuous coordinates using actual
 native Norm/Linear/Hybrid wrappers with instrumented children. Physical child
 composition and complete nominal/full-XML tunes remain unfinished.
+
+The [MAID regular P33 total](MAID_REGULAR_TOTAL_PORT.md) now qualifies all36
+selected XML controls for its two recorded free-nucleon E4 states, with independent
+adaptive values, 72 derivative checks and two isolated proofs. Full resonance
+sums, native cached totals, massive flavors and RS alternatives stay separate.
+
+The [Smith–Moniz occupation derivative bridge](../audit/full-port-execution-2026-10-31/nuclear-smith-moniz/occupation-ad-bridge-v2/result.json)
+retains the exact native forward expression and evaluates its analytic derivative
+without exponential overflow. Existing point and finite-bin derivatives were
+replayed from saved evidence; fresh full-total derivatives continue.
+
+Developing HE outer and dark-neutrino integral pilots passed independent native
+adaptive comparisons. Their broader derivatives and isolated execution remain
+active requirements; the pilots do not qualify full models or tunes.

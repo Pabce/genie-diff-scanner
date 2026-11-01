@@ -1,45 +1,49 @@
 # Live HEDIS NLO channel density
 
-`models/hedis_nlo_xsec.py` composes the live LO quark tables and massless NLO
-nucleon tables into the native stationary HEDIS channel density. All seventeen
-continuous XML controls remain explicit inputs. The module is developing raw
-code; it supplies no derivative, observable, total or complete-tune certificate.
+`models/hedis_nlo_xsec.py` composes live LO quark tables and massless NLO nucleon
+tables into the native stationary channel density. All seventeen represented
+continuous XML controls remain explicit. The bounded certificates below do not
+qualify arbitrary domains, finite observables, totals or complete tunes; the
+raw API retains conservative gradient status flags.
 
-Native HEDIS sums the signed LO channel structure functions before contracting
-and clipping the nucleon response. For a positive channel contraction and a
-positive nucleon LO contraction, it applies the positive nucleon NLO/LO ratio.
-A zero nucleon denominator leaves the positive channel unchanged. The same
-propagator, species multiplicity, kinematic cuts and optional lepton-mass terms
-then give the density in GeV^-4 per target, in dx dQ². It does not identify each
-NLO structure-function component with a separate quark event channel.
+Native HEDIS sums signed LO channel structure functions before contracting and
+clipping the nucleon response. A positive channel and positive nucleon LO
+contraction receive the positive nucleon NLO/LO ratio. A zero nucleon denominator
+leaves the positive channel unchanged. Propagator, species count, cuts and
+optional lepton-mass terms then give GeV^-4 per target in dx dQ². NLO components
+are not treated as independent quark event channels.
 
-LO table generation uses the explicit PDF quark masses and global PDF-domain
-clamping. The multiblock implementation requires the loader's common x/flavor
-axes and touching, ordered Q² intervals; at a shared boundary it selects the
-upper block. NLO generation instead preserves its separately declared strict
-PDF-domain policy. Required failed table construction remains a failure even
-when the requested kinematic point lies outside physical support.
+LO generation uses explicit PDF quark masses and global PDF-domain clamping.
+The multiblock construction requires the loader's common x/flavor axes and
+touching ordered Q² intervals; a shared boundary selects the upper block.
+NLO preserves its distinct strict PDF-domain policy. Failed required table
+construction remains a failure even outside the point's physical support.
 
-The completed nominal pilot rebuilds all tables inside the pure graph and
-compares360 preserved native CSMS/HERA densities: CC/NC, proton/neutron and
-neutrino/antineutrino, with three points per quark channel at E=10000GeV on
-deuterium. Mass terms are disabled in this fixture. The largest scaled density
-difference is3.551e-15; all physical-zero masks agree. The supplied native quark
-structure functions also agree within6.597e-15. This pilot uses literal binary32
-NLO storage and full-precision table serialization; its NLO gradients remain
-explicitly undefined. It creates no new native samples.
+The literal nominal pilot rebuilds all tables and compares360 original native
+CSMS/HERA densities: all CC/NC, p/n and neutrino/antineutrino profiles, three
+points per quark channel, E=10000GeV on deuterium, mass terms disabled. Maximum
+scaled difference is3.551e-15 and all zero masks agree. Native quark SF values
+agree within6.597e-15. Literal binary32 NLO gradients remain undefined.
+
+The separate continuous4×8 profile covers90 points across all30 CC/NC proton-
+neutrino quark channels at E=1e6GeV. Native nominal agreement is4.819e-11.
+Coefficient-rule refinement64→128 changes values by at most2.091e-12 and the
+seventeen-column scaled Jacobian by6.955e-8. All seventeen represented XML
+coordinates pass two native stencil steps:72 fresh configurations,6,480 rows,
+maximum scaled error2.051e-6 under the unchanged2e-5 gate. Wmin and some EW
+columns are locally zero in these fixtures; they are not globally inactive.
 
 Three focused tests cover signed SF sums, the zero-denominator branch and
-failure-status propagation. Independent source review is recorded in
-`review-hedis-nlo-xsec/source-review.json`. The two queued preflight launches
-were stopped before scientific work to correct driver field/selector names;
-their scripts and stop records remain saved. All360 scientific comparisons are
-in `hedis/NLO-density-pilot-v3`.
+failure-status propagation. Four isolated full-graph cases pass eager/JIT,
+literal gradient-status and continuous JVP/VJP checks with no native runtime
+access. Independent source/reference/result reviews are retained. The owning
+seal additionally verifies raw archives, loaded-image hashes and generated
+native tables. Completed evidence is in `hedis/massless-nlo-seal-v1/seal.json`
+under the full-port audit; earlier queued driver-preflight corrections remain
+recorded and did not discard scientific calculations.
 
-A separate native HEDIS observer links the reviewed continuous APFEL archive.
-Its source differs from the original observer only in the cache namespace and
-advertised numerical-policy strings. The native HEDIS class sources are still
-included unchanged. Build and independent source-bridge evidence are retained
-under `hedis/continuous-density-reference-build-v1` and
-`review-hedis-continuous-density-reference`. Continuous value/refinement, XML
-finite differences and isolated execution remain unfinished qualification work.
+The continuous native observer changes only the cache namespace and advertised
+numerical-policy strings, and links the separately reviewed continuous APFEL
+archive. Native HEDIS class sources remain included unchanged. This certificate
+is distinct from the literal rounded map. Finite W–Q² bins, outgoing-lepton
+projections, full totals, massive schemes and tune dispatch remain unfinished.

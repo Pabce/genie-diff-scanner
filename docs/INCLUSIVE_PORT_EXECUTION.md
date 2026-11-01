@@ -468,3 +468,19 @@ The [Alvarez–Ruso direct current](COHERENT_AR_CURRENT_PORT.md) now qualifies
 four C12 points and20 scalar coordinate-derivative comparisons, with four tests
 and two isolated proofs. This uses the current-state wavefunction profile;
 native cache history, the Interaction wrapper and integrals remain separate.
+
+The [high-energy Born helpers](HE_BORN_PORT.md) now qualify324 scalar values
+and four kinematic/mass derivative columns at two steps, with three tests and
+an isolated36-state proof. Radiative densities and integrals remain separate.
+
+The [Bosted nuclear density](BOSTED_CHRISTY_NUCLEAR_PORT.md) now qualifies96
+nominal values and all208 represented XML coordinates at two steps, with three
+tests and three isolated groups. The positive-ion-key domain remains explicit;
+projection, integration and default-tune routing continue separately.
+
+The [live massless HEDIS NLO graph](HEDIS_NLO_DENSITY.md) now has a bounded
+combined SF/density seal: literal nominal values with undefined rounded-map
+gradients, and separate continuous-reference checks for16 SF and17 density
+coordinates. Six tests and14 isolated cases pass. Original tiny-component
+failures and the observer-order erratum remain preserved. Massive schemes,
+finite integrals, totals and complete tunes are still unfinished.

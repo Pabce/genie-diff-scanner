@@ -1,79 +1,62 @@
-# Fresh massless HEDIS NLO composition
+# Live massless HEDIS NLO structure functions
 
-`models/hedis_nlo_massless.py` implements a developing pure CSMS/ZM-VFNS
-structure-function graph. It rebuilds the construction grids and coefficients,
-evaluates the named-PDF asset and alpha_s table, selects the active flavors,
-performs the equal-scale rotations, assembles component operators, contracts
-and joins their subgrids, and applies the public component accessors and GENIE
-normalization. Coefficients and weak-charge combinations are not supplied as
-frozen caches. The module remains raw and does not certify a full tune.
+`models/hedis_nlo_massless.py` rebuilds the CSMS/ZM-VFNS construction grids and
+coefficients, evaluates the named PDF and alpha_s assets, selects active flavors,
+performs the equal-scale PDF rotations, builds and contracts component operators,
+joins the subgrids, applies component cutoffs and forms GENIE's public structure
+functions. No coupling-dependent coefficient basis is frozen outside the call.
+The raw API retains conservative status flags; the bounded evidence below does
+not qualify arbitrary profiles or a complete tune.
 
-`at_scale` exposes the thirteen EW controls plus `XGrid-Min`, with explicit
-x and Q². `structure_tables` also exposes both Q²-grid endpoints, constructing
-the native logarithmic midpoint axes inside the call. PDF tables and metadata,
-charm/bottom masses, current, target, neutrino sign, grid topology and numerical
-policy are explicit inputs. Grid positions stay live while their static topology
-is checked on every call. The CSMS top threshold is bottom mass plus0.1GeV.
+`at_scale` exposes thirteen EW controls and `XGrid-Min`; `structure_tables` also
+exposes both Q²-grid endpoints and constructs the native logarithmic midpoint
+axes inside differentiation. The PDF assets, charm/bottom masses, current,
+target, sign, grid topology and numerical policy are explicit. CSMS sets the
+top threshold to the bottom mass plus0.1GeV. Q=sqrt(Q²) and APFEL's round-trip
+square remain distinct from GENIE's original Q² in the external normalization.
 
-The two policies have different numerical meanings:
+Two numerical policies are preserved:
 
-- `literal_float32` uses native unsplit DGAUSS coefficient construction and
-  both binary32 storage assignments before double contraction. The terminal
-  coefficient slot uses the observed fresh-process zero state. Gradients are
-  explicitly undefined; no straight-through narrowing derivative is supplied.
-- `continuous_log` uses the separately validated geometric-log coefficient
-  quadrature and double operators. The native component floor remains. Its
-  derivatives are raw/unqualified, with explicit exclusions at topology,
-  threshold, interpolation, cutoff and Rho-branch boundaries. It is not a
-  derivative of the rounded native calculation.
+- `literal_float32` uses the native unsplit DGAUSS coefficient construction,
+  binary32 coefficient/operator storage and the observed fresh-process zero
+  terminal slot. Its gradients are explicitly undefined. No straight-through
+  narrowing derivative is supplied.
+- `continuous_log` uses the separately validated geometric-log quadrature and
+  double operators. Its reference is a distinct APFEL build with double SC/Op
+  storage and five NLO coefficient calls split at knots at tolerance1e-9.
+  It is not a derivative of the rounded native calculation.
 
-Both policies preserve Q=sqrt(Q²), its round-trip square in APFEL's PDF,
-alpha_s and flavor routing, and GENIE's original Q² in the external NC
-normalization. The normalization follows component rounding/interpolation/
-cutoff; the separately normalized F2 and FL are subtracted to form F1.
-Absent PDF flavors are zero only within the supported PDF domain. Required
-PDF extrapolation returns `UNSUPPORTED`; malformed controls return
-`INVALID_INPUT`, distinct from coefficient-controller `NONCONVERGED`.
-A source-reviewed outer guard fixes malformed table endpoint status while
-preserving all finite-input numerical arithmetic.
+The literal8×8 HERA fixture covers all eight CC/NC, p/n and neutrino/antineutrino
+profiles:1,536 public values agree with original native GENIE tables within
+8.43e-10. The continuous4×8 fixture covers CC/NC proton-neutrino profiles at the
+explicit parameters in `continuous-composition-pilot-v2/parameters.json`.
+All sixteen represented XML coordinates pass two native stencil steps;
+maximum scaled error is1.473e-6 under the declared2e-5 gate. Refinement from
+64 to128 coefficient nodes gives maximum value change3.785e-12 and scaled
+Jacobian change4.441e-7. Locally zero columns remain represented.
 
-The first completed table campaign covers all eight CC/NC, p/n and neutrino/
-antineutrino profiles of the source-identified HERA CSMS8×8 fixture. Its1,536
-literal values agree with the saved native GENIE tables within8.43e-10 relative
-error. All sixteen controls remain explicit live inputs; this is a nominal
-value comparison, not a sixteen-control derivative certificate. Three focused
-status/domain tests pass. The original one-profile pilot additionally records
-a continuous/native difference up to1.174e-5, retained as a numerical-policy
-difference rather than promoted under the literal agreement gate.
+The corrected v3 direct observer reproduces512 nominal native table values
+exactly numerically. Its earlier v2 observer used an algebraically equivalent
+weak-angle expression with a different division order; the former source-order
+alignment claim was incorrect. Original source, binaries, documentation and
+results are retained under `massless-observer-order-erratum-v1`. The wider
+16-profile v2-observer matrix is diagnostic: public values pass their original
+gate, but four Rho=0 NC internal-component comparisons remain failed. The
+independent stage diagnostic traces the tiny heavy-F3 differences to PDF
+interpolation roundoff amplified by cancellation. That does not change the
+internal-component gate or qualify a new cancellation policy.
 
-`reference/apfel_massless_sf.cxx` provides a direct unchanged APFEL observer
-using the same fresh named-PDF initialization. Its eight-profile bridge agrees
-with the existing GENIE-produced tables within1.09e-15. Each process records
-its explicit input, native output, loaded-image identities and asset hashes.
-The v2 observer used an algebraically equivalent weak-angle expression with a
-different division order from GENIE. The earlier source-order alignment claim
-was incorrect. Its measured bound applies only to those tested profiles. The
-original source, documentation and all results are preserved in
-`massless-observer-order-erratum-v1`; v3 restores GENIE's successive division
-order and uses separate binary paths. The Rho=0 cancellation diagnostic is
-unaffected by this correction.
+Three focused tests and ten isolated SF execution cases pass. Independent
+source, observer-bridge and saved-result reviews are retained. The combined
+bounded SF/density seal is `hedis/massless-nlo-seal-v1/seal.json` under the
+full-port audit. It verifies12,133 current source/runtime/evidence files,
+including actual native archives and generated table manifests. The earlier
+32→64 grid-derivative refinement failure and all component failures are kept.
 
-Completed evidence is under
-`audit/full-port-execution-2026-10-31/hedis/massless-composition-pilot-v1`,
-`massless-status-guard-v1`, `massless-tables-values-v1` and
-`massless-native-bridge-v1`. Independent source review and its guard closure
-are under `review-hedis-nlo-massless`. Wider threshold/component comparisons,
-isolated execution, full XML variations, numerical refinement and continuous
-reference derivative checks are still in progress. There is no HEDIS NLO
-density, finite-observable or total qualification from these table results.
-
-Massive FONLL/FFNS, nontrivial evolution intervals, PDF extrapolation and
-nondefault scale ratios are unfinished separate profiles. APFEL3.1.1 source
-identity and GPLv3 attribution are retained in
-[the dependency report](HEDIS_NLO_PRIMITIVES.md). The distinct continuous
-reference build records its exact patch, rebuilt COMMON declarations and
-incremental build receipts; it never replaces the literal reference library.
-
-The [live NLO density composition](HEDIS_NLO_DENSITY.md) now has a separate
-360-row nominal comparison. Its raw status and derivative limitations are
-independent of the structure-function development evidence above.
+Required PDF extrapolation returns `UNSUPPORTED`; malformed controls return
+`INVALID_INPUT`, distinct from numerical `NONCONVERGED`. Cutoff, topology,
+threshold and Rho-branch derivative exclusions remain explicit. Massive
+FONLL/FFNS, nontrivial evolution intervals and nondefault scale ratios remain
+separate unfinished work. See [the dependency report](HEDIS_NLO_PRIMITIVES.md)
+for pinned APFEL source identity and GPLv3 attribution, and
+[the density report](HEDIS_NLO_DENSITY.md) for the composed channel observable.

@@ -37,3 +37,26 @@ inputs and native public-density reconstruction are checked for every profile.
 and runtime/source identities. This qualifies only the recorded values;
 derivatives, initial-state averages, integrals and wider profiles remain
 unqualified.
+
+A separate selected-control continuation is being prepared for four matched
+C12/Ar40 signed-muon states with BR Default, RPA and Pauli enabled, Coulomb
+disabled, default relative shift .03 and exact-C12 shift .08. Its 49 proposed
+coordinates are the 42 form-factor/model controls, four selected table cells,
+both selected shifts and radius. The two C12 rows are physical veto zeros;
+they remain explicit and are not used to imply an active response derivative.
+The global Pauli provider is independently exported and asserted as LocalFGM,
+even though Nieves' ordered Lindhard provider is BR. Radius therefore moves
+the local final-species Pauli input separately from the table cells.
+
+The new observer changes provenance checks only. It preserves the earlier
+observer's numerical body through the exact five-replacement bridge in
+`xml-source-v1`. Two processor failures are retained before any accepted
+derivative result: the first incorrectly expected an exported diagnostic
+potential to vanish when the Coulomb selector was off; the second used a
+NumPy boolean mask where an integer species index was required. The corrected
+processor checks the actual disabled selector and finite diagnostic, then
+validates the selected table cell by integer index. It reuses the unchanged
+four-row native nominal output under its original request and image identities.
+The named `evaluate` function is AST-identical across all three processors.
+This continuation and its planned isolated operators do not yet expand the
+qualified derivative scope.

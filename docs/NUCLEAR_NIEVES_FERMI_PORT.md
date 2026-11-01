@@ -1,7 +1,7 @@
-# Developing Nieves provider and Fermi-table dependency
+# Nieves provider and Fermi-table dependency
 
 `nuclear_nieves_fermi` implements the input selection used by native
-`CNCTCLimUcalc`. Numerical qualification is in progress; this helper alone
+`CNCTCLimUcalc`. The bounded helper profile below is qualified; this helper alone
 does not promote a cross section, nuclear-state law, binding rule or integral.
 
 The discrete selector is the actual result of
@@ -48,6 +48,12 @@ native finite-difference comparisons pass the unchanged 3e-6 gate; the largest
 scaled difference is 1.558e-8. The forward comparison is 1.003e-12 under the
 3e-10 gate. This evidence is in
 [xml-v1/summary.json](../audit/full-port-execution-2026-10-31/nuclear-nieves-fermi/xml-v1/summary.json).
-Six isolated execution proofs and final integrity sealing are pending.
+Six isolated execution proofs pass for all 36 selected states and seven
+coordinates per profile, including eager/JIT values and saved-Jacobian
+JVP/VJP comparisons without native libraries or reference-file access.
+The [package seal](../audit/full-port-execution-2026-10-31/nuclear-nieves-fermi/seal-v1/seal.json)
+verifies 62 native vectors, 1,332 rows, 102 loaded-image identities, the XML
+namespace and 945 file identities. The isolated proofs took 37.54 seconds in
+total. These are dependency values and selected-cell/radius derivatives only.
 Additional branch domains and downstream cross sections remain separate
 acceptance work. Existing sealed local-density and Coulomb profiles are unchanged.

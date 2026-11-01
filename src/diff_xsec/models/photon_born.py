@@ -1,0 +1,29 @@
+"""Photon Born squared amplitudes for the coherent high-energy channel.
+
+Polynomial expressions transcribed from GENIE Born.cxx (Alfonso Garcia),
+Copyright (c) 2003-2025, The GENIE Collaboration.
+Terms: https://genie-mc.github.io/copyright.html
+The local source-v1 transcription receipt preserves source and operation trees.
+Inputs/constants are explicit; this module never imports the native runtime.
+"""
+import jax.numpy as jnp
+from .high_energy_born import couplings, rho2
+
+def transverse(s12, s13, q2, lepton_mass_squared, *, constants):
+    """Native nonnegative PXSecPhoton_T expression; support belongs to consumers."""
+    s12, s13, Q2, ml2 = map(jnp.asarray, (s12, s13, q2, lepton_mass_squared))
+    c = couplings(constants)
+    mw2 = constants.mass_w * constants.mass_w
+    value = (4*rho2(c.alpha)*(jnp.pi*jnp.pi)*(jnp.power(ml2,4)*s12*(2*jnp.power(mw2,2)*jnp.power(s12,2) - 2*mw2*Q2*s12*s13 + jnp.power(Q2,2)*s13*(-s12 + s13)) + jnp.power(ml2,3)*(-2*jnp.power(mw2,3)*jnp.power(s12,3) + jnp.power(Q2,2)*(s12 - s13)*s13*(-(Q2*s12) + jnp.power(s12,2) + Q2*s13 - 3*s12*s13) + 2*jnp.power(mw2,2)*jnp.power(s12,2)*(3*Q2*s12 - 2*jnp.power(s12,2) + 2*Q2*s13 + s12*s13) + mw2*Q2*s12*(Q2*jnp.power(s12,2) - Q2*jnp.power(s13,2) - 2*s12*jnp.power(s13,2))) + jnp.power(ml2,2)*(-6*jnp.power(mw2,4)*jnp.power(s12,3) + 2*mw2*Q2* (-(Q2*s12*(s12 - 3*s13)) + jnp.power(Q2,2)*(s12 - s13) + jnp.power(s12,2)*(s12 - s13))*(s12 - s13)*s13 + jnp.power(Q2,2)*(s12 - s13)*jnp.power(s13,2)*(-2*Q2*s12 + 2*jnp.power(s12,2) + 2*Q2*s13 - 3*s12*s13) + 2*jnp.power(mw2,3)*jnp.power(s12,2)*(2*jnp.power(s12,2) - 3*Q2*(2*s12 + s13)) + jnp.power(mw2,2)*s12*(2*jnp.power(s12,2)*jnp.power(s12 - s13,2) + jnp.power(Q2,2)*(s12 - s13)*s13 - 2*Q2*s12*(jnp.power(s12,2) - 8*s12*s13 - 2*jnp.power(s13,2)))) - 2*jnp.power(mw2,2)*jnp.power(s12,2)*(2*jnp.power(mw2,4)*s12 + jnp.power(Q2,2)*jnp.power(s13,2)*(-s12 + s13) - 2*jnp.power(mw2,3)*(2*jnp.power(s12,2) - Q2*s13 + s12*s13) + jnp.power(mw2,2)*(4*Q2*s12*(s12 - 2*s13) + jnp.power(Q2,2)*(-s12 + s13) + 2*s12*jnp.power(s12 + s13,2)) + 2*mw2*s13*(jnp.power(Q2,2)*(s12 - s13) - s12*(jnp.power(s12,2) + jnp.power(s13,2)) + Q2*(-jnp.power(s12,2) + 2*s12*s13 + jnp.power(s13,2)))) + ml2*(10*jnp.power(mw2,5)*jnp.power(s12,3) - jnp.power(Q2,2)*(Q2 - s12)*jnp.power(s12 - s13,2)*jnp.power(s13,3) + 2*jnp.power(mw2,4)*jnp.power(s12,2)*(3*Q2*s12 - 4*jnp.power(s12,2) + 4*Q2*s13 - 3*s12*s13) + mw2*Q2*(s12 - s13)*jnp.power(s13,2)*(2*jnp.power(Q2,2)*(s12 - s13) + 2*jnp.power(s12,2)*(s12 - s13) + Q2*s12*(-3*s12 + 5*s13)) + jnp.power(mw2,3)*s12*(2*Q2*s12*(5*jnp.power(s12,2) - 16*s12*s13 - jnp.power(s13,2)) + jnp.power(Q2,2)*(-3*jnp.power(s12,2) + 2*s12*s13 + jnp.power(s13,2)) + 2*jnp.power(s12,2)*(jnp.power(s12,2) + 6*s12*s13 + jnp.power(s13,2))) - jnp.power(mw2,2)*s13*(jnp.power(Q2,3)*jnp.power(s12 - s13,2) - 2*jnp.power(s12,3)*jnp.power(s12 - s13,2) + jnp.power(Q2,2)*s12*(-5*jnp.power(s12,2) + 8*s12*s13 - 3*jnp.power(s13,2)) + 2*Q2*jnp.power(s12,2)*(3*jnp.power(s12,2) - 9*s12*s13 + 2*jnp.power(s13,2))))))/(jnp.power(mw2,3)*jnp.power(s12,2)*jnp.power(ml2 - mw2 + s13,2)*jnp.power(ml2 - mw2 - s12 + s13,2)*jnp.real(c.sw2))
+    return jnp.maximum(0., value)
+
+
+def longitudinal(s12, s13, q2, lepton_mass_squared, *, constants):
+    """Native nonnegative PXSecPhoton_L expression; support belongs to consumers."""
+    s12, s13, Q2, ml2 = map(jnp.asarray, (s12, s13, q2, lepton_mass_squared))
+    c = couplings(constants)
+    mw2 = constants.mass_w * constants.mass_w
+    value = 2*rho2(c.alpha)*Q2*jnp.power(mw2,-3)*(jnp.pi*jnp.pi)*jnp.power(s12,-2)*jnp.power(ml2 - mw2 + s13,-2)*jnp.power(ml2 - mw2 - s12 + s13,-2)* ((s12 - s13)*jnp.power(ml2,5)*jnp.power(s12,2) - 2*s12*jnp.power(ml2,4)*(2*mw2*jnp.power(s12,2) - (Q2 - s12)*(-3*s12*s13 + jnp.power(s12,2) + 2*jnp.power(s13,2))) + jnp.power(ml2,3)*(-2*(s12 - s13)*jnp.power(mw2,2)*jnp.power(s12,2) + 2*mw2*s12*(Q2*(9*s12*s13 - 5*jnp.power(s12,2) - 2*jnp.power(s13,2)) + s12*(-11*s12*s13 + 3*jnp.power(s12,2) + 4*jnp.power(s13,2))) + (s12 - s13)*(jnp.power(Q2,2)*jnp.power(s12 - 2*s13,2) + jnp.power(s12,2)*(-6*s12*s13 + jnp.power(s12,2) + 6*jnp.power(s13,2)) - 2*Q2*s12*(-5*s12*s13 + jnp.power(s12,2) + 6*jnp.power(s13,2)))) + 2*jnp.power(ml2,2)*(4*(2*s12 - s13)*jnp.power(mw2,3)*jnp.power(s12,2) + (Q2 - s12)*s13*(Q2*(s12 - 2*s13) + s12*(-s12 + s13))*(-3*s12*s13 + jnp.power(s12,2) + 2*jnp.power(s13,2)) + s12*jnp.power(mw2,2)*(Q2*(-11*s12*s13 + 7*jnp.power(s12,2) - 2*jnp.power(s13,2)) + s12*(15*s12*s13 - 11*jnp.power(s12,2) + 2*jnp.power(s13,2))) - mw2*((s12 - s13)*jnp.power(Q2,2)*jnp.power(s12 - 2*s13,2) + jnp.power(s12,2)*(-11*s13*jnp.power(s12,2) + jnp.power(s12,3) + 20*s12*jnp.power(s13,2) - 8*jnp.power(s13,3)) - 2*Q2*s12*(-10*s13*jnp.power(s12,2) + jnp.power(s12,3) + 17*s12*jnp.power(s13,2) - 6*jnp.power(s13,3)))) + 4*jnp.power(mw2,2)*jnp.power(s12,2)*(-(s13*(Q2 - 7*s12 + 4*s13)*jnp.power(mw2,2)) + (s12 - 2*s13)*jnp.power(mw2,3) + mw2*(2*Q2 - s12 - 2*s13)*jnp.power(s13,2) + (-Q2 + s12)*jnp.power(s13,3)) + ml2*(-15*(s12 - s13)*jnp.power(mw2,4)*jnp.power(s12,2) + 2*s12*jnp.power(mw2,3)*(Q2*(7*s12*s13 - 3*jnp.power(s12,2) + 2*jnp.power(s13,2)) + s12*(-21*s12*s13 + 9*jnp.power(s12,2) + 4*jnp.power(s13,2))) + jnp.power(mw2,2)*((s12 - s13)*jnp.power(Q2,2)*jnp.power(s12 - 2*s13,2) + jnp.power(s12,2)*(-31*s13*jnp.power(s12,2) + jnp.power(s12,3) + 60*s12*jnp.power(s13,2) - 14*jnp.power(s13,3)) - 2*Q2*s12*(-14*s13*jnp.power(s12,2) + jnp.power(s12,3) + 27*s12*jnp.power(s13,2) - 6*jnp.power(s13,3))) - 2*mw2*s13*((s12 - s13)*jnp.power(Q2,2)*jnp.power(s12 - 2*s13,2) + jnp.power(s12,2)*(-8*s13*jnp.power(s12,2) + jnp.power(s12,3) + 11*s12*jnp.power(s13,2) - 4*jnp.power(s13,3)) + Q2*s12*(15*s13*jnp.power(s12,2) - 2*jnp.power(s12,3) - 25*s12*jnp.power(s13,2) + 10*jnp.power(s13,3))) + (s12 - s13)*jnp.power(s13,2)*jnp.power(Q2*(s12 - 2*s13) + s12*(-s12 + s13),2)))/jnp.real(c.sw2)
+    return jnp.maximum(0., value)
+
+

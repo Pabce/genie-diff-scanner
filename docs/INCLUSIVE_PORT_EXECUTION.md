@@ -696,3 +696,22 @@ recorded C12 integrals across GRV98LO/BYPDF, including all XML controls, energy
 and four moving edges. All 40 derivative checks, value/gradient refinement,
 independent adaptive comparisons and two isolated proofs passed the recorded
 gates and review. The native total and broader nuclear/flavor domains remain open.
+
+The [stationary nuclear RS-provider MAID density](MAID_RS_NUCLEAR_PORT.md)
+adds 1,440 native values and a reviewed species-count transport of all 92
+matched elementary XML controls, plus ten fresh nuclear derivative checks.
+Two actual nuclear isolated proofs pass. Nuclear motion, Pauli effects and
+full nuclear integrals remain separate.
+
+The [free RS-provider MAID outgoing projection](MAID_RS_PROJECTION_PORT.md)
+adds 800 native values and all 92 matched DirectAS XML controls. Independent
+review closes the earlier fixture-linkage finding by binding the immutable
+elementary evidence, four new native vectors and both isolated proofs.
+Other selectors' XML controls, finite bins and mass derivatives remain open.
+
+The [selected empirical-MEC total composition](EMPIRICAL_MEC_TENSOR_PORT.md)
+now qualifies its two Ar40 E=.3 CC/EM profiles with the actual deterministic
+SuSAv2 child. All 22 parent/child coordinate occurrences and 44 native checks
+pass independent review. The two isolated proofs verify directional JVP and
+VJP products against the saved full gradients; they do not export separate
+VJP components. Literal stochastic/cached child totals and tunes remain open.

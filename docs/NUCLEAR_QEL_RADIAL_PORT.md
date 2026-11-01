@@ -154,12 +154,17 @@ computes four new ones; its largest p32→64 point change is 6.210e-8. The
 [full r4/p64 pass](../audit/full-port-execution-2026-10-31/nuclear-qel-radial/momentum64-full-v1/summary.json)
 then completed, reusing all 13 available radius values. Its total
 is `1.1946367463037654e-10`, a 2.955e-8 change from r4/p32. The separate r8/p64
-continuation has 3,128 radial nodes and preserves bounded checkpoint handoffs.
-No value or gradient acceptance is implied by these diagnostics; the radial
-order comparison is still pending.
+continuation completed all 3,128 radial nodes in 196 bounded chunks, giving
+`1.1946367455866345e-10`, a 6.003e-10 change from r4/p64. The chunks took
+4,281 seconds of compute and retain the complete saved-node evidence. A
+saved-only closure verifies all weights, nodes, identities and the total.
+Selected c16→32, q32→64 and phi24→48 checks at 15 radii change conditional
+values by at most 4.463e-12; they are sampled diagnostics, not a complete
+multiaxis or gradient certificate. No final native or gradient acceptance is
+implied by this pure value refinement.
 
-Still required are stronger radial-order and inner-rule refinement,
-independent native numerical closure, active nuclear XML finite differences including R0,
+Still required are independent fine native numerical closure,
+active nuclear XML finite differences including R0,
 integrated FF-gradient refinement with a source-backed compositional bridge,
 and physics validation of the checked acceptance API. The SF1d and MB replacement sampler-law issues,
 other nuclear models, wider targets/flavors and complete tune dispatch remain

@@ -484,3 +484,11 @@ gradients, and separate continuous-reference checks for16 SF and17 density
 coordinates. Six tests and14 isolated cases pass. Original tiny-component
 failures and the observer-order erratum remain preserved. Massive schemes,
 finite integrals, totals and complete tunes are still unfinished.
+
+The [Alvarez–Ruso Interaction wrapper](COHERENT_AR_WRAPPER_PORT.md) now has
+17 native points, exact prepared-current derivative bridges, a native azimuth
+check and two isolated execution proofs. Its polar projection remains active.
+
+The [Bosted nuclear outgoing projection](BOSTED_CHRISTY_NUCLEAR_PORT.md) now
+qualifies96 values and all208 represented XML coordinates at two steps, with
+three isolated cases. Finite-bin integrals continue separately.

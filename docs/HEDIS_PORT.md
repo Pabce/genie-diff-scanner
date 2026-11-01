@@ -113,3 +113,8 @@ NLO port. The bounded alpha_s and massless coefficient prerequisites are now
 is still in development; [live construction grids and bases](HEDIS_APFEL_GRID.md)
 now have separate bounded value/derivative evidence. A frozen coefficient basis
 cannot establish full XML closure.
+
+The separately [sealed massless coefficient construction](HEDIS_APFEL_CONVOLUTION.md)
+now distinguishes continuous geometric coefficients from the literal unsplit
+DGAUSS/binary32 SC profile. It does not qualify an NLO structure function or
+cross section.

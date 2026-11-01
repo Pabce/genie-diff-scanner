@@ -58,3 +58,8 @@ structure-function arrays. The independently verified
 records the actual compiler flags and narrowing assignments. Pre-rounding
 algebra is not an exact smooth representation of that rounded native map;
 ordinary straight-through derivatives through these casts are not acceptable.
+
+The separately [sealed massless coefficient construction](HEDIS_APFEL_CONVOLUTION.md)
+now distinguishes continuous geometric coefficients from the literal unsplit
+DGAUSS/binary32 SC profile. It does not qualify an NLO structure function or
+cross section.

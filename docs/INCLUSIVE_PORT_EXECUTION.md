@@ -392,3 +392,8 @@ The [Bosted–Christy response helpers](BOSTED_CHRISTY_PORT.md) now qualify141
 XML coordinates,120 values and three isolated operator cases. The named Fit
 profile is explicit; the missing Default child and undefined native Integral
 remain documented. Free/nuclear cross-section layers are separate work.
+
+[APFEL massless coefficient construction](HEDIS_APFEL_CONVOLUTION.md) now has
+separate continuous and literal-storage evidence:1,810 values/four native
+derivative stencils,35,328 bit-identical SC scalars,11 tests and four isolated
+cases. Operator, structure-function and full HEDIS NLO closure remain open.

@@ -51,3 +51,20 @@ def test_invalid_input_and_native_zero_are_distinct():
     tie=sm.density(parameters,state,spec,8.,.5,.3,state.fermi_momentum,constants=constants)
     assert int(tie.gradient_status[0])==Status.UNDEFINED_DERIVATIVE
     with pytest.raises(ValueError):sm.Spec(Target(12,6,False),14)
+
+
+def test_native_occupation_primal_and_analytic_overflow_tangents():
+    # Native subtraction order is retained even where exp overflows or the
+    # subtraction rounds to zero. Decimal gives an independent derivative.
+    import decimal
+    values=np.array([-1000.,-710.,-100.,-2.,0.,2.,100.,700.,710.,1000.])
+    native=lambda x:1-1/(1+jnp.exp(x))
+    np.testing.assert_array_equal(jax.jit(sm._fermi_empty)(values),jax.jit(native)(values))
+    with decimal.localcontext() as ctx:
+        ctx.prec=70
+        expected=np.array([float((x:=decimal.Decimal(str(v)).exp())/(1+x)**2) for v in values])
+    forward=np.asarray(jax.jit(lambda x:jax.jvp(sm._fermi_empty,(x,),(jnp.ones_like(x),))[1])(values))
+    reverse=np.asarray(jax.jit(jax.grad(lambda x:jnp.sum(sm._fermi_empty(x))))(values))
+    assert np.isfinite(forward).all() and np.isfinite(reverse).all()
+    np.testing.assert_allclose(forward,expected,rtol=3e-14,atol=1e-307)
+    np.testing.assert_array_equal(forward,reverse)

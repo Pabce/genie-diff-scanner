@@ -8,6 +8,7 @@ Resolved utility kF/removal and native masses are explicit portable inputs.
 """
 from dataclasses import dataclass
 from typing import NamedTuple
+import jax
 import jax.numpy as jnp
 from diff_xsec.core.contracts import Measure,Prediction,Status
 from diff_xsec.models import free_weak
@@ -48,6 +49,25 @@ class Spec:
             raise ValueError('Native CC process requires neutron for neutrino and proton for antineutrino')
 
 
+@jax.custom_jvp
+def _fermi_empty(exponent):
+    """Exact native primal with the analytic derivative evaluated stably.
+
+    Native exp overflow leaves a finite empty-state occupation of one. Its
+    analytic derivative is exp(-abs(x))/(1+exp(-abs(x)))², which also preserves
+    the finite limiting tangent without an inf/inf in automatic differentiation.
+    No physical boundary, occupation value or temperature is modified.
+    """
+    return 1-1/(1+jnp.exp(exponent))
+
+
+@_fermi_empty.defjvp
+def _fermi_empty_jvp(primals,tangents):
+    exponent,=primals;tangent,=tangents
+    small=jnp.exp(-jnp.abs(exponent))
+    return _fermi_empty(exponent),small/(1+small)**2*tangent
+
+
 def _raw(parameters,medium,constants,energy,q2,nu,momentum,sign):
     """Literal tensor contraction, returning its explicit native support tests."""
     mi,mf,mt,ml,kf,binding=medium;c=constants;mn=c.mean_nucleon_mass
@@ -64,7 +84,7 @@ def _raw(parameters,medium,constants,energy,q2,nu,momentum,sign):
     pf=jnp.sqrt(jnp.where(pf2>0,pf2,1.))
     flux=(ep-p*sk*sp)**2-p2*(1-sp*sp)*(1-sk*sk)
     root=jnp.sqrt(jnp.where(flux>0,flux,1.))
-    final_empty=1-1/(1+jnp.exp((pf-kf)/c.final_fermi_temperature))
+    final_empty=_fermi_empty((pf-kf)/c.final_fermi_temperature)
     factor=parameters['CKM-Vud']**2*mn*mn*jnp.pi*(mt*p/((4*jnp.pi/3)*kf**3*q3*root))*(p<=kf)*final_empty
     a2=p2/(mn*mn);a3=a2*sp*sp;a6=p*sp/mn;a7=ep/mn
     a4=a7*a7;a5=2*a7*a6;k3=nu/q3;k4=(3*a3-a2)/q3sq;k5=(a7-a6*k3)*mt/mn

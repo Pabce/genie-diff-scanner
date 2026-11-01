@@ -106,3 +106,16 @@ branch, not the RFG transfer integral; no alias substitutes one for the other.
 The A<4 branch, its radiative/Pauli factors and full nuclear response also
 remain separate. The exact source-backed next steps are retained in the
 [phase contract](../audit/full-port-execution-2026-10-31/nuclear-smith-moniz/phase-contract-v1/PLAN.md).
+
+The occupation derivative now uses an exact-primal numerical representation:
+`1 - 1/(1 + exp(x))` retains the native forward arithmetic, while its analytic
+JVP uses `exp(-abs(x))/(1 + exp(-abs(x)))**2`. The former automatic derivative
+became nonfinite after `exp(x)` overflowed at high transfer even though the
+native occupation stayed finite at one. No occupation law, temperature or
+boundary changed. `occupation-ad-bridge-v2/result.json` proves expanded-primal
+AST identity against the archived source, bit-identical values and all 43
+projected partials, and unchanged finite-bin values with all 48 partials agreeing
+within 1.362e-17 scaled. Four tests include an independent Decimal derivative,
+JVP and VJP at ordinary and overflow exponents. Earlier native seals retain their
+original identities; this explicit source bridge carries their bounded evidence
+to the new helper. Full-total derivatives remain a separate qualification.

@@ -390,3 +390,10 @@ all37 AGKY,66 uncached-KNO and39 cached-factor XML controls, finite-W histogram
 integrals, source/status bridges and38 isolated cases. The seal verifies733 native
 configurations and679,298 rows. Cached cross-section integrals and full tune
 composition remain open.
+
+[Full-support DIS NC and EM profiles](GENERAL_DIS_FULL_INTEGRALS.md) now pass
+all27 XML coordinates at two derivative steps, independent refinement and isolated
+execution. Each seal verifies112 native receipts and runtime/configuration identity;
+large scientific caches remain local with versioned payload hashes. The exact
+E10 C12/proton, SF/PDF-floor0.91/0.86 profiles do not qualify default-floor tunes,
+native adaptive Integral results or nuclear folds.

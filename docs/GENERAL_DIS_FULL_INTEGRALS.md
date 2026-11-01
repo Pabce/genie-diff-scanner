@@ -87,3 +87,31 @@ including an unresolved charm-support/PDF-knot priority case, remain outside
 the promoted derivative domain. The all-control NC continuation and a five-control
 EM pilot use the repaired geometry and reuse only exactly matching native
 requests. Their full-profile qualifications remain pending.
+
+## Completed NC and EM profiles
+
+Both E=10 GeV stationary C12 struck-proton profiles use SF/PDF floors0.91/0.86
+and the fresh-total density over full kinematic support. Each passes all27
+represented XML coordinates at two FD steps, including current-inactive controls.
+
+| Current | Value, GeV^-2 | Maximum scaled XML error | Value refinement | Gradient refinement |
+| --- | ---: | ---: | ---: | ---: |
+| NC muon neutrino | 2.885261869042057e-10 | 2.10e-8 | 6.24e-8 | 5.62e-7 |
+| EM electron | 0.04730062139586651 | 6.99e-7 | 1.52e-10 | 2.07e-7 |
+
+The [NC seal](../audit/full-port-execution-2026-10-31/dis-general/full-NC-seal.json)
+and [EM seal](../audit/full-port-execution-2026-10-31/dis-general/full-EM-seal.json)
+verify112 native receipts each, including111 lossless request archives, and the
+actual configuration/library identities. Independent review recomputes all110
+scalar checkpoints per current, FD arithmetic and refinement. Current isolated
+value/JIT/JVP/VJP tests pass. An explicit earlier/current source-history bridge
+closes helper files omitted from the original processing manifests; the
+[topology-asset supplement](../audit/full-port-execution-2026-10-31/dis-general/full-NC-EM-topology-closure.json)
+adds the unchanged GRV98 triangle topology.
+
+Large native caches remain intact locally and are excluded from Git; the commit
+contains the scalar evidence, identity manifests, reviews and exact payload hashes.
+Retain the local cache directories for exact historical resume. These profiles
+do not establish adaptive native Integral convergence, nominal/default-floor
+tune reproduction, another target/energy, nuclear momentum folding or a complete
+tune. All36 original C12 controls and acceptance gates remain unchanged.

@@ -1,5 +1,7 @@
 # G21 dependency audit
 
+**2026-11-01 reviewed campaign update:** [Six bounded component profiles](REVIEWED_CAMPAIGNS_2026_11_01.md) have passed saved-evidence review. Complete tune qualification remains open; the C12 36-control regression and its gates are unchanged. The resumed tranche uses at most two Sol/Luna subagents.
+
 The [active inclusive-port execution](INCLUSIVE_PORT_EXECUTION.md) preserves this
 G21 evidence and adds independently scoped interfaces/oracles and model families.
 

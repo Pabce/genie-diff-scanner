@@ -1,5 +1,7 @@
 # Validation contract
 
+**2026-11-01 reviewed campaign update:** [Six bounded component profiles](REVIEWED_CAMPAIGNS_2026_11_01.md) have passed saved-evidence review. Complete tune qualification remains open; the C12 36-control regression and its gates are unchanged. The resumed tranche uses at most two Sol/Luna subagents.
+
 The [active execution report](INCLUSIVE_PORT_EXECUTION.md) records shared contracts,
 isolated native-oracle pilots and incremental family evidence. Each family's
 domain/receipts govern its qualification; none implies all-tune closure.

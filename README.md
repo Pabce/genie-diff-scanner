@@ -1,5 +1,7 @@
 # diff-xsec
 
+**2026-11-01 reviewed campaign update:** [Six bounded component profiles](docs/REVIEWED_CAMPAIGNS_2026_11_01.md) have passed saved-evidence review. Complete tune qualification remains open; the C12 36-control regression and its gates are unchanged. The resumed tranche uses at most two Sol/Luna subagents.
+
 A standalone differentiable framework for inclusive lepton–nucleus cross
 sections, starting with G21 electron scattering and its QE, MEC, RES and DIS
 contributions. The numerical backend is JAX with double precision.

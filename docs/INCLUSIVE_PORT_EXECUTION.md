@@ -839,3 +839,11 @@ construction failures. Its first executable tune-composition route is the
 default GVLE18 list for antielectron-neutrinos on free hydrogen at three
 recorded energies, with seven active consumer coordinates. That bounded
 profile is being implemented; global nominal/full-XML tune lists remain empty.
+
+## Reviewed campaigns and constrained continuation (2026-11-01)
+
+Six saved campaigns are now accepted in their declared profiles: nuclear Ahrens, single-kaon outgoing, synthetic EvtLib, stationary Nieves RPA, physical RES totals and MAID fallback. See the [scope, original gates and exclusions](REVIEWED_CAMPAIGNS_2026_11_01.md) and [acceptance record](../audit/resume-tranche-2026-11-01/reviewed-profiles-seal.json). All full-class/full-tune completion flags remain unchanged. The active bounded continuation is GVLE free-H Default-list composition; agent concurrency is capped at two subagents with Sol/Luna routing.
+
+### First accepted bounded default-list tune profile
+
+[GVLE18 Default free-H anti-nue totals](TUNE_GVLE_FREE_H_PORT.md) now pass actual native channel enumeration, component/sum values, all seven consumer-specific XML derivatives at two step sizes, quadrature/Jacobian refinement and isolated eager/JIT/JVP/full-VJP checks. The profile is limited to H1 at 0.005, 0.02 and 0.08 GeV. The [acceptance record](../audit/resume-tranche-2026-11-01/gvle-profile-acceptance.json) is stored separately from the empty global tune qualification lists. This completes the constrained continuation tranche; further scope remains in the task queue.

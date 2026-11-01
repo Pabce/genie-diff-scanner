@@ -658,3 +658,8 @@ states and all43 XML controls for its BBA07/Dipole profile. All86 native
 derivative checks and three isolated proofs passed independent review. The
 threshold-only native density, its selected species count and the limits of
 the saved operator evidence remain explicit; nuclear motion and totals continue.
+
+The [Ahrens dark-elastic free density](DARK_ELASTIC_PORT.md) now qualifies320
+ordinary native values and all20 owning XML controls. All80 derivative checks,
+five tests and two isolated proofs with saved operator arrays passed independent
+review. Nuclear suppression, PDG-mass derivatives and totals remain separate.

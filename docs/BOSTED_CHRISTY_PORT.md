@@ -115,3 +115,34 @@ The separately computed projected AD agrees with transformed point AD at
 native-free value/JIT/JVP/VJP cases pass. A source-only independent review
 checks the mass signs, determinant and native KineUtils branch. This does
 not qualify outgoing finite bins, moving nuclear targets or native totals.
+
+The [supported-box seal](../audit/full-port-execution-2026-10-31/bosted-christy/integral-seal-v1/seal.json)
+accepts a separate deterministic observable in `bosted_christy_integrals`:
+E=10 GeV free proton/neutron, user W[1.1,2] GeV and Q²[.05,2] GeV²,
+intersected with explicit configured W[1.2,1.8] and Q²[.1,1.5]. Its result
+is GeV^-2 per A=1 target. All four XML cuts move real boundaries in this
+profile. All146 coordinates pass two native FD steps (maximum scaled
+error1.20e-7). The24/32→40/48 rule refinement is6.53e-16 in value and
+6.81e-14 in scaled derivatives. Native Gaussian comparison is1.64e-15;
+a separately adaptive direct-W/Q² integration agrees within2.74e-11 with
+status0 and no exhausted panel cap. These are numerical comparisons, not
+rigorous model or quadrature uncertainty bounds.
+
+The integral requires an explicit box above both the uninitialized free-W
+region and the pion threshold, positive Q², and positive internal outgoing
+energy throughout active support. Live meson thresholds and resonance knots
+partition the squared-W/log-Q² rule. It preserves any invalid/unqualified
+child disposition even when signed values sum positive. That status-only
+repair followed the unchanged146-column campaign; its archived arithmetic
+bridge, five focused tests, successful fine-rule child statuses and two
+native-free value/JIT/JVP/VJP proofs preserve the original numerical evidence.
+An initial constant-folded status observer differed by two ULP from the
+saved dynamic-parameter value; its overstrict bitwise assertion is retained.
+The dynamic-input comparison uses the existing2e-13 standalone roundoff gate.
+
+This supported box is never labelled the native `Integral`, which remains
+undefined by its uninitialized integrator member. It does not establish all
+possible boxes, outgoing finite bins or nuclear/deuterium smearing. The latter
+now have separate unqualified literal20/200/99-bin helper prototypes and a
+bounded value pilot; their XML derivatives and complete nuclear density are
+still unfinished.

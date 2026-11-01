@@ -50,8 +50,13 @@ difference rather than promoted under the literal agreement gate.
 using the same fresh named-PDF initialization. Its eight-profile bridge agrees
 with the existing GENIE-produced tables within1.09e-15. Each process records
 its explicit input, native output, loaded-image identities and asset hashes.
-The first observer build was superseded before native use by matching GENIE's
-weak-angle expression order; the prior source and build receipt remain saved.
+The v2 observer used an algebraically equivalent weak-angle expression with a
+different division order from GENIE. The earlier source-order alignment claim
+was incorrect. Its measured bound applies only to those tested profiles. The
+original source, documentation and all results are preserved in
+`massless-observer-order-erratum-v1`; v3 restores GENIE's successive division
+order and uses separate binary paths. The Rho=0 cancellation diagnostic is
+unaffected by this correction.
 
 Completed evidence is under
 `audit/full-port-execution-2026-10-31/hedis/massless-composition-pilot-v1`,
@@ -68,3 +73,7 @@ identity and GPLv3 attribution are retained in
 [the dependency report](HEDIS_NLO_PRIMITIVES.md). The distinct continuous
 reference build records its exact patch, rebuilt COMMON declarations and
 incremental build receipts; it never replaces the literal reference library.
+
+The [live NLO density composition](HEDIS_NLO_DENSITY.md) now has a separate
+360-row nominal comparison. Its raw status and derivative limitations are
+independent of the structure-function development evidence above.

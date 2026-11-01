@@ -20,7 +20,7 @@ int main() try {
   if((current!="CC"&&current!="NC")||(target!="proton"&&target!="neutron")||(sign!=1&&sign!=-1)
       ||!(xmin>0&&xmin<.1)||!(mw>0&&mz>0)||rho==-1)
     throw std::runtime_error("Invalid profile");
-  double angle=rho==0?sin2:1-std::pow(mw,2)/std::pow(mz,2)/(1+rho);
+  double angle=rho==0?sin2:1.-mw*mw/mz/mz/(1+rho);
   if(!(angle>0&&angle<1))throw std::runtime_error("Invalid weak angle");
   std::unique_ptr<LHAPDF::PDF> pdf(LHAPDF::mkPDF(set,0));
   APFEL::EnableWelcomeMessage(false);

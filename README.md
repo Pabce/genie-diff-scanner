@@ -287,3 +287,9 @@ The original scalar adaptive tolerance discrepancy remains documented, and the
 default Vegas procedure is not qualified. Other coherent models, Rein diffraction
 and full named-tune closure remain open; the C12 implementation and its 36 controls
 are unchanged.
+
+The [portable LHAPDF grid profile](docs/LHAGRID_PORT.md) now has37,240 native values,
+four regular-coordinate derivative stencils, eight focused tests and four isolated
+eager/JIT/JVP/VJP cases. It covers the exact external cteq6 member0 single-Q-subgrid
+logcubic/ForcePositive1 profile in-grid. HEDIS and full high-energy tune closure
+remain separate work.

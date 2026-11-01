@@ -283,3 +283,9 @@ passes analytic tests and saved NC/CC native derivative checks while preserving
 forward nodes/weights exactly; full NC and EM continuations remain active. Bardin
 and Rein–Sehgal coherent pion models are under development, not qualified tune
 components. The existing C12 implementation and36 controls remain unchanged.
+
+The [portable LHAPDF grid profile](LHAGRID_PORT.md) now has37,240 native values,
+four regular-coordinate derivative stencils, eight focused tests and four isolated
+eager/JIT/JVP/VJP cases. It covers the exact external cteq6 member0 single-Q-subgrid
+logcubic/ForcePositive1 profile in-grid. HEDIS and full high-energy tune closure
+remain separate work.

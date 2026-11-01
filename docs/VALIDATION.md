@@ -378,3 +378,9 @@ panel repairs preserve accepted nominal values; the reproduced near-root numeric
 derivative case remains explicitly unqualified. The [DIS integration report](GENERAL_DIS_FULL_INTEGRALS.md)
 records an exact-duplicate-cut derivative repair and its old-native-evidence bridge;
 full NC/EM acceptance remains pending. No full tune is qualified.
+
+The [portable LHAPDF grid profile](LHAGRID_PORT.md) now has37,240 native values,
+four regular-coordinate derivative stencils, eight focused tests and four isolated
+eager/JIT/JVP/VJP cases. It covers the exact external cteq6 member0 single-Q-subgrid
+logcubic/ForcePositive1 profile in-grid. HEDIS and full high-energy tune closure
+remain separate work.

@@ -81,3 +81,7 @@ verifies the 92 native vectors and 172 rows, all 40 derivative checks, both
 refinements, four adaptive comparisons and both isolated operator arrays
 against the exact fine-rule Jacobian. No additional selector, resonance or
 cached-integrator scope is inferred.
+
+An independent [saved-result review of the three additional profiles](../audit/full-port-execution-2026-10-31/review-maid-rs-integral-results/extended-v1/result.json)
+checks their 276 native vectors, 120 finite-difference comparisons, twelve
+adaptive comparisons and six complete 20-coordinate isolated operators.

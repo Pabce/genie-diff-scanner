@@ -41,11 +41,26 @@ The accepted stencil keeps both pion-interface cells and the native count
 unchanged, with the original acceptance gate. No derivative qualification
 extends across those numerical interfaces.
 
-All remaining continuous consumer controls are represented by the development
-mapping: 431 for the ordinary-helicity profile (383 regular candidates and 48
-provider-availability boundary exclusions), and 95 for each RS-provider
-profile. The bounded seal above qualifies only the three width controls.
-Separate full-coordinate native campaigns remain in progress. Outgoing
-projections, finite bins, totals, nuclear folding, additional convention
-selectors and arbitrary boundary derivatives remain open. General raw
-gradient status stays unqualified.
+The separate [full RS-provider seal](../audit/full-port-execution-2026-10-31/maid/rsbw-full-rs-seal-v1/seal.json)
+closes all 95 continuous coordinates for each of
+`DirectAS-RSOriginal-RSOriginalBW` and `DirectAS-RSOriginalP33-RSOriginalBW` on
+the same 104-point electron grid per profile. It verifies 762 native vectors
+and 79,248 rows, 380 two-step derivative comparisons, all actual XML readbacks,
+unchanged support/cap flags and both native Simpson/interface cells at every
+stencil. Maximum scaled derivative errors are 4.46e-8 and 5.03e-7 respectively.
+Four isolated processes check complete 95-coordinate JVP and VJP arrays.
+Local zero columns are listed explicitly and do not imply global inactivity.
+
+The processor-only resonance-order repair preserves the two original native
+vectors and all 95 saved JVP columns; the original failure remains in
+[the repair record](../audit/full-port-execution-2026-10-31/maid/rsbw-mesh-order-repair-v1/result.json).
+The sealer also preserves an initial command-path bookkeeping failure: reused
+native records keep their original v1 command paths, with exact old/new input,
+output and receipt byte linkage.
+
+The ordinary-helicity mapping contains 431 controls: its separate campaign
+continues for 383 regular candidates, with 48 provider-availability boundary
+exclusions. Outgoing projections, finite bins, totals, nuclear folding,
+additional convention selectors and arbitrary boundary derivatives remain
+open for these line-shape profiles. General raw gradient status stays
+unqualified.

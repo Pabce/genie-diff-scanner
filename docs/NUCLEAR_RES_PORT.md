@@ -58,8 +58,39 @@ cover the factor implementation and its execution contract.
 `models/res_nuclear_xsec.py` separately composes the pure elementary RS,
 BSKLN and MK densities with these factors. It retains their support,
 normalization-cell, angular-endpoint and parameter validity contracts.
-This density layer is under its own point and elementary-XML qualification.
+This density layer now has its own bounded point and elementary-XML qualification,
+as recorded below.
 Its natural density unit is GeV⁻⁵ per nucleus. No nuclear integral, folding,
 alternative BSKLN/FF selector or complete tune closure is implied by the
 factor receipt. Errors and qualification belong to the calling checked
 operator; low-level factor `valid`/`regular` flags are not acceptance claims.
+
+## Complete stationary density qualification
+
+The [density seal](../audit/full-port-execution-2026-10-31/weak-res/nuclear-density-seal-v1/seal.json)
+records pure elementary-plus-nuclear predictions against direct native
+`WithPauliBlock` values. The separate E = 20 GeV matrix contains 576 points
+for C12, Ar40 and C13 with all six signed neutrino flavors, both hit species
+and currents, plus both MK measures. Its maximum relative discrepancy is
+1.34e-11. These are the exact recorded W/Q² and pion-angle fixtures; no
+unrestricted energy, angular-endpoint or target certificate is implied.
+
+At E = 5 GeV, 96 additional points test C12/Ar40 and the selected RS/BRS
+resonances or MK channels. Native central differences at two steps pass for
+all represented elementary XML controls: 12 RS, 17 BRS and 29 MK coordinates.
+The maximum value-normalized error is 3.38e-7 against the fixed 1e-4 gate.
+The named BRS default form factors and MKCC/MKEM with Galster/Dipole are
+explicit; other providers or BSKLN variants are not promoted by this slice.
+Pointwise zero columns do not qualify moving-cut integral derivatives.
+
+Seven focused tests and four isolated native-free eager/JIT/JVP/VJP cases
+check complete-density execution. The first test run omitted x64 setup and
+is retained as a failed harness receipt; the corrected x64 run passes.
+The [independent source review](../audit/full-port-execution-2026-10-31/review-res-nuclear-xsec/result.json)
+found no additional support, mass or measure mismatch in this composition.
+
+Stationary RS/BRS supported-density integrals are under separate numerical
+qualification in `res_nuclear_integrals.py`. Their source geometry retains
+the charged-pion Pauli jump in W and both live Pauli Q² interfaces. No
+integral acceptance follows from the point-density seal. Nuclear-state
+convolutions and cached native total/spline behavior remain separate work.

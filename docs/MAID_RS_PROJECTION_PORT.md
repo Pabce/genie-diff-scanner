@@ -35,7 +35,10 @@ images and active XML namespace. Other profiles may append to the original
 campaign without changing these sealed inputs. The
 [source review](../audit/full-port-execution-2026-10-31/review-maid-rs-projection/source.json)
 checks the physical-mass map and conditional XML transport; its original
-fixture-linkage requirement is implemented by the final sealer.
+fixture-linkage requirement is implemented by the final sealer. The
+[independent resolution review](../audit/full-port-execution-2026-10-31/review-maid-rs-projection/resolution.json)
+rechecks all 184 transported stencils, both complete operator arrays and their
+immutable fixture/payload links, closing that provenance finding.
 
 Raw gradient status remains unqualified; the receipts certify only the
 listed matched states and XML directions. This is a point density, not a

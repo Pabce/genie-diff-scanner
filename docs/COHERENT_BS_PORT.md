@@ -62,15 +62,13 @@ The deterministic rule uses ν=Ey and dν/E, plus logarithmic Q² panels with
 Q² dlog(Q²). Physical support boundaries, the PCAC lower boundary, carbon
 knots, the Tpi=1 switch and Berger-fit momentum changes remain live. Exact
 duplicate numerical edges share a tangent; no nearby physical cuts are
-merged or smoothed. Native Gaussian projection, independent adaptive totals,
-outer-rule refinement and all four XML derivatives are still being checked.
-The initial 12-rule Gaussian pilot passes both response settings and CC/NC at
-E=3 GeV. A fine adaptive check reached one panel's evaluation limit and is
-retained as failed evidence despite close values. Continuation increases only
-that explicit evaluation budget. A separate checkpoint-only implementation
-change reduces reverse-mode scratch from 11.94 GB to 5.72 MB in a compile-only
-memory audit; its forward-value/partial bridge is required before promotion.
-The default native adaptive total is not promoted by the prototype.
+merged or smoothed. The four E=3 GeV C12 νμ CC/NC total profiles are now qualified with all
+four continuous XML consumers, native finite differences, independent
+adaptive refinement and isolated value/JVP/VJP execution. See
+[the total contract](COHERENT_BS_INTEGRALS.md) and
+`coherent-bs/integrals-seal-v1/seal.json` for exact values, numerical profiles,
+rematerialization bridge and preserved evaluation-limit failure. This does
+not promote the literal default adaptive return or general geometry domains.
 
 Evidence is under `audit/full-port-execution-2026-10-31/coherent-bs/`:
 `points-v1/summary.json`, `tests-v1/result.json`, `points-xml-v1/` (preserved
@@ -79,7 +77,7 @@ partial attempt), `points-xml-v2/` (preserved coarse-radius failure), `points-xm
 `integral-tests-v1/result.json`, and `integrals-pilot-v1/`. Independent source
 reviews are under `review-coherent-bs/`; numerical qualification is separate.
 
-Remaining work includes completing the bounded total qualification, broader energies and
+Remaining work includes broader energies and
 finite bins, geometry/asset derivative domains, the FM model, Alvarez–Ruso,
 and composed/tune coverage. No event samples or fitted normalization enter
 the comparisons.

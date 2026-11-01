@@ -824,3 +824,10 @@ profiles now have these bounded E4 totals; cached native integrals remain open.
 The [empirical MEC pair/flavor extension](EMPIRICAL_MEC_TENSOR_PORT.md) adds
 21 reviewed values, including ten physical zeros, with no new derivative or
 standalone-domain claim.
+
+The [massive ordinary MAID P33 totals](MAID_REGULAR_TOTAL_PORT.md) now have
+independent review for the recorded proton/muon and neutron/antitau states:
+36 XML controls, 72 derivative checks and two full operators. The
+[two full RSOriginal-width MAID density profiles](MAID_RS_BW_PORT.md)
+also passed review of 190 coordinate occurrences, 380 native checks and four
+full operators. Exact native normalization cells remain part of that contract.

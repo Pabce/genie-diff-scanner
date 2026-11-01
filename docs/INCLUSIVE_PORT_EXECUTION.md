@@ -558,3 +558,9 @@ The [Nieves fixed-state Coulomb qualification](NUCLEAR_NIEVES_COULOMB_QUALIFICAT
 adds all 46 XML controls and radius with 94 native checks, plus six isolated
 execution groups. The converged-potential profile remains distinct from native
 default-vcr numerical gradients; nuclear averaging and totals stay open.
+
+The [SuSAv2 config1 profile](QEL_SUSAV2_GENERAL_PORT.md) now has a bounded
+density and finite-bin seal, with independent review. The explicit optional
+Kinematics registry controls the tested EM cut; the earlier ineffective-cut
+claim is withdrawn and preserved in the evidence. Eight tests and four isolated
+proofs pass. CRPA/HF/hybrid profiles and total-domain integration continue.

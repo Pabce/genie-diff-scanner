@@ -16,10 +16,15 @@ against the predeclared 2e-5 gate. Five focused tests and four isolated
 native-free value/JIT/JVP/VJP cases pass. Six coordinates have local zero
 partials in this fixture; all remain represented.
 
-The full density and physical outgoing projection each passed 96 native
-values across D/C12/Ar40, both hit species, e-/e+, and UseMEC off/on. Their
-208-coordinate XML closure remains in progress. The helper seal does not
-qualify full nuclear XSec, observables or tune routing.
+The full nuclear density is separately sealed in
+[`nuclear-density-seal-v1/seal.json`](../audit/full-port-execution-2026-10-31/bosted-christy/nuclear-density-seal-v1/seal.json).
+It passed 96 native values across D/C12/Ar40, both hit species, e-/e+, and
+UseMEC off/on. All 208 represented XML coordinates pass two native steps at
+E=10 GeV, four W/Q² points per target, e-minus/proton-hit and UseMEC=true;
+maximum scaled discrepancy is 2.503e-6 against the 2e-5 gate. Three focused
+tests and three isolated groups (12 values, all 208 JVP/VJP coordinates) pass.
+The outgoing projection has its own 96-value pilot and its XML closure is
+still in progress. Neither seal qualifies tune routing or other observables.
 
 The inputs preserve the native distinctions:
 
@@ -51,7 +56,7 @@ The helper campaign represents 191 XML coordinates: 141 elementary response
 coordinates, PM/AM/MD, six MEC cells, eight MEC2009 cells, nine EMCalpha cells,
 three EMCc cells and 21 map entries. Its selected map routes span A=2–100.
 Afit and the four XSec cuts are not helper inputs that affect these outputs.
-The developing full nuclear density represents 208 coordinates, adding the
+The full nuclear density represents 208 coordinates, adding the
 13 Afit cells and four cuts. A coefficient that is inactive for one target or
 point is recorded as a local zero partial, not globally removed.
 

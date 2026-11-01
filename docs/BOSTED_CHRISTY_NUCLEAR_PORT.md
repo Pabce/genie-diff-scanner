@@ -91,18 +91,28 @@ check is 9.76e-12. Two focused geometry/status tests and three isolated groups
 (12 values, all 208 JVP/VJP coordinates) pass. There is no outgoing finite-bin,
 general energy or physical-mass derivative, or moving-target claim.
 
-A separate regular-box integral has passed its bounded pilot; the full XML
-closure remains in progress. At E=10
-GeV, its explicit user rectangle W=[2.18,2.42], Q²=[0.08,0.24] is clipped by
-live configured cuts W=[2.2,2.4], Q²=[0.1,0.2]. The conservative domain checks
-prove that every shifted response node stays above its relevant thresholds,
-that deuterium stays on its 20-node branch, that EMC is inside both clamps,
-and that A>2 MEC2009 remains below its literal cutoff throughout the box.
+The separate regular-box integral is qualified in
+[`nuclear-integral-seal-v1/seal.json`](../audit/full-port-execution-2026-10-31/bosted-christy/nuclear-integral-seal-v1/seal.json).
+At E=10 GeV, its explicit user rectangle W=[2.18,2.42], Q²=[0.08,0.24]
+is clipped by live configured cuts W=[2.2,2.4], Q²=[0.1,0.2]. The three
+cases use D/C12/Ar40, electron/proton-hit and UseMEC=true. The conservative
+domain checks prove that every shifted response node stays above its relevant
+thresholds, deuterium stays on its 20-node branch, EMC is inside both clamps,
+and A>2 MEC2009 stays below its literal cutoff throughout the box.
+
 The integral uses dW dQ² and returns GeV⁻² per nucleus, preserving child
-validity statuses. Its pilot agrees with the matching native Gaussian rule
-to 7.36e-16 relative; 8→12 refinement changes values by at most 2.27e-14 and
-four moving-cut derivatives by 1.14e-11. Independent native adaptive results
-at two tolerances agree within 2.52e-10 and 3.44e-12. All four cut derivatives
-pass two native steps, with maximum scaled error 1.12e-9. The other 204 XML
-integral derivatives, boxes crossing discrete surfaces, and native totals
-remain unqualified.
+validity statuses. All 208 represented XML coordinates pass two native steps,
+including the four live cut controls; maximum scaled discrepancy is 1.118e-9
+against the unchanged 2e-5 gate. The 8→12 rule refinement changes values by
+at most 2.27e-14 and all-coordinate gradients by 1.139e-11. Matching native
+Gaussian values agree within 5.52e-16; independent native adaptive results
+at two tolerances agree within 2.52e-10 and 3.44e-12. Three focused tests and
+three isolated all-208-coordinate value/JIT/JVP/VJP groups pass.
+
+The first whole-function reverse compilation was stopped before producing a
+derivative checkpoint; its artifacts are preserved. Scalar-JVP continuation
+reused verified native values and retained the same production formulas,
+inputs and gates. Locally zero columns remain represented. These receipts do
+not qualify boxes crossing discrete surfaces, unrestricted kinematic or
+physical-mass derivatives, outgoing finite bins, other targets/configurations,
+or the undefined native Integral.

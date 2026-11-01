@@ -36,9 +36,11 @@ The corrected run uses the native free-proton ion identity.
 A separately labelled fresh-state direct-density profile is still possible.
 A complete native-total claim requires resolving the native state contract;
 a pure implementation must not silently reproduce query-history artifacts as
-physics. The independent coherent RS work continues, while Rein diffraction
-remains an explicit P16 blocker. Other coherent algorithms are unaffected by
-this particular DFR wrapper path.
+physics. The default DFRXSec total remains explicitly unqualified. Work continues on
+a separately identified fresh-state or caller-preupdated W/Q² profile; that
+profile can represent the intended current x/y/t support without importing
+the history artifact. The full P16 scope remains active. Other coherent
+algorithms are unaffected by this particular DFR wrapper path.
 
 Two separate XML consumers also matter for any later DFR closure:
 `KPhaseSpace::GetTMaxDFR` reads and process-caches CommonParam[Diffractive]'s

@@ -623,3 +623,9 @@ qualify three recorded D/C12/Ar40 cases and all208 XML controls. Independent
 adaptive values,416 derivative checks and three isolated operator proofs pass,
 with a separate saved-result review. Native Integral remains undefined in this
 implementation; the finite-box certificate does not invent that observable.
+
+The [SuSAv2 rectangle total-domain slice](QEL_TENSOR_TOTALS_PORT.md) now
+qualifies its two recorded Ar40 weak/EM states and16 selected XML occurrences.
+The32 native derivative checks and two isolated proofs passed independent
+review. This deterministic integral remains distinct from native stochastic
+integrators and their cache histories.

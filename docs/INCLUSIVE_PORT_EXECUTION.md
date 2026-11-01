@@ -369,3 +369,16 @@ steps,16 domain cases and two isolated execution cases. The CC fresh-total
 integrand and NC supported-density integral retain distinct contracts. Native
 adaptive totals, NC literal fresh-total behavior and nuclear momentum averages
 remain unqualified.
+
+[Finite-target-mass Berger–Sehgal point densities](COHERENT_BS_FM_PORT.md)
+now qualify768 states and three XML controls for both pion-response profiles.
+Separately, four [non-FM Berger–Sehgal totals](COHERENT_BS_INTEGRALS.md)
+qualify four XML consumers, quadrature/gradient refinement and independent
+native adaptive integration. Both packages include isolated execution; neither
+closes the full coherent family.
+
+The explicit [P33 diagnostic profiles](P33_RES_PORT.md) now include three
+form-factor choices with and without Pauli blocking, outgoing projections and
+24 supported finite bins including tau cases. Four XML controls pass two-step
+native derivative checks. The missing Default child and native undefined
+low-W algebra remain explicit limitations, not successful zero predictions.

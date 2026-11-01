@@ -64,3 +64,14 @@ preserves all original angular arithmetic and retains the old binary and
 receipts. Its [exact source bridge](../audit/full-port-execution-2026-10-31/nuclear-nieves-stationary-medium/pauli-provenance-v1/source-bridge.json)
 and subsequent bounded 47-coordinate campaign keep this distinction explicit.
 Integrated derivative and isolated-operator acceptance remain pending.
+
+The 64/128 rules now refine all 47 proposed partials within 1.66e-9 scaled by
+the nominal integral. The direct native finite-difference campaign remains in
+progress. A separate [finite-stencil branch check](../audit/full-port-execution-2026-10-31/nuclear-nieves-stationary-medium/topology-v1/summary.json)
+examines both signs at the nominal state and all twenty nuclear/energy/radius
+perturbations. Monotone ordered-Lindhard inequalities keep the imaginary part
+negative throughout each interval; affine Delta invariants keep both widths
+closed; polynomial extrema give -8.34 < z < -1.14 for both real Delta arguments.
+No complex-cut or expansion interface is crossed in those fixtures. These
+floating-point polynomial checks are bounded evidence, not a rigorous
+directed-rounding certificate or a claim about other states.

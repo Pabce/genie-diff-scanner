@@ -452,3 +452,9 @@ All eleven numeric/selected-XML coordinates pass two-step checks with unchanged
 endpoint topology. Four tests and the isolated twelve-fixture proof pass. The
 failed larger mass stencil remains preserved; threshold/fallback behavior and
 full totals remain outside this certificate.
+
+The [Alvarez–Ruso nuclear and pion-distortion dependencies](COHERENT_AR_PORT.md)
+now qualify144 scalar values and48 real coordinate-derivative comparisons,
+with five tests and four isolated fixtures. The corrected Gaussian-rule
+normalization preserves the failed attempt and reuses its exact native rows.
+Full currents, densities and integrals remain separate work.

@@ -2,8 +2,9 @@
 
 `models/coherent_bs_fm_integrals.py` is an **unqualified** deterministic
 integration prototype for the sealed finite-target-mass point density.
-No native total, XML finite-difference, quadrature-refinement or isolated
-execution campaign has been completed for this module.
+A bounded NC/RS-response native-integral and rule-refinement pilot has
+completed. XML finite differences and isolated total execution remain open;
+the module is not qualified as a completed total profile.
 
 It integrates dQ² dy dt with t and Q² logarithmic rules and nu=E*y panels.
 The five continuous consumer controls are the three point-model controls
@@ -26,6 +27,23 @@ They check the Q² angular band, constant measures, live cap derivatives at
 an exact redundant endpoint, and nu-measure cancellation with moving panel
 roots. These establish neither the native integral nor its convergence.
 
-Next work is a fresh native projection and independent adaptive comparison,
-then rule refinement and all five controls at two finite-difference steps.
+The E=3 GeV C12 nu_mu NC/RS-response pilot reaches native adaptive value
+5.659639946389354e-12 GeV^-2 per nucleus, status zero, with the recorded
+2e-6 tolerance and 3.2-million requested evaluation cap. Pure order16 agrees
+to 5.03e-7; order12→16 value and scaled-gradient refinements are 5.65e-7
+and 2.39e-6. These are bounded pilot results, not error certificates.
+The independent adapter uses native point evaluations, exact conditional
+Q² support and an adaptive dt dy dQ² rule; it records signed samples,
+per-panel errors, status, evaluation count and cap. It does not reproduce
+the default COHXSec adaptive numerical settings.
+
+Evidence is in `coherent-bs-fm/integrals-pilot-rs-nc-v4` below the execution
+audit. The order6→8 gradient-refinement failure and subsequent native
+adaptive cap exhaustion are preserved in v2/v3. Completed pure rules were
+reused after source/input checks. The comparison-metadata repair artifact
+recomputes reused rules' comparisons against the current native result;
+their original per-rule metrics remain historical and unchanged.
+
+Next work covers CC and the carbon pion response, followed by all five
+controls at two native finite-difference steps and isolated execution.
 The sealed FM points and non-FM totals remain distinct completed slices.

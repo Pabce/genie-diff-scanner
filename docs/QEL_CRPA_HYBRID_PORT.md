@@ -58,3 +58,7 @@ confirming no native child was active. A separately hashed wrapper then resumed
 the unchanged scientific driver and exact processing/request identities. It
 batches at most four short phases before releasing the lock; completed native
 vectors and pure derivatives were not recalculated.
+
+The [independent saved-result review](../audit/full-port-execution-2026-10-31/review-qel-crpa-hybrid/microscopic-results-v1/result.json)
+recomputed all accepted values and finite differences, checked the runtime/XML
+and standalone provenance, and found no issue in this bounded scope.

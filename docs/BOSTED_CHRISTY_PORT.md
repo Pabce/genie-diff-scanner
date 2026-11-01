@@ -19,11 +19,10 @@ The [response seal](../audit/full-port-execution-2026-10-31/bosted-christy/respo
 records 120 values at scaled error 2.25e-15 and all 141 coordinates at two
 native central-difference steps. Maximum scaled derivative error is 1.90e-6
 against the unchanged 2e-5 gate. Three focused identity tests and three isolated
-native-free value/JIT/JVP/VJP cases over all 141 inputs pass. This is not
-yet a complete differential XSec, nuclear smearing,
-finite-integral, tune-routing or full-family qualification. The remaining
-Fit controls include mass roles PM/AM/MD, the deuterium MEC term, nuclear
-removal/kF/p18 maps, nuclear fit/EMC vectors, and four optional W/Q² bounds.
+native-free value/JIT/JVP/VJP cases over all 141 inputs pass. This response-helper seal alone does not qualify differential XSec, nuclear smearing,
+finite-integral, tune-routing or full-family qualification. The remaining nuclear
+Fit controls include mass roles AM/MD, the deuterium MEC term, nuclear
+removal/kF/p18 maps, nuclear fit/EMC vectors, The separate free layer below additionally represents PM and four optional W/Q² bounds.
 
 The pinned source contains limitations that must remain visible:
 
@@ -72,8 +71,29 @@ checks the literal resonance widths, amplitudes, branching residuals,
 deuterium special damping and nonresonance formulas without broadening the
 bounded numeric scope.
 
-A separate free-target density layer is in development.
-Its presence does not extend the helper seal to a complete cross section;
-it keeps PM distinct from MP, target-Z selection, native cuts and singular
-free-target domains explicit. Nuclear smearing and separately declared
-supported-density integrals remain unfinished.
+The separate `models/bosted_christy_xsec.py` free-target density is now accepted
+within the [free-density seal](../audit/full-port-execution-2026-10-31/bosted-christy/free-seal-v1/seal.json).
+It keeps PM distinct from MP, selects neutron response from target Z, preserves
+the proton longitudinal/transverse ratio for that neutron response, and applies
+only the native configured cuts. Its measure is d²σ/dW dQ² in GeV^-5 per A=1
+target; this is not an outgoing-lepton density or a per-steradian measure.
+
+Forty E=10 GeV native rows span proton/neutron targets, both hit species and
+electron/positron probes at (W,Q²) = (1.1,.3), (1.232,.3), (1.5,.01), (1.7,2)
+and (2.5,8), in GeV and GeV². Maximum relative value error is 8.19e-16.
+All 146 represented XML coordinates pass two native central-difference steps
+at fractions 1.25e-5 and 3.125e-6, with the unchanged 2e-5 scaled-error gate.
+The four cut columns here have only local interior point derivatives; moving
+cut contributions to an integral require separate evidence. Four focused tests
+and four isolated native-free value/JIT/JVP/VJP cases pass. The first unrolled
+standalone proof reached its compilation time cap; that attempt is preserved.
+The successful proof uses two vectorized target groups with the same inputs,
+source and derivative comparisons.
+
+The raw density retains UNQUALIFIED gradient status. Its external receipts
+cover only those local parameter neighborhoods. The native low-W uninitialized
+branch and zero denominators remain rejected without algebraic continuations;
+malformed inputs, physical zeros and unsupported arithmetic are distinct.
+No nuclear smearing, native Integral, Default construction, tune dispatch or
+full-family closure is claimed. A supported-box integral with live cut controls
+is under separate development and does not change this seal's scope.

@@ -663,3 +663,13 @@ The [Ahrens dark-elastic free density](DARK_ELASTIC_PORT.md) now qualifies320
 ordinary native values and all20 owning XML controls. All80 derivative checks,
 five tests and two isolated proofs with saved operator arrays passed independent
 review. Nuclear suppression, PDG-mass derivatives and totals remain separate.
+
+The [Bosted charged-lepton point/projection extension](BOSTED_CHRISTY_CHARGED_PORT.md)
+now covers384 native pairs across electron, muon and tau probes. Its matched-state
+transport of146/208 XML controls and five isolated proofs passed independent
+review; finite bins and mass derivatives retain their earlier scopes.
+
+The [Nieves Fermi-table dependency](NUCLEAR_NIEVES_FERMI_PORT.md) now qualifies
+288 pilot values and six selected table cells plus radius in both Default/SuSA
+profiles. All28 derivative checks and six isolated proofs passed independent
+review. Full nuclear cross sections and averages continue separately.

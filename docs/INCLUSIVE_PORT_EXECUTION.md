@@ -635,3 +635,9 @@ independently reviewed seal for32 C12 states, all six XML controls and energy.
 All28 derivative checks and two isolated proofs pass; the native Interaction
 copy drops the incoming free-electron bit, which the new wrapper preserves.
 PDG-mass derivatives, near-threshold limits and full dark tunes remain separate.
+
+The [ordinary dark-neutrino integrals](DARK_NEUTRINO_PORT.md) now qualify32
+recorded full-range/finite-bin states and all11 XML/energy/endpoint coordinates.
+All44 native derivative checks and two isolated proofs passed independent
+review. Coarse-stencil and cancelled-dot failures remain recorded; the actual
+skip-check native total and distinct mass consumers have separate work.

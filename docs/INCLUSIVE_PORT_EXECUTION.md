@@ -831,3 +831,11 @@ independent review for the recorded proton/muon and neutron/antitau states:
 [two full RSOriginal-width MAID density profiles](MAID_RS_BW_PORT.md)
 also passed review of 190 coordinate occurrences, 380 native checks and four
 full operators. Exact native normalization cells remain part of that contract.
+
+The [fresh full-scope route audit](../audit/full-port-execution-2026-10-31/closure-gap-refresh-v2/REPORT.md)
+rechecks 55 source candidates, 86 registry exports and 42 default algorithm/configuration
+pairs. The 69 unresolved declarative graphs remain distinct from runtime
+construction failures. Its first executable tune-composition route is the
+default GVLE18 list for antielectron-neutrinos on free hydrogen at three
+recorded energies, with seven active consumer coordinates. That bounded
+profile is being implemented; global nominal/full-XML tune lists remain empty.

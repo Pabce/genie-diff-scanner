@@ -250,7 +250,7 @@ C12 implementation and its 36 controls are unchanged.
 The latest bounded additions include [live nuclear histogram quadrature](docs/NUCLEAR_HISTOGRAM_QUADRATURE.md),
 [empirical MEC shape](docs/EMPIRICAL_MEC_PORT.md), and MK angular/massless-current
 profiles in the [weak resonance report](docs/WEAK_RES_PORT.md). Fixed-radius nuclear
-folds, empirical rate closure, MK full integrals and general DIS/AGKY/KNO
+folds, broader empirical rate closure, further MK profiles and general DIS/AGKY/KNO
 qualification are active. Native DIS total-integrator failures remain separate
 from the pure integral's refinement. No full tune is qualified.
 
@@ -268,3 +268,22 @@ panel repairs preserve accepted nominal values; the reproduced near-root numeric
 derivative case remains explicitly unqualified. The [DIS integration report](docs/GENERAL_DIS_FULL_INTEGRALS.md)
 records an exact-duplicate-cut derivative repair and its old-native-evidence bridge;
 full NC/EM acceptance remains pending. No full tune is qualified.
+
+
+[MK free-nucleon totals and three outgoing-lepton bins](docs/WEAK_RES_PORT.md)
+now have bounded native/refinement/gradient qualification: 30 XML coordinates
+for two E=1.5 GeV total operators, and 29 coordinates for three E=5 GeV bins.
+The NC supported-density integral is explicitly distinct from the failing
+literal native NC total. The named NoPauliBlock/MKCC/MKEM/Galster/Dipole,
+UseAuthorCode=false profile has 262 native configurations, 13 focused tests
+and four isolated standalone cases. Nuclear folds, alternative providers,
+author-code totals/bins and cached totals remain separate work.
+
+[Original Rein–Sehgal coherent pion](docs/COHERENT_RS_PORT.md) adds 192 native
+points, three full xy totals, all three active XML controls at two derivative
+steps, and three interior energy derivatives. Independent native adaptive totals
+agree within 3.39e-10 relative; isolated values/JVP/VJP pass without GENIE/ROOT.
+The original scalar adaptive tolerance discrepancy remains documented, and the
+default Vegas procedure is not qualified. Other coherent models, Rein diffraction
+and full named-tune closure remain open; the C12 implementation and its 36 controls
+are unchanged.

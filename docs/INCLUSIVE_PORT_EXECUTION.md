@@ -60,6 +60,22 @@ explicit source/asset dependencies; the initial identity is not qualification.
   diagnostic for a native negative region. [Optional W-map finite bins](MEC_MAP_INTEGRALS.md)
   now have native two-step derivative and refinement checks for9/19/43 live
   coordinates. Their full totals, empirical MEC and general SuSAv2 QE remain active.
+- [Original Rein–Sehgal coherent pion](COHERENT_RS_PORT.md): 192 direct native
+  points across all six flavors/signs, CC/NC, C12/Ar40 and modified-PCAC choices;
+  three full xy totals with independent native adaptive agreement within 3.39e-10,
+  all three active XML coordinates at two steps, and three interior energy
+  derivatives. Fourteen tests and isolated values/JVP/VJP pass. Original scalar
+  adaptive discrepancies and default Vegas remain unpromoted; BS, finite-mass
+  BS, Alvarez-Ruso and Rein diffraction are separate unfinished P16 work.
+- [MK free-nucleon totals and finite lepton bins](WEAK_RES_PORT.md): two E=1.5 GeV
+  total operators qualify 30 XML coordinates at two steps; three explicit E=5 GeV
+  bins qualify 29 coordinates at two steps. The NC supported-density integral
+  uses analytic Q²min=0 and is distinct from the failing literal native NC total.
+  The NoPauliBlock, MKCC/MKEM, Galster/Dipole, UseAuthorCode=false seal verifies
+  262 native configurations, 13 tests and four isolated execution cases. The
+  42-case total value domain covers all 14 pion channels and six flavors/signs at
+  recorded energies. Nuclear composition, alternative providers, author-code
+  totals/bins, cached totals and the separate 24-bin value extension are open.
 - [Patton CEvNS](CEVNS_PORT.md): direct-model neutron-density moments, recoil/Q²
   measures and integrals under a tightened native numerical profile. Native
   default moment/total settings are explicitly unpromoted. Raw fixed-rule results

@@ -105,11 +105,14 @@ Q²-coordinate derivatives at zero, and competing bin-boundary coincidences
 need separate domain treatment. Native total `Integral()` parity is unqualified.
 
 `transverse_enhancement` provides the pure already-resolved A/B equation with
-analytic tests, including the nonzero amplitude derivative at A=0, B!=0. Native
-isotope/range map closure and its native FD qualification are still open. The
-LS/MK form-factor providers and weak QE cross-section families remain P10/P11
-work, as do nuclear suppression/folding and broader-target dispatch. No whole
-tune is qualified by this delivery.
+analytic tests, including the nonzero amplitude derivative at A=0, B!=0.
+Subsequent [LS/MK provider and native isotope/range-map qualification](QEL_FORM_FACTORS_PORT.md)
+checks all 91 selected provider-coordinate occurrences and eight TE map
+coefficients. The [free weak natural-Q² profiles](FREE_WEAK_PORT.md) and
+[free COM profile](FREE_WEAK_COM_PORT.md) also have separate receipts. Those
+certificates retain their own selectors, consumers and numerical limits;
+broader TE composition, alternate providers, nuclear folds and whole-tune
+closure are not inferred from them.
 
 ## Reproduce and resume
 

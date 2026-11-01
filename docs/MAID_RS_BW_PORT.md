@@ -64,3 +64,7 @@ exclusions. Outgoing projections, finite bins, totals, nuclear folding,
 additional convention selectors and arbitrary boundary derivatives remain
 open for these line-shape profiles. General raw gradient status stays
 unqualified.
+
+The independent [full95 saved-result review](../audit/full-port-execution-2026-10-31/review-maid-rsbw/full-rs-results-v1/result.json)
+verifies all 762 native vectors, 380 stencils, normalization/interface cells,
+provider identities and four actual 95-coordinate operators.

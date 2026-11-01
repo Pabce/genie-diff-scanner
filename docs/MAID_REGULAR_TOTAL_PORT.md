@@ -76,3 +76,8 @@ receipts are required for any derivative or convergence claim. The separate
 20-coordinate qualification. Other resonances and unrepresented flavor/energy
 profiles remain open; neither general phase-space boundaries nor all advertised
 MAID selectors are covered by these bounded total slices.
+
+The massive-lepton closure has an independent
+[saved-result review](../audit/full-port-execution-2026-10-31/review-maid-integral-results/massive-v1/result.json)
+covering all native records, derivative/refinement arithmetic and complete
+isolated operators, with no new numerical runs.

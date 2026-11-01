@@ -372,3 +372,15 @@ is still in progress and is excluded from this seal. Historical `seconds`
 fields in the early bin pilot measure the value phase only; they exclude the
 Jacobian work and are not complete operator benchmarks. The final tau64
 record reports its separate full elapsed time.
+
+
+The separate [MK finite-bin value-domain extension](../audit/full-port-execution-2026-10-31/weak-res/mk-bin-domain-v1/summary.json)
+now passes 24 explicit bins: all 14 pion channels at the muon sign, selected
+electron/tau cases covering all 6 signed flavors, and 2 below-threshold tau
+zeros. Nonzero bins are at E = 5 GeV; the zero bins are at E = 2 GeV. The maximum
+native relative discrepancy is 6.54e-12 and 24→40 value refinement is 3.42e-7.
+This extends values only; the existing three-bin XML/gradient qualification
+retains its narrower fixtures and tau order 64. The
+[docstring source bridge](../audit/full-port-execution-2026-10-31/weak-res/mk-integral-seal-v1/docstring-source-bridge.json)
+proves that clarifying continuity across artificial knots changed no numerical
+AST. Moving physical jumps remain present.

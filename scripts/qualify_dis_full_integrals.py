@@ -7,6 +7,7 @@ between control coordinates so other family campaigns can make progress.
 import argparse
 import fcntl
 import json
+import sys
 import threading
 import time
 from pathlib import Path
@@ -53,6 +54,14 @@ def main():
         processing_paths=[Path(__file__),ROOT/'scripts/archive_direct_raw.py']+[ROOT/'src/diff_xsec/models'/n for n in (
             'dis_native_total_integrals.py','dis_native_total.py','dis_integrals.py','dis_general.py',
             'charm_dis.py','dis_structure.py','inelastic_phase_space.py')]
+        # Lock imported scientific helpers as well as the explicit entry points.
+        # The GRV triangle topology is a separate portable model asset, not a
+        # Python module and not part of the external LHgrid file's checksum.
+        processing_paths += [Path(module.__file__) for name,module in tuple(sys.modules.items())
+            if name.startswith('diff_xsec') and getattr(module,'__file__',None)
+            and str(module.__file__).endswith('.py')]
+        processing_paths.append(ROOT/'src/diff_xsec/assets/grv98_root640_topology.json')
+        processing_paths=sorted(set(processing_paths))
         processing={str(p.relative_to(ROOT)):sha(p) for p in processing_paths}
         current=getattr(Current,args.current);number={'EM':0,'CC':1,'NC':2}[args.current]
         probe=11 if current==Current.EM else 14;e=10.;m=.938272081

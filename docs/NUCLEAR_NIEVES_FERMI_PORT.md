@@ -1,0 +1,43 @@
+# Developing Nieves provider and Fermi-table dependency
+
+`nuclear_nieves_fermi` implements the input selection used by native
+`CNCTCLimUcalc`. Numerical qualification is in progress; this helper alone
+does not promote a cross section, nuclear-state law, binding rule or integral.
+
+The discrete selector is the actual result of
+`IntegralNuclearModel::ModelType(Target())` for an empty target. It must not be
+inferred from a target-specific `NuclearModelMap` child. On the local branch,
+the initial/final species' Fermi momenta come from the density. On the other
+branch they come from the selected native Fermi table's exact-PDG/closest-Z
+lookup. Both branches retain local `A*rho(r)`, central `A*rho(0)` and the
+symmetric RPA Fermi momentum derived from the local total density.
+
+The ordered pair reaches `relLindhardIm` before its native antineutrino swap.
+The helper exposes the resulting polarization coefficients, imaginary response
+and two moments without applying the owning tensor's positive-imaginary veto
+or RPA-disabled reset. Continuous table cells and radius remain live; table
+keys and provider selection are discrete. An inactive table is not inspected
+on the local branch. Malformed selected inputs return an invalid dependency.
+
+This distinction matters for activity claims. With native
+`PrintDebugData=false`, the tensor uses the actual on-shell hit momentum, not
+the two Lindhard moments. In an accepted cell with negative imaginary response,
+the RPA coefficients use the density-derived symmetric Fermi momentum. The
+ordered table pair therefore changes the imaginary-response branch and veto
+boundaries rather than supplying a smooth multiplicative normalization.
+Those moving boundaries must remain live in a future integrated consumer.
+
+The separate development observer selects actual `LocalFGM/Default` or
+`FGMBodekRitchie/Default` providers and checks the stored branch and native table
+pointer. It restricts names to `Default`/`SuSA` before pool lookup, exports table
+cells and public `FindClosestKF` values, and calls the linked native
+`CNCTCLimUcalc`. Table overrides affect only its isolated process; GENIE source,
+XML, libraries and object layout remain unchanged.
+
+Three structural tests and an independent source review pass. The initial
+native value pilot covers four provider/table profiles, C12/N14/Ar40/Pb208,
+both CC species/sign orderings and three radii/transfers. Receipts are under
+`audit/full-port-execution-2026-10-31/nuclear-nieves-fermi`. Active table-cell
+derivatives, additional branch domains and isolated execution remain separate
+acceptance work. Existing sealed local-density and Coulomb profiles are
+unchanged.

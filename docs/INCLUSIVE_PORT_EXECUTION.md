@@ -227,8 +227,8 @@ Root has sealed [general DIS densities](GENERAL_DIS_CROSS_SECTIONS.md):
 185 native receipts, complete represented XML coordinates, shared-PDF aliases,
 off-shell mass separation,13 focused tests and20 isolated execution cases.
 [Two CC finite-bin pilots](GENERAL_DIS_INTEGRALS.md) also have independent
-native-node, derivative and refinement evidence. Full totals, outgoing-lepton
-projections, AGKY/HEDIS and nuclear folding remain open. The
+native-node, derivative and refinement evidence. Broader full totals, AGKY/HEDIS and nuclear folding remain open.
+[Outgoing-lepton point projection](GENERAL_DIS_PROJECTION.md) is now sealed. The
 [native total path](DIS_NATIVE_TOTAL_CONTRACT.md) sets flags that change the
 integrand; its separate density now passes27-coordinate checks. Native total
 refinement failed and the status observer records evaluation-cap failures,
@@ -253,7 +253,17 @@ The new weak profiles have validation timings but no production-throughput claim
 
 The [empirical weak reweight projection](EMPIRICAL_MEC_REWEIGHT_PORT.md) is now
 sealed with all four active XML controls and independent moving-Q3-limit checks.
-Normal empirical NC rate closure remains active. MK outgoing-lepton point
+[Normal empirical NC rate closure](EMPIRICAL_MEC_NC_PORT.md) is now sealed with
+all10 XML controls and its live selected nuclear QEL children. MK outgoing-lepton point
 projection is sealed; full integral/bin replay follows a moving-boundary repair.
 [Checked CEvNS integration](CEVNS_INTEGRALS_PORT.md) now refines density moments
 and transfer integrals separately, with explicit named-derivative acceptance.
+
+Uncached KNO has passed96 points and all66 controls at two native FD steps.
+Cached KNO is finishing its record after a final Wcut stencil-convergence check;
+AGKY status closure and the complete package seal remain pending. The full-NC
+DIS campaign found an exact duplicate-cut AD defect. The [repair](GENERAL_DIS_FULL_INTEGRALS.md)
+passes analytic tests and saved NC/CC native derivative checks while preserving
+forward nodes/weights exactly; full NC and EM continuations remain active. Bardin
+and Rein–Sehgal coherent pion models are under development, not qualified tune
+components. The existing C12 implementation and36 controls remain unchanged.

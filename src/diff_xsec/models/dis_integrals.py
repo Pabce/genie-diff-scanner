@@ -11,6 +11,22 @@ from diff_xsec.core import Current
 from . import dis_general,charm_dis,dis_structure,inelastic_phase_space as phase
 
 
+def _ordered_edges(cuts):
+    """Coalesce exact duplicate numerical edges, including their tangents.
+
+    Equal endpoints of a discarded zero-width panel must move together so
+    continuous-density boundary terms cancel. No neighborhood is merged or
+    smoothed. This does not certify independently coincident physical jumps.
+    Input order gives mandatory physical boundaries priority over spare knots.
+    """
+    edges=jnp.sort(cuts,stable=True)
+    def follow(previous,cut):
+        edge=jnp.where(cut==previous,previous,cut)
+        return edge,edge
+    _,tail=jax.lax.scan(follow,edges[0],edges[1:])
+    return jnp.concatenate((edges[:1],tail))
+
+
 def quadratic_roots(a,b,c):
     disc=b*b-4*a*c;root=phase.positive_sqrt(disc)
     large=-.5*(b+jnp.where(b>=0,root,-root))
@@ -56,10 +72,11 @@ def x_partitions(grid,p,q2,lo,hi,*,family,mass,current,model='BY',pdf_model='BYP
     BY/charm inverses keep XML-dependent cell and charm thresholds live. The
     experimental nuclear-factor clip x=.75 is a separate fixed boundary.
     """
-    edges=[jnp.asarray([lo,hi,.75])]
+    edges=[jnp.asarray([lo,hi])]
     if w_splits is not None:
         denominator=jnp.atleast_1d(w_splits)**2-mass*mass+q2
         edges.append(jnp.where(denominator>0,q2/jnp.where(denominator>0,denominator,1.),0.))
+    edges.append(jnp.atleast_1d(.75))
     if family=='QPM':
         sp=p['structure'];lookup_q=effective_pdf_q(p['pdf'],q2,pdf_model,sp['PDF-Q2min'])
         knots=jnp.concatenate((grid.x,diagonal_crossings(grid,lookup_q)))
@@ -81,7 +98,7 @@ def x_partitions(grid,p,q2,lo,hi,*,family,mass,current,model='BY',pdf_model='BYP
         edges.append(inverse_charm_xi(cp,knots,charm_q,mn))
         wcharm=phase_space.neutron_mass+phase_space.lightest_charm_hadron_mass
         edges.append(jnp.asarray([q2/(wcharm*wcharm-mass*mass+q2)]))
-    return jnp.sort(jnp.clip(jnp.concatenate(edges),lo,hi))
+    return _ordered_edges(jnp.clip(jnp.concatenate(edges),lo,hi))
 
 
 def nodes(grid,p,energy,*,family,mass,lepton_mass,current,q2_bounds=None,x_bounds=None,y_bounds=None,w_bounds=None,
@@ -113,7 +130,8 @@ def nodes(grid,p,energy,*,family,mass,lepton_mass,current,q2_bounds=None,x_bound
     nonempty=above&(wl>0)&(wh>wl)&(ql>0)&(qh>ql)
     es=jnp.where(nonempty,e,10.);ms=jnp.where(m>0,m,.938272081);mls=jnp.where(ml>=0,ml,0.)
     ql=jnp.where(nonempty,ql,1.);qh=jnp.where(nonempty,qh,1.)
-    qedges=[jnp.geomspace(ql,qh,log_panels+1),grid.q2,jnp.asarray([.35,.8])]
+    logarithmic=jnp.geomspace(ql,qh,log_panels+1)
+    qedges=[logarithmic[jnp.asarray([0,log_panels])]]
     if q2_splits is not None:qedges.append(jnp.atleast_1d(q2_splits))
     wr=jnp.asarray([wl,wh])
     if w_splits is not None:
@@ -150,7 +168,10 @@ def nodes(grid,p,energy,*,family,mass,lepton_mass,current,q2_bounds=None,x_bound
         cp=p['pdf'] if family=='CHARM' else p['charm_pdf']
         cm=pdf_model if family=='CHARM' else charm_pdf_model
         if cm=='BYPDF':qedges.append(jnp.atleast_1d(cp['PDF-Q2min']*ratio))
-    qe=jnp.sort(jnp.clip(jnp.concatenate(qedges),ql,qh));width=jnp.log(qe[1:]/qe[:-1])
+    # The same knots are retained. Physical/root/control boundaries precede
+    # auxiliary log/PDF/legacy knots when two entries are exactly equal.
+    qedges.extend((logarithmic[1:-1],grid.q2,jnp.asarray([.35,.8])))
+    qe=_ordered_edges(jnp.clip(jnp.concatenate(qedges),ql,qh));width=jnp.log(qe[1:]/qe[:-1])
     qn,qw=np.polynomial.legendre.leggauss(q_order);xn,xw=np.polynomial.legendre.leggauss(x_order)
     q=(qe[:-1,None]*jnp.exp(width[:,None]*jnp.asarray((qn+1)/2))).ravel()
     qweight=(q.reshape(-1,q_order)*width[:,None]*jnp.asarray(qw/2)).ravel()

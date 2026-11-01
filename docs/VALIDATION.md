@@ -354,8 +354,7 @@ General QPM/BY structure functions and direct QPM/Aivazis densities are
 independently reviewed; see [DIS densities](GENERAL_DIS_CROSS_SECTIONS.md).
 All represented XML controls, PDF aliases, off-shell masses and standalone
 execution have bounded evidence. [Two CC finite bins](GENERAL_DIS_INTEGRALS.md)
-also pass native-node, derivative and refinement checks. Full totals, outgoing
-projections, nuclear folds and tune closure remain active work. The original
+also pass native-node, derivative and refinement checks. Broader full-support profiles, nuclear folds and tune closure remain active work. The original
 C12 implementation and its 36 controls are unchanged.
 
 The latest bounded additions include [live nuclear histogram quadrature](NUCLEAR_HISTOGRAM_QUADRATURE.md),
@@ -370,3 +369,12 @@ The latest bounded qualifications add the [full-support CC DIS profile](GENERAL_
 point projection, and [separately checked CEvNS integrals](CEVNS_INTEGRALS_PORT.md).
 Native adaptive DIS totals, other profiles, nuclear folds and full-tune closure
 retain their separate open status.
+
+The [general DIS outgoing-lepton point projection](GENERAL_DIS_PROJECTION.md)
+now has120 native points, complete represented XML evidence and isolated execution.
+[Normal empirical NC MEC](EMPIRICAL_MEC_NC_PORT.md) is qualified with its
+selected nuclear Ahrens/QELXSec child and all10 XML controls. Empirical reweight
+panel repairs preserve accepted nominal values; the reproduced near-root numerical
+derivative case remains explicitly unqualified. The [DIS integration report](GENERAL_DIS_FULL_INTEGRALS.md)
+records an exact-duplicate-cut derivative repair and its old-native-evidence bridge;
+full NC/EM acceptance remains pending. No full tune is qualified.

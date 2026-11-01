@@ -63,3 +63,27 @@ refine values and relevant derivatives; it does not return an automatic error
 certificate. It rejects assume-free/no-nuclear input flags because the selected
 fresh-total profile owns those flags. Existing C12 source, gates and 36 fit
 controls are unchanged.
+
+## Exact duplicate integration cuts
+
+The later full-NC XML campaign exposed a derivative defect at the nominal
+`LowQ2CutoffF1F2=.8`: its live boundary coincided with a fixed resolution cut.
+Discarding the intervening zero-width panel lost a boundary tangent even though
+the forward values agreed. The failed native comparison is preserved; NC was
+not promoted from the passing initial four-control pilot or standalone AD test.
+
+The [repair bridge](../audit/full-port-execution-2026-10-31/dis-general/q2-duplicate-cut-repair-v1/summary.json)
+assigns exactly equal numerical edges a common tangent. It keeps every forward
+cut and merges no neighborhood. Mandatory boundaries precede spare resolution
+knots. Nominal NC/CC nodes and weights, plus the offending NC finite-difference
+nodes, are bit-for-bit unchanged. All saved native FD comparisons pass with the
+repaired geometry: maximum fine-rule scaled errors are 1.15e-9 for the completed
+NC columns and 4.81e-9 for all 27 CC controls. The original CC seal remains a
+record of its original source; this bridge records compatibility of the repair.
+
+[Independent review](../audit/full-port-execution-2026-10-31/review-dis-full-nc/repair-review.json)
+and ten geometry tests pass. Independently coincident physical jump surfaces,
+including an unresolved charm-support/PDF-knot priority case, remain outside
+the promoted derivative domain. The all-control NC continuation and a five-control
+EM pilot use the repaired geometry and reuse only exactly matching native
+requests. Their full-profile qualifications remain pending.

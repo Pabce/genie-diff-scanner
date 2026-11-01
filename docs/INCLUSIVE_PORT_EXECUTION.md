@@ -431,3 +431,10 @@ The [Smith–Moniz transfer bounds](NUCLEAR_SMITH_MONIZ_PORT.md) now qualify216
 regular fixed-Q² intervals and48 empty cases, with two-step derivatives for
 nine low-level and three selected XML coordinates. Global Q² limits,
 thresholds and full totals remain separate unfinished work.
+
+The [supplied-input APFEL SF algebra](HEDIS_APFEL_STRUCTURE_FUNCTIONS.md)
+now has1,722 rotation,240 contraction and4,672 accessor scalar value checks,
+164 derivative checks, five tests and six isolated execution cases. The
+independent saved-result review reproduces the accepted checks and preserved
+finer-stencil failure. Whole generated NLO structure functions remain under
+validation and are excluded from this helper seal.

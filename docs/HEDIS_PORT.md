@@ -118,3 +118,7 @@ The separately [sealed massless coefficient construction](HEDIS_APFEL_CONVOLUTIO
 now distinguishes continuous geometric coefficients from the literal unsplit
 DGAUSS/binary32 SC profile. It does not qualify an NLO structure function or
 cross section.
+
+The [supplied-input APFEL SF algebra](HEDIS_APFEL_STRUCTURE_FUNCTIONS.md)
+records rotation, double contraction and joined-accessor checks. Complete NLO
+construction and observable qualification remain separate unfinished work.

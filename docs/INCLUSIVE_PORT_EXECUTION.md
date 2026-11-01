@@ -438,3 +438,10 @@ now has1,722 rotation,240 contraction and4,672 accessor scalar value checks,
 independent saved-result review reproduces the accepted checks and preserved
 finer-stencil failure. Whole generated NLO structure functions remain under
 validation and are excluded from this helper seal.
+
+The [finite-mass Berger–Sehgal bounded totals](COHERENT_BS_FM_INTEGRALS.md)
+now qualify four E3 C12 muon-neutrino profiles across CC/NC and both pion
+responses. All five XML controls pass two native derivative steps, with
+independent adaptive checks and four isolated cases. Earlier coarse/refinement
+and adaptive-cap failures remain preserved; other domains and literal native
+default totals are not qualified by these fixtures.

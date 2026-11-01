@@ -78,7 +78,8 @@ finite-difference steps, with maximum scaled discrepancy4.37e-8. Its isolated
 eager/JIT/JVP/VJP case reproduces the exact qualified rule and all66 gradients
 without native runtime access. The uncached12-order integral likewise passes
 its separate isolated execution check; its all66 native integral extension is
-still running.
+now independently reviewed and sealed. All132 finite differences pass, with
+maximum scaled discrepancy4.37e-8.
 
 The first cached rules failed refinement and remain preserved. The accepted
 rule splits live cache-W panels and their frozen-effective-PDF-Q triangle
@@ -94,7 +95,7 @@ verifies267 native request/output receipts and1,986,193 native rows,266 scalar
 checkpoints, runtime/configuration identities, source/status bridges and isolated
 execution. Its large native caches remain local and ignored by Git; the seal
 records their hashes. Broader bins, nonconstant effective PDF-Q, full KNO totals,
-complete uncached XML integral coverage and tune/nuclear composition remain open.
+tune/nuclear composition remain open.
 Independent coincident discontinuity partials are not certified by this result.
 
 The [bounded package seal](../audit/full-port-execution-2026-10-31/dis-general/agky-kno-seal.json)
@@ -102,3 +103,14 @@ verifies733 native request/output receipts and679,298 native rows, source/runtim
 identities, the two status-only source bridges,14 AGKY and24 KNO isolated cases.
 That earlier histogram/point seal does not include cross-section integral evidence;
 the newer cached integral seal above has its own narrow scope. Neither closes a tune.
+
+The [uncached integral seal](../audit/full-port-execution-2026-10-31/dis-general/kno-uncached-integral-seal.json)
+now verifies268 native vectors/3,138,885 rows and267 scalar checkpoints for the
+W=[1.15,1.95] profile above. All66 current-source derivatives retain the8/12
+refinement check and pass two native steps. The independent
+[result review](../audit/full-port-execution-2026-10-31/review-kno-uncached-result/REPORT.md)
+confirms exact parameter paths, steps, inactive controls, source closure and the
+separate66-coordinate isolated fixture. Saved native caches were reused only
+with matching identities; finite-difference pure scalars were recomputed. The
+large raw artifacts remain local with their hashes and resume recipe tracked.
+This finite-bin result does not qualify a full KNO total or nuclear/tune sum.

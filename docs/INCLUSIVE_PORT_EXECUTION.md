@@ -356,3 +356,9 @@ set to zero. This does not qualify a stochastic native total or radial average.
 muon-CC evidence for both strict cap orderings. All four coordinates pass two
 derivative steps in each profile; equal-cap derivatives and general geometry
 remain unqualified.
+
+The broader [uncached KNO finite bin](GENERAL_AGKY_KNO.md) now has its own
+all66-XML integral seal and independent review, with268 native vectors and the
+separate isolated12-order calculation. [Berger–Sehgal non-FM coherent pion
+points](COHERENT_BS_PORT.md) are also sealed across both pion-response choices,
+including positive CC tau states; their total-integral work is separate.

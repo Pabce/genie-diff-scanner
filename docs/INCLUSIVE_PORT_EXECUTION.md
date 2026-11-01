@@ -302,3 +302,10 @@ execution. Each seal verifies112 native receipts and runtime/configuration ident
 large scientific caches remain local with versioned payload hashes. The exact
 E10 C12/proton, SF/PDF-floor0.91/0.86 profiles do not qualify default-floor tunes,
 native adaptive Integral results or nuclear folds.
+
+[Bardin radiative inverse muon decay](BARDIN_IMD_PORT.md) now has sealed
+converged and native-QK31 integral profiles: six fixtures and 36 kinematic finite
+differences per profile, plus 18 isolated cases. The native-QK31 density matches
+1,296 native points. The broad converged-profile boundary discrepancy and the
+limited scalar native-adaptive comparison remain explicit; complete tune closure
+is still open.

@@ -44,3 +44,7 @@ support coincidences or physical-mass derivatives. The established C12
 implementation is unchanged.
 
 [Independent saved-result review verifies all 92 vectors, 40 stencils, both refinements, four adaptive comparisons and both complete raw operators.](../audit/full-port-execution-2026-10-31/review-maid-nuclear-integrals/results-v1/result.json)
+
+The [independent saved-result review](../audit/full-port-execution-2026-10-31/review-maid-nuclear-integrals/results-v1/result.json)
+verifies the sealed native identities, reconstructed derivative comparisons
+and complete isolated operator arrays without new scientific runs.

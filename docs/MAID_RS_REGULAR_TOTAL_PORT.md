@@ -1,7 +1,9 @@
 # RS-provider MAID regular fresh P33 total
 
-The first completed profile is `DirectAS-RSOriginal`, with a free proton and
-electron or free neutron and positron at 4 GeV, for `P33(1232)` only. The
+Four named profiles now have bounded closure: `DirectAS-RSOriginal`,
+`DirectAS-RSOriginalP33`, `RSOriginalP33` and `RSOriginalP33-QStar`, each with a
+free proton and electron or free neutron and positron at 4 GeV, for
+`P33(1232)` only. The
 existing pure JAX [`regular_total`](../src/diff_xsec/models/maid_integrals.py)
 integrates the selected RS-provider owning density in `dW dQ²`. The result is
 in GeV⁻² per free hit. `DirectAS` describes the longitudinal-response route;
@@ -51,10 +53,28 @@ and the nested RS provider export against its point observer. The shared
 regular-domain tests and pion-pseudothreshold guard retain their earlier
 qualified identity.
 
-The other three RS selectors, massive charged-lepton totals, other resonances,
-resonance sums, nuclear totals, outgoing-lepton bins, arbitrary boundary and
-physical-mass derivatives remain separate work. Their developing campaigns
-do not extend this seal.
+The additional profiles have separate immutable seals, using the same regular
+geometry and acceptance gates:
+
+| Profile | Native FD maximum | All-20 gradient refinement | Seal |
+|---|---:|---:|---|
+| DirectAS-RSOriginalP33 | 3.608e-8 | 1.496e-7 | [record](../audit/full-port-execution-2026-10-31/maid/integral-rs-direct-p33-seal-v1/seal.json) |
+| RSOriginalP33 | 6.644e-8 | 1.551e-7 | [record](../audit/full-port-execution-2026-10-31/maid/integral-rs-p33-seal-v1/seal.json) |
+| RSOriginalP33-QStar | 7.878e-8 | 1.584e-7 | [record](../audit/full-port-execution-2026-10-31/maid/integral-rs-p33-qstar-seal-v1/seal.json) |
+
+Each additional seal checks 92 native vectors/172 integral rows, 40 two-step
+XML comparisons, four independent adaptive comparisons and two actual full
+20-coordinate isolated operators. Together the four profiles cover 368 native
+vectors/688 integral rows, 160 stencil comparisons and eight isolated proofs.
+The two direct-AS profiles use the direct longitudinal response; the other
+two retain the RS P33 response route, with the named RSLab or QStar provider
+convention. These distinctions and separate provider/density masses remain
+explicit in every native header.
+
+Massive charged-lepton totals, other resonances, resonance sums, nuclear
+composition, outgoing-lepton bins, arbitrary boundary and physical-mass
+derivatives require separate receipts. In particular, none of these four
+seals qualifies the cached native total.
 
 The [independent saved-result review](../audit/full-port-execution-2026-10-31/review-maid-rs-integral-results/result.json)
 verifies the 92 native vectors and 172 rows, all 40 derivative checks, both

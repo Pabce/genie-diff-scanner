@@ -31,3 +31,29 @@ retain source attribution and the exact provenance.
 
 This bounded PDF qualification does not qualify HEDIS structure-function XML
 derivatives, densities, integrals, NLO evolution or any complete high-energy tune.
+
+## HERA and NNPDF central-member extension
+
+`assets.lhagrid_multi` adds exactly touching Q² subgrids with common x/flavor
+axes. It selects the upper subgrid at a shared threshold and retains each
+block's own one-sided logarithmic slopes. The two-Q-knot fallback remains
+logarithmic bilinear interpolation. Unsupported layouts fail explicitly;
+extrapolation remains outside the profile.
+
+The exact HERA member has one162×161×11 block; NNPDF has three150-point x
+blocks with24,41 and35 Q knots and13 flavors. Resolved ForcePositive=0
+preserves signed values. HERA's x=1 entries are nonzero and retain their literal
+signs; only NNPDF's verified zero endpoint uses the coefficient-roundoff
+allowance. The earlier zero-endpoint assumption is preserved as a failed
+validator attempt.
+
+The [extension seal](../audit/full-port-execution-2026-10-31/hedis/lhagrid-nlo-seal.json)
+verifies621,388 nominal values, eight regular-coordinate derivative checks,
+eight tests and six isolated eager/JIT/JVP/VJP cases. All34 native vectors
+contain762,156 rows including derivative stencils. The largest nonendpoint
+scaled discrepancy is9.51e-16; the largest derivative discrepancy is2.84e-10.
+Two exact-binary replays have byte-identical output and record the actual
+loaded-image paths/UUIDs and available library hashes. Source and result
+reviews are independent. Large native vectors and PDF-derived arrays remain
+local with tracked hashes and reproduction commands. This extends the PDF
+reader only; it does not qualify an NLO cross section or complete tune.

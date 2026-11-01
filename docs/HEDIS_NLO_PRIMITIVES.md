@@ -41,10 +41,19 @@ dependency; its source acquisition, attribution and local build are recorded
 The native observer is development-only. Exact external PDF members and metadata
 remain local assets, with hashes and acquisition recipes tracked in this repository.
 
-The NLO PDF subgrid campaign remains separate. Its HERA x=1 data are nonzero
+The [NLO PDF subgrid campaign](LHAGRID_PORT.md) is separately sealed:621,388
+values, eight derivative checks and six isolated cases. Its HERA x=1 data are nonzero
 and retain their literal signs. The earlier CTEQ-specific zero-endpoint assumption
 failed before value comparison and is preserved; only an actually zero endpoint
 can use the existing coefficient-roundoff allowance. APFEL grid locking also
 changes topology as XGrid-Min moves. The source-derived
 [grid-lock supplement](../audit/full-port-execution-2026-10-31/review-hedis-nlo-closure/grid-lock-supplement.md)
 does not substitute for live construction or native perturbation checks.
+
+The literal APFEL coefficient tables and weak-charge-weighted operator tables
+use single-precision storage, despite double-precision evaluation and final
+structure-function arrays. The independently verified
+[storage supplement](../audit/full-port-execution-2026-10-31/review-hedis-nlo-closure/coefficient-storage-supplement.md)
+records the actual compiler flags and narrowing assignments. Pre-rounding
+algebra is not an exact smooth representation of that rounded native map;
+ordinary straight-through derivatives through these casts are not acceptable.

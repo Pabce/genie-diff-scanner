@@ -882,3 +882,5 @@ The [common adapter](COMPILED_SUSAV2_QE.md) exposes values, full Jacobians and m
 ### Component-first flux observable accepted
 
 The [component-flux interface](COMPONENT_FLUX_MIXTURES.md) accepts declared CompiledSum children and checks each actual leaf, its unweighted flux-hat moments and derivatives before experimental weights or channel sums. The explicit H1 recipe preserves one-proton-per-H1 normalization and native child clamps/cuts. Independent NumPy readback checks29native configurations/1711energy rows, all7XML controls at2steps, and4experimental derivatives in normalized/exposure measures. All25tests and5guarded operator modes pass. Numerical/physical recipe qualification remains bounded and full tune lists stay empty.
+
+The [baseline SuSAv2 MEC compiled adapter](COMPILED_MEC.md) is independently accepted for five saved point/bin profiles, with 20 tests and 54 two-step native derivative comparisons. No native science was repeated. Weak profiles require the explicit diagnostic tensor; the original weak asset, optional W maps, owning totals and full tunes remain unqualified.

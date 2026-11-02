@@ -3,7 +3,7 @@
 The separate `models/nuclear_qel_radial.py` composes the live-shell
 [joint nuclear measure](NUCLEAR_RADIAL_PORT.md) with the
 [fixed-radius CCQE state average](NUCLEAR_QEL_LOCAL_PORT.md). The complete matched native radial value for the explicit fixture below
-is accepted, with separate momentum/radial refinement. Full inner-axis and
+is accepted, with separate momentum, radial and complete angular value refinements. Joint finest-rule convergence,
 gradient qualification, owning native Integral and full-tune closure remain open. Raw errors are unavailable (NaN),
 and its generic gradient status remains unqualified even for a zero value.
 
@@ -181,7 +181,7 @@ verifies hashes and restores missing files with `--restore`, refusing divergence
 The original raw campaign summary keeps its historical unaccepted flag; this
 separate reviewed receipt supplies the bounded acceptance.
 
-Still required are complete orientation/transfer/azimuth refinement,
+Still required are joint finest-rule convergence,
 other active nuclear XML derivatives and relative accuracy of the nominal R0=1.4 tail,
 integrated FF-gradient refinement with a source-backed compositional bridge,
 and physics validation of the checked acceptance API. The SF1d and MB replacement sampler-law issues,
@@ -192,3 +192,5 @@ The separate active-cutoff R0=.7 cross-section derivative now has a bounded
 [independent boundary-reference acceptance](NUCLEAR_QEL_R0_BOUNDARY.md).
 This preserves the nominal R0=1.4 fixture and its unresolved tiny-tail
 relative derivative, and does not change generic gradient statuses.
+
+The [complete nuclear QE angular value refinement](NUCLEAR_QEL_RADIAL_ANGULAR.md) is independently accepted over all1564 radii at fixed r4/p32. The orientation/transfer/azimuth rule doubles to32/64/48; the complete value changes by 1.16e-12 relative. Joint finest-rule convergence and integrated gradient/tune qualification remain separate.

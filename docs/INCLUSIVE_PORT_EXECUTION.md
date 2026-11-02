@@ -852,3 +852,8 @@ Six saved campaigns are now accepted in their declared profiles: nuclear Ahrens,
 ## GVLE free-H flavor tranche, 2026-11-02
 
 The [flavor report](TUNE_GVLE_FLAVORS_PORT.md) and [independent acceptance](../audit/gvle-flavors-tranche-2026-11-02/profile-acceptance.json) add three bounded total profiles (+12,+14,+16) and recheck the unchanged -12 recipe. All use GVLE18_01a_00_000/Default, H1 and E=0.005,0.02,0.08 GeV. Fifty-four supported native configurations, twenty finite-difference checks, ten inactive-control perturbations and sixteen isolated operator processes pass. Two additional native configurations establish the -14/-16 invalid-domain dispositions; their required IBD rows remain UNSUPPORTED and the production totals remain NaN. Seven targeted tests pass. The prior profile seals and C12 code/gates are unchanged. The ledger has four distinct accepted bounded tune profiles, zero globally qualified tunes, and the full retained backlog. This tranche used one fresh Sol agent.
+
+
+## Continuous campaign resumed, 2026-11-02
+
+The user authorized continuing through the full retained backlog until interruption, with at most two Sol/Luna subagents. Milestones still require source and saved-result review, and unchanged acceptance gates. [Legacy SPP source/receipt review](RES_SPP_NATIVE_DISPOSITION.md) verifies the unresolved native configuration and routing; it grants no physical-model qualification. The [nuclear radial resume review](NUCLEAR_QEL_RADIAL_RESUME_REVIEW.md) verifies396 completednodes and preserves the interrupted node before exact continuation. That fullaverage is still incomplete. Flux/target-mixture observables and bounded dark-DIS finite-bin integration are active independent packages.

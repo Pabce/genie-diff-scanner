@@ -2,9 +2,9 @@
 
 The separate `models/nuclear_qel_radial.py` composes the live-shell
 [joint nuclear measure](NUCLEAR_RADIAL_PORT.md) with the
-[fixed-radius CCQE state average](NUCLEAR_QEL_LOCAL_PORT.md). This layer is
-under numerical qualification. It has no accepted native total, full-tune
-closure or gradient-convergence claim yet. Raw errors are unavailable (NaN),
+[fixed-radius CCQE state average](NUCLEAR_QEL_LOCAL_PORT.md). The complete matched native radial value for the explicit fixture below
+is accepted, with separate momentum/radial refinement. Full inner-axis and
+gradient qualification, owning native Integral and full-tune closure remain open. Raw errors are unavailable (NaN),
 and its generic gradient status remains unqualified even for a zero value.
 
 The separate `models/nuclear_qel_radial_checked.py` adds an explicit two-rule

@@ -447,3 +447,5 @@ XML coordinate is introduced. Optional endpoint sharing preserves the same
 chain rule but is not selected after the timing comparison.
 
 [Flux and target-number mixtures](FLUX_MIXTURE_OBSERVABLES.md) now have a reusable observable interface with live normalization, explicit units, unweighted required-child checks and a bounded H/C NuElectron native/analytic derivative certificate. CompiledSum mixtures, moving energy thresholds and complete tune qualification remain open.
+
+[Ordinary dark-DIS finite bins](DARK_DIS_INTEGRALS_PORT.md) now have two independently reviewed stationary C12 selected-hit profiles: all28XML coordinates,112two-step checks,12/20rule refinement and isolated operators pass. Full totals, nuclear motion and complete tune qualification remain open.

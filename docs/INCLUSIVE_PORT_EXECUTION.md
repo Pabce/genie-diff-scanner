@@ -862,3 +862,8 @@ The user authorized continuing through the full retained backlog until interrupt
 ### Flux and target-number mixture interface accepted
 
 The [observable report](FLUX_MIXTURE_OBSERVABLES.md) records 5native configurations/480rows, both physics finite-difference steps, all5 experimental-weight derivatives and order8/16 refinement for normalized H/C mixtures, zero-C abundance and unnormalized exposure. Four guarded standalone processes cover the total and two recoil bins with full6-coordinate operators; independent exact energy moments verify the bins. Twenty-one targeted tests pass. This closes the bounded fixed-break CompiledModel observable milestone, while preserving the open multi-component/moving-threshold/full-tune obligations.
+
+
+### Ordinary dark-DIS finite-bin profiles accepted
+
+The [finite-bin report](DARK_DIS_INTEGRALS_PORT.md) records Velocity0p/Velocity2n selected-hit C12 contributions at20GeV in W[1.4,1.8]/Q2[.5,1.2]. Independent review verifies226native configurations,6,314,780density rows and112two-step checks across28XML coordinates. A closed-form measure check covers every saved rule. The status-only finite-sum guard preserves validated finite values and derivatives bit-for-bit;10focused tests pass. Canonical compressed artifacts retain the science without duplicating raw attempts. These separate profiles do not establish a summed p+n total or full tune.

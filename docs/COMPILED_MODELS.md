@@ -57,8 +57,7 @@ operate before component summation, so cancellation cannot conceal failures.
 The sum is an explicit recipe, **not automatic native tune closure**. The caller
 must supply physically nonoverlapping channels; alternative models are not
 automatically recognized as overlapping. `native_tune_qualified` remains false.
-General flux averaging, mixtures, native hybrid routing, remaining family
-adapters and complete tune manifests remain P19 work.
+[Fixed-break flux averaging and target-number mixtures](FLUX_MIXTURE_OBSERVABLES.md) now compose explicit CompiledModel totals/bins with their own bounded certificate. CompiledSum mixtures, moving energy thresholds, broader native hybrid routing, remaining family adapters and complete tune manifests remain P19 work.
 
 The tests compare compiled SV points/totals and NuElectron points/totals against
 the independent native fixtures, compare the H3 species sum against native

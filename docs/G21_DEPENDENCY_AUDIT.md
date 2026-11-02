@@ -445,3 +445,5 @@ finite-mass angular density remain live; W/x and dp/p factors are cancelled
 before ordinary AD. No analytic physics derivative, detached cache or inactive
 XML coordinate is introduced. Optional endpoint sharing preserves the same
 chain rule but is not selected after the timing comparison.
+
+[Flux and target-number mixtures](FLUX_MIXTURE_OBSERVABLES.md) now have a reusable observable interface with live normalization, explicit units, unweighted required-child checks and a bounded H/C NuElectron native/analytic derivative certificate. CompiledSum mixtures, moving energy thresholds and complete tune qualification remain open.

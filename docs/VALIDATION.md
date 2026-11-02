@@ -421,3 +421,5 @@ totals and tune/nuclear composition remain separate work.
 six discrete value profiles and four isolated operator cases. The ledger also
 indexes stationary nuclear RS/BRS integrals and separate muon/tau diffraction
 totals. HEDIS integrals/NLO and complete-tune closure remain open.
+
+[Flux and target-number mixtures](FLUX_MIXTURE_OBSERVABLES.md) now have a reusable observable interface with live normalization, explicit units, unweighted required-child checks and a bounded H/C NuElectron native/analytic derivative certificate. CompiledSum mixtures, moving energy thresholds and complete tune qualification remain open.

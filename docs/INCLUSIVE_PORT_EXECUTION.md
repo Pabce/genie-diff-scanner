@@ -857,3 +857,8 @@ The [flavor report](TUNE_GVLE_FLAVORS_PORT.md) and [independent acceptance](../a
 ## Continuous campaign resumed, 2026-11-02
 
 The user authorized continuing through the full retained backlog until interruption, with at most two Sol/Luna subagents. Milestones still require source and saved-result review, and unchanged acceptance gates. [Legacy SPP source/receipt review](RES_SPP_NATIVE_DISPOSITION.md) verifies the unresolved native configuration and routing; it grants no physical-model qualification. The [nuclear radial resume review](NUCLEAR_QEL_RADIAL_RESUME_REVIEW.md) verifies396 completednodes and preserves the interrupted node before exact continuation. That fullaverage is still incomplete. Flux/target-mixture observables and bounded dark-DIS finite-bin integration are active independent packages.
+
+
+### Flux and target-number mixture interface accepted
+
+The [observable report](FLUX_MIXTURE_OBSERVABLES.md) records 5native configurations/480rows, both physics finite-difference steps, all5 experimental-weight derivatives and order8/16 refinement for normalized H/C mixtures, zero-C abundance and unnormalized exposure. Four guarded standalone processes cover the total and two recoil bins with full6-coordinate operators; independent exact energy moments verify the bins. Twenty-one targeted tests pass. This closes the bounded fixed-break CompiledModel observable milestone, while preserving the open multi-component/moving-threshold/full-tune obligations.

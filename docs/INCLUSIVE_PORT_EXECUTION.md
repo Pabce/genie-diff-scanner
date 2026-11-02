@@ -867,3 +867,8 @@ The [observable report](FLUX_MIXTURE_OBSERVABLES.md) records 5native configurati
 ### Ordinary dark-DIS finite-bin profiles accepted
 
 The [finite-bin report](DARK_DIS_INTEGRALS_PORT.md) records Velocity0p/Velocity2n selected-hit C12 contributions at20GeV in W[1.4,1.8]/Q2[.5,1.2]. Independent review verifies226native configurations,6,314,780density rows and112two-step checks across28XML coordinates. A closed-form measure check covers every saved rule. The status-only finite-sum guard preserves validated finite values and derivatives bit-for-bit;10focused tests pass. Canonical compressed artifacts retain the science without duplicating raw attempts. These separate profiles do not establish a summed p+n total or full tune.
+
+
+### Full-support coherent-photon projection accepted
+
+The [PhotonCOH report](PHOTON_COHERENT_INTEGRALS.md) records the C12,+14,100TeV full native chart integral and log-energy derivative. Exact exponential form-factor algebra, a positive-invariant propagator map and a squared threshold coordinate resolve numerical overflow/cancellation and endpoint structure without removing support or changing the density. Independent native-geometry reweighting verifies all516096rows and both FD steps; fresh temporary-home isolated operators pass. All13tests and unchanged refinement gates pass. No owning stochastic Integral, broader profile or full tune is promoted.

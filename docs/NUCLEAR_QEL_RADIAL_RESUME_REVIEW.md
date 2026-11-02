@@ -32,7 +32,7 @@ independent order-four radial value projection at p32/c16/q32/phi24 against
 immutable pure nodes, with separate saved p64/r8 refinement. Completion alone
 would not certify XML gradients or the default owning Integral. Root subsequently authorized recovery and exact resume. The incomplete output
 was moved to `resume-recovery-2026-11-02-v1`; its request/log were copied and all
-three hashes were verified. The unchanged checker runs in process group 13218;
+three hashes were verified. The unchanged checker initially ran in process group 13218;
 that folder records its exact command, log and stop procedure in `process.json`.
 Startup validates/replays the 396 prior receipts and may temporarily report a
 lower `progress.json` count while reconstructing the in-memory prefix; the valid
@@ -47,7 +47,7 @@ The original serialized coordinator was superseded on 2026-11-02 at 12:15 UTC
 by an explicitly reviewed [scheduling-only continuation](../audit/full-port-execution-2026-10-31/nuclear-qel-radial/resume-concurrent-native-v1/review.json).
 Hardware inspection found 15 CPU cores, 48 GiB memory, 82% reported free memory
 and one active JAX worker using approximately one core and 3.8 GiB RSS.
-A separate `out/full-port-native-radial.lock` now permits exactly one native
+During the continuation, `out/full-port-native-radial.lock` permitted one native
 radial subprocess to advance alongside the unchanged shared JAX/native queue.
 All 1,262 completed nodes and their receipts were preserved byte-for-byte;
 there was no incomplete native output at the switch. The original native
@@ -57,8 +57,10 @@ that is hashed before replay, before each new native call and at finalization;
 it avoids redundant library hashing and handoff sleeps for completed nodes.
 Eight exact scheduling/bookkeeping edits reverse to the original checker.
 
-The active process group is 45384; `kill -TERM -- -45384` stops this continuation
-and its current native child. Its [process receipt](../audit/full-port-execution-2026-10-31/nuclear-qel-radial/resume-concurrent-native-v1/process.json)
+Process group 45384 has completed and exited normally. There is no active
+radial worker to stop. Its [process receipt](../audit/full-port-execution-2026-10-31/nuclear-qel-radial/resume-concurrent-native-v1/process.json)
 records the source bridge, launcher, original output directory and log.
 The old group 13218 is stopped. Native closure and gradient qualification remain
 separate from this execution change.
+
+The [complete independent readback](../audit/continuous-campaign-2026-11-02/radial-review/acceptance.json) now accepts all 1,564 matched nodes. XML gradients, other-axis full refinement and owning Integral remain separate.

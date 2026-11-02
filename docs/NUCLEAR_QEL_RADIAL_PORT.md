@@ -163,7 +163,25 @@ values by at most 4.463e-12; they are sampled diagnostics, not a complete
 multiaxis or gradient certificate. No final native or gradient acceptance is
 implied by this pure value refinement.
 
-Still required are independent fine native numerical closure,
+The complete matched native radial comparison now passes, as recorded in the
+[2026-11-02 independent acceptance](../audit/continuous-campaign-2026-11-02/radial-review/acceptance.json).
+All 1,564 nodes at r4/p32/c16/q32/phi24 were reconstructed from native momentum
+partials and their weights. Native and pure matched totals are
+`1.1946367108326796e-10` and `1.1946367110058555e-10` GeV^-2 per nucleus
+(relative difference 1.45e-10; maximum per-radius difference 5.04e-10).
+Native source selects 64 momentum nodes at 1,343 radii and 32 at 221 radii
+where the Pauli join is zero; both branches are complete and normalized.
+All 102 loaded-image identities and 6,911 source/artifact identities pass.
+The completed native campaign records 4,188,455,256 density calls.
+
+The [canonical archive](../audit/full-port-execution-2026-10-31/nuclear-qel-radial/canonical-full-native-v1/manifest.json)
+losslessly preserves 6,676 original files in 27,943,433 bytes, with no local
+original deleted. The [restore helper](../audit/continuous-campaign-2026-11-02/radial-review/restore.py)
+verifies hashes and restores missing files with `--restore`, refusing divergence.
+The original raw campaign summary keeps its historical unaccepted flag; this
+separate reviewed receipt supplies the bounded acceptance.
+
+Still required are complete orientation/transfer/azimuth refinement,
 active nuclear XML finite differences including R0,
 integrated FF-gradient refinement with a source-backed compositional bridge,
 and physics validation of the checked acceptance API. The SF1d and MB replacement sampler-law issues,

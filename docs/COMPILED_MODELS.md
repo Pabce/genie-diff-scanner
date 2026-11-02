@@ -65,3 +65,5 @@ species values, exercise operator duality and selected finite differences, and
 recover one identifiable positive H3 coupling in a bounded synthetic fit. The
 positive fit bound removes the fourth-power sign degeneracy; no experimental
 fit or full-tune qualification is implied.
+
+The [general named SuSAv2 QE compiled adapter](COMPILED_SUSAV2_QE.md) is independently accepted for the saved C12/Ar40 point/bin profiles. Ten isolated operator profiles, three direct-value checks and38sealed native derivative comparisons pass with no native resampling. Numerical availability remains separate from native qualification; Default, general geometry and owning totals remain unqualified.

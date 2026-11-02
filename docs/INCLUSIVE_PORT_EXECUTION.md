@@ -872,3 +872,8 @@ The [finite-bin report](DARK_DIS_INTEGRALS_PORT.md) records Velocity0p/Velocity2
 ### Full-support coherent-photon projection accepted
 
 The [PhotonCOH report](PHOTON_COHERENT_INTEGRALS.md) records the C12,+14,100TeV full native chart integral and log-energy derivative. Exact exponential form-factor algebra, a positive-invariant propagator map and a squared threshold coordinate resolve numerical overflow/cancellation and endpoint structure without removing support or changing the density. Independent native-geometry reweighting verifies all516096rows and both FD steps; fresh temporary-home isolated operators pass. All13tests and unchanged refinement gates pass. No owning stochastic Integral, broader profile or full tune is promoted.
+
+
+### General named SuSAv2 QE compiled adapter accepted
+
+The [common adapter](COMPILED_SUSAV2_QE.md) exposes values, full Jacobians and matrix-free products for eight saved point and two guard-bin profiles. A separate raw accessor retains original qualification statuses. Strict manifests preserve selected hit-species units, all active XML identities, proton-record aliases and exact tensor hashes. Independent readback checks38sealed native derivative comparisons;16tests,10isolated operator profiles and3direct unwrapped value proofs pass. No native science was repeated and no native domain or tune qualification was widened.

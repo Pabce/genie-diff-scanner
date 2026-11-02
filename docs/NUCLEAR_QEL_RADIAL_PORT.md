@@ -182,8 +182,13 @@ The original raw campaign summary keeps its historical unaccepted flag; this
 separate reviewed receipt supplies the bounded acceptance.
 
 Still required are complete orientation/transfer/azimuth refinement,
-active nuclear XML finite differences including R0,
+other active nuclear XML derivatives and relative accuracy of the nominal R0=1.4 tail,
 integrated FF-gradient refinement with a source-backed compositional bridge,
 and physics validation of the checked acceptance API. The SF1d and MB replacement sampler-law issues,
 other nuclear models, wider targets/flavors and complete tune dispatch remain
 separate outstanding work.
+
+The separate active-cutoff R0=.7 cross-section derivative now has a bounded
+[independent boundary-reference acceptance](NUCLEAR_QEL_R0_BOUNDARY.md).
+This preserves the nominal R0=1.4 fixture and its unresolved tiny-tail
+relative derivative, and does not change generic gradient statuses.

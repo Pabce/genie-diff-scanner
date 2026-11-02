@@ -68,3 +68,5 @@ points to the existing lossless native archive. Its
 restores missing originals with `--restore` and refuses divergent files.
 The independent measure, chain-rule and native readbacks launch no scientific
 workers. No costly native calculation was repeated for this review.
+
+The [nominal R0 continuous-boundary reference](NUCLEAR_QEL_R0_NOMINAL_REFERENCE.md) is independently accepted at 1.85e-7 relative to the native-derived composition. The literal finite-rule r4/r8 AD limitations remain, both one-ulp geometry conventions are explicit, and no production derivative or full-tune qualification changed.

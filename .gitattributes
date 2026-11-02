@@ -1,4 +1,4 @@
 # Python csv's standard dialect writes CRLF; retain reproducible audit bytes.
 *.csv -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 # Preserve verbatim GENIE diagnostic logs, including its ASCII-banner padding.
-audit/**/*.log -text whitespace=-blank-at-eol
+audit/**/*.log -text whitespace=-blank-at-eol,-blank-at-eof

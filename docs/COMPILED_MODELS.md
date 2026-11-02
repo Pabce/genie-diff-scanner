@@ -57,7 +57,7 @@ operate before component summation, so cancellation cannot conceal failures.
 The sum is an explicit recipe, **not automatic native tune closure**. The caller
 must supply physically nonoverlapping channels; alternative models are not
 automatically recognized as overlapping. `native_tune_qualified` remains false.
-[Fixed-break flux averaging and target-number mixtures](FLUX_MIXTURE_OBSERVABLES.md) now compose explicit CompiledModel totals/bins with their own bounded certificate. CompiledSum mixtures, moving energy thresholds, broader native hybrid routing, remaining family adapters and complete tune manifests remain P19 work.
+[Fixed-break flux averaging and target-number mixtures](FLUX_MIXTURE_OBSERVABLES.md) now compose explicit CompiledModel totals/bins with their own bounded certificate. Moving energy thresholds, broader native hybrid routing, remaining family adapters and complete tune manifests remain P19 work.
 
 The tests compare compiled SV points/totals and NuElectron points/totals against
 the independent native fixtures, compare the H3 species sum against native
@@ -67,3 +67,5 @@ positive fit bound removes the fourth-power sign degeneracy; no experimental
 fit or full-tune qualification is implied.
 
 The [general named SuSAv2 QE compiled adapter](COMPILED_SUSAV2_QE.md) is independently accepted for the saved C12/Ar40 point/bin profiles. Ten isolated operator profiles, three direct-value checks and38sealed native derivative comparisons pass with no native resampling. Numerical availability remains separate from native qualification; Default, general geometry and owning totals remain unqualified.
+
+[Explicit component-sum flux observables](COMPONENT_FLUX_MIXTURES.md) now preserve every required channel before weights and sums. The bounded GVLE Default anti-nue H1 native-total flux profile passes all7XML and4experimental derivatives,29native configurations and5guarded operator modes; normalized single-target abundance cancels exactly. Moving energy thresholds and complete tune qualification remain open.

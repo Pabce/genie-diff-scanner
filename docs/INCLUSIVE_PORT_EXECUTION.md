@@ -877,3 +877,8 @@ The [PhotonCOH report](PHOTON_COHERENT_INTEGRALS.md) records the C12,+14,100TeV 
 ### General named SuSAv2 QE compiled adapter accepted
 
 The [common adapter](COMPILED_SUSAV2_QE.md) exposes values, full Jacobians and matrix-free products for eight saved point and two guard-bin profiles. A separate raw accessor retains original qualification statuses. Strict manifests preserve selected hit-species units, all active XML identities, proton-record aliases and exact tensor hashes. Independent readback checks38sealed native derivative comparisons;16tests,10isolated operator profiles and3direct unwrapped value proofs pass. No native science was repeated and no native domain or tune qualification was widened.
+
+
+### Component-first flux observable accepted
+
+The [component-flux interface](COMPONENT_FLUX_MIXTURES.md) accepts declared CompiledSum children and checks each actual leaf, its unweighted flux-hat moments and derivatives before experimental weights or channel sums. The explicit H1 recipe preserves one-proton-per-H1 normalization and native child clamps/cuts. Independent NumPy readback checks29native configurations/1711energy rows, all7XML controls at2steps, and4experimental derivatives in normalized/exposure measures. All25tests and5guarded operator modes pass. Numerical/physical recipe qualification remains bounded and full tune lists stay empty.

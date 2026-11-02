@@ -847,3 +847,8 @@ Six saved campaigns are now accepted in their declared profiles: nuclear Ahrens,
 ### First accepted bounded default-list tune profile
 
 [GVLE18 Default free-H anti-nue totals](TUNE_GVLE_FREE_H_PORT.md) now pass actual native channel enumeration, component/sum values, all seven consumer-specific XML derivatives at two step sizes, quadrature/Jacobian refinement and isolated eager/JIT/JVP/full-VJP checks. The profile is limited to H1 at 0.005, 0.02 and 0.08 GeV. The [acceptance record](../audit/resume-tranche-2026-11-01/gvle-profile-acceptance.json) is stored separately from the empty global tune qualification lists. This completes the constrained continuation tranche; further scope remains in the task queue.
+
+
+## GVLE free-H flavor tranche, 2026-11-02
+
+The [flavor report](TUNE_GVLE_FLAVORS_PORT.md) and [independent acceptance](../audit/gvle-flavors-tranche-2026-11-02/profile-acceptance.json) add three bounded total profiles (+12,+14,+16) and recheck the unchanged -12 recipe. All use GVLE18_01a_00_000/Default, H1 and E=0.005,0.02,0.08 GeV. Fifty-four supported native configurations, twenty finite-difference checks, ten inactive-control perturbations and sixteen isolated operator processes pass. Two additional native configurations establish the -14/-16 invalid-domain dispositions; their required IBD rows remain UNSUPPORTED and the production totals remain NaN. Seven targeted tests pass. The prior profile seals and C12 code/gates are unchanged. The ledger has four distinct accepted bounded tune profiles, zero globally qualified tunes, and the full retained backlog. This tranche used one fresh Sol agent.

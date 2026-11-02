@@ -39,3 +39,26 @@ lower `progress.json` count while reconstructing the in-memory prefix; the valid
 per-node checkpoints remain intact. Its two-second handoffs also apply during
 that replay, adding about 13 minutes before new work. No source or identity was
 changed.
+
+
+## Native-only continuation
+
+The original serialized coordinator was superseded on 2026-11-02 at 12:15 UTC
+by an explicitly reviewed [scheduling-only continuation](../audit/full-port-execution-2026-10-31/nuclear-qel-radial/resume-concurrent-native-v1/review.json).
+Hardware inspection found 15 CPU cores, 48 GiB memory, 82% reported free memory
+and one active JAX worker using approximately one core and 3.8 GiB RSS.
+A separate `out/full-port-native-radial.lock` now permits exactly one native
+radial subprocess to advance alongside the unchanged shared JAX/native queue.
+All 1,262 completed nodes and their receipts were preserved byte-for-byte;
+there was no incomplete native output at the switch. The original native
+requests, commands, scientific identity, runtime checks and numerical gates
+are unchanged. The wrapper validates cached runtime images against an identity
+that is hashed before replay, before each new native call and at finalization;
+it avoids redundant library hashing and handoff sleeps for completed nodes.
+Eight exact scheduling/bookkeeping edits reverse to the original checker.
+
+The active process group is 45384; `kill -TERM -- -45384` stops this continuation
+and its current native child. Its [process receipt](../audit/full-port-execution-2026-10-31/nuclear-qel-radial/resume-concurrent-native-v1/process.json)
+records the source bridge, launcher, original output directory and log.
+The old group 13218 is stopped. Native closure and gradient qualification remain
+separate from this execution change.

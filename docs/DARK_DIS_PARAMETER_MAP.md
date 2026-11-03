@@ -110,3 +110,30 @@ raw chunks are excluded from Git. Both independent review and archive readback
 verified every original hash.
 [Native comparison acceptance](../audit/continuous-campaign-2026-11-02/dark-dis-native-BYA-review/acceptance.json),
 [saved-only original restoration](../audit/full-port-execution-2026-10-31/dark-dis-overlay-native-BY-A-fd-commit-v1/restore_raw.py).
+
+## Selected overlay28 directional operator evidence
+
+On 2026-11-03, one native-free actor evaluated the remaining 26 actual signed
+nominal-coordinate JVPs at the accepted full live 12-by-12 geometry. The earlier
+BY-A and ZpCoupling JVPs are reused as evidence with byte-identical fixture and
+kernel, so all 28 selected overlay coordinates have individual directional
+observations. There was no new baseline-only, finite-difference, native or full
+Jacobian API call, and no prior A/g replay.
+
+All 26 same-evaluation primals exactly match the saved baseline. The 15
+source-inactive directions are exactly zero without projection. Both charge
+directions were actually evaluated: their signed-coordinate tangents sum to
+twice the primal, with root relative discrepancy 1.11e-16. The actor used 7.64
+seconds under its 60-second cap, with observed peak RSS 522,338,304 bytes.
+
+SF PDF-Q2min (coordinate22, nominal0.8) is physically shadowed locally by the
+BYPDF floor0.91, but still appears in the finite numerical partition. Its actual
+signed-coordinate tangent is -2.354115670845716e-11, or -1.4215657440020093e-8
+relative to the value. This is retained as a numerical-partition diagnostic;
+it is not forced to zero or promoted to a native physical derivative.
+
+All raw gradient markers remain7. These observations establish bounded operator
+coverage, not validation of every active derivative, a gradient family, the
+native26-default parameter space, the complete16-row sum, or a tune. Independent
+finite-difference and refinement work continues with the active BYPDF-floor
+coordinate. [Independent overlay28 operator acceptance](../audit/continuous-campaign-2026-11-02/dark-dis-overlay28-review/acceptance.json).

@@ -63,3 +63,13 @@ All raw gradient markers remain 7 (unqualified). These are bounded operator
 and cost diagnostics. Derivative-axis refinement, native two-step stencils,
 the full Jacobian and physical channel sum remain separate obligations.
 [Independent pilot acceptance](../audit/continuous-campaign-2026-11-02/dark-dis-gradient-pilot-review/acceptance.json).
+
+Two further BY-A JVPs now compare q8/x12 and q12/x8 against the saved q12/x12
+result. The scaled differences are 1.99573e-5 and 1.43443e-6, both below the
+selected 5e-5 derivative diagnostic gate. Both primals reproduce their saved
+values within 1.32e-16 relative. This actor took 4.18 seconds; the fine JVP was
+reused, with no new finite differences or native evaluations. Same-evaluation
+status outputs remain value0/gradient7. These differences are numerical
+refinement diagnostics, not rigorous bounds. Native two-step stencils and the
+full Jacobian remain open.
+[Independent derivative-axis acceptance](../audit/continuous-campaign-2026-11-02/dark-dis-gradient-axis-review/acceptance.json).

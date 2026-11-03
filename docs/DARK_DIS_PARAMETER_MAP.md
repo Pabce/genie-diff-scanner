@@ -132,7 +132,7 @@ signed-coordinate tangent is -2.354115670845716e-11, or -1.4215657440020093e-8
 relative to the value. This is retained as a numerical-partition diagnostic;
 it is not forced to zero or promoted to a native physical derivative.
 
-All raw gradient markers remain7. These observations establish bounded operator
+All raw gradient markers remain 7. These observations establish bounded operator
 coverage, not validation of every active derivative, a gradient family, the
 native26-default parameter space, the complete16-row sum, or a tune. Independent
 finite-difference and refinement work continues with the active BYPDF-floor
@@ -183,3 +183,28 @@ and full-tune claims remain unchanged. All 96 raw chunks remain locally, with
 their exact bytes committed as verified gzip archives and restoration metadata.
 [Independent native PDF-floor acceptance](../audit/continuous-campaign-2026-11-02/dark-dis-native-BYPDFfloor-review/acceptance.json),
 [saved-only restoration](../audit/full-port-execution-2026-10-31/dark-dis-BYPDFfloor-native-FD-v1/restore_raw.py).
+
+## Remaining active-coordinate axis and pure finite-difference checks
+
+One actor completed 16 axis JVPs and 32 pure finite-difference values in 8.8282
+active seconds, reusing two compiled axis operators and one forward operator.
+It reused eight saved joint JVPs and performed no baseline or native replay.
+The seven regular coordinates DarkLeftCharge, BY-B, BY-Cv1U, BY-Cv2U and
+BY-X0/X1/X2 passed the selected axis and two-step checks. Their largest
+parameter/value-scaled axis difference is 2.37006e-5; largest central-FD
+difference is 6.73549e-10; largest step-to-step change is 6.37689e-10.
+BY-X0 retains its negative nominal seed while its finite-difference half-widths
+are positive. All raw derivative markers remain 7.
+
+LowQ2CutoffF1F2 is explicitly unresolved. At its nominal 0.8, its moving cut
+coincides with the independent structure-function PDF floor and a fixed
+numerical 0.8 partition. The Whitlow physical continuation instead uses 0.35.
+The central scaled-FD errors at half-widths 4e-5 and 1e-5 are 7.15426e-9 and
+7.11236e-9, but the normalized one-sided gap changes from 2.56280e-8 to
+1.68444e-8, a ratio 0.65727 when the step is quartered. Small central error alone
+does not establish differentiability of this finite rule. The complete signed
+one-sided/central values are retained for source and refinement analysis.
+
+This evidence adds neither native stencils for these coordinates nor a full
+Jacobian, native default-profile or tune qualification. The physical 16-row sum remains open.
+[Independent remaining-coordinate acceptance](../audit/continuous-campaign-2026-11-02/dark-dis-remaining8-review/acceptance.json).

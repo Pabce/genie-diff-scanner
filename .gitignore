@@ -14,3 +14,6 @@ build/
 
 # Exact native PDF-floor originals are retained locally and committed as verified gzip.
 /audit/full-port-execution-2026-10-31/dark-dis-BYPDFfloor-native-FD-v1/*/native/chunk-*.jsonl
+
+# Regular-coordinate native originals are retained and archived as verified gzip.
+/audit/full-port-execution-2026-10-31/dark-dis-regular7-nativeFD-v1/coordinate-*/*/native/chunk-*.jsonl

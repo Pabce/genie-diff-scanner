@@ -232,3 +232,23 @@ separate prejoin physical-radius failure. Full nuclear derivative grids remain
 blocked. Root independently recomputed the signed differences with 70-digit
 Decimal arithmetic and verified the saved source, budget and completion links.
 [Independent orientation diagnostic](../audit/continuous-campaign-2026-11-02/radial-M1-orientation-review/acceptance.json).
+
+
+## Dense removal finite-difference diagnostic
+
+Eight new pure primals at index 3 tested removal steps of 1e-6 and 5e-7 GeV
+separately at momentum orders 32 and 64, retaining c24/q32/phi24 and the
+original live conditional function. Both central differences use the actual
+represented input spacing. No new AD, nominal baseline, repeat or native
+evaluation was made. All raw markers were zero.
+
+At p32, the two value-scaled FD/AD differences were 2.97058e-11, 1.76866e-11; the step change was 1.20192e-11.
+At p64, the two value-scaled FD/AD differences were 4.0011e-11, 5.20302e-11; the step change was 1.20192e-11.
+
+New active work was 20.103658s, with 290.806367s cumulative historical charge.
+The independently recomputed 70-digit Decimal differences support the saved
+finite-rule AD at this point. They do not remove the p32-to-p64 refinement
+failure or establish convergence of the continuous derivative. The next
+bounded diagnostic is q/phi refinement; full grids and prejoin physical-radius
+qualification remain blocked. Richardson values are diagnostics, not bounds.
+[Independent removal FD review](../audit/continuous-campaign-2026-11-02/radial-removal-FD-review/acceptance.json).

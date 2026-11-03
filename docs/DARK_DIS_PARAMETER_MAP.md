@@ -290,3 +290,32 @@ Exact clipping/cut ties must be reported, and regularity plus quadrature
 convergence remain unproved. Two proposed q12/q24 paired evaluations need
 separate runnable review and release.
 [Independent analytic-density source review](../audit/continuous-campaign-2026-11-02/dark-dis-cut21-bulk-review/plan-review.json).
+
+## Independent physical-density cut derivative
+
+Two paired evaluations integrated the analytic density partial with respect to
+LowQ2CutoffF1F2, with directional seed 0.8 and the original primal/support
+arithmetic. The original positive-raw clipping indicator and strict Q2 < c
+condition were retained, with nuclear multiplicity applied once. This evaluates
+a derivative integrand; it does not differentiate the moving finite rule.
+
+| Rule | Directional bulk integral | Scaled gap from private finite-rule JVP |
+|---|---:|---:|
+| q12/x12 | -6.706957218680502e-7 | 1.4215657479149288e-8 |
+| q24/x12 | -6.706957307347426e-7 | 1.2474484262524685e-9 |
+
+The scaled bulk difference between the rules was 5.354276426115382e-12.
+Both primals exactly matched their saved private-rule references. Neither rule
+sampled Q2=c or an unclipped-raw zero. Clipped-negative counts were 450 and
+891, with dxdy weight measures 0.009330791879534605 and 0.00923823859064207;
+these measures are not probabilities or uncertainties. All active nonzero-weight
+nodes were included: 96720 and 193248 respectively.
+
+The two pairs and two explicit schema witnesses used 4.019596 active seconds;
+there were no AD, FD, native or separate geometry-export calls. Root independently
+verified the saved values, signed differences and execution accounting. This is
+bounded numerical evidence: absence of sampled ties does not prove continuous
+regularity, and x refinement and dominated differentiation remain unresolved.
+The production operator and raw marker 7 are unchanged. No continuum derivative,
+full Jacobian, native adaptive Integral or tune is qualified by this result.
+[Independent analytic-density diagnostic](../audit/continuous-campaign-2026-11-02/dark-dis-cut21-bulk-review/acceptance.json).

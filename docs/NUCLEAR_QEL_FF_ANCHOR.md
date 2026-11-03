@@ -35,3 +35,19 @@ failed queue attempts and their saved-only recovery are preserved.
 Evidence: [root acceptance](../audit/continuous-campaign-2026-11-02/radial-ff-review/acceptance.json),
 [complete anchor readback](../audit/continuous-campaign-2026-11-02/radial-ff-review/full-A-result.json),
 [sampled refinement readback](../audit/continuous-campaign-2026-11-02/radial-ff-review/refinement-pilot-result.json).
+
+## Full momentum derivative refinement B in progress
+
+The complete r4/p64/c16/q32/phi24 pass was released on 2026-11-03. It reuses
+five scalar vectors with exact evaluator, input and runtime matches and computes
+the remaining 1559 radii. All 42 components are retained. The active-compute cap
+is four hours, including 37.38 seconds charged for the cached pilot; each held
+lock unit is capped at 240 seconds. Atomic per-radius checkpoints and a one-shot
+launchd supervisor preserve progress across chat interruptions.
+
+The active controller is `ff-gradient-full-B-controller-v2`; its external
+`execution-safe-stop-v4` bridge matches the full Python/controller argv and
+confirms worker exit before releasing the coordinator. The original preparation
+receipt remains historical. [Launch review](../audit/continuous-campaign-2026-11-02/radial-ff-B-release/acceptance.json)
+and [current campaign state](../audit/continuous-campaign-2026-11-02/CURRENT_STATE.json)
+identify the live execution. Full B completion and gradient accuracy are pending.

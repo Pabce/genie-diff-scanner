@@ -11,3 +11,6 @@ build/
 
 # Exact native BY-A originals are retained locally and committed as verified gzip.
 /audit/full-port-execution-2026-10-31/dark-dis-overlay-native-BY-A-fd-v1/*/native/chunk-*.jsonl
+
+# Exact native PDF-floor originals are retained locally and committed as verified gzip.
+/audit/full-port-execution-2026-10-31/dark-dis-BYPDFfloor-native-FD-v1/*/native/chunk-*.jsonl

@@ -160,3 +160,26 @@ there was no numerical replay. Native comparison at these same four parameter
 points is being prepared separately. This bounded check does not qualify the
 native26-default parameter space, a gradient family, or the complete16-row total.
 [Independent BYPDF-floor acceptance](../audit/continuous-campaign-2026-11-02/dark-dis-BYPDFfloor-v2-review/acceptance.json).
+
+## Native comparison for the independent BYPDF floor
+
+Four native settings now reproduce the saved PDF-floor finite-difference values
+with the structure-function floor held independently at 0.8. Each complete
+12x12 geometry contains 96720 nonzero nodes; all four geometries passed before
+the four native actors ran. Independent readback verified 386880 original
+parent-density rows, 124 original getter reads and 28 complete provider exports.
+All native/pure values agree within 4.45e-16 relative.
+
+At half-widths 4.55e-5 and 1.1375e-5, the parameter/value-scaled native-FD
+differences from the saved PDF-floor JVP are 4.12159e-11 and 3.24267e-12.
+Two-step stability is 3.79733e-11. The geometry/native work used 24.0543 active
+seconds, with no new pure or AD calls and no completed calculation replay.
+
+The original owning-clone and exact per-row state/domain checks are preserved.
+The four diagnostic integrator entries ended intentionally after their batches;
+they are not adaptive Integral validations. The selected row, raw derivative
+marker7, explicit28/native26 distinction, and unresolved physical channel sum
+and full-tune claims remain unchanged. All 96 raw chunks remain locally, with
+their exact bytes committed as verified gzip archives and restoration metadata.
+[Independent native PDF-floor acceptance](../audit/continuous-campaign-2026-11-02/dark-dis-native-BYPDFfloor-review/acceptance.json),
+[saved-only restoration](../audit/full-port-execution-2026-10-31/dark-dis-BYPDFfloor-native-FD-v1/restore_raw.py).

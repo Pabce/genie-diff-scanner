@@ -522,3 +522,5 @@ The [dark-DIS owning-state value pilot](DARK_DIS_OWNING_VALUE_PILOT.md) matches 
 The [complete nuclear QE FF derivative anchor](NUCLEAR_QEL_FF_ANCHOR.md) now covers all 42 coordinates and 1564 radii. Independent sum and analytic-prefactor checks pass; ten momentum/angular pilot points also pass their diagnostic gates. Full folded derivative refinement, nuclear-control transport and tune qualification remain open.
 
 The [bounded nuclear forward-AD pilot](NUCLEAR_QEL_BOUNDED_CONTROLS.md#forward-differentiation-cost-pilot) matches the saved five-column reverse derivatives at two radii, with measured cost and raw markers retained. Three additional join-region bridges and full folded gradient/refinement work remain separate.
+
+The [selected dark-DIS value refinement](DARK_DIS_VALUE_REFINEMENT.md) now passes both empirical axis gates at q12/x12. The explicitly overlaid profile remains separate from native default XML aliases; gradients, the full channel sum and owning Integral/tune qualification remain open.

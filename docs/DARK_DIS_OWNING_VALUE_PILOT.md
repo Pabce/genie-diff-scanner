@@ -38,3 +38,5 @@ pure Q2/x refinements are the next bounded convergence diagnostic.
 Evidence: [root acceptance](../audit/continuous-campaign-2026-11-02/dark-dis-total-next/acceptance.json),
 [independent node readback](../audit/continuous-campaign-2026-11-02/dark-dis-total-next/stage2-value-result.json),
 [sealed value candidate](../audit/full-port-execution-2026-10-31/dark-dis-owning-value-pilot-stage2-v1/candidate.json).
+
+The [selected dark-DIS value refinement](DARK_DIS_VALUE_REFINEMENT.md) now passes both empirical axis gates at q12/x12. The explicitly overlaid profile remains separate from native default XML aliases; gradients, the full channel sum and owning Integral/tune qualification remain open.

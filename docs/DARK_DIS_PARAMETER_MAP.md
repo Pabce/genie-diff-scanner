@@ -208,3 +208,23 @@ one-sided/central values are retained for source and refinement analysis.
 This evidence adds neither native stencils for these coordinates nor a full
 Jacobian, native default-profile or tune qualification. The physical 16-row sum remains open.
 [Independent remaining-coordinate acceptance](../audit/continuous-campaign-2026-11-02/dark-dis-remaining8-review/acceptance.json).
+
+## Tied-cut derivative diagnostic
+
+Seven actual JVPs, sharing two compiled rules, completed in 5.3130 active seconds.
+All four coarse offset primals are bit-identical to the saved finite-difference
+values. Observed compiler changes to those primals therefore do not explain the
+derivative discrepancy. Direct one-sided AD extrapolations retain a gap of
+2.30066e-11, or 1.38928e-8 relative to the saved nominal value.
+
+Doubling the Q2 rule from 12 to 24 changes the nominal value by 1.08356e-8
+relative and the nominal tangent by 5.35428e-12 after value scaling. At the
+smaller offset, the direct one-sided AD gap falls to 0.53037 of the coarse gap;
+the fine central-secant sides still differ by 7.58417e-9 after value scaling.
+The additional saved-only estimate 2*secant(h)-AD(h) leaves a scaled gap
+4.68712e-9. That estimate requires a common limiting value and smooth one-sided
+slopes; this pilot does not establish either assumption or a limiting derivative.
+
+LowQ2CutoffF1F2 remains unresolved, all raw gradient markers remain 7, and the
+production operator is unchanged. No native or forward-only calculation was
+performed. [Independent tied-cut diagnostic acceptance](../audit/continuous-campaign-2026-11-02/dark-dis-cut21-tie7-review/acceptance.json).

@@ -137,3 +137,26 @@ coverage, not validation of every active derivative, a gradient family, the
 native26-default parameter space, the complete16-row sum, or a tune. Independent
 finite-difference and refinement work continues with the active BYPDF-floor
 coordinate. [Independent overlay28 operator acceptance](../audit/continuous-campaign-2026-11-02/dark-dis-overlay28-review/acceptance.json).
+
+## Active BYPDF-floor refinement and pure finite differences
+
+The selected BYPDF PDF-Q2min consumer (coordinate27, nominal0.91) now has two
+axis-JVP diagnostics and two central finite-difference stencils at relative
+steps5e-5 and1.25e-5. The saved joint12-by-12 JVP was reused; no joint derivative
+or baseline-only calculation was repeated. All quadrature nodes and weights
+remained live at each changed point.
+
+The q8/x12 and q12/x8 scaled derivative differences from the joint rule are
+1.85556e-5 and9.95519e-8, below the5e-5 diagnostic gate. The two pure finite
+differences agree with the saved joint JVP within4.12159e-11 and1.37180e-11
+on the parameter/value scale; their mutual difference is2.74978e-11. The actor
+used5.30seconds under60seconds, with peakRSS504,020,992bytes. Raw gradient
+markers remain7; no native call was made.
+
+Before launch, a progress-counter mismatch was corrected in a separatev2
+package. Root verified whole-worker AST equality after removing only three
+checkpoint aliases. The originally releasedv1 remains restored and unlaunched;
+there was no numerical replay. Native comparison at these same four parameter
+points is being prepared separately. This bounded check does not qualify the
+native26-default parameter space, a gradient family, or the complete16-row total.
+[Independent BYPDF-floor acceptance](../audit/continuous-campaign-2026-11-02/dark-dis-BYPDFfloor-v2-review/acceptance.json).

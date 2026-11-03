@@ -198,3 +198,5 @@ The [complete nuclear QE angular value refinement](NUCLEAR_QEL_RADIAL_ANGULAR.md
 The [bounded nuclear-control pilots](NUCLEAR_QEL_BOUNDED_CONTROLS.md) are complete: two full radial measure rules and five conditional derivative cases. The coarse r4 normalization derivative misses its gate, while r8 passes; complete folded nuclear gradients and moving-interface terms remain unqualified. Measured warm cost is 19.55 seconds per conditional radius.
 
 The [nominal R0 continuous-boundary reference](NUCLEAR_QEL_R0_NOMINAL_REFERENCE.md) is independently accepted at 1.85e-7 relative to the native-derived composition. The literal finite-rule r4/r8 AD limitations remain, both one-ulp geometry conventions are explicit, and no production derivative or full-tune qualification changed.
+
+The [complete nuclear QE FF derivative anchor](NUCLEAR_QEL_FF_ANCHOR.md) now covers all 42 coordinates and 1564 radii. Independent sum and analytic-prefactor checks pass; ten momentum/angular pilot points also pass their diagnostic gates. Full folded derivative refinement, nuclear-control transport and tune qualification remain open.

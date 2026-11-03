@@ -366,3 +366,5 @@ The [bounded nuclear-control pilots](docs/NUCLEAR_QEL_BOUNDED_CONTROLS.md) are c
 The [nominal R0 continuous-boundary reference](docs/NUCLEAR_QEL_R0_NOMINAL_REFERENCE.md) is independently accepted at 1.85e-7 relative to the native-derived composition. The literal finite-rule r4/r8 AD limitations remain, both one-ulp geometry conventions are explicit, and no production derivative or full-tune qualification changed.
 
 The [dark-DIS owning-state value pilot](docs/DARK_DIS_OWNING_VALUE_PILOT.md) matches native and pure kernels over 13416 full-support nodes for one selected C12 u-valence row. Order2 to 4 changes the total by 0.2338%, so convergence, the 16-row sum, gradients and full tunes remain open.
+
+The [complete nuclear QE FF derivative anchor](docs/NUCLEAR_QEL_FF_ANCHOR.md) now covers all 42 coordinates and 1564 radii. Independent sum and analytic-prefactor checks pass; ten momentum/angular pilot points also pass their diagnostic gates. Full folded derivative refinement, nuclear-control transport and tune qualification remain open.

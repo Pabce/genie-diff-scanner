@@ -265,3 +265,28 @@ All raw derivative markers remain 7. The production operator, original native
 geometry and qualification gates are unchanged. Step-limit, quadrature and
 physical-reference evidence are still required before derivative promotion.
 [Independent private-rule diagnostic](../audit/continuous-campaign-2026-11-02/dark-dis-tied-cut-variant-review/acceptance.json).
+
+
+## Direct coupling and right-charge pure checks
+
+Four actual axis JVPs and eight two-step finite-difference values completed in
+6.9210 process seconds using the original production rule. The two axis JITs
+and one forward JIT were reused across coupling (index 7) and right charge
+(index 4). Their saved joint derivatives were references, without replay.
+The negative right-charge seed -0.3 was retained with positive FD widths.
+
+Maximum parameter/value-scaled axis, FD and step-stability differences were
+6.19467e-7, 1.00080e-8 and 9.40165e-9, respectively, passing their declared
+5e-5, 3e-5 and 3e-6 checks. These actual evaluations supplement the earlier
+quartic and Euler identities. All raw derivative markers remain 7; isolated
+native g/R comparisons and the tied-cut derivative remain separate obligations.
+[Independent direct g/R evidence](../audit/continuous-campaign-2026-11-02/dark-dis-g-R-review/acceptance.json).
+
+The cut21 continuum-reference follow-up is source reviewed only: integrate
+the analytic physical-density partial derivative, retaining original support,
+clipping and target multiplicity, alongside each same-evaluation primal.
+This differs from differentiating moving numerical nodes and weights.
+Exact clipping/cut ties must be reported, and regularity plus quadrature
+convergence remain unproved. Two proposed q12/q24 paired evaluations need
+separate runnable review and release.
+[Independent analytic-density source review](../audit/continuous-campaign-2026-11-02/dark-dis-cut21-bulk-review/plan-review.json).

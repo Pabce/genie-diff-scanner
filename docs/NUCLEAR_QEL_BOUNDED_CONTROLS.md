@@ -121,3 +121,24 @@ run is not released. The next source review and bounded pilot address one
 histogram-activation interface and one positive-removal cap interface, before
 choosing a full finite-rule or separate continuous bulk/interface operator.
 [Independent saved-transport acceptance](../audit/continuous-campaign-2026-11-02/radial-nuclear-closure-plan-review/acceptance.json).
+
+## Local activation and cap interface probe
+
+The I0 probe completed exactly eight new primal evaluations using the unchanged
+p32/c24/q32/phi24 conditional response. It used 13.0751 active seconds, performed
+no AD or native calls, and returned value/raw markers zero at every point.
+Offsets of 0.00094483665 and 0.00047241832 fm stayed inside the adjacent cells.
+
+At the sampled activation interface, the signed left-minus-right gap changes
+from 6.48314e-15 to 7.38068e-15 as the offset halves. The linear extrapolation is
+8.27822e-15, or 7.69537e-5 of the local value. At the sampled cap, the gap changes
+from -2.44893e-15 to -1.22446e-15; its linear extrapolation is 2.64951e-21,
+or 2.46157e-11 of the local value. The first trend warrants a jump-refinement
+check; the second is consistent with a gap dominated by the finite offset.
+Neither two-offset result proves a physical limit, global continuity, or a
+complete derivative. The saved weighted products concern only these sampled
+interfaces. They must not be added to a complete finite-rule transport result.
+
+No full PMR3 or scalar P1/M1 calculation was released by this probe. Momentum
+rule and offset refinement remain to be assessed before such a decision.
+[Independent I0 acceptance](../audit/continuous-campaign-2026-11-02/radial-interface-I0-review/acceptance.json).

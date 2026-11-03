@@ -128,3 +128,22 @@ order against completed B using the same p64 inner rule. C32 remains unexecuted.
 Full-run release is separate from this pilot acceptance; no derivative-accuracy or
 full-tune qualification follows from the pilot.
 [Independent C64 pilot acceptance](../audit/continuous-campaign-2026-11-02/radial-C64-pilot-review/acceptance.json).
+
+## Complete radial derivative refinement C64 in progress
+
+C64 was released on 2026-11-03 for all 3,128 exact saved pure-r8 nodes at
+p64/c16/q32/phi24. Two exact pilot vectors are reused, all 15.02 pilot seconds
+remain charged, and 3,126 fresh radii share the existing compute lock. The total
+active cap is 15,300 seconds, with at most eight scalar requests and 120 seconds
+per unit, atomic checkpoints and meaningful 20-second progress.
+
+Root independently verified the unchanged scalar evaluator and captured inputs,
+all saved primal references, exact cache vectors and the reused controller flow.
+The first eight fresh vectors passed all saved value/status checks, with largest
+relative primal difference 2.23e-16 and raw markers zero. That unit used 28.72
+seconds. This establishes a working launch; complete refinement remains pending.
+
+Final readback will independently fold all 42 derivatives, reconstruct the B
+fold, check analytic prefactors and compare C64 against B to isolate radial order.
+If B is not yet sealed, only saved readback waits; completed C64 science is retained.
+[Static C64 launch acceptance](../audit/continuous-campaign-2026-11-02/radial-ff-C64-release/acceptance.json).

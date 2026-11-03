@@ -60,8 +60,8 @@ JVPs and four pure finite-difference values, with no native evaluations.
 Observed process peak memory was 585 MB, not a guaranteed memory bound.
 
 All raw gradient markers remain 7 (unqualified). These are bounded operator
-and cost diagnostics. Derivative-axis refinement, native two-step stencils,
-the full Jacobian and physical channel sum remain separate obligations.
+and cost diagnostics. The derivative-axis and native two-step checks below add separate evidence;
+the full Jacobian and physical channel sum remain open.
 [Independent pilot acceptance](../audit/continuous-campaign-2026-11-02/dark-dis-gradient-pilot-review/acceptance.json).
 
 Two further BY-A JVPs now compare q8/x12 and q12/x8 against the saved q12/x12
@@ -70,6 +70,43 @@ selected 5e-5 derivative diagnostic gate. Both primals reproduce their saved
 values within 1.32e-16 relative. This actor took 4.18 seconds; the fine JVP was
 reused, with no new finite differences or native evaluations. Same-evaluation
 status outputs remain value0/gradient7. These differences are numerical
-refinement diagnostics, not rigorous bounds. Native two-step stencils and the
-full Jacobian remain open.
+refinement diagnostics, not rigorous bounds. The native check below is separate;
+the full Jacobian remains open.
 [Independent derivative-axis acceptance](../audit/continuous-campaign-2026-11-02/dark-dis-gradient-axis-review/acceptance.json).
+
+## Native BY-A two-step comparison on the selected overlay
+
+Four fresh setting geometries and four native actors now cover the two saved
+central-difference steps, 2.6900000000000003e-5 and 6.725000000000001e-6.
+Every setting retains the complete 12x12 rule with 96720 nonzero nodes. All four
+geometries passed before native execution. Across 386880 original parent-density
+evaluations, the largest native/pure value discrepancy is 2.62e-16 relative.
+
+Independent parameter/value-scaled native-FD differences from the saved live
+BY-A JVP are 2.34210e-10 and 1.55361e-11; two-step stability is 2.18674e-10.
+The full geometry/native work took 31.04 active seconds, including completed
+attempts preserved during saved-only validator repairs. No pure value, JVP or
+completed native/geometry calculation was repeated. The original 480-second
+combined cap and 60-second process caps were unchanged.
+
+Each native setting retained the genuine owning clone, 31 original parameter
+getter reads, seven full provider exports, cache preconditions, physical support,
+and exact per-row before/after state/domain checks. Native startup and owning
+global limits are bit-identical. The native upper Q2 bound is
+36.65786751766563 versus pure geometry 36.657867517665636: one binary64 ULP.
+The saved validator now uses the already-declared 5e-12 comparison tolerance;
+both actual values remain recorded. The other repair loads each saved NPZ array
+once instead of repeatedly decompressing it. Neither repair changed physics.
+
+The four original integrator diagnostic entries ended intentionally after the
+requested density batches. They are not accepted adaptive Integral results.
+The selected C12 proton u-valence row, including Z=6 once, remains distinct from
+the 16-row total. Raw derivative marker7, the explicit28/native26 distinction,
+and the open full-Jacobian/default-profile/tune work are preserved.
+
+All 96 raw chunks remain on disk. Their exact original bytes are committed as
+lossless gzip archives with hashes and a saved-only restoration helper; duplicate
+raw chunks are excluded from Git. Both independent review and archive readback
+verified every original hash.
+[Native comparison acceptance](../audit/continuous-campaign-2026-11-02/dark-dis-native-BYA-review/acceptance.json),
+[saved-only original restoration](../audit/full-port-execution-2026-10-31/dark-dis-overlay-native-BY-A-fd-commit-v1/restore_raw.py).

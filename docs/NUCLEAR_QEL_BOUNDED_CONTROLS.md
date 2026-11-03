@@ -79,3 +79,18 @@ inputs, reconstructs the radius-dependent cutoff derivative, and verifies every
 output, request and budget receipt. This establishes five-radius AD-mode
 equivalence, not fullfold convergence or moving-interface qualification.
 [Five-radius acceptance](../audit/continuous-campaign-2026-11-02/radial-nuclear-forward-bridge-review/acceptance.json).
+
+## Complete SRC/cutoff anchor in progress
+
+The full r4/p32/c24/q32/phi24 SRC/cutoff pass was released on 2026-11-03.
+It retains the scalar forward graph, including live Gaussian nodes and weights,
+and imports four exact saved grid vectors. The off-grid 1.3 fm case is preserved
+separately. The radius-dependent cutoff coefficient remains inside the sum.
+
+The three-hour active-compute cap includes 28.62 seconds conservatively charged
+for earlier SRC requests; each lock unit is capped at 120 seconds. The sampled
+1.82-hour estimate is not measured full-run performance. Atomic per-radius
+checkpoints and a one-shot supervisor preserve progress. This is an unrefined
+two-control anchor; pmax/removal/radius derivatives, interfaces, derivative
+refinements and native fullfold checks remain separate.
+[Launch review](../audit/continuous-campaign-2026-11-02/radial-SRC-release/acceptance.json).

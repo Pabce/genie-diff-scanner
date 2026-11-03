@@ -213,3 +213,22 @@ weighted changes do not override conditional failures or bound a complete
 gradient. Full PMR3 grids remain blocked pending diagnosis of momentum and
 angular/support sensitivity. No gate was relaxed and no larger run followed.
 [Independent failed-refinement acceptance](../audit/continuous-campaign-2026-11-02/radial-PMR3-P64-review/acceptance.json).
+
+
+## Dense removal orientation diagnostic
+
+Two new conditional removal JVPs at index 3 doubled orientation order from
+24 to 48 at momentum orders 32 and 64, retaining q32/phi24 and all live
+removal-dependent geometry. The physical-radius tangent was zero for this
+conditional check. Both evaluations completed with raw marker zero in
+39.3478 new active seconds; the cumulative historical charge was 270.7027s.
+
+The scaled momentum difference changed from 7.55811e-6 to 7.55750e-6;
+the signed interaction was +6.51425e-19, or 6.05788e-10 on the declared scale.
+The two orientation shifts were 1.61739e-10 and 7.67528e-10. Thus this
+orientation doubling does not explain the failed momentum derivative gate.
+It does not settle q/phi quadrature, eigensystem derivative accuracy, or the
+separate prejoin physical-radius failure. Full nuclear derivative grids remain
+blocked. Root independently recomputed the signed differences with 70-digit
+Decimal arithmetic and verified the saved source, budget and completion links.
+[Independent orientation diagnostic](../audit/continuous-campaign-2026-11-02/radial-M1-orientation-review/acceptance.json).

@@ -241,3 +241,27 @@ authorized for one nominal geometry comparison followed by six JVPs only after
 separate release. The analytical continuum derivative remains a separate
 reference option. No production correction or derivative promotion is made.
 [Private cut-variant plan review](../audit/continuous-campaign-2026-11-02/dark-dis-tied-cut-variant-review/plan-review.json).
+
+
+## Private active-cut diagnostic completed
+
+The private active-v3 rule preserves every nominal packed physical coordinate
+and weight exactly across 96,720 rows; its dense-index map remains separate.
+It removes redundant sub-floor auxiliary cuts while preserving the physical
+LowF1 boundary. The perturbed rule is distinct from production. Six actual
+JVPs shared two compiled rules; the total charge was 7.2108 process seconds,
+including the failed import and successful saved geometry. A later saved-file
+reader repair reused that geometry without exporting it again.
+
+At q12-x12 and q24-x12 the nominal derivatives are -6.70719263025e-7 and
+-6.70697796512e-7. Their central-FD discrepancies are 9.92738e-13 and
+1.40941e-12 after nominal-value scaling, at the single tested half-width 1e-5.
+The nominal derivative changes by 1.29629e-8 on that scale when q order doubles.
+The q12 derivative shift relative to the original tied rule matches the saved
+SF-floor numerical tangent to 6.47e-20 in absolute units. This is diagnostic
+arithmetic evidence about the partition; it is not a continuum derivative proof.
+
+All raw derivative markers remain 7. The production operator, original native
+geometry and qualification gates are unchanged. Step-limit, quadrature and
+physical-reference evidence are still required before derivative promotion.
+[Independent private-rule diagnostic](../audit/continuous-campaign-2026-11-02/dark-dis-tied-cut-variant-review/acceptance.json).

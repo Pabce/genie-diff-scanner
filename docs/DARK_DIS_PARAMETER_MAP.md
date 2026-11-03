@@ -372,3 +372,19 @@ This is selected-coordinate evidence. Cut21, the native 26-default map, the
 physical row sum and the adaptive Integral remain unresolved. The raw derivative
 marker remains 7; no full Jacobian or global tune qualification follows.
 [Independent native direction acceptance](../audit/continuous-campaign-2026-11-02/dark-dis-regular7-native-review/acceptance.json).
+
+## Source explanation of the nominal cut branch
+
+The source-only follow-up traces stable sorting, duplicate-edge coalescing,
+scan/select tangents and both zero-weight masks. For the old nominal consumer-21
+direction, the earlier equal SF-floor edge carries zero tangent, and coalescing
+propagates it through the repeated edges. The remaining weighted pointwise
+AD derivative agrees with the analytic bulk quadrature to one ULP at both orders.
+This identifies the selected AD branch; it does not establish the derivative
+of the old finite rule in a neighborhood when those cuts separate.
+
+The selected contraction can be written F2*(A+B/c) below the cut, with B>0.
+Uniform full SF/PDF bounds and clipping regularity at the selected c remain
+unproved. An independent x check and a later native cut check are proposals
+only; the user requested wrap-up before further execution.
+[Source analysis and proof limits](../audit/full-port-execution-2026-10-31/dark-dis-cut21-final-source-explanation-v1/explanation.md).

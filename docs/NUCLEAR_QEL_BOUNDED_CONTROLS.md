@@ -275,3 +275,11 @@ obtained. Any separately reviewed continuation must reuse the exact p32 artifact
 with its original identity and evaluate only missing p64. Full nuclear grids and
 prejoin physical-radius qualification remain blocked.
 [Independent partial Q2/azimuth review](../audit/continuous-campaign-2026-11-02/radial-M1-qphi-review/acceptance.json).
+
+
+The missing-p64 continuation is now frozen as preparation only. It retains the
+original p32 artifact and all 393.95823379349895s of historical attempted work,
+and proposes one p64 JVP with a separately reviewed 120s new budget. No execution
+authorization or launch was issued before the user's wrap-up request; detailed
+root execution-release review remains pending.
+[Unlaunched continuation](../audit/full-port-execution-2026-10-31/nuclear-qel-radial/nuclear-M1-qphi-p64-continuation-v1/READY.json).

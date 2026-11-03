@@ -99,3 +99,32 @@ and compare against A. Comparison with B is explicitly between separate angular
 and momentum refinements. If B is not yet sealed, only the saved readback waits;
 successful D science is never replayed for that dependency.
 [Static launch acceptance](../audit/continuous-campaign-2026-11-02/radial-ff-D-release/acceptance.json).
+
+## C64 local-adjoint pilot and measured radial-run budget
+
+The unchanged private local-angular-adjoint evaluator was checked at p64/c16/q32/phi24
+on two saved r4 anchors and two exact pure-r8 nodes across the retained transition.
+All four primals exactly match their saved references. The two r4 all42 comparisons
+have a largest parameter/value-scaled difference of 4.74e-16; analytic scale and
+Cabibbo checks are below 1.08e-16. All four raw gradient markers are zero. There is
+no independent full derivative reference at the two new r8 nodes.
+
+Five evaluations, including one cold/warm repeat, used 15.02 active seconds. Warm
+times ranged from 1.81 to 3.47 seconds; the two matched old reverse evaluations were
+2.16 and 2.23 times slower. Observed process lifetime peak memory was 451 MB.
+No old reference or native calculation was repeated.
+
+The proposed complete C64 run uses all 3,128 saved pure-r8 radii and p64 primal/status
+references. Only the two exact new r8 derivative vectors can be imported, leaving
+3,126 fresh radii; all 15.02 pilot seconds remain charged. The measured maximum warm
+time times all fresh radii is 3.01 hours. Adding 35 percent active headroom, 60 seconds
+of startup allowance and the whole pilot charge, then rounding upward to 15 minutes,
+gives a proposed 15,300-second cap. This is a planning envelope, not a timing bound.
+Units remain at most 120 active seconds and eight sequential scalar requests.
+
+The pure r4 and r8 measures have no exact binary64 radius overlap; their coordinates
+also differ slightly from the native-exported measures. C64 will isolate radial
+order against completed B using the same p64 inner rule. C32 remains unexecuted.
+Full-run release is separate from this pilot acceptance; no derivative-accuracy or
+full-tune qualification follows from the pilot.
+[Independent C64 pilot acceptance](../audit/continuous-campaign-2026-11-02/radial-C64-pilot-review/acceptance.json).

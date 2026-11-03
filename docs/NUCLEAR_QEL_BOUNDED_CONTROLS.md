@@ -150,8 +150,8 @@ and removal directional passes would follow only if the local readiness and
 raw-marker checks pass. They measure fixed-radius equivalence and cost at two
 saved PMR3 reference radii; they do not provide the radial transport term or a
 sum over interfaces. The proposed 240-second budget includes the 13.0751 seconds
-already spent on the reused I0 values. Runnable preparation is authorized;
-numerical execution and any full PMR3/scalar grid require separate review.
+already spent on the reused I0 values. The bounded pilot is released after independent source, cache and budget review.
+Any full PMR3/scalar grid remains unreleased.
 
 The new timing inventory also corrects an earlier warm-label assumption: the
 11.1549-second r=1.3 bridge request was cold and had no warm repeat. Excluding it

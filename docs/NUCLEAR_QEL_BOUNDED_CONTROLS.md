@@ -39,3 +39,28 @@ The three full measure-array JSON originals are retained as lossless gzip files.
 On a fresh checkout, restore missing files with
 `python audit/continuous-campaign-2026-11-02/radial-nuclear-controls-review/restore_measure_arrays.py --restore`.
 The helper verifies exact hashes and refuses to overwrite divergent originals.
+
+## Forward differentiation cost pilot
+
+A separate two-radius pilot reproduced all five saved conditional nuclear
+derivatives using one SRC direction and a three-direction pmax/removal/radius
+Jacobian. It completed in 44.97 active seconds, with four outputs, six compiled
+evaluations and twelve tangent directions. Maximum value discrepancy was
+1.67e-15 relative and maximum parameter/value-scaled derivative discrepancy
+was 7.60e-16. All raw markers remain zero; no reference science was repeated.
+
+Within the retained fixed histogram membership, the cutoff derivative equals
+`-alpha*(1-alpha)/[(1/kF-1/cutoff)*cutoff^2]` times the SRC derivative. This
+coefficient depends on radius and must stay inside the complete radial sum.
+This exact local dependency reduction does not remove moving pmax/removal
+interfaces or certify full-radius convergence.
+
+Measured warm positive-join/tail times were 4.48/2.39 seconds for SRC and
+10.00/7.06 seconds for the three remaining directions. The corresponding
+two-radius extrapolations are 1.82 and 4.16 hours for full r4 passes, before
+refinements and interfaces. They are not measured full-run performance.
+Observed process lifetime memory peaks were 665 and 718 MB.
+
+[Independent forward-pilot acceptance](../audit/continuous-campaign-2026-11-02/radial-nuclear-forward-review/acceptance.json)
+retains the full component comparisons, raw markers, timing scope and source
+identity. Complete nuclear gradients and full-tune qualification remain open.

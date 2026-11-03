@@ -343,3 +343,32 @@ This is selected-coordinate evidence. Cut21, the native 26-default map, the
 physical row sum and the adaptive Integral remain unresolved. The raw derivative
 marker remains 7; no full Jacobian or global tune qualification follows.
 [Independent native direction acceptance](../audit/continuous-campaign-2026-11-02/dark-dis-g-R-native-review/acceptance.json).
+
+## Seven regular native derivative directions
+
+The selected explicit 28-control profile now has 28 native settings for this batch.
+Independent saved-row readback verified 2708160 original parent-density rows,
+868 original getter reads and 196 complete provider exports.
+The largest native/pure relative difference was 5.55112e-16.
+
+| Coordinate | First FD/AD scaled difference | Second FD/AD scaled difference | Two-step stability |
+|---|---:|---:|---:|
+| 3 | 3.85494e-13 | 9.23928e-13 | 1.30942e-12 |
+| 9 | 1.62678e-10 | 9.47579e-12 | 1.53202e-10 |
+| 13 | 6.74858e-10 | 4.10978e-11 | 6.3376e-10 |
+| 15 | 7.40609e-13 | 3.35952e-12 | 2.61891e-12 |
+| 24 | 1.20777e-12 | 5.13603e-12 | 3.92827e-12 |
+| 25 | 1.24555e-12 | 1.24555e-12 | 0 |
+| 26 | 3.67527e-13 | 2.25131e-12 | 2.61884e-12 |
+
+The batch used 112.296312 active seconds, with 4 fresh
+geometry evaluations and 24 source-proven saved projections. It required
+no new pure/AD or nominal baseline evaluations. All native exits were intentional
+bounded-batch exits; the owning clone and exact per-row state checks passed.
+All 672 raw chunks remain locally, with verified lossless gzip originals and
+restoration metadata. Negative coordinate seeds retain their signs.
+
+This is selected-coordinate evidence. Cut21, the native 26-default map, the
+physical row sum and the adaptive Integral remain unresolved. The raw derivative
+marker remains 7; no full Jacobian or global tune qualification follows.
+[Independent native direction acceptance](../audit/continuous-campaign-2026-11-02/dark-dis-regular7-native-review/acceptance.json).

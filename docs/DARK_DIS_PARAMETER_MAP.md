@@ -228,3 +228,16 @@ slopes; this pilot does not establish either assumption or a limiting derivative
 LowQ2CutoffF1F2 remains unresolved, all raw gradient markers remain 7, and the
 production operator is unchanged. No native or forward-only calculation was
 performed. [Independent tied-cut diagnostic acceptance](../audit/continuous-campaign-2026-11-02/dark-dis-cut21-tie7-review/acceptance.json).
+
+A source-only follow-up identifies four coincident 0.8 cuts: the structure
+floor, LowF1 cutoff, an explicit numerical cut, and the first PDF grid knot.
+At the selected independent floors 0.8 and 0.91, the density sees the effective
+lookup floor 0.91. A private proposed rule uses that effective floor and moves
+sub-floor auxiliary PDF knots to it, preserving the physical LowF1 boundary.
+Its nominal unique panels coincide algebraically, but its perturbed finite
+rules differ. New arrays, derivatives and identities are therefore required;
+original native geometry and results cannot be relabelled. Preparation is
+authorized for one nominal geometry comparison followed by six JVPs only after
+separate release. The analytical continuum derivative remains a separate
+reference option. No production correction or derivative promotion is made.
+[Private cut-variant plan review](../audit/continuous-campaign-2026-11-02/dark-dis-tied-cut-variant-review/plan-review.json).

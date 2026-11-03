@@ -185,3 +185,12 @@ and the separately defined continuous interface calculation.
 
 No native calculation, full grid, full derivative or tune qualification follows
 from this pilot. [Independent I1 and scalar acceptance](../audit/continuous-campaign-2026-11-02/radial-interface-followup-review/acceptance.json).
+
+The next source-reviewed preparation is a four-anchor p64 PMR3 pilot, preserving
+the full live pmax/removal/physical-radius factory. Five calls would produce
+four outputs, including one dense cold/warm repeat; a proposed 240-second cap
+includes all 53.9715 historical PMR3 seconds. Conditional refinement and local
+weight/node transport are checked separately. Root reconstructed the saved
+four-anchor terms with 70-digit Decimal arithmetic. Full r4/r8 grids, angular
+refinement and global interface coverage remain separate, unreleased work.
+[PMR3 next-plan review](../audit/continuous-campaign-2026-11-02/radial-interface-followup-review/PMR3-plan-review.json).

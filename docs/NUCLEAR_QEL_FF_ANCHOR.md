@@ -79,3 +79,23 @@ Gradient addition order differs, so old reverse vectors are comparison evidence,
 not exact caches for the new evaluator. Full fine-angular execution is being
 prepared separately; derivative accuracy and full-tune qualification remain open.
 [Independent pilot acceptance](../audit/continuous-campaign-2026-11-02/radial-local-adjoint-review/acceptance.json).
+
+## Full fine-angular derivative refinement D in progress
+
+The private local-adjoint evaluator was released for all 1564 radii at
+r4/p32/c32/q64/phi48 on 2026-11-03. Two exact pilot vectors are reused and all
+19.92 pilot seconds are charged against the four-hour active-compute cap. The
+remaining 1562 radii run in sequences of at most eight, capped at 120 seconds
+per held compute slot, with atomic per-node checkpoints and 20-second progress.
+
+Each value/status is checked against the saved complete fine-angular run. The
+five old reverse-mode angular vectors remain equivalence references, not cache
+imports. The first eight fresh vectors passed, with all raw markers zero and
+maximum relative primal discrepancy 2.23e-16; that unit used 66.23 seconds.
+This establishes a working bounded launch, not completion or gradient accuracy.
+
+Final readback will independently fold all 42 columns, check analytic prefactors
+and compare against A. Comparison with B is explicitly between separate angular
+and momentum refinements. If B is not yet sealed, only the saved readback waits;
+successful D science is never replayed for that dependency.
+[Static launch acceptance](../audit/continuous-campaign-2026-11-02/radial-ff-D-release/acceptance.json).

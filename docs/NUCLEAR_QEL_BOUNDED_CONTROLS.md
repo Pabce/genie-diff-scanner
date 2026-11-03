@@ -159,3 +159,29 @@ from the warm-only mean gives a 3.622-hour stratified r4 PMR3 planning forecast.
 The earlier mixed forecast remains historical evidence; neither is a timing
 bound or a released full-run budget.
 [Reviewed follow-up plan](../audit/continuous-campaign-2026-11-02/radial-interface-followup-review/plan-review.json).
+
+
+## Completed I1 and scalar pilot
+
+The bounded follow-up reused all eight I0 values and completed twelve new
+primals plus six scalar directional passes. It used 72.9368 charged active
+seconds including 13.0751 historical I0 seconds; new primal and scalar stages
+used 28.2386 and 31.6231 seconds. Every value and raw gradient marker was zero.
+
+The sampled momentum-rule changes are at most 2.33965e-9 relative. The refined
+activation jump estimate is 8.27821e-15 and the cap estimate is 3.51914e-22;
+the latter is 3.26951e-12 of the sampled local value. Offset and momentum
+refinements pass the declared local contribution-scaled readiness checks.
+These remain local estimates, without global interface or limiting-jump proof.
+
+The scalar pmax/removal primals exactly match their saved PMR3 references, with
+maximum parameter/value-scaled derivative difference 9.54504e-16. Dense repeats
+are bit-identical. However, their summed warm time is 10.8920 seconds versus
+10.0003 seconds for combined PMR3 at the dense sample, and 5.7227 versus 7.0565
+seconds in the tail. Separate scalar passes have no established general speed
+advantage, so two full scalar grids are not released. The next source review
+addresses combined pmax/removal/physical-radius transport, radial refinement
+and the separately defined continuous interface calculation.
+
+No native calculation, full grid, full derivative or tune qualification follows
+from this pilot. [Independent I1 and scalar acceptance](../audit/continuous-campaign-2026-11-02/radial-interface-followup-review/acceptance.json).

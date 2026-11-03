@@ -252,3 +252,26 @@ failure or establish convergence of the continuous derivative. The next
 bounded diagnostic is q/phi refinement; full grids and prejoin physical-radius
 qualification remain blocked. Richardson values are diagnostics, not bounds.
 [Independent removal FD review](../audit/continuous-campaign-2026-11-02/radial-removal-FD-review/acceptance.json).
+
+
+## Partial dense Q2/azimuth refinement
+
+The p32 conditional removal corner at c24/q64/phi48 completed with raw marker
+zero. Its derivative changed by +1.822071784108452e-18, or +1.6944243717382721e-9
+on its own reference scale; its relative value change was 1.8901459969290133e-12
+using independent Decimal subtraction. The saved floating ratio diagnostic differs
+by 8.70e-18 absolute from that last number, a recorded roundoff distinction.
+
+The p64 request reached its 60-second execution deadline without a durable
+result or intra-JAX checkpoint. This is an execution timeout, not a physics
+failure. The completed p32 cost was 43.04615645902231s; the interrupted request
+and cleanup cost 60.10571079200599s. All 103.1518672510283 new active seconds
+are retained in the cumulative 393.95823379349895s charge. The worker was killed
+and reaped before releasing the shared lock. Original caps and artifacts remain
+unchanged, with no automatic retry.
+
+The refined momentum difference and interaction are unavailable until p64 is
+obtained. Any separately reviewed continuation must reuse the exact p32 artifact
+with its original identity and evaluate only missing p64. Full nuclear grids and
+prejoin physical-radius qualification remain blocked.
+[Independent partial Q2/azimuth review](../audit/continuous-campaign-2026-11-02/radial-M1-qphi-review/acceptance.json).

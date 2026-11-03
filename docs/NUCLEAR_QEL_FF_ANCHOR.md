@@ -51,3 +51,31 @@ confirms worker exit before releasing the coordinator. The original preparation
 receipt remains historical. [Launch review](../audit/continuous-campaign-2026-11-02/radial-ff-B-release/acceptance.json)
 and [current campaign state](../audit/continuous-campaign-2026-11-02/CURRENT_STATE.json)
 identify the live execution. Full B completion and gradient accuracy are pending.
+
+## Private local angular-adjoint speedup pilot
+
+An audit-only prototype differentiates the unchanged angular integral within
+each active momentum/orientation contribution, then accumulates those gradients
+with the original weights. Root AST projection verifies that the complete primal
+calculation, preflight, active conditions, checkpoint wrappers, reductions and
+final status handling remain unchanged. PHYSICAL_ZERO does not erase a valid
+derivative. This proof is scoped to the retained valid form-factor neighborhood.
+
+At radii 0.6697202237296183 and 9.471259464006941 fm, r4/p32/c32/q64/phi48,
+both values exactly match the saved reverse-mode references. The largest
+parameter/value-scaled difference among all 42 derivatives is 4.20e-16; analytic
+scale/Cabibbo checks are below 1.87e-16. All raw markers are zero. Three candidate
+evaluations, including one cold/warm repeat, used 19.92 active seconds; no old
+reference or native calculation was repeated.
+
+Warm times were 7.23 and 3.77 seconds versus the saved 20.61 and 10.30 seconds,
+or 2.85 and 2.73 times faster. The cold first evaluation took 8.42 seconds and
+observed process lifetime peak memory was 461 MB. A two-anchor full-grid planning
+projection is 2.93 hours, versus 8.32 hours from the same two old references;
+neither is measured full-grid performance. The older five-anchor estimate was
+8.19 hours and has a different sampling basis.
+
+Gradient addition order differs, so old reverse vectors are comparison evidence,
+not exact caches for the new evaluator. Full fine-angular execution is being
+prepared separately; derivative accuracy and full-tune qualification remain open.
+[Independent pilot acceptance](../audit/continuous-campaign-2026-11-02/radial-local-adjoint-review/acceptance.json).

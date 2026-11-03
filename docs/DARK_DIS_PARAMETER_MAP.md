@@ -1,0 +1,45 @@
+# Dark-DIS native defaults and explicit overlay
+
+The selected GDM18_00a_00_000 QPMDMDISPXSec/Velocity0 factory has been
+read without numerical registry overlays. One native process completed in
+1.99 seconds: 31 original GetParam<double> reads and seven provider registry
+exports, with no cross-section, Integral or derivative evaluations.
+
+The 28 inputs exposed by the retained pure interface resolve to 26 XML origins
+in the unmodified native configuration. Two pairs share origins: the owning
+and structure-function Weinberg angles, and the structure-function and BYPDF
+PDF-Q2min reads. The latter both resolve through GRV98LO/Default to 0.8;
+the floor is absent from their own visible registries. The original GRV object
+is shared with the selected Aivazis charm child.
+
+| Selected input | Native default | Accepted explicit overlay |
+| --- | ---: | ---: |
+| ZpCoupling | 0.1 | 0.2 |
+| DarkLeftCharge | 1 | 0.7 |
+| DarkRightCharge | 1 | -0.3 |
+| DarkScalarCharge | 1 | 0.8 |
+| BYPDF PDF-Q2min | 0.8 | 0.91 |
+| Structure PDF-Q2min | 0.8 | 0.8 |
+
+The accepted overlay explicitly writes all 28 local consumer entries. Those
+entries remain independent even where names or nominal values match. No
+artificial 27-parameter grouping is introduced. The three additional Aivazis
+CKM/mass reads share native origins but remain fixed and inactive under the
+observed DarkMatter veto; they are outside the 28-input derivative API.
+
+The origin assignment combines checked XML declarations, original lookup
+precedence and child routes, full registry exports and actual getter values.
+It does not claim runtime interception of which XML entry supplied each read.
+The DM and mediator masses were explicitly set through AddDarkMatter(.1,3.);
+they are external fixed inputs, not inferred XML defaults.
+
+The native 0.8 floor coincides with a fixed GRV provider branch and the F1/F2
+cut. No derivative qualification at that default follows from the separate
+0.91 overlay. Native-default cross sections, full derivatives, the 16-row
+physical total and full-tune qualification remain open. A bounded derivative
+pilot is authorized on the explicit overlay with live integration geometry;
+that pilot's result is separate from this mapping acceptance.
+
+[Root mapping acceptance](../audit/continuous-campaign-2026-11-02/dark-dis-parameter-gradient-review/acceptance.json),
+[independent XML/getter review](../audit/continuous-campaign-2026-11-02/dark-dis-parameter-gradient-review/native-defaults-result.json),
+[native candidate](../audit/full-port-execution-2026-10-31/dark-dis-native-default-getter-readback-v1/candidate.json).

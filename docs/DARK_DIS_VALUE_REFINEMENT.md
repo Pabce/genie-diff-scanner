@@ -35,3 +35,5 @@ unqualified.
 Evidence: [root acceptance](../audit/continuous-campaign-2026-11-02/dark-dis-refinement-review/acceptance.json),
 [independent joint readback](../audit/continuous-campaign-2026-11-02/dark-dis-refinement-review/stage5-result.json),
 [earlier native baseline](DARK_DIS_OWNING_VALUE_PILOT.md).
+
+The [native-default parameter map](DARK_DIS_PARAMETER_MAP.md) now verifies 26 shared XML origins for the 28 interface consumers, separately from the accepted 28-local-override profile. This mapping adds no native-default value or derivative qualification.

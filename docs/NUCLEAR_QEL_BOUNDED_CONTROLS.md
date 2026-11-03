@@ -142,3 +142,20 @@ interfaces. They must not be added to a complete finite-rule transport result.
 No full PMR3 or scalar P1/M1 calculation was released by this probe. Momentum
 rule and offset refinement remain to be assessed before such a decision.
 [Independent I0 acceptance](../audit/continuous-campaign-2026-11-02/radial-interface-I0-review/acceptance.json).
+
+The reviewed follow-up plan reuses all eight I0 values. It proposes four new
+p32 values at quarter offsets and eight p64 values at half/quarter offsets,
+separating offset refinement from momentum-rule refinement. Six scalar pmax
+and removal directional passes would follow only if the local readiness and
+raw-marker checks pass. They measure fixed-radius equivalence and cost at two
+saved PMR3 reference radii; they do not provide the radial transport term or a
+sum over interfaces. The proposed 240-second budget includes the 13.0751 seconds
+already spent on the reused I0 values. Runnable preparation is authorized;
+numerical execution and any full PMR3/scalar grid require separate review.
+
+The new timing inventory also corrects an earlier warm-label assumption: the
+11.1549-second r=1.3 bridge request was cold and had no warm repeat. Excluding it
+from the warm-only mean gives a 3.622-hour stratified r4 PMR3 planning forecast.
+The earlier mixed forecast remains historical evidence; neither is a timing
+bound or a released full-run budget.
+[Reviewed follow-up plan](../audit/continuous-campaign-2026-11-02/radial-interface-followup-review/plan-review.json).

@@ -17,3 +17,6 @@ build/
 
 # Regular-coordinate native originals are retained and archived as verified gzip.
 /audit/full-port-execution-2026-10-31/dark-dis-regular7-nativeFD-v1/coordinate-*/*/native/chunk-*.jsonl
+
+# Exact native originals remain local; lossless gzip and restore proofs are committed.
+/audit/full-port-execution-2026-10-31/dark-dis-g-R-native-FD-v1/coordinate-*/*/native/chunk-*.jsonl

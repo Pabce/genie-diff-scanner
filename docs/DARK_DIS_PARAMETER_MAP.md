@@ -319,3 +319,27 @@ regularity, and x refinement and dominated differentiation remain unresolved.
 The production operator and raw marker 7 are unchanged. No continuum derivative,
 full Jacobian, native adaptive Integral or tune is qualified by this result.
 [Independent analytic-density diagnostic](../audit/continuous-campaign-2026-11-02/dark-dis-cut21-bulk-review/acceptance.json).
+
+## Native coupling and right-charge derivative directions
+
+The selected explicit 28-control profile now has 8 native settings for this batch.
+Independent saved-row readback verified 773760 original parent-density rows,
+248 original getter reads and 56 complete provider exports.
+The largest native/pure relative difference was 2.22045e-16.
+
+| Coordinate | First FD/AD scaled difference | Second FD/AD scaled difference | Two-step stability |
+|---|---:|---:|---:|
+| 7 | 1.0004e-08 | 6.06324e-10 | 9.39772e-09 |
+| 4 | 2.38315e-13 | 1.5478e-12 | 1.30949e-12 |
+
+The batch used 32.509945 active seconds, with 0 fresh
+geometry evaluations and 8 source-proven saved projections. It required
+no new pure/AD or nominal baseline evaluations. All native exits were intentional
+bounded-batch exits; the owning clone and exact per-row state checks passed.
+All 192 raw chunks remain locally, with verified lossless gzip originals and
+restoration metadata. Negative coordinate seeds retain their signs.
+
+This is selected-coordinate evidence. Cut21, the native 26-default map, the
+physical row sum and the adaptive Integral remain unresolved. The raw derivative
+marker remains 7; no full Jacobian or global tune qualification follows.
+[Independent native direction acceptance](../audit/continuous-campaign-2026-11-02/dark-dis-g-R-native-review/acceptance.json).

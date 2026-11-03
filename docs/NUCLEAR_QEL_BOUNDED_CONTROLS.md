@@ -194,3 +194,22 @@ weight/node transport are checked separately. Root reconstructed the saved
 four-anchor terms with 70-digit Decimal arithmetic. Full r4/r8 grids, angular
 refinement and global interface coverage remain separate, unreleased work.
 [PMR3 next-plan review](../audit/continuous-campaign-2026-11-02/radial-interface-followup-review/PMR3-plan-review.json).
+
+
+## P64 conditional derivative refinement failed
+
+The four-anchor pilot completed all five PMR3 passes in 104.4466 new active
+seconds, or 158.4181 seconds including the separately identified historical
+reference charge. The dense cold/warm repeat was bit-identical and all raw
+markers were zero. Values passed the 3e-7 gate (maximum change 2.07117e-8),
+but derivative refinement failed the declared 1e-7 parameter/value-scaled gate.
+Removal changes at indices 3, 1342 and 1343 were 7.55811e-6, 4.18626e-7 and
+1.71381e-7; physical-radius change at index 1342 was 7.46039e-6. Pmax passed
+at all four points, and the tail point passed all three derivative checks.
+
+Root independently reconstructed every local bulk, weight and node-transport
+term using 70-digit Decimal arithmetic. These are per-node diagnostics; small
+weighted changes do not override conditional failures or bound a complete
+gradient. Full PMR3 grids remain blocked pending diagnosis of momentum and
+angular/support sensitivity. No gate was relaxed and no larger run followed.
+[Independent failed-refinement acceptance](../audit/continuous-campaign-2026-11-02/radial-PMR3-P64-review/acceptance.json).

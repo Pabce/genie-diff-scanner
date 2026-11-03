@@ -64,3 +64,18 @@ Observed process lifetime memory peaks were 665 and 718 MB.
 [Independent forward-pilot acceptance](../audit/continuous-campaign-2026-11-02/radial-nuclear-forward-review/acceptance.json)
 retains the full component comparisons, raw markers, timing scope and source
 identity. Complete nuclear gradients and full-tune qualification remain open.
+
+## Remaining forward comparisons
+
+The three remaining saved N1 radii now reproduce all five conditional derivative
+columns with six forward evaluations and twelve tangent directions. They cost
+37.62 active seconds out of 180 allowed. Together with the prior two radii, the
+maximum value discrepancy is 1.67e-15 relative and maximum scaled derivative
+discrepancy is 1.18e-14. All raw markers are zero. The original two points and
+reverse references were reused without new evaluations.
+
+The independent review compares the scalar evaluator and captured physical
+inputs, reconstructs the radius-dependent cutoff derivative, and verifies every
+output, request and budget receipt. This establishes five-radius AD-mode
+equivalence, not fullfold convergence or moving-interface qualification.
+[Five-radius acceptance](../audit/continuous-campaign-2026-11-02/radial-nuclear-forward-bridge-review/acceptance.json).

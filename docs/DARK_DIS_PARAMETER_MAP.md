@@ -43,3 +43,23 @@ that pilot's result is separate from this mapping acceptance.
 [Root mapping acceptance](../audit/continuous-campaign-2026-11-02/dark-dis-parameter-gradient-review/acceptance.json),
 [independent XML/getter review](../audit/continuous-campaign-2026-11-02/dark-dis-parameter-gradient-review/native-defaults-result.json),
 [native candidate](../audit/full-port-execution-2026-10-31/dark-dis-native-default-getter-readback-v1/candidate.json).
+
+## Bounded derivative pilot on the explicit overlay
+
+One native-free actor completed in 2.85 seconds. It rebuilt the complete
+12x12 integration geometry inside the differentiated function, including
+XML-dependent edges, BY inverses, ROOT triangle crossings, nodes and weights.
+The baseline value exactly reproduced the accepted fine value
+0.0016560019687998256 GeV^-2 for the selected proton u-valence row.
+
+An actual BY-A JVP seeded by 0.538 gave 0.0002772090430643181. Two pure
+central differences agreed with scaled discrepancies 2.33e-10 and 1.55e-11;
+their scaled stability was 2.17e-10. A second actual JVP seeded by gZp=0.2
+reproduced the 4*sigma identity to 1.31e-16 relative. There were exactly two
+JVPs and four pure finite-difference values, with no native evaluations.
+Observed process peak memory was 585 MB, not a guaranteed memory bound.
+
+All raw gradient markers remain 7 (unqualified). These are bounded operator
+and cost diagnostics. Derivative-axis refinement, native two-step stencils,
+the full Jacobian and physical channel sum remain separate obligations.
+[Independent pilot acceptance](../audit/continuous-campaign-2026-11-02/dark-dis-gradient-pilot-review/acceptance.json).

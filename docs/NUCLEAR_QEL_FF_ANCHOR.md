@@ -147,3 +147,13 @@ Final readback will independently fold all 42 derivatives, reconstruct the B
 fold, check analytic prefactors and compare C64 against B to isolate radial order.
 If B is not yet sealed, only saved readback waits; completed C64 science is retained.
 [Static C64 launch acceptance](../audit/continuous-campaign-2026-11-02/radial-ff-C64-release/acceptance.json).
+
+## Completed B campaign review
+
+All 1,564 nodes are complete and independently checked against the
+frozen inputs, cache receipts and active-compute budgets. The weighted value is
+1.1946367463037654e-10; charged active work was 8285.430832 seconds.
+The individual refinement gates passed.
+The review made zero new numerical evaluations and retained all raw markers.
+This does not establish joint finest-rule, native fullfold derivative or tune qualification.
+[Independent B completion review](../audit/continuous-campaign-2026-11-02/four-campaign-completion-review/B/acceptance.json).

@@ -94,3 +94,30 @@ checkpoints and a one-shot supervisor preserve progress. This is an unrefined
 two-control anchor; pmax/removal/radius derivatives, interfaces, derivative
 refinements and native fullfold checks remain separate.
 [Launch review](../audit/continuous-campaign-2026-11-02/radial-SRC-release/acceptance.json).
+
+## Saved transport diagnostics and the next nuclear-control step
+
+The fixed-radius PMR3 columns are pmax, removal offset and physical radius r;
+r is not R0. Their full finite-rule composition is
+sum(dw*F + w*(F_parameter + F_r*dr)). A continuous bulk-plus-interface formula
+is a separate composition. Adding interface jumps to complete finite transport
+would double count boundary motion. The accepted R0 Leibniz boundary reference
+remains separate from the raw finite-rule R0 tangent.
+
+Root independently recomputed constant, squared-radius and unit-step transport
+from saved N0 arrays with 70-digit Decimal arithmetic, without model, AD, density
+or native calls. The original weights and tangents were unchanged. The r4 smooth
+r-squared residuals are approximately -5.47e-8 and +1.63e-7 for pmax/removal;
+r8 reduces them to approximately 1.86e-14 and 1.99e-13. Moving unit-step tests
+agree with saved continuous interface coefficients to 8.83e-8 relative at r4
+and about floating-point precision at r8. These support the shell-motion
+mechanism, but do not prove accuracy or continuity of the actual response.
+
+Five saved PMR3 timings imply a roughly 3.92-hour branch-weighted r4 planning
+estimate, and roughly 7.85 hours at r8 before interfaces and refinement. These
+are not timing bounds or launch budgets. Four vectors match the exact r4 grid;
+none match r8. The historical PMR3 request charge is 53.97 seconds. A full PMR3
+run is not released. The next source review and bounded pilot address one
+histogram-activation interface and one positive-removal cap interface, before
+choosing a full finite-rule or separate continuous bulk/interface operator.
+[Independent saved-transport acceptance](../audit/continuous-campaign-2026-11-02/radial-nuclear-closure-plan-review/acceptance.json).

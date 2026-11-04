@@ -283,3 +283,13 @@ and proposes one p64 JVP with a separately reviewed 120s new budget. No executio
 authorization or launch was issued before the user's wrap-up request; detailed
 root execution-release review remains pending.
 [Unlaunched continuation](../audit/full-port-execution-2026-10-31/nuclear-qel-radial/nuclear-M1-qphi-p64-continuation-v1/READY.json).
+
+## Completed SRC campaign review
+
+All 1,564 nodes are complete and independently checked against the
+frozen inputs, cache receipts and active-compute budgets. The weighted value is
+1.1946367110057785e-10; charged active work was 10272.414500 seconds.
+This is the complete two-control SRC/cutoff anchor; gradient refinements remain open.
+The review made zero new numerical evaluations and retained all raw markers.
+This does not establish joint finest-rule, native fullfold derivative or tune qualification.
+[Independent SRC completion review](../audit/continuous-campaign-2026-11-02/four-campaign-completion-review/SRC/acceptance.json).

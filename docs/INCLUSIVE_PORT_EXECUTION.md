@@ -986,3 +986,23 @@ geometry and target profiles, and complete tune qualification remain open.
 No native calculation or reference-source change was needed. The C12
 regression anchor, four bounded GVLE profiles and zero globally qualified
 tunes remain unchanged.
+
+## Weak resonance, photon and dark-electron interfaces (2026-11-09)
+
+[Weak resonance](COMPILED_WEAK_RES.md) now has 17 exact RS/BRS
+free-hit density and deterministic-total profiles. Fifteen profiles retain native
+XML stencils; the two tau densities retain native values and standalone AD.
+[Photon interfaces](COMPILED_PHOTON.md) cover PhotonRES densities and
+two finite bins, plus PhotonCOH densities and one bounded C12 complete-support
+projection. PhotonCOH has no owning XML coordinates.
+[Dark-electron interfaces](COMPILED_DARK_ELECTRON.md) expose both velocity
+modes, signed densities, finite/native-YLim projections and fresh totals, keeping
+the native distinction between incoming free-electron bits and total-provider Z.
+
+The [combined acceptance report](../audit/continuous-campaign-2026-11-09/resonance-photon-dark-tranche/REPORT.md)
+records 96 passing regression tests and 1,896 saved native XML derivative
+comparisons. Photon selection bypasses and dark-electron pole/negative-interval
+edge cases were fixed during review. No native calculations or raw physics
+kernels were changed. These scoped interfaces do not qualify broader targets,
+kinematics, stochastic/cache contexts or full tunes. C12, the four bounded GVLE
+profiles and zero globally qualified nominal/full-XML tunes are unchanged.

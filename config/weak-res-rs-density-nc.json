@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "algorithm": "genie::ReinSehgalRESPXSec",
+  "configuration": "NoPauliBlock",
+  "reference_profile": "retained-free-weak-res/rs-density-nc",
+  "profile": "RS",
+  "observable": "d2Sigma_dW_dQ2",
+  "interaction": {
+    "current": "NC",
+    "probe": -14,
+    "hit": 2112
+  },
+  "resonance": 1,
+  "parameters": {
+    "MaxNWidthForGNRes": 4.0,
+    "MaxNWidthForN0Res": 6.0,
+    "MaxNWidthForN2Res": 2.0,
+    "RES-Ma": 1.12,
+    "RES-Mv": 0.84,
+    "RES-NC-XSecScale": 1,
+    "RES-Omega": 1.05,
+    "RES-Zeta": 0.76338,
+    "Wcut": 1.7,
+    "WeinbergAngle": 0.501716712132
+  },
+  "providers": {
+    "helicity": "genie::RSHelicityAmplModelNCn/Default",
+    "integrator": "genie::ReinSehgalRESXSecFast/NoPauliBlock"
+  },
+  "selectors": {
+    "assume_free_nucleon": true,
+    "form_factors": {
+      "lepton_model": "RS",
+      "vector_model": "Dipole",
+      "axial_model": "Dipole"
+    },
+    "registry_overrides": {}
+  },
+  "constants": {
+    "fermi_constant": 1.16639e-05,
+    "masses": [
+      1.233,
+      1.535,
+      1.52,
+      1.65,
+      1.7,
+      1.675,
+      1.62,
+      1.7,
+      1.44,
+      1.57,
+      1.72,
+      1.68,
+      1.91,
+      1.92,
+      1.905,
+      1.95,
+      1.71,
+      2.02
+    ],
+    "neutral_pion_mass": 0.1349766,
+    "neutron_mass": 0.939565413,
+    "photon_test": 1e-06,
+    "proton_mass": 0.938272081,
+    "q2_min": 0.0001,
+    "small_number": 1e-06,
+    "widths": [
+      0.12,
+      0.15,
+      0.125,
+      0.15,
+      0.1,
+      0.155,
+      0.14,
+      0.25,
+      0.2,
+      0.25,
+      0.2,
+      0.125,
+      0.22,
+      0.25,
+      0.3,
+      0.24,
+      0.11,
+      0.3
+    ]
+  },
+  "assets": {},
+  "anchors": [
+    [
+      5.0,
+      1.55,
+      0.2
+    ]
+  ]
+}

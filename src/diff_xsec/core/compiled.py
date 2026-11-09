@@ -172,6 +172,18 @@ def compile_model(spec, *, interaction, observable, numerics=None, free_paramete
         from .cevns import compile_cevns
         return compile_cevns(spec, interaction=interaction, observable=observable,
                              numerics=numerics, free_parameters=free_parameters)
+    if spec['algorithm'] in ('genie::ReinSehgalRESPXSec', 'genie::BergerSehgalRESPXSec2014'):
+        from .weak_res import compile_weak_res
+        return compile_weak_res(spec, interaction=interaction, observable=observable,
+                                numerics=numerics, free_parameters=free_parameters)
+    if spec['algorithm'] in ('genie::PhotonRESPXSec', 'genie::PhotonCOHPXSec'):
+        from .photon import compile_photon
+        return compile_photon(spec, interaction=interaction, observable=observable,
+                              numerics=numerics, free_parameters=free_parameters)
+    if spec['algorithm'] == 'genie::DMElectronPXSec':
+        from .dark_electron import compile_dark_electron
+        return compile_dark_electron(spec, interaction=interaction, observable=observable,
+                                     numerics=numerics, free_parameters=free_parameters)
     from diff_xsec.models import anomaly_gamma,ibd,leptonic
     algorithm=spec['algorithm'];numerics=Numerics() if numerics is None else numerics
     if not isinstance(numerics,Numerics):raise TypeError('Typed Numerics required')

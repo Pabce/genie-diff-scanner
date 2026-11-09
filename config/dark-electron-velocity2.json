@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "algorithm": "genie::DMElectronPXSec",
+  "configuration": "Velocity2",
+  "reference_profile": "Bounded signed dark-electron densities, finite projections and actual fresh default totals",
+  "parameters": {
+    "ZpCoupling": 0.2,
+    "DarkLeftCharge": 0.7,
+    "DarkRightCharge": 1.3,
+    "DarkScalarCharge": 0.8,
+    "ElectronLeftCharge": 0.9,
+    "ElectronRightCharge": 1.1
+  },
+  "constants": {
+    "dark_mass": 0.1,
+    "mediator_mass": 0.3,
+    "electron_mass": 0.0005109989461,
+    "epsilon": 1e-06
+  },
+  "selectors": {
+    "velocity-mode": 2,
+    "assume_free_electron": false,
+    "XSec-Integrator": "genie::DMElectronXSec/Default"
+  }
+}

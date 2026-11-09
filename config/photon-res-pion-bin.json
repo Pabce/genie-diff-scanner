@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "algorithm": "genie::PhotonRESPXSec",
+  "configuration": "Default",
+  "reference_profile": "GENIE-b230cbdd/res-pion-bin/stationary-native-chart",
+  "parameters": {
+    "Xsec-Wmin": 8,
+    "Q2Grid-Min": 1,
+    "XGrid-Min": 1e-08
+  },
+  "selectors": {
+    "XSec-Integrator": "genie::HELeptonXSec/Default",
+    "assume_free_nucleon": false
+  },
+  "assets": {
+    "directory": "out/runtime-assets/photon-sf-25ea060c",
+    "source_commit": "25ea060c7e42c8492c95be69360699fb81d4fcae",
+    "sha256": {
+      "PhotonSF_hitnuc2112_hitlep-12.dat": "e61f1b594fb771b73be9fda177a55c6a4e8c3feb41b9d8f8377f2af740acdde7",
+      "PhotonSF_hitnuc2112_hitlep-14.dat": "e61f1b594fb771b73be9fda177a55c6a4e8c3feb41b9d8f8377f2af740acdde7",
+      "PhotonSF_hitnuc2112_hitlep-16.dat": "7a3a46eb67cba0b61da0d59512be3429df2b0ed9cf885cd20e9c29170c498930",
+      "PhotonSF_hitnuc2112_hitlep12.dat": "e61f1b594fb771b73be9fda177a55c6a4e8c3feb41b9d8f8377f2af740acdde7",
+      "PhotonSF_hitnuc2112_hitlep14.dat": "e61f1b594fb771b73be9fda177a55c6a4e8c3feb41b9d8f8377f2af740acdde7",
+      "PhotonSF_hitnuc2112_hitlep16.dat": "7a3a46eb67cba0b61da0d59512be3429df2b0ed9cf885cd20e9c29170c498930",
+      "PhotonSF_hitnuc2212_hitlep-12.dat": "8938c8d09d3264af91206bb5205699f04731e928d9be43836b6454873972d241",
+      "PhotonSF_hitnuc2212_hitlep-14.dat": "ab3cae1ba9514fcde156f45503d0dbac6039b3345a21ce76669250c592701eb1",
+      "PhotonSF_hitnuc2212_hitlep-16.dat": "99e6592c8a3599a75394b1921f7f9fd0d49c752ee489666dfc62ff2529326131",
+      "PhotonSF_hitnuc2212_hitlep12.dat": "8938c8d09d3264af91206bb5205699f04731e928d9be43836b6454873972d241",
+      "PhotonSF_hitnuc2212_hitlep14.dat": "ab3cae1ba9514fcde156f45503d0dbac6039b3345a21ce76669250c592701eb1",
+      "PhotonSF_hitnuc2212_hitlep16.dat": "99e6592c8a3599a75394b1921f7f9fd0d49c752ee489666dfc62ff2529326131"
+    }
+  },
+  "constants": {
+    "born": {
+      "fermi_constant": 1.16639e-05,
+      "mass_w": 80.385,
+      "mass_z": 91.1876,
+      "width_w": 2.07002,
+      "width_z": 2.48009
+    },
+    "hit_masses_GeV": {
+      "2212": 0.938272081,
+      "2112": 0.939565413
+    },
+    "outgoing_masses_GeV": {
+      "11": 0.0005109989461,
+      "13": 0.1056583745,
+      "15": 1.77686,
+      "211": 0.13957018
+    }
+  }
+}

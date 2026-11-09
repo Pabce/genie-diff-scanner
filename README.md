@@ -455,3 +455,22 @@ edge cases were fixed during review. No native calculations or raw physics
 kernels were changed. These scoped interfaces do not qualify broader targets,
 kinematics, stochastic/cache contexts or full tunes. C12, the four bounded GVLE
 profiles and zero globally qualified nominal/full-XML tunes are unchanged.
+
+## MK and dark-sector common interfaces (2026-11-09)
+
+The [free MK interface](docs/COMPILED_RES_MK.md) exposes four density/projection
+observables at 15 exact regular profiles, with 29 represented XML coordinates.
+The [ordinary dark-DIS interface](docs/COMPILED_DARK_DIS.md) exposes densities
+and two retained selected-hit W/Q² bins. Its nominal full-bin selection reports
+the Cut21 panel tie; maximal regular subsets remain available.
+The [dark-neutrino interface](docs/COMPILED_DARK_NEUTRINO.md) exposes explicitly
+shared-mass densities and ordinary finite/full-range integrals with all eight
+XML coordinates represented. Literal native Default totals stay separate.
+
+The [combined report](audit/continuous-campaign-2026-11-09/mk-dark-tranche/REPORT.md)
+records 82 integration tests plus two manifest regressions and 3,874 accepted
+saved native XML derivative comparisons. Dark-DIS inactive/tied bin stencils
+remain separate diagnostics. No new native calculations or raw-kernel changes
+were needed. Nuclear MK, broader domains, owning native totals and full-tune
+closure remain open. C12, four bounded GVLE profiles and zero globally qualified
+nominal/full-XML tunes are unchanged.

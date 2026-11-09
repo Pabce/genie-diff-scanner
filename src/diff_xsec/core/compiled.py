@@ -184,6 +184,18 @@ def compile_model(spec, *, interaction, observable, numerics=None, free_paramete
         from .dark_electron import compile_dark_electron
         return compile_dark_electron(spec, interaction=interaction, observable=observable,
                                      numerics=numerics, free_parameters=free_parameters)
+    if spec['algorithm'] == 'genie::MKSPPPXSec2020':
+        from .res_mk import compile_mk
+        return compile_mk(spec, interaction=interaction, observable=observable,
+                          numerics=numerics, free_parameters=free_parameters)
+    if spec['algorithm'] == 'genie::QPMDMDISPXSec':
+        from .dark_dis import compile_dark_dis
+        return compile_dark_dis(spec, interaction=interaction, observable=observable,
+                                numerics=numerics, free_parameters=free_parameters)
+    if spec['algorithm'] == 'genie::BertuzzoDNuCOHPXSec':
+        from .dark_neutrino import compile_dark_neutrino
+        return compile_dark_neutrino(spec, interaction=interaction, observable=observable,
+                                     numerics=numerics, free_parameters=free_parameters)
     from diff_xsec.models import anomaly_gamma,ibd,leptonic
     algorithm=spec['algorithm'];numerics=Numerics() if numerics is None else numerics
     if not isinstance(numerics,Numerics):raise TypeError('Typed Numerics required')

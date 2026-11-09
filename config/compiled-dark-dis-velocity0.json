@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "algorithm": "genie::QPMDMDISPXSec",
+  "configuration": "Velocity0",
+  "reference_profile": "GENIE-b230cbdd/Stationary-C12-BY-BYPDF-overlay28-Velocity0",
+  "parameters": {
+    "cross_section:DIS-CC-XSecScale": 1.032,
+    "cross_section:DIS-NC-XSecScale": 1.032,
+    "cross_section:DIS-EM-XSecScale": 1.032,
+    "cross_section:WeinbergAngle": 0.501716712132,
+    "cross_section:ZpCoupling": 0.2,
+    "cross_section:DarkLeftCharge": 0.7,
+    "cross_section:DarkRightCharge": -0.3,
+    "cross_section:DarkScalarCharge": 0.8,
+    "structure:CKM-Vcd": 0.22,
+    "structure:CKM-Vcs": 0.995,
+    "structure:CKM-Vud": 0.97417,
+    "structure:CKM-Vus": 0.2248,
+    "structure:Charm-Mass": 1.43,
+    "structure:PDF-Q2min": 0.8,
+    "structure:LowQ2CutoffF1F2": 0.8,
+    "structure:WeinbergAngle": 0.501716712132,
+    "structure:BY-A": 0.538,
+    "structure:BY-B": 0.305,
+    "structure:BY-CsU": 0.363,
+    "structure:BY-CsD": 0.621,
+    "structure:BY-Cv1U": 0.291,
+    "structure:BY-Cv2U": 0.189,
+    "structure:BY-Cv1D": 0.202,
+    "structure:BY-Cv2D": 0.255,
+    "pdf:BY-X0": -0.00817,
+    "pdf:BY-X1": 0.0506,
+    "pdf:BY-X2": 0.0798,
+    "pdf:PDF-Q2min": 0.91
+  },
+  "selectors": {
+    "velocity-mode": 0,
+    "include_r": true,
+    "include_nuclear": true,
+    "use2016": false,
+    "charm_off": false,
+    "assume_free_nucleon": false,
+    "no_nuclear_correction": false
+  },
+  "consumers": {
+    "cross_section": "genie::QPMDMDISPXSec/Velocity0",
+    "structure": "genie::BYStrucFunc/Default",
+    "pdf": "genie::BYPDF/Default",
+    "base_pdf": "genie::GRV98LO/Default",
+    "charm": "genie::AivazisCharmPXSecLO/CC-Default",
+    "charm_pdf": "genie::GRV98LO/Default",
+    "integrator": "genie::DMDISXSec/Default"
+  },
+  "assets": {
+    "grv98_lo": {
+      "path": "out/runtime-assets/GRV98lo_patched.LHgrid",
+      "sha256": "8320112ee7446816d5352c30febdf538fffcc979f5ddbbf709ebd531909c9967",
+      "topology_sha256": "ed3b14194d15a906b28967e0c7e1bef542829a13871b5ea75857ddbfe0d8b196"
+    }
+  },
+  "constants": {
+    "structure": {
+      "proton_mass": 0.938272081,
+      "neutron_mass": 0.939565413,
+      "lightest_charm_hadron_mass": 1.87
+    },
+    "dark_mass": 0.1,
+    "mediator_mass": 0.3,
+    "photon_test_mass": 1e-06,
+    "epsilon": 1e-06,
+    "q2_min": 0.0001
+  }
+}

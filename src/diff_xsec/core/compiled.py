@@ -196,6 +196,18 @@ def compile_model(spec, *, interaction, observable, numerics=None, free_paramete
         from .dark_neutrino import compile_dark_neutrino
         return compile_dark_neutrino(spec, interaction=interaction, observable=observable,
                                      numerics=numerics, free_parameters=free_parameters)
+    if spec['algorithm'] == 'genie::AhrensDMELPXSec':
+        from .dark_elastic import compile_dark_elastic
+        return compile_dark_elastic(spec, interaction=interaction, observable=observable,
+                                    numerics=numerics, free_parameters=free_parameters)
+    if spec['algorithm'] == 'genie::PaisQELLambdaPXSec':
+        from .strange_pais import compile_strange_pais
+        return compile_strange_pais(spec, interaction=interaction, observable=observable,
+                                    numerics=numerics, free_parameters=free_parameters)
+    if spec['algorithm'] == 'genie::BardinIMDRadCorPXSec':
+        from .bardin import compile_bardin
+        return compile_bardin(spec, interaction=interaction, observable=observable,
+                              numerics=numerics, free_parameters=free_parameters)
     from diff_xsec.models import anomaly_gamma,ibd,leptonic
     algorithm=spec['algorithm'];numerics=Numerics() if numerics is None else numerics
     if not isinstance(numerics,Numerics):raise TypeError('Typed Numerics required')

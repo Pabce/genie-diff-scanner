@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "algorithm": "genie::AhrensDMELPXSec",
+  "configuration": "Velocity0",
+  "reference_profile": "retained-free-ahrens/velocity0-nominal-p-dm",
+  "observable": "dSigma_dQ2",
+  "interaction": {
+    "hit": 2212,
+    "probe": 2000010000
+  },
+  "parameters": {
+    "ZpCoupling": 0.1,
+    "DarkLeftCharge": 1.0,
+    "DarkRightCharge": 1.0,
+    "DarkScalarCharge": 1.0,
+    "UpLeftCharge": 1.0,
+    "UpRightCharge": 1.0,
+    "DownLeftCharge": 1.0,
+    "DownRightCharge": 1.0,
+    "StrangeLeftCharge": 1.0,
+    "StrangeRightCharge": 1.0,
+    "QEL-Ma": 0.99,
+    "QEL-Mv": 0.84,
+    "DMEL-Mp": 1.441,
+    "DMEL-Mpi": 0.1349766,
+    "DMEL-Meta": 0.547862,
+    "AnomMagnMoment-P": 2.793,
+    "AnomMagnMoment-N": -1.913042,
+    "AxialVectorSpin-u": 0.827,
+    "AxialVectorSpin-d": -0.38,
+    "AxialVectorSpin-s": -0.0427
+  },
+  "assets": {},
+  "constants": {
+    "dark_mass": 0.1,
+    "mediator_mass": 0.3,
+    "hit_mass": 0.938272081,
+    "q2_min": 0.0001
+  },
+  "selectors": {
+    "velocity-mode": 0,
+    "assume_free_nucleon": true,
+    "XSec-Integrator": "genie::DMELXSec/Default"
+  },
+  "anchors": [
+    [
+      0.10001,
+      5e-05
+    ],
+    [
+      0.10001,
+      0.001
+    ],
+    [
+      0.10001,
+      0.1
+    ],
+    [
+      0.10001,
+      1.0
+    ],
+    [
+      0.10001,
+      4.0
+    ],
+    [
+      0.3,
+      5e-05
+    ],
+    [
+      0.3,
+      0.001
+    ],
+    [
+      0.3,
+      0.1
+    ],
+    [
+      0.3,
+      1.0
+    ],
+    [
+      0.3,
+      4.0
+    ],
+    [
+      2.0,
+      5e-05
+    ],
+    [
+      2.0,
+      0.001
+    ],
+    [
+      2.0,
+      0.1
+    ],
+    [
+      2.0,
+      1.0
+    ],
+    [
+      2.0,
+      4.0
+    ],
+    [
+      20.0,
+      5e-05
+    ],
+    [
+      20.0,
+      0.001
+    ],
+    [
+      20.0,
+      0.1
+    ],
+    [
+      20.0,
+      1.0
+    ],
+    [
+      20.0,
+      4.0
+    ]
+  ],
+  "derivative_anchors": []
+}

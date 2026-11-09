@@ -1025,3 +1025,21 @@ remain separate diagnostics. No new native calculations or raw-kernel changes
 were needed. Nuclear MK, broader domains, owning native totals and full-tune
 closure remain open. C12, four bounded GVLE profiles and zero globally qualified
 nominal/full-XML tunes are unchanged.
+
+## Checked dark-elastic, Pais and Bardin interfaces (2026-11-09)
+
+The common compiler now binds [free Ahrens dark elastic](COMPILED_DARK_ELASTIC.md),
+[stationary Pais strange QE](COMPILED_STRANGE_PAIS.md), and
+[Bardin radiative IMD](COMPILED_BARDIN.md). Their bounded evidence includes
+2,921 density rows, 12 ordinary integrals and 1,672 native XML derivative
+comparisons. The final nine-file integration suite passed 82 tests without
+skips. Bardin owns no continuous physics XML; its empty XML operators confer
+no kinematic derivative qualification. Positive converged Bardin point values
+remain unqualified. A targeted Pais fixed-zero reverse-AD guard preserves the
+raw physics and previously completed comparisons.
+
+The [batch report](../audit/continuous-campaign-2026-11-09/elastic-strange-bardin-tranche/REPORT.md)
+records exact scopes, source reviews, provenance and execution receipts. No
+new native calls or raw model changes were made. Broader nuclear/integral
+profiles, owning native totals and physical tune closure remain open. C12,
+four bounded GVLE profiles and zero global nominal/full-XML tunes are unchanged.

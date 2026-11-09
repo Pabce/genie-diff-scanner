@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "algorithm": "genie::HEDISPXSec",
+  "configuration": "Default",
+  "reference_profile": "retained-continuous-hedis/nlo-density-cc",
+  "profile": "nlo_continuous_log",
+  "observable": "d2Sigma_dx_dQ2",
+  "interaction": {
+    "target": 1000010020,
+    "hit": 2212,
+    "probe": 12,
+    "current": "CC",
+    "kind": "nucleus"
+  },
+  "quark": {
+    "initial": 1,
+    "sea": false,
+    "final": 2
+  },
+  "parameters": {
+    "MassW": 80.398,
+    "MassZ": 91.1876,
+    "Rho": 0.03,
+    "Sin2ThW": 0.22308,
+    "Mud": 0.97767,
+    "Mus": 0.22961,
+    "Mub": 0.009000000000000001,
+    "Mcd": 0.23561,
+    "Mcs": 0.98967,
+    "Mcb": 0.018000000000000002,
+    "Mtd": 0.021,
+    "Mts": 0.024,
+    "Mtb": 1.027,
+    "XGrid-Min": 1.07e-06,
+    "Q2Grid-Min": 30.0,
+    "Q2Grid-Max": 1000000.0,
+    "Xsec-Wmin": 2.0
+  },
+  "selectors": {
+    "mass_terms": false,
+    "assume_free_nucleon": false,
+    "lepton_mass": 0.0005109989461
+  },
+  "assets": {
+    "set": "HERAPDF15NLO_EIG",
+    "member": 0,
+    "info_path": "out/runtime-assets/hedis-pdfs/25ea060c7e42c8492c95be69360699fb81d4fcae/HERAPDF15NLO_EIG/HERAPDF15NLO_EIG.info",
+    "member_path": "out/runtime-assets/hedis-pdfs/25ea060c7e42c8492c95be69360699fb81d4fcae/HERAPDF15NLO_EIG/HERAPDF15NLO_EIG_0000.dat",
+    "info_sha256": "19f403cffd19e9f484bbed9d9282a0f726efc0487b87a5cccf539c5e2a28cd9a",
+    "member_sha256": "5d2f9a983dd19a7f090550933a87fe397906389271431a6270a3bf70bda80718"
+  },
+  "anchors": [
+    [
+      1000000.0,
+      0.0005,
+      200.0
+    ],
+    [
+      1000000.0,
+      0.04,
+      2000.0
+    ],
+    [
+      1000000.0,
+      0.37,
+      20000.0
+    ]
+  ]
+}

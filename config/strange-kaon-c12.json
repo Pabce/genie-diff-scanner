@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "algorithm": "genie::AlamSimoAtharVacasSKPXSec2014",
+  "configuration": "Default",
+  "reference_profile": "GENIE-b230cbdd/Stationary-C12-nu_mu-CC-SingleKaon",
+  "parameters": {
+    "CKM-Vus": 0.2248,
+    "PionDecayConstant": 0.093,
+    "SU3-D": 0.804,
+    "SU3-F": 0.463,
+    "AnomMagnMoment-P": 2.793,
+    "AnomMagnMoment-N": -1.913042
+  },
+  "selectors": {
+    "XSec-Integrator": "genie::AlamSimoAtharVacasSKXSec/Default",
+    "assume_free_nucleon": false
+  },
+  "assets": {},
+  "constants": {
+    "gf": 1.16639e-05,
+    "neutron_mass": 0.939565413,
+    "proton_mass": 0.938272081,
+    "kaon_charged_mass": 0.4936,
+    "kaon_neutral_mass": 0.49767,
+    "sigma_minus_mass": 1.19744,
+    "sigma_zero_mass": 1.19255,
+    "lambda_mass": 1.11568,
+    "eta_mass": 0.54745,
+    "pion_neutral_mass": 0.1349766,
+    "pion_charged_mass": 0.13957018,
+    "form_factor_mass_nn": 1,
+    "form_factor_mass_np_pp": 1.1
+  },
+  "lepton_mass_GeV": 0.1056583745
+}

@@ -968,3 +968,21 @@ explicit geometry/rule restrictions and raw status. Default stochastic or
 history-dependent native integrals, general nuclear folding and complete tune
 closure remain separate. The C12 anchor and four bounded GVLE profiles are
 preserved; global nominal/full-XML tune counts remain zero.
+
+## Remaining family interfaces (2026-11-09)
+
+The checked common interface now includes [massless HEDIS](COMPILED_HEDIS.md),
+[single-kaon production](COMPILED_STRANGE_KAON.md), and
+[Patton CEvNS](COMPILED_CEVNS.md). HEDIS keeps exact LO/NLO channel
+anchors and explicit external PDF identities; its 17 XML coordinates are
+separate from the five finite-bin kinematic coordinates. Single-kaon totals
+retain the three required reactions and explicit shared XML bindings. CEvNS
+checks density moments and transfer quadrature independently.
+
+The [acceptance report](../audit/continuous-campaign-2026-11-09/remaining-family-tranche/REPORT.md)
+distinguishes live common-operator execution from source-exact reuse of the
+expensive NP/PP kaon derivatives. Native default/stochastic integrals, broader
+geometry and target profiles, and complete tune qualification remain open.
+No native calculation or reference-source change was needed. The C12
+regression anchor, four bounded GVLE profiles and zero globally qualified
+tunes remain unchanged.

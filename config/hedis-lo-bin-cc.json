@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "algorithm": "genie::HEDISPXSec",
+  "configuration": "Default",
+  "reference_profile": "retained-continuous-hedis/lo-bin-cc",
+  "profile": "lo_continuous",
+  "observable": "hedis_w_q2_bin",
+  "interaction": {
+    "target": 1000060120,
+    "hit": 2212,
+    "probe": 12,
+    "current": "CC",
+    "kind": "nucleus"
+  },
+  "quark": {
+    "initial": 1,
+    "sea": false,
+    "final": 2
+  },
+  "parameters": {
+    "MassW": 79.177,
+    "MassZ": 90.34202,
+    "Mcb": 0.0447,
+    "Mcd": 0.2236,
+    "Mcs": 0.9736,
+    "Mtb": 0.99989,
+    "Mtd": 0.0,
+    "Mts": 0.0447,
+    "Mub": 0.0,
+    "Mud": 0.97467,
+    "Mus": 0.2236,
+    "Q2Grid-Max": 10000000000.0,
+    "Q2Grid-Min": 0.1,
+    "Rho": 0.03,
+    "Sin2ThW": 0.2319,
+    "XGrid-Min": 1e-06,
+    "Xsec-Wmin": 2.0
+  },
+  "selectors": {
+    "mass_terms": true,
+    "assume_free_nucleon": false,
+    "lepton_mass": 0.0005109989461
+  },
+  "assets": {
+    "set": "cteq6",
+    "member": 0,
+    "info_path": "out/runtime-assets/hedis-pdfs/25ea060c7e42c8492c95be69360699fb81d4fcae/cteq6/cteq6.info",
+    "member_path": "out/runtime-assets/hedis-pdfs/25ea060c7e42c8492c95be69360699fb81d4fcae/cteq6/cteq6_0000.dat",
+    "info_sha256": "ea59560a2a8ad9c777b078478df14c652eb499dd0cf696696160cc784e23146a",
+    "member_sha256": "84e6ff69d29e1e2d24787248f316c899687116efcf9b05344e6e672e20d83980"
+  },
+  "anchors": [
+    [
+      10000.0,
+      1.8,
+      6.0,
+      20.0,
+      400.0
+    ]
+  ]
+}

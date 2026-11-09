@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "algorithm": "genie::PattonCEvNSPXSec",
+  "configuration": "Default",
+  "reference_profile": "converged-native-XSec-projection; owning Integral unqualified",
+  "parameters": {
+    "nuclear-density-moment-gsl-upper-limit": 0.2
+  },
+  "inactive_parameters": {
+    "WeinbergAngle": 0.5
+  },
+  "constants": {
+    "gf": 1.16639e-05,
+    "hbarc": 0.19732698040000002,
+    "radius_coefficient": 6.081276861215274,
+    "q2_min": 1e-12
+  },
+  "target_mass_GeV": 3.7273793,
+  "selectors": {
+    "XSec-Integrator": "genie::CEvNSXSec/Default"
+  }
+}

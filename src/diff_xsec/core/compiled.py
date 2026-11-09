@@ -160,6 +160,18 @@ def compile_model(spec, *, interaction, observable, numerics=None, free_paramete
         from .diffractive import compile_diffractive
         return compile_diffractive(spec, interaction=interaction, observable=observable,
                                   numerics=numerics, free_parameters=free_parameters)
+    if spec['algorithm'] == 'genie::HEDISPXSec':
+        from .hedis import compile_hedis
+        return compile_hedis(spec, interaction=interaction, observable=observable,
+                             numerics=numerics, free_parameters=free_parameters)
+    if spec['algorithm'] == 'genie::AlamSimoAtharVacasSKPXSec2014':
+        from .strange_kaon import compile_strange_kaon
+        return compile_strange_kaon(spec, interaction=interaction, observable=observable,
+                                   numerics=numerics, free_parameters=free_parameters)
+    if spec['algorithm'] == 'genie::PattonCEvNSPXSec':
+        from .cevns import compile_cevns
+        return compile_cevns(spec, interaction=interaction, observable=observable,
+                             numerics=numerics, free_parameters=free_parameters)
     from diff_xsec.models import anomaly_gamma,ibd,leptonic
     algorithm=spec['algorithm'];numerics=Numerics() if numerics is None else numerics
     if not isinstance(numerics,Numerics):raise TypeError('Typed Numerics required')

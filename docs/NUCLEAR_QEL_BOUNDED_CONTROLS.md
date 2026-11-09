@@ -1,5 +1,11 @@
 # Bounded nuclear-control derivative pilots
 
+Current status (9 November 2026): the complete SRC/cutoff raw derivative anchor
+is independently accepted; its numerical refinements and general nuclear-gradient
+qualification remain open. See the
+[four-campaign report](../audit/continuous-campaign-2026-11-02/four-campaign-completion-review/REPORT.md).
+The earlier pilot and launch records below are retained as historical evidence.
+
 For the retained C12 nu_mu E=0.8 GeV LocalFGM fixture, two radial-measure
 checks and five conditional derivative pilots are complete. This establishes
 bounded evidence and measured cost; full folded nuclear derivatives remain open.
@@ -80,7 +86,7 @@ output, request and budget receipt. This establishes five-radius AD-mode
 equivalence, not fullfold convergence or moving-interface qualification.
 [Five-radius acceptance](../audit/continuous-campaign-2026-11-02/radial-nuclear-forward-bridge-review/acceptance.json).
 
-## Complete SRC/cutoff anchor in progress
+## SRC/cutoff launch snapshot (2026-11-03)
 
 The full r4/p32/c24/q32/phi24 SRC/cutoff pass was released on 2026-11-03.
 It retains the scalar forward graph, including live Gaussian nodes and weights,

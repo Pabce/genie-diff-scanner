@@ -1,5 +1,13 @@
 # Complete nuclear QE form-factor derivative anchor
 
+Current status (9 November 2026): complete B momentum, D angular and C64 radial
+all42 refinement checks passed; the SRC/cutoff anchor is also complete. See the
+[four-campaign report](../audit/continuous-campaign-2026-11-02/four-campaign-completion-review/REPORT.md).
+Joint finest-rule, generic nuclear-gradient and full-tune qualification remain open.
+The sections below retain the original A/pilot and launch snapshots.
+
+## Original A anchor and pilot evidence
+
 The retained C12 nu_mu E=0.8 GeV LocalFGM fixture now has all 42 form-factor
 and prefactor derivatives over all 1564 radii at r4/p32/c16/q32/phi24.
 The complete value is 1.1946367110058565e-10 GeV^-2 per nucleus, reproducing
@@ -36,7 +44,7 @@ Evidence: [root acceptance](../audit/continuous-campaign-2026-11-02/radial-ff-re
 [complete anchor readback](../audit/continuous-campaign-2026-11-02/radial-ff-review/full-A-result.json),
 [sampled refinement readback](../audit/continuous-campaign-2026-11-02/radial-ff-review/refinement-pilot-result.json).
 
-## Full momentum derivative refinement B in progress
+## B launch snapshot (2026-11-03)
 
 The complete r4/p64/c16/q32/phi24 pass was released on 2026-11-03. It reuses
 five scalar vectors with exact evaluator, input and runtime matches and computes
@@ -80,7 +88,7 @@ not exact caches for the new evaluator. Full fine-angular execution is being
 prepared separately; derivative accuracy and full-tune qualification remain open.
 [Independent pilot acceptance](../audit/continuous-campaign-2026-11-02/radial-local-adjoint-review/acceptance.json).
 
-## Full fine-angular derivative refinement D in progress
+## D launch snapshot (2026-11-03)
 
 The private local-adjoint evaluator was released for all 1564 radii at
 r4/p32/c32/q64/phi48 on 2026-11-03. Two exact pilot vectors are reused and all
@@ -129,7 +137,7 @@ Full-run release is separate from this pilot acceptance; no derivative-accuracy 
 full-tune qualification follows from the pilot.
 [Independent C64 pilot acceptance](../audit/continuous-campaign-2026-11-02/radial-C64-pilot-review/acceptance.json).
 
-## Complete radial derivative refinement C64 in progress
+## C64 launch snapshot (2026-11-03)
 
 C64 was released on 2026-11-03 for all 3,128 exact saved pure-r8 nodes at
 p64/c16/q32/phi24. Two exact pilot vectors are reused, all 15.02 pilot seconds

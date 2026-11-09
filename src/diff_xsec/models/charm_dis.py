@@ -14,9 +14,16 @@ class Constants(NamedTuple):
     w_mass:float=80.385
 
 
+class DensityAux(NamedTuple):
+    support: object
+    channel_active: object
+    xi: object
+    q2: object
+
+
 def aivazis_dxy(grid,parameters,energy,x,y,*,target,hit_pdg,probe_pdg,current=Current.CC,
                 mass,lepton_mass,nucleon_mass=None,pdf_model='GRV98LO',hit_quark=None,assume_free_nucleon=False,
-                constants=Constants(),phase_space=PhaseSpace()):
+                constants=Constants(),phase_space=PhaseSpace(),return_aux=False):
     """Native d²σ/dxdy in GeV^-2 for inclusive charm, with physical support.
 
     The native growing (1+Q²/MW²)² factor is preserved exactly. This is not a
@@ -73,4 +80,7 @@ def aivazis_dxy(grid,parameters,energy,x,y,*,target,hit_pdg,probe_pdg,current=Cu
            &jnp.isfinite(mn)&(mn>0)
            &(constants.gf>0)&(constants.w_mass>0))
     if pdf_model=='BYPDF':valid&=pdf['PDF-Q2min']>0
-    return jnp.where(valid,jnp.where((current==Current.CC)&active&support&quark_allowed,value*count,0.),jnp.nan)
+    result=jnp.where(valid,jnp.where((current==Current.CC)&active&support&quark_allowed,value*count,0.),jnp.nan)
+    if return_aux:
+        return result,DensityAux(support,jnp.asarray(current==Current.CC and quark_allowed and count>0),xi,q2)
+    return result

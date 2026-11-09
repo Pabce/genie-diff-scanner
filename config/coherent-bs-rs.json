@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "algorithm": "genie::BergerSehgalCOHPiPXSec2015",
+  "configuration": "Default",
+  "reference_profile": "GENIE-b230cbdd/NonFM-BergerSehgal/rs/C12-Ar40-density-C12-nu_mu-projection",
+  "parameters": {
+    "COH-Ma": 1.0,
+    "COH-Ro": 1.0,
+    "CabibboAngle": 0.227780466682,
+    "integrator::COH-Q2-max": 1.0
+  },
+  "selectors": {
+    "COH-UseRSPionXSec": true,
+    "XSec-Integrator": "genie::COHXSec/Default"
+  },
+  "assets": [
+    {
+      "path": "audit/full-port-execution-2026-10-31/coherent-bs/source/pion-inputs.json",
+      "sha256": "9f40f8893098b1f076a875cc05b3224c2babb1c8036b8dfdc230cdbf987b04d8",
+      "kind": "berger_sehgal_pion_fit_and_carbon"
+    }
+  ],
+  "constants": {
+    "point": {
+      "epsilon": 1e-06,
+      "fermi": 5.067730717679395,
+      "gf": 1.16639e-05,
+      "millibarn": 2.5681894626911315,
+      "neutral_pion_mass": 0.1349766,
+      "nucleon_mass": 0.938918747,
+      "pion_mass": 0.13957018,
+      "proton_mass": 0.938272081
+    },
+    "target_masses_GeV": {
+      "1000060120": 11.1748631,
+      "1000180400": 37.2155259
+    },
+    "charged_lepton_masses_GeV": {
+      "12": 0.0005109989461,
+      "14": 0.1056583745,
+      "16": 1.77686
+    }
+  }
+}

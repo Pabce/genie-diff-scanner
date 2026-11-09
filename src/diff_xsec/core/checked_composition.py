@@ -53,7 +53,7 @@ class CheckedCompiledSum(CompiledSum):
             raise ValueError('Derivative unavailable for a required component prediction')
         selected = []
         for (model, p), binding in zip(children, self.bindings):
-            local = tuple(key for key in model.parameter_names if binding[key] in self.free_parameters)
+            local = tuple(key for key in model.free_parameters if binding[key] in self.free_parameters)
             selected.append((replace(model, free_parameters=local), p, tuple(binding[key] for key in local)))
         return x, prediction, tuple(selected)
 
@@ -101,8 +101,22 @@ def compile_checked_sum(components, *, required_components, parameter_bindings=N
     """Validate a complete explicit recipe and retain its child status checks.
 
     Same structural checks and parameter-binding rules as ``compile_sum``.
-    Neither constructor establishes native interaction-list closure.
+    Defaults preserve child selections; explicit coordinates must be enabled by
+    at least one child. Shared identities cannot silently drop an unselected
+    dependent leaf. Proven inactive leaves may be omitted. All value bindings
+    remain required. Neither constructor establishes native interaction-list closure.
     """
     legacy = _compile_sum(components, required_components=required_components,
-                         parameter_bindings=parameter_bindings, free_parameters=free_parameters)
-    return CheckedCompiledSum(legacy.labels, legacy.components, legacy.bindings, legacy.operator)
+                         parameter_bindings=parameter_bindings, free_parameters=())
+    eligible = tuple(dict.fromkeys(binding[key] for model, binding in zip(legacy.components, legacy.bindings)
+                                   for key in model.free_parameters))
+    selected = eligible if free_parameters is None else tuple(free_parameters)
+    if len(set(selected)) != len(selected) or not set(selected) <= set(eligible):
+        raise ValueError('Select unique coordinates enabled by child selections')
+    for model, binding in zip(legacy.components, legacy.bindings):
+        inactive = set(getattr(model, 'inactive_parameters', ()))
+        for key, identity in binding.items():
+            if identity in selected and key not in model.free_parameters and key not in inactive:
+                raise ValueError('Shared coordinate also binds an unselected child leaf; select it explicitly in that child')
+    operator = replace(legacy.operator, free_parameters=selected)
+    return CheckedCompiledSum(legacy.labels, legacy.components, legacy.bindings, operator)

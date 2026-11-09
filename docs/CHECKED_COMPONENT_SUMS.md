@@ -145,3 +145,15 @@ The [free CCQE adapter](COMPILED_FREE_CCQE.md) now marks checked composition as
 mandatory. `compile_sum` routes marked recipes through this status-preserving
 wrapper; unmarked legacy behavior is unchanged. The final 49-test integration
 run includes all previous composition tests and direct/summed boundary guards.
+
+## Child parameter selections
+
+Checked sums preserve each child's selected derivative coordinates. All represented
+value bindings remain required, including inactive reads. Default global derivative
+selection is the union of the selected child identities; an explicit selection
+must be a subset. If a selected shared identity also binds an unselected dependent
+leaf in another child, construction rejects the ambiguous recipe: explicitly
+select that leaf in the child too. Proven `inactive_parameters` may be omitted
+without losing a derivative contribution. This prevents a sum from silently
+expanding selections or dropping part of a shared parameter's derivative.
+Legacy unmarked `compile_sum` behavior is unchanged.

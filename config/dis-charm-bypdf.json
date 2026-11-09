@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "algorithm": "genie::AivazisCharmPXSecLO",
+  "configuration": "CC-Default",
+  "reference_profile": "G21_11a_00_000/ordinary-dis-density/charm-bypdf/explicit-consumer-fixture",
+  "parameters": {
+    "charm:CKM-Vcd": 0.22,
+    "charm:CKM-Vcs": 0.995,
+    "charm:Charm-Mass": 1.43,
+    "pdf:BY-X0": -0.00817,
+    "pdf:BY-X1": 0.0506,
+    "pdf:BY-X2": 0.0798,
+    "pdf:PDF-Q2min": 0.91
+  },
+  "consumers": {
+    "charm": "genie::AivazisCharmPXSecLO/CC-Default",
+    "pdf": "genie::BYPDF/Default"
+  },
+  "base_pdfs": {
+    "pdf": "genie::GRV98LO/Default"
+  },
+  "aliases": {},
+  "selectors": {
+    "hit_quark": null,
+    "assume_free_nucleon": false
+  },
+  "assets": {
+    "grv98_lo": {
+      "path": "GRV98lo_patched.LHgrid",
+      "sha256": "8320112ee7446816d5352c30febdf538fffcc979f5ddbbf709ebd531909c9967",
+      "kind": "GRV98LO-ROOT640"
+    }
+  },
+  "constants": {
+    "gf": 1.16639e-05,
+    "w_mass": 80.385
+  },
+  "phase_space": {
+    "weak_q2_min": 0.0001,
+    "proton_mass": 0.938272081,
+    "neutron_mass": 0.939565413,
+    "pion_mass": 0.13957018,
+    "lightest_charm_hadron_mass": 1.87,
+    "small_number": 1e-06,
+    "photon_test": 1e-06,
+    "em_q2_min": 0.02
+  },
+  "structure_constants": {},
+  "stationary_kinematics": {
+    "hit_mass": 0.938272081,
+    "pdg_nucleon_mass": 0.938272081,
+    "lepton_mass": 0.1056583745,
+    "incident_mass": 0.0
+  }
+}

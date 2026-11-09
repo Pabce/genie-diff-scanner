@@ -176,3 +176,36 @@ def test_structural_checks_and_binding_order_are_inherited():
     for call in (lambda:model.jvp({'a':1., 'b':2.}, [[1.]], [1.]),
                  lambda:model.vjp({'a':1., 'b':2.}, [[1.]], [1.,2.])):
         with pytest.raises(ValueError):call()
+
+
+def test_checked_child_selection_is_not_expanded():
+    selected=replace(child('one'),free_parameters=('a',))
+    model=compose({'one':selected})
+    assert model.free_parameters == (('one','a'),)
+    assert set(model.parameter_names) == {('one','a'),('one','b')}
+    p={('one','a'):2.,('one','b'):3.}
+    np.testing.assert_array_equal(model.jacobian(p,[[2.],[3.]]),[[2.],[3.]])
+    np.testing.assert_array_equal(model.jvp(p,[[2.],[3.]],[.5])[1],[1.,1.5])
+    np.testing.assert_array_equal(model.vjp(p,[[2.],[3.]],[1.,2.])[1],[8.])
+    with pytest.raises(ValueError,match='child selections'):
+        compose({'one':selected},selected=(('one','b'),))
+    empty=compose({'one':replace(selected,free_parameters=())})
+    assert empty.jacobian(p,[[2.]]).shape==(1,0)
+
+
+def test_shared_identity_cannot_drop_an_unselected_dependency():
+    models={'one':child('one'),'two':replace(child('two'),free_parameters=('a',))}
+    with pytest.raises(ValueError,match='unselected child leaf'):
+        compose(models,shared=True)
+    ok=compose(models,shared=True,selected=('a',))
+    np.testing.assert_array_equal(ok.jacobian({'a':1.,'b':2.},[[3.]]),[[6.]])
+
+
+def test_shared_identity_may_omit_proven_inactive_leaf():
+    @dataclass(frozen=True)
+    class InactiveChild(StatusChild):
+        inactive_parameters: tuple = ('b',)
+    base=child('inactive',kernel=lambda p,x:p['a']*x[:,0])
+    inactive=InactiveChild(**{**base.__dict__,'free_parameters':('a',)})
+    model=compose({'one':child('one'),'two':inactive},shared=True)
+    np.testing.assert_array_equal(model.jacobian({'a':1.,'b':2.},[[3.]]),[[6.,1.]])

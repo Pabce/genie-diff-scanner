@@ -19,10 +19,17 @@ class Constants(NamedTuple):
     z_mass:float=91.1876
 
 
+class DensityAux(NamedTuple):
+    support: object
+    pre_clamp: object
+    final_clamp: object
+    charm: object
+
+
 def qpm_dxy(grid,parameters,energy,x,y,*,target,hit_pdg,probe_pdg,current,mass,lepton_mass,nucleon_mass=None,
             model='BY',pdf_model='BYPDF',charm_pdf_model='GRV98LO',include_r=True,include_nuclear=True,
             use2016=False,charm_off=False,hit_quark=None,assume_free_nucleon=False,no_nuclear_correction=False,
-            constants=Constants(),phase_space=PhaseSpace()):
+            constants=Constants(),phase_space=PhaseSpace(),return_aux=False):
     """Native differential, including native NC scale and early free return.
 
     DIS-NC-XSecScale is present for registry closure but inactive in this pinned
@@ -60,7 +67,10 @@ def qpm_dxy(grid,parameters,energy,x,y,*,target,hit_pdg,probe_pdg,current,mass,l
     ml2=lepton_mass*lepton_mass;me=mn*esafe
     terms=jnp.stack((y*(x*y+ml2/(2*me)),1-y-mn*x*y/(2*esafe)-ml2/(4*esafe**2),
         sign*(x*y*(1-y/2)-y*ml2/(4*me)),x*y*ml2/(2*me)+ml2**2/(4*me**2),-ml2/(2*me)))
-    value=jnp.maximum(0.,g2*me/jnp.pi*jnp.sum(terms*sf[:5]))
+    pre_clamp=g2*me/jnp.pi*jnp.sum(terms*sf[:5])
+    value=jnp.maximum(0.,pre_clamp)
+    charm_aux=None
+    final_clamp=None
     if not assume_free_nucleon:
         count=target.Z if hit_pdg==2212 else target.A-target.Z
         scale=p['DIS-CC-XSecScale'] if current==Current.CC else p['DIS-EM-XSecScale']
@@ -69,8 +79,11 @@ def qpm_dxy(grid,parameters,energy,x,y,*,target,hit_pdg,probe_pdg,current,mass,l
         if current==Current.CC:
             charm=aivazis_dxy(grid,dict(charm=parameters['charm'],pdf=parameters['charm_pdf']),e,x0,y0,
                 target=target,hit_pdg=hit_pdg,probe_pdg=probe_pdg,current=current,mass=mass,lepton_mass=lepton_mass,nucleon_mass=mn,
-                pdf_model=charm_pdf_model,hit_quark=hit_quark,constants=CharmConstants(constants.gf,constants.w_mass),phase_space=phase_space)
-        value=jnp.maximum(0.,value-charm)
+                pdf_model=charm_pdf_model,hit_quark=hit_quark,constants=CharmConstants(constants.gf,constants.w_mass),phase_space=phase_space,
+                return_aux=return_aux)
+            if return_aux:charm,charm_aux=charm
+        final_clamp=value-charm
+        value=jnp.maximum(0.,final_clamp)
     finite=jnp.all(jnp.isfinite(jnp.asarray(tuple(v for consumer in parameters.values() for v in consumer.values())+tuple(constants)+tuple(phase_space))))
     valid=(finite&jnp.isfinite(e)&(e>0)&jnp.isfinite(x0)&(x0>=0)&(x0<=1)&jnp.isfinite(y0)&(y0>=0)&(y0<=1)
         &jnp.isfinite(mass)&(mass>0)&jnp.isfinite(lepton_mass)&(lepton_mass>=0)
@@ -80,4 +93,6 @@ def qpm_dxy(grid,parameters,energy,x,y,*,target,hit_pdg,probe_pdg,current,mass,l
     if pdf_model=='BYPDF':valid&=parameters['pdf']['PDF-Q2min']>0
     if charm_pdf_model=='BYPDF':valid&=parameters['charm_pdf']['PDF-Q2min']>0
     if current==Current.EM:valid&=jnp.sin(p['WeinbergAngle'])!=0
-    return jnp.where(valid,jnp.where(support,value,0.),jnp.nan)
+    result=jnp.where(valid,jnp.where(support,value,0.),jnp.nan)
+    if return_aux:return result,DensityAux(support,pre_clamp,final_clamp,charm_aux)
+    return result

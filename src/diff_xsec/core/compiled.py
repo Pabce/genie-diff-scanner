@@ -140,6 +140,14 @@ def compile_model(spec, *, interaction, observable, numerics=None, free_paramete
         from .free_ccqe import compile_free_ccqe
         return compile_free_ccqe(spec, interaction=interaction, observable=observable,
                                  numerics=numerics, free_parameters=free_parameters)
+    if spec['algorithm'] in ('genie::QPMDISPXSec', 'genie::AivazisCharmPXSecLO'):
+        from .dis import compile_dis
+        return compile_dis(spec, interaction=interaction, observable=observable,
+                           numerics=numerics, free_parameters=free_parameters)
+    if spec['algorithm'] == 'genie::BergerSehgalCOHPiPXSec2015':
+        from .coherent_bs import compile_coherent_bs
+        return compile_coherent_bs(spec, interaction=interaction, observable=observable,
+                                   numerics=numerics, free_parameters=free_parameters)
     from diff_xsec.models import anomaly_gamma,ibd,leptonic
     algorithm=spec['algorithm'];numerics=Numerics() if numerics is None else numerics
     if not isinstance(numerics,Numerics):raise TypeError('Typed Numerics required')

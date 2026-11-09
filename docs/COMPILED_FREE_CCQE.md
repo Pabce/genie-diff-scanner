@@ -12,6 +12,9 @@ GF, masses and the positive Q² floor remain explicit constants.
 | `d2Sigma_dcostheta_star_dphi_star` | energy_GeV, costheta_star | GeV⁻² per nucleon per cosine per radian |
 | `dSigma_dQ2` | energy_GeV, Q2_GeV2 | GeV⁻⁴ per nucleon |
 | `support_split_total` | energy_GeV | GeV⁻² per nucleon |
+| `dSigma_dEprime` | energy_GeV, Eprime_GeV | GeV⁻³ per nucleon |
+| `lepton_energy_bin` | energy_GeV, Eprime_lower_GeV, Eprime_upper_GeV | GeV⁻² per nucleon, integral |
+| `lepton_energy_angle_bin` | previous three, costheta_lower, costheta_upper | GeV⁻² per nucleon, integral |
 
 The azimuth-independent COM density includes its per-unit-phi normalization.
 The Q² density is the transformed **full COM contraction**, distinct from the
@@ -55,10 +58,11 @@ The cached evidence is linked by request/output hashes. The old form-factor
 source differs only in an algebraically equivalent `_dipole` expression,
 verified by an AST bridge and fresh compiled derivative comparisons. The
 bridge transfers the positive-mass sampled domain, not the later zero-mass
-extension. Broader energies, providers, nuclear folds, experimental outgoing
-bins, complete tunes and production performance remain separate work.
+extension. Broader energies, providers, nuclear folds, broader outgoing-bin qualification, complete tunes and production performance remain separate work.
 
 Marked free-CCQE components automatically use the existing checked composition
 path when passed to `compile_sum`, preserving child boundary statuses before
 any sum or derivative. All 49 final integration tests pass, including 25
 previous composition tests. This routing retains unmarked legacy behavior.
+
+The [outgoing extension](FREE_CCQE_OUTGOING.md) adds exact two-body energy spectra and energy/angle integrals, retaining both massive-tau angular branches. Its new native finite-bin evidence and limitations are recorded separately from the original adapter receipt.

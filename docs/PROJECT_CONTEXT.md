@@ -530,3 +530,23 @@ The [compiled free CCQE adapter](COMPILED_FREE_CCQE.md) now exposes the full COM
 The [selected dark-DIS Cut21 follow-up](../audit/continuous-campaign-2026-11-09/parallel-tranche/dark-cut21/REPORT.md) closes the fixed-profile PDF/clipping regularity proof and independent x refinement, with two native finite-difference steps across 386,880 owning-density rows. This qualifies the selected continuous-density derivative at the explicit overlay28 point. Raw finite-rule gradient status remains 7; the old coincident-cut finite rule, full28 operator, default26 map, full16-row sum and native adaptive total are not promoted.
 
 The [30-case prejoin-radius continuation](../audit/continuous-campaign-2026-11-09/parallel-tranche/prejoin/REPORT.md) adds an opt-in `q0-forward` momentum split on the q₀-controlled side of the join. All 31 momentum-refinement, two-step radius-FD and retained-value gates pass at the failing radius and two nearby anchors, including the zero-join postjoin case. The center scaled radius gap falls from 7.46e-6 to 1.12e-10 against the unchanged 1e-7 gate. Default and earlier `pauli-forward` paths remain bit-identical on the regression matrix. This closes the bounded prejoin case; general branch coverage, full radial/native derivative qualification and complete tunes remain open.
+
+### Outgoing CCQE and two family adapters
+
+The [free CCQE outgoing extension](FREE_CCQE_OUTGOING.md) supplies the energy
+spectrum and finite energy/angle integrals, including both massive-tau branches.
+Eighteen native finite-bin values and 336 two-step XML derivative comparisons
+pass in the declared profiles; all 42 selected/full operators are exposed.
+
+The [ordinary DIS adapter](COMPILED_DIS.md) supplies checked QPM/Aivazis direct
+and stationary outgoing densities, with explicit consumer/PDF aliases. Its 169
+reference rows and 4,326 saved derivative comparisons pass. Explicit hit-quark
+profiles are rejected until their activity masks are qualified. The
+[non-FM Berger–Sehgal adapter](COMPILED_COHERENT_BS.md) supplies checked densities
+and support-split totals for both pion responses:264 density rows and four
+C12 total profiles pass with 1,372 active saved derivative comparisons.
+
+Checked composition now preserves child selections and rejects ambiguous shared
+coordinates instead of dropping an unselected dependency. These bounded additions
+do not promote owning stochastic integrals or complete tunes; the C12 anchor,
+four bounded GVLE profiles and zero globally qualified tunes are preserved.

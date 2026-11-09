@@ -12,6 +12,7 @@ import jax.numpy as jnp
 from .compiled import CompiledModel, Numerics
 from .contracts import Current, Interaction, Measure, Prediction, Status
 from ..models import free_weak_com as com
+from ..models import free_weak_projection as projection
 
 SELECTORS = {
     'FormFactorsAlg': 'genie::LwlynSmithFFCC/Dipole',
@@ -52,7 +53,7 @@ class CompiledFreeCCQE(CompiledModel):
 
 
 def compile_free_ccqe(spec, *, interaction, observable, numerics=None, free_parameters=None):
-    """Compile COM density, its Q2 density, or its support-split total.
+    """Compile COM/Q2/energy densities, support total or outgoing-lepton bins.
 
     Operators differentiate selected XML leaves only. Masses and the native Q2
     floor are explicit constants. Threshold/support ties conservatively reject
@@ -122,8 +123,26 @@ def compile_free_ccqe(spec, *, interaction, observable, numerics=None, free_para
         coordinates = ('energy_GeV',)
         measure = Measure((), 'GeV^-2', 'per_nucleon', kind='total',
                           support_description='Native COM measure with exact support split; not unsplit NewQELXSec Integral')
+    elif observable == 'dSigma_dEprime':
+        raw = lambda p, x: projection.energy_density(p, x[:, 0], x[:, 1], **options)
+        coordinates = ('energy_GeV', 'Eprime_GeV')
+        measure = Measure(('Eprime',), 'GeV^-3', 'per_nucleon',
+                          support_description='Two-body energy spectrum with full azimuth; dQ2/dEprime = -2 M_initial')
+    elif observable in ('lepton_energy_bin', 'lepton_energy_angle_bin'):
+        angular = observable == 'lepton_energy_angle_bin'
+        def integral(order):
+            def row_value(p, row):
+                angles = dict(cosine_lower=row[3], cosine_upper=row[4]) if angular else {}
+                return projection.energy_angle_bin(p, row[0], row[1], row[2], order=order, **angles, **options)
+            return lambda p, x: jax.vmap(lambda row: row_value(p, row))(x)
+        coarse, raw = integral(numerics.order), integral(2*numerics.order)
+        coordinates = ('energy_GeV', 'Eprime_lower_GeV', 'Eprime_upper_GeV')
+        if angular:
+            coordinates += ('costheta_lower', 'costheta_upper')
+        measure = Measure((), 'GeV^-2', 'per_nucleon', kind='integral',
+                          support_description='Energy/angle rectangle integral along the exact two-body curve, full azimuth; not a bin average')
     else:
-        raise NotImplementedError('Only COM density, Q2 density and support_split_total are supported')
+        raise NotImplementedError('Unsupported free CCQE observable; no ordinary two-dimensional lab density exists')
 
     def boundary(x):
         energy = x[:, 0]
@@ -131,9 +150,16 @@ def compile_free_ccqe(spec, *, interaction, observable, numerics=None, free_para
         low, high, _ = com.weak_q2_limits(energy, mi, mf, ml, q2_min=floor)
         unfloored, _, _ = com.weak_q2_limits(energy, mi, mf, ml, q2_min=0.)
         tie = (energy == threshold) | (high == floor) | (unfloored == floor)
-        if observable != 'support_split_total':
+        if observable in ('dSigma_dQ2', 'd2Sigma_dcostheta_star_dphi_star'):
             q2 = x[:, 1] if observable == 'dSigma_dQ2' else com.com_kinematics(energy, x[:, 1], mi, mf, ml).q2
             tie = tie | (q2 == low) | (q2 == high)
+        elif observable == 'dSigma_dEprime':
+            q2 = projection.q2_from_energy(energy, x[:, 1], mi, mf)
+            tie = tie | (q2 == low) | (q2 == high) | (x[:, 1] == ml)
+        elif observable == 'lepton_energy_angle_bin':
+            fold = jax.vmap(lambda row: projection.energy_panels(
+                row[0], row[1], row[2], row[3], row[4], mi, mf, ml, floor).angle_fold_tie)(x)
+            tie = tie | fold
         return tie
 
     return CompiledFreeCCQE(spec['algorithm'], spec['configuration'], spec['reference_profile'],

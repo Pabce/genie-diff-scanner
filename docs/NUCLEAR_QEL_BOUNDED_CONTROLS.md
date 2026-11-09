@@ -326,3 +326,25 @@ The separate prejoin physical-radius failure remains open. Full nuclear grids
 remain blocked; no further campaign was launched.
 [Completed diagnostic report](../audit/continuous-campaign-2026-11-02/radial-M1-qphi-p64-execution-review/REPORT.md),
 [independent acceptance](../audit/continuous-campaign-2026-11-02/radial-M1-qphi-p64-execution-review/acceptance.json).
+
+## Momentum measure diagnosis (9 November 2026)
+
+The source review found live removal dependence in the clipping cap, shared
+normalization and Gaussian rule. Two constructor-only JVPs at p32 and p64
+passed independent per-piece polynomial moments and their derivatives through
+degree 63. Maximum absolute moment error was 1.86e-15; maximum derivative
+error scaled by 0.1 GeV was 2.55e-15. The fixed lower-piece nodes, normalization
+tangents, acceptance and removal correlation also passed. The cap and q0/Pauli
+join lie inside native bins 367 and 263, away from a clipping-cell crossing.
+
+This check used 1.4053 active seconds, with zero cross-section or native calls.
+It supports the tested measure functionals and their sensitivities; it does not
+establish convergence of the nonpolynomial response. The original 7.55986e-6
+scaled cross-section derivative gap remains unresolved against its 1e-7 gate.
+
+The next bounded design separates explicit removal response, moving-node and
+changing-weight contributions at the same p32/p64 rules. It reuses the saved
+momentum arrays/tangents and requires reproduction of the saved complete
+values/derivatives before attribution. No response decomposition or larger grid
+has been launched. [Source and measure report](../audit/continuous-campaign-2026-11-02/radial-momentum-source-review/REPORT.md)
+and [two-order proposal](../audit/continuous-campaign-2026-11-02/radial-momentum-source-review/next-test.json).

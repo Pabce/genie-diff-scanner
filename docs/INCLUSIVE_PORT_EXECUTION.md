@@ -909,7 +909,7 @@ The [nominal R0 continuous-boundary reference](NUCLEAR_QEL_R0_NOMINAL_REFERENCE.
 
 The [dark-DIS owning-state value pilot](DARK_DIS_OWNING_VALUE_PILOT.md) matches native and pure kernels over 13416 full-support nodes for one selected C12 u-valence row. Order2 to 4 changes the total by 0.2338%, so convergence, the 16-row sum, gradients and full tunes remain open.
 
-The [nuclear QE derivative campaigns](NUCLEAR_QEL_FF_ANCHOR.md) now include complete 42-coordinate momentum (B), angular (D) and radial (C64) refinements for the retained C12 fixture. All three individual gates pass. The [SRC/cutoff anchor](NUCLEAR_QEL_BOUNDED_CONTROLS.md) is complete at its base rule. Joint finest-rule convergence, generic nuclear-control refinements, native fullfold derivatives and full tunes remain open. The [four-campaign checkpoint](../audit/continuous-campaign-2026-11-02/four-campaign-completion-review/REPORT.md) is complete. The subsequent [single p64 removal diagnostic](../audit/continuous-campaign-2026-11-02/radial-M1-qphi-p64-execution-review/REPORT.md) also completed: the scaled momentum derivative gap remains 7.55986e-6 against a 1e-7 gate after q/phi refinement. Further campaigns await reevaluation.
+The [nuclear QE derivative campaigns](NUCLEAR_QEL_FF_ANCHOR.md) now include complete 42-coordinate momentum (B), angular (D) and radial (C64) refinements for the retained C12 fixture. All three individual gates pass. The [SRC/cutoff anchor](NUCLEAR_QEL_BOUNDED_CONTROLS.md) is complete at its base rule. Joint finest-rule convergence, generic nuclear-control refinements, native fullfold derivatives and full tunes remain open. The [four-campaign checkpoint](../audit/continuous-campaign-2026-11-02/four-campaign-completion-review/REPORT.md) is complete. The subsequent [single p64 removal diagnostic](../audit/continuous-campaign-2026-11-02/radial-M1-qphi-p64-execution-review/REPORT.md) also completed: the scaled momentum derivative gap remains 7.55986e-6 against a 1e-7 gate after q/phi refinement. The subsequent [response attribution](../audit/continuous-campaign-2026-11-02/radial-removal-attribution-review/REPORT.md) completed in 135.6 active seconds and localized the gap to explicit removal response below the fixed q0/Pauli join; the larger upper node/weight changes cancel. The exact support feature and full derivative convergence remain unresolved.
 
 The [bounded nuclear forward-AD pilot](NUCLEAR_QEL_BOUNDED_CONTROLS.md#forward-differentiation-cost-pilot) matches the saved five-column reverse derivatives at two radii, with measured cost and raw markers retained. Three additional join-region bridges and full folded gradient/refinement work remain separate.
 
@@ -918,5 +918,6 @@ The [selected dark-DIS value refinement](DARK_DIS_VALUE_REFINEMENT.md) now passe
 The subsequent [momentum measure diagnosis](../audit/continuous-campaign-2026-11-02/radial-momentum-source-review/REPORT.md)
 passes p32/p64 piecewise moments and removal tangents through degree 63 in
 1.4053 seconds, with zero cross-section calls. The original response derivative
-gap remains unresolved; a two-order response/transport decomposition is designed
-but unlaunched. No nuclear-gradient or tune qualification changes.
+gap remained unresolved at that checkpoint; the two-order response/transport
+decomposition has since completed as described above. No nuclear-gradient or
+tune qualification changes.

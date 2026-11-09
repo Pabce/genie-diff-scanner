@@ -342,9 +342,34 @@ It supports the tested measure functionals and their sensitivities; it does not
 establish convergence of the nonpolynomial response. The original 7.55986e-6
 scaled cross-section derivative gap remains unresolved against its 1e-7 gate.
 
-The next bounded design separates explicit removal response, moving-node and
+The following bounded design separated explicit removal response, moving-node and
 changing-weight contributions at the same p32/p64 rules. It reuses the saved
 momentum arrays/tangents and requires reproduction of the saved complete
 values/derivatives before attribution. No response decomposition or larger grid
-has been launched. [Source and measure report](../audit/continuous-campaign-2026-11-02/radial-momentum-source-review/REPORT.md)
+had been launched at that checkpoint. [Source and measure report](../audit/continuous-campaign-2026-11-02/radial-momentum-source-review/REPORT.md)
 and [two-order proposal](../audit/continuous-campaign-2026-11-02/radial-momentum-source-review/next-test.json).
+
+## Completed response attribution (9 November 2026)
+
+The authorized p32/p64 attribution completed 192 conditional nodes and 384
+directional applications in 135.5860 active seconds against a 240-second cap.
+All 25 units closed; the maximum held interval was 6.67584 seconds against 30.
+Both orders reproduce their saved values and removal derivatives: independent
+70-digit readback gives maximum discrepancies 4.02e-16 relative and 1.43e-16
+scaled, respectively. All raw markers are zero.
+
+The scaled p64-minus-p32 changes are -7.56060e-6 for explicit removal response,
+-3.40808e-5 for node motion, and +3.40815e-5 for weight motion. The latter two
+nearly cancel, leaving +7.45782e-10. Almost all of the explicit response change
+comes from below the fixed q0/Pauli join at p=0.2640314652 GeV. The upper-piece
+complete derivative changes by only about -4.92e-24 in derivative units.
+
+Thus the failed 1e-7 momentum-gradient gate is localized to resolution of the
+fixed-momentum removal response in the lower piece for these two rules. Both
+orders sample an orientation-panel transition there, with p64 bracketing it
+between 0.16359855 and 0.16969688 GeV. Its root identity and causal relevance
+remain to be established. The next source/saved-data step is to identify that
+transition and assess a live support-aligned momentum split. No new full grid,
+continuum derivative proof or native/tune qualification follows.
+[Completed attribution report](../audit/continuous-campaign-2026-11-02/radial-removal-attribution-review/REPORT.md),
+[independent acceptance](../audit/continuous-campaign-2026-11-02/radial-removal-attribution-review/acceptance.json).

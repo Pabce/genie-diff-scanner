@@ -157,3 +157,13 @@ The individual refinement gates passed.
 The review made zero new numerical evaluations and retained all raw markers.
 This does not establish joint finest-rule, native fullfold derivative or tune qualification.
 [Independent B completion review](../audit/continuous-campaign-2026-11-02/four-campaign-completion-review/B/acceptance.json).
+
+## Completed C64 campaign review
+
+All 3,128 nodes are complete and independently checked against the
+frozen inputs, cache receipts and active-compute budgets. The weighted value is
+1.1946367455866345e-10; charged active work was 8206.536726 seconds.
+The individual refinement gates passed.
+The review made zero new numerical evaluations and retained all raw markers.
+This does not establish joint finest-rule, native fullfold derivative or tune qualification.
+[Independent C64 completion review](../audit/continuous-campaign-2026-11-02/four-campaign-completion-review/C64/acceptance.json).

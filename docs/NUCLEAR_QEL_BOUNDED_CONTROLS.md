@@ -373,3 +373,8 @@ transition and assess a live support-aligned momentum split. No new full grid,
 continuum derivative proof or native/tune qualification follows.
 [Completed attribution report](../audit/continuous-campaign-2026-11-02/radial-removal-attribution-review/REPORT.md),
 [independent acceptance](../audit/continuous-campaign-2026-11-02/radial-removal-attribution-review/acceptance.json).
+
+
+## Support-aligned removal and radius qualification
+
+The [completed 24-case tranche](../audit/continuous-campaign-2026-11-09/removal-support-tranche/REPORT.md) identifies the forward recoil-ceiling entry at p=0.1685492280 GeV and implements the opt-in `pauli-forward` momentum partition. All dense/nearby p32-p64 and dense two-step FD gates pass. The dense scaled removal gap falls from 7.55986e-6 to 1.97e-12. Default primals and derivatives remain bit-identical to the archived source. Total new active numerical cost is 758.234s, below the 1800s cap. The full vertex fold, separate prejoin-radius failure and native/tune derivative qualification remain open. Other radius inputs still require checks for native kF fill crossings.

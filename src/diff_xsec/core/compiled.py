@@ -136,6 +136,10 @@ def compile_model(spec, *, interaction, observable, numerics=None, free_paramete
     Existing free Rosenbluth remains available through compile_free_elastic.
     All constants are explicit manifest inputs; none is mislabeled XML physics.
     """
+    if spec['algorithm'] == 'genie::LwlynSmithQELCCPXSec':
+        from .free_ccqe import compile_free_ccqe
+        return compile_free_ccqe(spec, interaction=interaction, observable=observable,
+                                 numerics=numerics, free_parameters=free_parameters)
     from diff_xsec.models import anomaly_gamma,ibd,leptonic
     algorithm=spec['algorithm'];numerics=Numerics() if numerics is None else numerics
     if not isinstance(numerics,Numerics):raise TypeError('Typed Numerics required')

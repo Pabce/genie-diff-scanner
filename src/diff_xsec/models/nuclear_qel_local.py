@@ -57,7 +57,7 @@ def momentum_rule(local, parameters, medium, spec, radial_spec, radius, *, order
 
 
 def _momentum_rule(local, parameters, medium, spec, radial_spec, radius, *, order,
-                   initial_mass, final_mass, forward=None, cap=None):
+                   initial_mass, final_mass, forward=None, cap=None, forward_after_join=False):
     mi=(w.NEUTRON_MASS if spec.target.neutron else w.PROTON_MASS) if initial_mass is None else initial_mass
     mf=(w.PROTON_MASS if spec.target.neutron else w.NEUTRON_MASS) if final_mass is None else final_mass
     if not spec.do_pauli or spec.binding_mode=='OnShell':
@@ -78,9 +78,14 @@ def _momentum_rule(local, parameters, medium, spec, radial_spec, radius, *, orde
     intervals=((0.,join),(join,local.pmax))
     degenerate=argument==0
     if forward is not None:
-        intervals=((0.,forward),(forward,join),(join,local.pmax))
+        if forward_after_join:
+            intervals=((0.,join),(join,forward),(forward,local.pmax))
+            join_edge=jnp.any((hist.edges==join)&(join>0))
+        else:
+            intervals=((0.,forward),(forward,join),(join,local.pmax))
+            join_edge=jnp.any(hist.edges==join)
         degenerate=degenerate|jnp.any((hist.edges==forward)&(forward>0))
-        degenerate=degenerate|jnp.any(hist.edges==join)|jnp.any(hist.edges==cap)
+        degenerate=degenerate|join_edge|jnp.any(hist.edges==cap)
     pieces=[]
     for left,right in intervals:
         lo=jax.lax.optimization_barrier(jnp.maximum(low,left))
@@ -222,6 +227,109 @@ def pauli_forward_momentum_rule(local, parameters, medium, spec, radial_spec, en
     return rule,degenerate,supported
 
 
+def q0_forward_boundary(radius, removal, medium, spec, energy, *, initial_mass=None,
+                        final_mass=None, lepton_mass=None, q2_min=w.NATIVE_Q2_MIN):
+    """Forward recoil-ceiling root on the q0-controlled side of the join."""
+    if (spec.target!=n.Target(12,6,True) or spec.probe_pdg!=14 or
+            spec.binding_mode!='UseNuclearModel' or not spec.do_pauli):
+        raise NotImplementedError('Q0-forward partition requires C12 nu_mu, nuclear-model binding and Pauli blocking')
+    mi=w.NEUTRON_MASS if initial_mass is None else initial_mass
+    mf=w.PROTON_MASS if final_mass is None else final_mass
+    ml=w.LEPTON_MASSES[14] if lepton_mass is None else lepton_mass
+    initial=state(jnp.asarray(0.),removal,jnp.asarray(0.),radius,medium,spec)
+    kf=initial.kf_initial
+    pauli=initial.pauli_kf
+    mass_gap=(mi-mf)*(mi+mf)
+    join=q._positive_sqrt(mf*mf+pauli*pauli-mi*mi)
+    cap=jnp.sqrt(jnp.maximum(0.,(jnp.sqrt(mi*mi+kf*kf)+removal)**2-mi*mi))
+
+    def bound(momentum):
+        er=n.local_removal_energy(momentum,kf,mi,removal,momentum_dependent=True)
+        p3=jnp.stack((momentum,0.*momentum,0.*momentum))
+        return q.bind(initial._replace(momentum=p3,removal=er),spec,mi)
+
+    def residual(momentum):
+        on=jnp.sqrt(mi*mi+momentum*momentum)
+        recoil=q._positive_sqrt(momentum*momentum+mass_gap)
+        lepton=jnp.sqrt(ml*ml+(energy+momentum-recoil)**2)
+        return energy+bound(momentum).energy-on-lepton
+
+    bound_join,bound_cap=bound(join),bound(cap)
+    remnant_cap=medium.nucleus_mass-mi+bound_cap.removal
+    bracket_residuals=jnp.stack((residual(join),residual(cap)))
+    bracket=(mass_gap>0)&(energy>q._positive_sqrt(mass_gap))&(cap>join)&(ml>0)&(mf>0)
+    bracket=bracket&bound_join.valid&bound_cap.valid&(bound_join.energy>cap)
+    bracket=bracket&(remnant_cap>jnp.sqrt(mi*mi+cap*cap))
+    bracket=bracket&jnp.isfinite(radius)&(radius>=0)&jnp.isfinite(removal)&(removal>=0)
+    bracket=bracket&jnp.isfinite(energy)&jnp.isfinite(q2_min)&(q2_min>=0)
+    bracket=bracket&jnp.isfinite(medium.local_hbarc)&(medium.local_hbarc>0)
+    bracket=bracket&jnp.isfinite(medium.pauli_hbarc)&(medium.pauli_hbarc>0)
+    bracket=bracket&(bracket_residuals[0]>0)&(bracket_residuals[1]<0)
+
+    def solve_root(_):
+        def solve(function, guess):
+            def bisect(_, edges):
+                lo,hi=edges
+                midpoint=(lo+hi)/2
+                positive=function(midpoint)>0
+                return jnp.where(positive,midpoint,lo),jnp.where(positive,hi,midpoint)
+            lo,hi=jax.lax.fori_loop(0,52,bisect,(join,cap))
+            return (lo+hi)/2
+
+        def tangent_solve(linear, rhs):
+            return rhs/linear(jnp.ones_like(rhs))
+
+        return jax.lax.custom_root(residual,(join+cap)/2,solve,tangent_solve)
+
+    root=jax.lax.cond(bracket,solve_root,lambda _:join,None)
+    bound_root=bound(root)
+    on=jnp.sqrt(mi*mi+root*root)
+    recoil=q._positive_sqrt(root*root+mass_gap)
+    lepton_momentum=energy+root-recoil
+    lepton_energy=jnp.sqrt(ml*ml+lepton_momentum**2)
+    remnant=medium.nucleus_mass-mi+bound_root.removal
+    remnant_energy=jnp.sqrt(remnant*remnant+root*root)
+    slope=root*(remnant/on-1.)/remnant_energy-root/on
+    slope=slope-(lepton_momentum/lepton_energy)*(1.-root/jnp.where(recoil>0,recoil,1.))
+
+    off_shell_mass2=bound_root.energy**2-root**2
+    invariant=off_shell_mass2+2*energy*(bound_root.energy-root)
+    backward_ceiling_clear=(lepton_momentum-recoil)**2<(energy-root)**2
+    floor_active=jnp.asarray(q2_min)>0
+    floor=jnp.where(floor_active,q2_min,1.)
+    off_shell_mass=q._positive_sqrt(off_shell_mass2)
+    nu=(floor+mf*mf-off_shell_mass2)/(2*jnp.where(off_shell_mass>0,off_shell_mass,1.))
+    rest_required=(floor+ml*ml)/(2*floor)*(nu+jnp.sqrt(nu*nu+floor))
+    floor_clear=energy*(bound_root.energy+root)<off_shell_mass*rest_required
+    lz=lepton_energy-(ml*ml+floor)/(2*energy)
+    intersections_clear=lepton_momentum**2-lz**2<0
+    competing_roots_clear=(invariant>(mf+ml)**2)&backward_ceiling_clear
+    competing_roots_clear=competing_roots_clear&(~floor_active|(floor_clear&intersections_clear))
+    valid=bracket&(root>join)&(root<cap)&bound_root.valid&(slope<0)&competing_roots_clear
+    return PauliForwardBoundary(jnp.where(valid,root,jnp.nan),join,valid,
+                               residual(root),slope,bracket_residuals,competing_roots_clear)
+
+
+def q0_forward_momentum_rule(local, parameters, medium, spec, radial_spec, energy,
+                             radius, *, order=8, initial_mass=None, final_mass=None,
+                             lepton_mass=None, q2_min=w.NATIVE_Q2_MIN):
+    """Split after the Pauli join, with one shared conditional normalization."""
+    if not radial_spec.force_positive or not radial_spec.momentum_dependent:
+        raise NotImplementedError('Q0-forward partition requires positive momentum-dependent removal')
+    boundary=q0_forward_boundary(radius,parameters.removal,medium,spec,energy,
+                                 initial_mass=initial_mass,final_mass=final_mass,
+                                 lepton_mass=lepton_mass,q2_min=q2_min)
+    mi=w.NEUTRON_MASS if initial_mass is None else initial_mass
+    kf=n.local_fermi_momentum(radius,spec.target,hbarc=medium.local_hbarc)
+    cap=jnp.sqrt(jnp.maximum(0.,(jnp.sqrt(mi*mi+kf*kf)+parameters.removal)**2-mi*mi))
+    supported=boundary.valid&(cap<local.pmax)
+    rule,degenerate=_momentum_rule(local,parameters,medium,spec,radial_spec,radius,order=order,
+                                  initial_mass=initial_mass,final_mass=final_mass,
+                                  forward=jnp.where(supported,boundary.momentum,boundary.join),
+                                  cap=cap,forward_after_join=True)
+    return rule,degenerate,supported
+
+
 def orientation_rule(momentum, removal, radius, medium, spec, energy, *, order=8,
                      initial_mass=None, final_mass=None, lepton_mass=None,q2_min=w.NATIVE_Q2_MIN):
     """Isotropic dc/2 measure with its live two-body threshold endpoint.
@@ -307,7 +415,7 @@ def fixed_radius(parameters, local, radial_parameters, medium, spec, radial_spec
     The isotropic momentum azimuth integrates to one by rotational symmetry.
     Initial polar weights are dc/2, and the momentum weights are the native
     histogram measure, conditioned only on the configured removal-energy rule.
-    Use momentum_partition='pauli-forward' for the opt-in C12 support split.
+    Use 'pauli-forward' or 'q0-forward' for the opt-in C12 support splits.
     """
     mi=options.get('initial_mass')
     if mi is None:mi=w.NEUTRON_MASS if spec.target.neutron else w.PROTON_MASS
@@ -316,13 +424,14 @@ def fixed_radius(parameters, local, radial_parameters, medium, spec, radial_spec
                             order=momentum_order,initial_mass=mi,final_mass=options.get('final_mass'))
         initial_valid=momenta.valid
         initial_unsupported=jnp.asarray(False)
-    elif momentum_partition=='pauli-forward':
+    elif momentum_partition in ('pauli-forward','q0-forward'):
         if set(parameters)!=set(w.cc_parameter_keys()):
             raise ValueError('Expected the complete BBA07/Dipole LS CC parameter tree')
         mf=options.get('final_mass')
         ml=options.get('lepton_mass')
         floor=options.get('q2_min',w.NATIVE_Q2_MIN)
-        momenta,join_degenerate,supported=pauli_forward_momentum_rule(
+        partition_rule=pauli_forward_momentum_rule if momentum_partition=='pauli-forward' else q0_forward_momentum_rule
+        momenta,join_degenerate,supported=partition_rule(
             local,radial_parameters,medium,spec,radial_spec,energy,radius,order=momentum_order,
             initial_mass=mi,final_mass=mf,lepton_mass=ml,q2_min=floor)
         mf=w.PROTON_MASS if mf is None else mf
@@ -365,7 +474,7 @@ def fixed_radius(parameters, local, radial_parameters, medium, spec, radial_spec
                 carry[2]|degenerate,carry[3]|unsupported),None
     def active_step(carry,entry):
         active=entry[2]>0
-        if momentum_partition=='pauli-forward':active=active&supported&inputs_valid
+        if momentum_partition!='join':active=active&supported&inputs_valid
         return jax.lax.cond(active,lambda _:momentum_step(carry,entry),lambda _:(carry,None),operand=None)
     value,valid,degenerate,unsupported=jax.lax.scan(jax.checkpoint(active_step),
         (jnp.asarray(0.),initial_valid,join_degenerate,initial_unsupported),

@@ -1,6 +1,6 @@
 # Common standalone model and component interfaces
 
-`diff_xsec.core.compile_model` now adapts three explicit family profiles to
+`diff_xsec.core.compile_model` now adapts four explicit family profiles to
 values, selected Jacobians and matrix-free JVP/VJP. It consumes an immutable
 manifest, typed `Interaction`, requested observable, `Numerics` and optional
 active-parameter selection. Unsupported models, selectors, targets, processes,
@@ -18,6 +18,7 @@ Supported initial adapters:
 | StrumiaVissaniIBDPXSec | Raw native or supported dσ/dQ², total, Q² bin, total-lepton-energy bin | Six named IBD controls |
 | NuElectronPXSec | dσ/dy, native or full-support total, recoil-energy/angle rectangle | WeinbergAngle |
 | H3AMNuGammaPXSec | Total-only requested hit-species contribution | AMNuGamma-Gw |
+| LwlynSmithQELCCPXSec/Dipole | COM angular density, transformed Q² density, support-split total | All 42 BBA07/Dipole CC coordinates |
 
 Measures carry natural GeV units and explicit per-nucleon, per-nucleus or
 per-electron normalization. H3's input coordinate names struck-nucleon-rest
@@ -38,13 +39,17 @@ the resolved active dependencies; inherited inactive constants cannot be selecte
 as apparently supported fit controls. Constant or empty fit selections are
 permitted, with a correctly shaped zero-coordinate Jacobian.
 
-IBD integrals compare the requested quadrature order with twice that order.
+IBD and free-CCQE integrals compare the requested order with twice that order.
 Results exceeding the explicit absolute/relative tolerances carry
 `NONCONVERGED`; `Prediction.total` then returns NaN. Jacobian/JVP/VJP calls check
 their corresponding derivative at both orders and reject failed refinement.
 These differences are convergence diagnostics, not rigorous error bounds or
 physics uncertainties. Algebraic integrals have zero quadrature error. Every
 derivative request rejects invalid predictions and nonfinite derivative results.
+
+The [free CCQE adapter](COMPILED_FREE_CCQE.md) preserves the full COM measure.
+Its named `support_split_total` has a separate reference numerical profile from
+the unsplit native owning integral, and exact support ties reject derivatives.
 
 `compile_sum` takes named components and an exact required-component list.
 Missing, duplicate or coordinate/measure/target/probe-incompatible components
@@ -73,3 +78,8 @@ The [general named SuSAv2 QE compiled adapter](COMPILED_SUSAV2_QE.md) is indepen
 The [baseline SuSAv2 MEC compiled adapter](COMPILED_MEC.md) is independently accepted for five saved point/bin profiles, with 20 tests and 54 two-step native derivative comparisons. No native science was repeated. Weak profiles require the explicit diagnostic tensor; the original weak asset, optional W maps, owning totals and full tunes remain unqualified.
 
 The opt-in [checked component sum](CHECKED_COMPONENT_SUMS.md) preserves actual child value and gradient statuses, including failures that a finite raw kernel could conceal. Twenty-five tests and the saved 59-energy GVLE H1 recipe pass; public values and operators remain bitwise identical on the valid recipe. This adds no physics or tune qualification. Legacy composition remains unchanged.
+
+Free-CCQE components declare a mandatory checked-composition contract. Public
+`compile_sum` routes recipes containing them through `compile_checked_sum`, so
+exact-boundary failures survive composition. Unmarked legacy recipes retain
+their existing behavior.

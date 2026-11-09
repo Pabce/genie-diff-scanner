@@ -149,3 +149,5 @@ Remaining work is the exact moving-shell vertex-radius average and its R0 depend
 native high-energy branch disposition, wider target/flavor/profile qualification
 and complete nuclear QE tune closure. Smith–Moniz/Nieves and other nuclear
 providers remain separate work packages.
+
+The [30-case prejoin-radius continuation](../audit/continuous-campaign-2026-11-09/parallel-tranche/prejoin/REPORT.md) adds an opt-in `q0-forward` momentum split on the q₀-controlled side of the join. All 31 momentum-refinement, two-step radius-FD and retained-value gates pass at the failing radius and two nearby anchors, including the zero-join postjoin case. The center scaled radius gap falls from 7.46e-6 to 1.12e-10 against the unchanged 1e-7 gate. Default and earlier `pauli-forward` paths remain bit-identical on the regression matrix. This closes the bounded prejoin case; general branch coverage, full radial/native derivative qualification and complete tunes remain open.

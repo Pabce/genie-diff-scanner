@@ -62,7 +62,7 @@ class CompiledSum:
         return value.reshape(len(self.components),-1).sum(axis=0),gradient
 
 
-def compile_sum(components, *, required_components, parameter_bindings=None, free_parameters=None):
+def _compile_sum(components, *, required_components, parameter_bindings=None, free_parameters=None):
     """Compose a declared nonoverlapping component recipe.
 
     ``required_components`` must match exactly. The caller owns the physical
@@ -119,3 +119,19 @@ def compile_sum(components, *, required_components, parameter_bindings=None, fre
         anchor.point_coordinates,anchor.measure,keys,selected,combined(False),
         combined(True) if any(m.coarse_kernel is not None for m in models) else None,anchor.numerics)
     return CompiledSum(labels,models,bindings,operator)
+
+
+def compile_sum(components, *, required_components, parameter_bindings=None, free_parameters=None):
+    """Compose a declared recipe, retaining mandatory child status contracts.
+
+    Legacy families keep their existing composition behavior. Families marked
+    ``requires_checked_composition`` use actual child Predictions for values
+    and derivative availability through the checked constructor.
+    """
+    if isinstance(components, Mapping) and any(
+            getattr(model, 'requires_checked_composition', False) for model in components.values()):
+        from .checked_composition import compile_checked_sum
+        return compile_checked_sum(components, required_components=required_components,
+                                   parameter_bindings=parameter_bindings, free_parameters=free_parameters)
+    return _compile_sum(components, required_components=required_components,
+                        parameter_bindings=parameter_bindings, free_parameters=free_parameters)

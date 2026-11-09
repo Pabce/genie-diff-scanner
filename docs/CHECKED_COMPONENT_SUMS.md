@@ -140,3 +140,8 @@ match. Use a fresh versioned output directory for changed inputs or source:
 .venv/bin/python scripts/validate_checked_component_sums.py \
   --output audit/full-port-execution-2026-10-31/checked-component-sums/validation-v2
 ```
+
+The [free CCQE adapter](COMPILED_FREE_CCQE.md) now marks checked composition as
+mandatory. `compile_sum` routes marked recipes through this status-preserving
+wrapper; unmarked legacy behavior is unchanged. The final 49-test integration
+run includes all previous composition tests and direct/summed boundary guards.

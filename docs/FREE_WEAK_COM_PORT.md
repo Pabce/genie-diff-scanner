@@ -5,6 +5,11 @@ This follow-up implements the free, stationary, on-shell limit of
 separate named profile from the historical `XSec(kPSQ2fE)` contraction in
 [the first weak slice](FREE_WEAK_PORT.md). Nuclear folding is excluded.
 
+The [compiled adapter](COMPILED_FREE_CCQE.md) now exposes these kernels through
+the common checked API, including all 42 XML coordinates and selected
+Jacobian/JVP/VJP operators. Its native evidence is reused with explicit source
+and cache checks; no additional native campaign was needed.
+
 `models/free_weak_com.py` contains pure JAX/x64 kernels:
 
 - `com_differential`: dσ/(dcos(theta_star) dphi_star), GeV^-2 per free nucleon.

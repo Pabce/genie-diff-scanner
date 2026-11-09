@@ -9,7 +9,7 @@ from dataclasses import dataclass, replace
 
 import jax.numpy as jnp
 
-from .composition import CompiledSum, compile_sum
+from .composition import CompiledSum, _compile_sum
 from .contracts import Prediction, Status
 
 
@@ -103,6 +103,6 @@ def compile_checked_sum(components, *, required_components, parameter_bindings=N
     Same structural checks and parameter-binding rules as ``compile_sum``.
     Neither constructor establishes native interaction-list closure.
     """
-    legacy = compile_sum(components, required_components=required_components,
+    legacy = _compile_sum(components, required_components=required_components,
                          parameter_bindings=parameter_bindings, free_parameters=free_parameters)
     return CheckedCompiledSum(legacy.labels, legacy.components, legacy.bindings, legacy.operator)

@@ -1,8 +1,9 @@
 # Bounded nuclear-control derivative pilots
 
 Current status (9 November 2026): the complete SRC/cutoff raw derivative anchor
-is independently accepted; its numerical refinements and general nuclear-gradient
-qualification remain open. See the
+is independently accepted. The missing p64 q/phi diagnostic is now complete;
+the dense removal momentum derivative gap remains 7.55986e-6 against a 1e-7 gate.
+SRC refinements and general nuclear-gradient qualification remain open. See the
 [four-campaign report](../audit/continuous-campaign-2026-11-02/four-campaign-completion-review/REPORT.md).
 The earlier pilot and launch records below are retained as historical evidence.
 
@@ -276,19 +277,19 @@ are retained in the cumulative 393.95823379349895s charge. The worker was killed
 and reaped before releasing the shared lock. Original caps and artifacts remain
 unchanged, with no automatic retry.
 
-The refined momentum difference and interaction are unavailable until p64 is
-obtained. Any separately reviewed continuation must reuse the exact p32 artifact
-with its original identity and evaluate only missing p64. Full nuclear grids and
+At this partial checkpoint the refined momentum difference and interaction were
+unavailable. The later continuation below reuses the exact p32 artifact with its
+original identity and evaluates only missing p64. Full nuclear grids and
 prejoin physical-radius qualification remain blocked.
 [Independent partial Q2/azimuth review](../audit/continuous-campaign-2026-11-02/radial-M1-qphi-review/acceptance.json).
 
 
-The missing-p64 continuation is now frozen as preparation only. It retains the
-original p32 artifact and all 393.95823379349895s of historical attempted work,
-and proposes one p64 JVP with a separately reviewed 120s new budget. No execution
+At the 3 November preparation checkpoint, the missing-p64 continuation was frozen
+as preparation only. It retained the original p32 artifact and all 393.95823379349895s of historical attempted work,
+and proposed one p64 JVP with a separately reviewed 120s new budget. No execution
 authorization or launch was issued before the user's wrap-up request; detailed
-root execution-release review remains pending.
-[Unlaunched continuation](../audit/full-port-execution-2026-10-31/nuclear-qel-radial/nuclear-M1-qphi-p64-continuation-v1/READY.json).
+root execution-release review was pending at that checkpoint.
+[Original preparation checkpoint](../audit/full-port-execution-2026-10-31/nuclear-qel-radial/nuclear-M1-qphi-p64-continuation-v1/READY.json).
 
 ## Completed SRC campaign review
 
@@ -299,3 +300,29 @@ This is the complete two-control SRC/cutoff anchor; gradient refinements remain 
 The review made zero new numerical evaluations and retained all raw markers.
 This does not establish joint finest-rule, native fullfold derivative or tune qualification.
 [Independent SRC completion review](../audit/continuous-campaign-2026-11-02/four-campaign-completion-review/SRC/acceptance.json).
+
+## Completed dense q/phi diagnostic (9 November 2026)
+
+The separately authorized missing-p64 continuation completed one removal JVP at
+p64/c24/q64/phi48 and r=0.6697202237296183 fm in 42.8736 new active seconds,
+within its 120-second cap. Original p32 provenance and all 393.9582 historical
+seconds were retained; cumulative charged work is 436.8318 seconds. No repeat,
+baseline or native evaluation was made. All raw markers are zero.
+
+On the p32 own-reference scale, the momentum derivative gap is 7.55985675e-6,
+compared with 7.55811042e-6 before q/phi refinement; both exceed the 1e-7 gate.
+The signed interaction is -1.74632668e-9. The individual scaled q/phi shifts
+are +1.69442437e-9 at p32 and -5.19023083e-11 at p64. The refined value change
+is 3.74403e-9 relative, below the 3e-7 value gate. Both own-reference scales
+give the same decisions. Independent 70-digit Decimal arithmetic confirms the
+signed quantities, and 115 pinned files and the complete receipt chain pass.
+
+Together with the earlier orientation check, this shows that the tested angular
+doublings do not explain the dense removal momentum sensitivity. Earlier FD
+evidence supports each finite-rule AD result, without establishing continuous
+derivative convergence. A source and saved-evidence review of momentum nodes,
+weights and removal-dependent support should guide the next bounded test.
+The separate prejoin physical-radius failure remains open. Full nuclear grids
+remain blocked; no further campaign was launched.
+[Completed diagnostic report](../audit/continuous-campaign-2026-11-02/radial-M1-qphi-p64-execution-review/REPORT.md),
+[independent acceptance](../audit/continuous-campaign-2026-11-02/radial-M1-qphi-p64-execution-review/acceptance.json).

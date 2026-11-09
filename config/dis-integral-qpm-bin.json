@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "algorithm": "genie::QPMDISPXSec",
+  "configuration": "Default",
+  "reference_profile": "G21_11a_00_000/ordinary-dis-integral/qpm-bin/c12-proton",
+  "parameters": {
+    "charm:CKM-Vcd": 0.22,
+    "charm:CKM-Vcs": 0.995,
+    "charm:Charm-Mass": 1.43,
+    "pdf:BY-X0": -0.00817,
+    "pdf:BY-X1": 0.0506,
+    "pdf:BY-X2": 0.0798,
+    "pdf:PDF-Q2min": 0.86,
+    "structure:BY-A": 0.538,
+    "structure:BY-B": 0.305,
+    "structure:BY-CsD": 0.621,
+    "structure:BY-CsU": 0.363,
+    "structure:BY-Cv1D": 0.202,
+    "structure:BY-Cv1U": 0.291,
+    "structure:BY-Cv2D": 0.255,
+    "structure:BY-Cv2U": 0.189,
+    "structure:CKM-Vcd": 0.22,
+    "structure:CKM-Vcs": 0.995,
+    "structure:CKM-Vud": 0.97417,
+    "structure:CKM-Vus": 0.2248,
+    "structure:Charm-Mass": 1.43,
+    "structure:LowQ2CutoffF1F2": 0.8,
+    "structure:PDF-Q2min": 0.91,
+    "structure:WeinbergAngle": 0.501716712132,
+    "xsec:DIS-CC-XSecScale": 1.032,
+    "xsec:DIS-EM-XSecScale": 1.0,
+    "xsec:DIS-NC-XSecScale": 1.032,
+    "xsec:WeinbergAngle": 0.501716712132
+  },
+  "consumers": {
+    "charm": "genie::AivazisCharmPXSecLO/CC-Default",
+    "xsec": "genie::QPMDISPXSec/Default",
+    "structure": "genie::BYStrucFunc/Default",
+    "pdf": "genie::BYPDF/Default",
+    "charm_pdf": "genie::GRV98LO/Default"
+  },
+  "base_pdfs": {
+    "pdf": "genie::GRV98LO/Default",
+    "charm_pdf": "genie::GRV98LO/Default"
+  },
+  "aliases": {},
+  "selectors": {
+    "hit_quark": null,
+    "assume_free_nucleon": false,
+    "IncludeR": true,
+    "IncludeNuclMod": true,
+    "Use2016Corrections": false,
+    "Charm-Prod-Off": false,
+    "no_nuclear_correction": false
+  },
+  "assets": {
+    "grv98_lo": {
+      "path": "GRV98lo_patched.LHgrid",
+      "sha256": "8320112ee7446816d5352c30febdf538fffcc979f5ddbbf709ebd531909c9967",
+      "kind": "GRV98LO-ROOT640"
+    }
+  },
+  "constants": {
+    "gf": 1.16639e-05,
+    "alpha": 0.007297352533285885,
+    "w_mass": 80.385,
+    "z_mass": 91.1876
+  },
+  "phase_space": {
+    "weak_q2_min": 0.0001,
+    "proton_mass": 0.938272081,
+    "neutron_mass": 0.939565413,
+    "pion_mass": 0.13957018,
+    "lightest_charm_hadron_mass": 1.87,
+    "small_number": 1e-06,
+    "photon_test": 1e-06,
+    "em_q2_min": 0.02
+  },
+  "structure_constants": {
+    "proton_mass": 0.938272081,
+    "neutron_mass": 0.939565413,
+    "lightest_charm_hadron_mass": 1.87
+  },
+  "stationary_kinematics": {
+    "hit_mass": 0.938272081,
+    "pdg_nucleon_mass": 0.938272081,
+    "lepton_mass": 0.1056583745,
+    "incident_mass": 0.0
+  },
+  "bin_bounds": {}
+}

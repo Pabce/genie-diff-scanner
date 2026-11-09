@@ -550,3 +550,24 @@ Checked composition now preserves child selections and rejects ambiguous shared
 coordinates instead of dropping an unselected dependency. These bounded additions
 do not promote owning stochastic integrals or complete tunes; the C12 anchor,
 four bounded GVLE profiles and zero globally qualified tunes are preserved.
+
+### Checked DIS, original coherent-pion and diffraction integrals
+
+The [DIS integral adapters](COMPILED_DIS_INTEGRALS.md) expose two finite-bin and
+three fresh-total-density C12/proton anchors with checked full/selected operators.
+All 182 saved native derivative comparisons pass; the QPM bin's native derivative
+evidence covers seven of its 21 active columns. Off-anchor estimates remain
+unqualified. These totals are distinct from native adaptive Integral.
+
+The [original Rein–Sehgal adapter](COMPILED_COHERENT_RS.md) covers checked xy
+densities and three deterministic total profiles, with 192 native density rows
+and 36 XML derivative comparisons. The [Rein diffraction adapter](COMPILED_DIFFRACTIVE.md)
+adds current-state densities and five total profiles, including tau and independent
+phase/integrator caps: 192 point rows and 334 derivative comparisons pass.
+All scientific comparisons reuse verified evidence and unchanged physics kernels.
+
+Final integration passes 58 tests. Derivative availability retains each family's
+explicit geometry/rule restrictions and raw status. Default stochastic or
+history-dependent native integrals, general nuclear folding and complete tune
+closure remain separate. The C12 anchor and four bounded GVLE profiles are
+preserved; global nominal/full-XML tune counts remain zero.

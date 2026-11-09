@@ -141,6 +141,10 @@ def compile_model(spec, *, interaction, observable, numerics=None, free_paramete
         return compile_free_ccqe(spec, interaction=interaction, observable=observable,
                                  numerics=numerics, free_parameters=free_parameters)
     if spec['algorithm'] in ('genie::QPMDISPXSec', 'genie::AivazisCharmPXSecLO'):
+        if observable in ('dis_xy_bin', 'dis_fresh_density_total'):
+            from .dis_integrals import compile_dis_integral
+            return compile_dis_integral(spec, interaction=interaction, observable=observable,
+                                        numerics=numerics, free_parameters=free_parameters)
         from .dis import compile_dis
         return compile_dis(spec, interaction=interaction, observable=observable,
                            numerics=numerics, free_parameters=free_parameters)
@@ -148,6 +152,14 @@ def compile_model(spec, *, interaction, observable, numerics=None, free_paramete
         from .coherent_bs import compile_coherent_bs
         return compile_coherent_bs(spec, interaction=interaction, observable=observable,
                                    numerics=numerics, free_parameters=free_parameters)
+    if spec['algorithm'] == 'genie::ReinSehgalCOHPiPXSec':
+        from .coherent_rs import compile_coherent_rs
+        return compile_coherent_rs(spec, interaction=interaction, observable=observable,
+                                   numerics=numerics, free_parameters=free_parameters)
+    if spec['algorithm'] == 'genie::ReinDFRPXSec':
+        from .diffractive import compile_diffractive
+        return compile_diffractive(spec, interaction=interaction, observable=observable,
+                                  numerics=numerics, free_parameters=free_parameters)
     from diff_xsec.models import anomaly_gamma,ibd,leptonic
     algorithm=spec['algorithm'];numerics=Numerics() if numerics is None else numerics
     if not isinstance(numerics,Numerics):raise TypeError('Typed Numerics required')

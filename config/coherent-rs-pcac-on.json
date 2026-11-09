@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "algorithm": "genie::ReinSehgalCOHPiPXSec",
+  "configuration": "Default",
+  "reference_profile": "GENIE-b230cbdd/OriginalReinSehgal/ModifiedPCAC-on/stationary-C12-Ar40",
+  "parameters": {
+    "COH-Ma": 1.0,
+    "COH-ReImAmpl": 0.3,
+    "COH-Ro": 1.0
+  },
+  "selectors": {
+    "COH-UseModifiedPCAC": true,
+    "XSec-Integrator": "genie::COHXSec/Default"
+  },
+  "assets": [
+    {
+      "path": "audit/full-port-execution-2026-10-31/coherent-rs/pilot-v3/fixture.json",
+      "sha256": "b93ab2c3384f6f07791ae9f98d44335177501c3d44a38ef7dd183bbe9f4caf5f",
+      "kind": "rein_sehgal_pion_table"
+    }
+  ],
+  "constants": {
+    "point": {
+      "epsilon": 1e-06,
+      "fermi": 5.067730717679395,
+      "gf": 1.16639e-05,
+      "millibarn": 2.5681894626911315,
+      "neutral_pion_mass": 0.1349766,
+      "nucleon_mass": 0.938918747,
+      "pion_mass": 0.13957018
+    },
+    "target_masses_GeV": {
+      "1000060120": 11.1748631,
+      "1000180400": 37.2155259
+    },
+    "charged_lepton_masses_GeV": {
+      "12": 0.0005109989461,
+      "14": 0.1056583745,
+      "16": 1.77686
+    }
+  },
+  "integrator_reads": {
+    "COH-Q2-min": 0,
+    "COH-Q2-max": 1,
+    "COH-t-max": 0.25
+  }
+}

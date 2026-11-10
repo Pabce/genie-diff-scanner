@@ -598,3 +598,14 @@ four bounded GVLE profiles and zero global nominal/full-XML tunes are unchanged.
 The [full-heading closure record](HEADING_CLOSURE_1_15_16.md) independently closes the original runtime-inventory, CEvNS, and leptonic/IBD headings. This is 3 of the original 22 headings, with 19 remaining; earlier subproject batches are not counted as completed headings. The inventory accounts for all 86 pinned configurations and 23,102 native cases including helpers. CEvNS covers the full 3,351-ion catalogue and all source-defined branches. Leptonic/IBD includes checked observables, XML operators, native ownership/routing and the repaired Bardin integration decisions.
 
 The final shared regression passed 47 tests, and all three requirement matrices have independent review. Exact ordered Bardin numerical parity is tied to the recorded Darwin arm64 CPU/x64 JAX runtime; guarded and converged profiles remain explicit. C12 and the four bounded GVLE profiles are preserved. Global nominal and full-XML tune qualification remain at zero; other physics, build/asset prerequisites, tune closure and performance obligations retain their original scope.
+
+## Original heading 2 closed (10 November 2026)
+
+The [full XML catalogue](FULL_XML_CATALOGUE.md) has passed independent
+review across all 86 configurations, 12,019 factory/helper configurations and
+18,950 XML declarations. It records consumer identities, native defaults and
+recursive resolution, dynamic coordinates, activity and construction dependencies.
+The completed original headings are **1, 2, 15 and 16: 4 of 22**, with 18
+remaining. The [current campaign](HEADING_CLOSURE_2_14_18.md) continues
+full headings 14 and 18. Catalogue closure does not add numerical physics or
+tune qualification; the C12 anchor and four bounded GVLE profiles are unchanged.

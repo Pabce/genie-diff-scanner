@@ -11,7 +11,8 @@ import jax.numpy as jnp
 from diff_xsec.core.compiled import CompiledModel, Numerics, compile_model
 from diff_xsec.core.composition import CompiledSum, compile_sum
 from diff_xsec.core.contracts import Current, Interaction, Target, Measure
-from .flux_mixture import FluxMixture, ObservableMeasure
+from .flux_mixture import (FluxMixture, ObservableMeasure, _ENERGY_COORDINATES,
+                           _flux_grid, _select_flux_coordinates)
 
 
 @dataclass(frozen=True)
@@ -29,17 +30,7 @@ class ComponentFluxMixture(FluxMixture):
             raise ValueError('Flux, abundances and bin coordinates must be finite and nonnegative where applicable')
         if not np.any(heights>0) or not np.any(weights>0):
             raise ValueError('Flux and target measures must each have positive total weight')
-        for order in (self.operator.numerics.order,2*self.operator.numerics.order):
-            energies,_=self._nodes(order)
-            points=jnp.concatenate((jnp.tile(jnp.asarray(energies),len(bins))[:,None],
-                                    jnp.repeat(bins,len(energies),axis=0)),axis=1)
-            for child,binding in zip(self.children,self.bindings):
-                p={key:parameters[identity] for key,identity in binding.items()}
-                pred=child.evaluate(p,points)
-                if not bool(jnp.all(jnp.isfinite(pred.total))):
-                    raise ValueError('Required component invalid or nonconverged before weighting')
-                if derivatives:
-                    replace(child,free_parameters=child.parameter_names).jacobian(p,points)
+        self._check_children(parameters,bins,derivatives,label='component')
         # Hat moments contain neither flux heights nor target abundances. Thus
         # an empty panel or zero target cannot hide outer aliasing or AD error.
         safety=self.unweighted_operator.evaluate(parameters,bins)
@@ -102,7 +93,8 @@ def compile_component_flux_mixture(children, *, required_targets, flux_knots, en
                 raise ValueError('Do not mix native/full-support or different observables for one channel')
             observable_by_channel[channel]=m.observable
             consumed.update(b.values())
-            labels.append((target,label));models.append(m)
+            selected_child=tuple(k for k in m.free_parameters if b[k] in source.free_parameters)
+            labels.append((target,label));models.append(replace(m,free_parameters=selected_child))
             bindings.append({k:global_binding[v] for k,v in b.items()})
         if consumed!=set(source.parameter_names): raise ValueError('Unconsumed sum coordinates are unsupported')
     anchor=models[0]
@@ -110,20 +102,15 @@ def compile_component_flux_mixture(children, *, required_targets, flux_knots, en
                      m.measure.kind,m.interaction.probe_pdg)
     if anchor.measure.kind not in ('total','integral') or any(domain(m)!=domain(anchor) for m in models):
         raise ValueError('Every component must agree on coordinates, units, normalization, kind and probe')
-    if not anchor.point_coordinates or anchor.point_coordinates[0] not in ('energy_GeV','hit_nucleon_rest_energy_GeV'):
+    if not anchor.point_coordinates or anchor.point_coordinates[0] not in _ENERGY_COORDINATES:
         raise ValueError('First coordinate must be explicit incident energy')
-    knots=np.asarray(flux_knots,dtype=float);extras=np.asarray(energy_breaks,dtype=float)
-    if knots.ndim!=1 or len(knots)<2 or not np.all(np.isfinite(knots)) or knots[0]<0 or np.any(np.diff(knots)<=0):
-        raise ValueError('Flux knots must be finite increasing nonnegative energies')
-    if extras.ndim!=1 or not np.all(np.isfinite(extras)) or np.any((extras<=knots[0])|(extras>=knots[-1])):
-        raise ValueError('Support breaks must lie strictly within flux support')
-    breaks=tuple(np.unique(np.concatenate((knots,extras))))
+    knots,breaks=_flux_grid(models,flux_knots,energy_breaks)
     try: physics=tuple(dict.fromkeys(v for b in bindings for v in b.values()))
     except TypeError as exc: raise ValueError('Parameter identities must be hashable') from exc
     experimental=tuple(('flux',i) for i in range(len(knots)))+tuple(('target',t) for t in targets)
     if set(physics)&set(experimental): raise ValueError('Physics and experimental identities must be distinct')
-    keys=physics+experimental;selected=keys if free_parameters is None else tuple(free_parameters)
-    if len(set(selected))!=len(selected) or not set(selected)<=set(keys): raise ValueError('Select unique supported coordinates')
+    keys=physics+experimental
+    selected=_select_flux_coordinates(models,bindings,experimental,free_parameters)
     policy=Numerics() if numerics is None else numerics
     if not isinstance(policy,Numerics): raise TypeError('Typed Numerics required')
     if not isinstance(normalize_flux,bool) or not isinstance(normalize_targets,bool): raise TypeError('Normalization choices must be explicit booleans')
@@ -143,7 +130,11 @@ def compile_component_flux_mixture(children, *, required_targets, flux_knots, en
             points=jnp.concatenate((jnp.tile(energy,len(bins))[:,None],jnp.repeat(bins,len(energy),axis=0)),axis=1)
             pieces=[]
             for (target,_),m,b in zip(labels,models,bindings):
-                values=m.kernel({k:p[v] for k,v in b.items()},points).reshape(len(bins),len(energy))
+                local={k:p[v] for k,v in b.items()}
+                if moments and getattr(m,'requires_checked_composition',False):
+                    local={k:value if b[k] in selected else jax.lax.stop_gradient(value)
+                           for k,value in local.items()}
+                values=m.kernel(local,points).reshape(len(bins),len(energy))
                 if moments:
                     pieces.append((values@(hats*quad).T).reshape(-1))
                 else:
@@ -158,7 +149,13 @@ def compile_component_flux_mixture(children, *, required_targets, flux_knots, en
     op=CompiledModel('explicit_component_flux_target_mixture','declared_recipe',anchor.reference_profile,
         anchor.interaction,'explicit_component_observables',anchor.point_coordinates[1:],anchor.measure,
         keys,selected,kernel(2*policy.order),kernel(policy.order),policy)
-    safety=replace(op,kernel=kernel(2*policy.order,True),coarse_kernel=kernel(policy.order,True),free_parameters=physics)
+    # Preserve the historical extra derivative refinement on legacy model
+    # hat moments. Checked families use only their requested physics domain.
+    safety_parameters=tuple(dict.fromkeys(
+        b[k] for m,b in zip(models,bindings) for k in m.free_parameters
+        if b[k] in selected or not getattr(m,'requires_checked_composition',False)))
+    safety=replace(op,kernel=kernel(2*policy.order,True),coarse_kernel=kernel(policy.order,True),
+                   free_parameters=safety_parameters)
     units=anchor.measure.units if normalize_flux else f'({anchor.measure.units}) * ({flux_units}) * GeV'
     metadata=ObservableMeasure(anchor.measure.coordinates,units,anchor.measure.normalization if normalize_targets else 'per_declared_ensemble',
         anchor.measure.kind,anchor.measure.units,anchor.measure.normalization,flux_units,normalize_flux,normalize_targets)

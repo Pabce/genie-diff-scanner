@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "algorithm": "genie::PhotonCOHPXSec",
+  "configuration": "Default",
+  "reference_profile": "GENIE b230cbdd literal PhotonCOH / Darwin arm64 native arithmetic",
+  "parameters": {},
+  "selectors": {
+    "XSec-Integrator": "genie::HELeptonXSec/Default",
+    "assume_free_nucleon": false
+  },
+  "assets": {
+    "literal_born": {
+      "path": "audit/heading-closure-2-14-18-2026-11-10/heading18-he-photon-anomaly/native-complete-v1/literal-born/libdiff_xsec_photon_literal.dylib",
+      "sha256": "5944f75f7027a05eea05ad0de501d576110aac61b9f262c085ab1640ae4548a2",
+      "source_sha256": "0de83f7fb737deb3d03d75e0d6a95843ffb3041c93c4306c5787721705b0f727",
+      "platform": "Darwin",
+      "machine": "arm64",
+      "kernel_release": "27.0.0",
+      "os_release": "27.0.1"
+    }
+  },
+  "constants": {
+    "born": {
+      "fermi_constant": 1.16639e-05,
+      "mass_w": 80.385,
+      "mass_z": 91.1876,
+      "width_w": 2.07002,
+      "width_z": 2.48009
+    },
+    "proton_mass": 0.938272081,
+    "neutron_mass": 0.939565413,
+    "electron_mass": 0.0005109989461,
+    "muon_mass": 0.1056583745,
+    "tau_mass": 1.77686,
+    "fermi_unit": 5.067730717679395
+  },
+  "family_contract": "heading18-v1"
+}

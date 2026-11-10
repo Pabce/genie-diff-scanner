@@ -9,6 +9,7 @@ import jax.numpy as jnp
 import numpy as np
 from . import high_energy_born as born,high_energy_lepton as density
 from .dis_integrals import _ordered_edges
+from .high_energy_lepton import pion_proxy
 from ..core.contracts import Prediction,Status
 
 
@@ -33,7 +34,7 @@ def inner_limits(parameters,channel,energy,n1,*,constants,electron_mass,
     a=(mi*mi-t)/(2*mi);b=t/(2*mi)
     vlo=jnp.clip((energy*upper-a)/b,0.,1.)
     vhi=jnp.clip((energy*lower-a)/b,0.,1.)
-    if channel.outgoing_pdg==211:
+    if pion_proxy(channel):
         vhi=jnp.minimum(vhi,jnp.clip(1.-parameters['Xsec-Wmin']**2/s,0.,1.))
     lo=jnp.maximum(n2_bounds[0],_positive_power(vlo,zeta))
     hi=jnp.minimum(n2_bounds[1],_positive_power(vhi,zeta))

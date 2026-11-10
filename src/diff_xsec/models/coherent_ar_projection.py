@@ -22,7 +22,8 @@ class Result(NamedTuple):
 def outgoing_density(energy,lepton_energy,lepton_cosine,*,mass_number,charge,
                      current,probe_sign,target_mass,lepton_mass,
                      direct_lepton_mass,pion_mass,geometry,constants,
-                     electroweak,wrapper_constants,normalization_rule,polar_rule):
+                     electroweak,wrapper_constants,normalization_rule,polar_rule,
+                     polar_mapping='linear',_prepared_fields=None):
     """Raw d²sigma/dEl/dcos(theta_l), GeV^-3 per nucleus.
 
     Every wavefield is rebuilt inside the differentiated graph. Rules use [0,1]
@@ -33,6 +34,8 @@ def outgoing_density(energy,lepton_energy,lepton_cosine,*,mass_number,charge,
     if (type(mass_number) is not int or mass_number<2 or type(charge) is not int
             or not 0<=charge<=mass_number):raise ValueError('Integer nucleus required')
     if current not in ('CC','NC') or probe_sign not in (-1,1):raise ValueError('Weak signed current required')
+    if polar_mapping not in ('linear','quadratic'):
+        raise ValueError('Explicit linear or endpoint-clustered polar chart required')
     energy,lepton_energy,lepton_cosine=map(jnp.asarray,(energy,lepton_energy,lepton_cosine))
     nodes,weights=map(jnp.asarray,polar_rule)
     if nodes.ndim!=1 or nodes.size==0 or weights.shape!=nodes.shape:raise ValueError('One-dimensional matching polar rule required')
@@ -60,8 +63,10 @@ def outgoing_density(energy,lepton_energy,lepton_cosine,*,mass_number,charge,
         q=jnp.asarray([epi,-kl*jnp.sqrt(1-lepton_cosine*lepton_cosine),0.,e-kl*lepton_cosine])
         qm=jnp.linalg.norm(q[1:]);qhat=q[1:]/qm;first=jnp.asarray([qhat[2],0.,-qhat[0]]);second=jnp.asarray([0.,1.,0.])
         lower=jnp.maximum(-1.,(qm*qm+pp*pp-(2/hb)**2)/(2*qm*pp))
-        fields=prepared.prepare(epi,mass_number=mass_number,charge=charge,pion_mass=pion_mass,
-                                geometry=geometry,constants=constants,normalization_rule=normalization_rule)
+        fields=_prepared_fields
+        if fields is None:
+            fields=prepared.prepare(epi,mass_number=mass_number,charge=charge,pion_mass=pion_mass,
+                                    geometry=geometry,constants=constants,normalization_rule=normalization_rule)
         phis=jnp.pi/6+2*jnp.pi*jnp.arange(3)/3
         factor=.5*electroweak.gf_fermi_units**2
         if current=='CC':factor*=electroweak.cos_cabibbo**2
@@ -84,6 +89,10 @@ def outgoing_density(energy,lepton_energy,lepton_cosine,*,mass_number,charge,
             def panel(bounds):
                 left,right=bounds
                 def nonempty(_):
+                    if polar_mapping=='quadratic':
+                        width=right-left
+                        u=right-width*nodes**2
+                        return jnp.sum(jax.lax.map(at_u,u)*weights*(2*width*nodes))
                     u=left+(right-left)*nodes
                     return jnp.sum(jax.lax.map(at_u,u)*weights)*(right-left)
                 return jax.lax.cond(right>left,nonempty,lambda _:jnp.asarray(0.),operand=None)

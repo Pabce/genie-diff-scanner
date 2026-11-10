@@ -31,6 +31,8 @@ class Status(IntEnum):
     UNDEFINED_DERIVATIVE = 6
     UNQUALIFIED = 7
     NATIVE_PLACEHOLDER = 8
+    # A source-proven nonintegrable observable, distinct from a failed rule.
+    DIVERGENT = 9
 
 
 class Qualification(str, Enum):

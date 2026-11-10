@@ -136,6 +136,23 @@ def compile_model(spec, *, interaction, observable, numerics=None, free_paramete
     Existing free Rosenbluth remains available through compile_free_elastic.
     All constants are explicit manifest inputs; none is mislabeled XML physics.
     """
+    if spec['algorithm'] == 'genie::AlvarezRusoCOHPiPXSec':
+        from .coherent_ar import compile_coherent_ar
+        return compile_coherent_ar(spec, interaction=interaction, observable=observable,
+                                   numerics=numerics, free_parameters=free_parameters)
+    if spec['algorithm'] == 'genie::BergerSehgalFMCOHPiPXSec2015':
+        from .coherent_bs_fm import compile_coherent_bs_fm
+        return compile_coherent_bs_fm(spec, interaction=interaction, observable=observable,
+                                      numerics=numerics, free_parameters=free_parameters)
+    if spec['algorithm'] in ('genie::GLRESPXSec', 'genie::HENuElPXSec'):
+        from .high_energy_lepton import compile_high_energy_lepton
+        return compile_high_energy_lepton(spec, interaction=interaction, observable=observable,
+                                          numerics=numerics, free_parameters=free_parameters)
+    if (spec['algorithm'] == 'genie::H3AMNuGammaPXSec'
+            and spec.get('family_contract') == 'heading18-v1'):
+        from .anomaly_gamma import compile_anomaly_gamma
+        return compile_anomaly_gamma(spec, interaction=interaction, observable=observable,
+                                     numerics=numerics, free_parameters=free_parameters)
     if spec['algorithm'] == 'genie::LwlynSmithQELCCPXSec':
         from .free_ccqe import compile_free_ccqe
         return compile_free_ccqe(spec, interaction=interaction, observable=observable,

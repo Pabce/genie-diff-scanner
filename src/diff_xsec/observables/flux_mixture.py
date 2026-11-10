@@ -27,6 +27,44 @@ class ObservableMeasure:
     targets_normalized: bool
 
 
+_ENERGY_COORDINATES=('energy_GeV','hit_nucleon_rest_energy_GeV','hit_cluster_rest_energy_GeV')
+
+
+def _flux_grid(models, flux_knots, energy_breaks):
+    knots=np.asarray(flux_knots,dtype=float)
+    extras=np.asarray(energy_breaks,dtype=float)
+    if knots.ndim!=1 or len(knots)<2 or not np.all(np.isfinite(knots)) or knots[0]<0 or np.any(np.diff(knots)<=0):
+        raise ValueError('Flux knots must be finite increasing nonnegative energies')
+    if extras.ndim!=1 or not np.all(np.isfinite(extras)) or np.any((extras<=knots[0])|(extras>=knots[-1])):
+        raise ValueError('Support breaks must lie strictly within flux support')
+    bounds=(knots[0],knots[-1])
+    automatic=tuple(edge for model in models if hasattr(model,'flux_energy_breaks')
+                    for edge in model.flux_energy_breaks(bounds))
+    return knots,tuple(np.unique(np.concatenate((knots,extras,automatic))))
+
+
+
+def _select_flux_coordinates(children, bindings, experimental, requested):
+    """Select child-enabled physics identities and all experimental coordinates."""
+    for child,binding in zip(children,bindings):
+        local=tuple(child.free_parameters)
+        allowed=set(binding)-set(getattr(child,'inactive_parameters',()))
+        if len(set(local))!=len(local) or not set(local)<=allowed:
+            raise ValueError('Child flux selection must contain unique active coordinates')
+    eligible=tuple(dict.fromkeys(binding[key] for child,binding in zip(children,bindings)
+                                 for key in child.free_parameters))
+    available=eligible+tuple(experimental)
+    selected=available if requested is None else tuple(requested)
+    if len(set(selected))!=len(selected) or not set(selected)<=set(available):
+        raise ValueError('Select unique experimental or child-enabled physics coordinates')
+    for child,binding in zip(children,bindings):
+        inactive=set(getattr(child,'inactive_parameters',()))
+        if any(identity in selected and key not in child.free_parameters and key not in inactive
+               for key,identity in binding.items()):
+            raise ValueError('Selected flux coordinate also binds an unselected dependent child leaf')
+    return selected
+
+
 @dataclass(frozen=True)
 class FluxMixture:
     labels: tuple
@@ -65,19 +103,7 @@ class FluxMixture:
             raise ValueError('Flux, abundances and bin coordinates must be finite and nonnegative where applicable')
         if not np.any(heights>0) or not np.any(weights>0):
             raise ValueError('Flux and target measures must each have positive total weight')
-        # Check every required child at BOTH outer rules before applying weights.
-        # This also checks zero-weight targets and zero-flux panels.
-        for order in (self.operator.numerics.order,2*self.operator.numerics.order):
-            energies,_=self._nodes(order)
-            for child,binding in zip(self.children,self.bindings):
-                p={key:parameters[identity] for key,identity in binding.items()}
-                points=jnp.concatenate((jnp.tile(jnp.asarray(energies),len(bins))[:,None],
-                                        jnp.repeat(bins,len(energies),axis=0)),axis=1)
-                pred=child.evaluate(p,points)
-                if not bool(jnp.all(jnp.isfinite(pred.total))):
-                    raise ValueError('Required child invalid or nonconverged before weighting')
-                if derivatives:
-                    replace(child,free_parameters=child.parameter_names).jacobian(p,points)
+        self._check_children(parameters,bins,derivatives)
         # Outer energy integration must converge before abundance weighting.
         # A zero or tiny target abundance must never qualify an unresolved child.
         unweighted=self.unweighted_operator.evaluate(parameters,bins)
@@ -91,6 +117,34 @@ class FluxMixture:
                 other=jax.jvp(coarse,(vector,),(direction,))[1]
                 self.unweighted_operator._checked_derivative(tangent,other)
         return bins
+
+    def _check_children(self, parameters, bins, derivatives, *, label='child'):
+        physics=set(value for binding in self.bindings for value in binding.values())
+        if derivatives:
+            experimental=tuple(key for key in self.parameter_names if key not in physics)
+            selected=_select_flux_coordinates(self.children,self.bindings,experimental,self.free_parameters)
+        else:
+            selected=()
+        resolved=[]
+        for child,binding in zip(self.children,self.bindings):
+            p={key:parameters[identity] for key,identity in binding.items()}
+            local=tuple(key for key in child.free_parameters if binding[key] in selected)
+            guard=getattr(child,'validate_flux_domain',None)
+            if guard is not None:
+                guard(p,(self.breaks[0],self.breaks[-1]),np.asarray(bins),free_parameters=local)
+            resolved.append((child,p,local))
+        # Neither a zero weight nor an excluded parameter can hide a failed
+        # required child value. Only a selected, dependent leaf needs a
+        # differentiable child domain for the requested operator.
+        for order in (self.operator.numerics.order,2*self.operator.numerics.order):
+            energies,_=self._nodes(order)
+            points=jnp.concatenate((jnp.tile(jnp.asarray(energies),len(bins))[:,None],
+                                    jnp.repeat(bins,len(energies),axis=0)),axis=1)
+            for child,p,local in resolved:
+                if not bool(jnp.all(jnp.isfinite(child.evaluate(p,points).total))):
+                    raise ValueError(f'Required {label} invalid or nonconverged before weighting')
+                if local:
+                    replace(child,free_parameters=local).jacobian(p,points)
 
     def evaluate(self, parameters, bins):
         bins=self._validate(parameters,bins)
@@ -164,15 +218,9 @@ def compile_flux_mixture(children, *, required_targets, flux_knots, energy_break
     if anchor.measure.kind not in ('total','integral'): raise ValueError('Use total or finite-bin integral children')
     domain=lambda m:(m.point_coordinates,m.measure.units,m.measure.normalization,m.measure.kind,m.interaction.probe_pdg,m.interaction.current,m.interaction.process,m.observable)
     if any(domain(m)!=domain(anchor) for m in models): raise ValueError('Child observable coordinates, units, normalization and probe must agree')
-    if anchor.point_coordinates[0] not in ('energy_GeV','hit_nucleon_rest_energy_GeV'):
+    if anchor.point_coordinates[0] not in _ENERGY_COORDINATES:
         raise ValueError('First coordinate must be explicit incident energy')
-    knots=np.asarray(flux_knots,dtype=float)
-    extras=np.asarray(energy_breaks,dtype=float)
-    if knots.ndim!=1 or len(knots)<2 or not np.all(np.isfinite(knots)) or knots[0]<0 or np.any(np.diff(knots)<=0):
-        raise ValueError('Flux knots must be finite increasing nonnegative energies')
-    if extras.ndim!=1 or not np.all(np.isfinite(extras)) or np.any((extras<=knots[0])|(extras>=knots[-1])):
-        raise ValueError('Support breaks must lie strictly within flux support')
-    breaks=tuple(np.unique(np.concatenate((knots,extras))))
+    knots,breaks=_flux_grid(models,flux_knots,energy_breaks)
     if parameter_bindings is None:
         bindings=tuple({key:('physics',label,key) for key in m.parameter_names} for label,m in zip(labels,models))
     else:
@@ -183,8 +231,7 @@ def compile_flux_mixture(children, *, required_targets, flux_knots, energy_break
     experimental=tuple(('flux',i) for i in range(len(knots)))+tuple(('target',label) for label in labels)
     if set(physics)&set(experimental): raise ValueError('Physics and experimental identities must be distinct')
     keys=physics+experimental
-    selected=keys if free_parameters is None else tuple(free_parameters)
-    if len(set(selected))!=len(selected) or not set(selected)<=set(keys): raise ValueError('Select unique supported coordinates')
+    selected=_select_flux_coordinates(models,bindings,experimental,free_parameters)
     policy=Numerics() if numerics is None else numerics
     if not isinstance(policy,Numerics): raise TypeError('Typed Numerics required')
     if not isinstance(normalize_flux,bool) or not isinstance(normalize_targets,bool):

@@ -1,0 +1,50 @@
+{
+  "algorithm": "genie::ReinDFRPXSec",
+  "assets": {
+    "pion_total": {
+      "kind": "Rein-pion-total-v1",
+      "path": "audit/full-port-execution-2026-10-31/diffractive/standalone-integrals-tau-v1/inputs.json",
+      "sha256": "06bd25f13b26e27121e8cb430e673284ff65f7cae523a3702c14dad0808983c3"
+    },
+    "probe_masses": {
+      "path": "config/diffractive-heading14-native-probe-masses.json",
+      "sha256": "bbd778ca97500af21d3021b9efe2f63728f33b5bfbea79a6ecd09dec0e6f5d67"
+    }
+  },
+  "configuration": "Default",
+  "constants": {
+    "gf": 1.16639e-05,
+    "millibarn": 2.5681894626911315,
+    "neutral_pion_mass": 0.1349766,
+    "pion_mass": 0.13957018,
+    "proton_mass": 0.938272081
+  },
+  "family_contract": "heading14-dfr-v1",
+  "lepton_masses": {
+    "12": 0.0005109989461,
+    "14": 0.1056583745,
+    "16": 1.77686
+  },
+  "parameters": {
+    "DFR-Beta": 7.0,
+    "DFR-Ma": 1.1,
+    "phase::DFR-t-max": 0.35,
+    "phase::EM-Q2-min": 0.02
+  },
+  "phase_constants": {
+    "em_q2_min": 0.02,
+    "lightest_charm_hadron_mass": 1.87,
+    "neutron_mass": 0.939565413,
+    "photon_test": 1e-06,
+    "pion_mass": 0.13957018,
+    "proton_mass": 0.938272081,
+    "small_number": 1e-06,
+    "weak_q2_min": 0.0001
+  },
+  "reference_profile": "Pinned G21 direct diffraction currents and native probe masses",
+  "schema_version": 1,
+  "selectors": {
+    "kinematics": "current-state",
+    "shared_tmax": true
+  }
+}

@@ -9,7 +9,7 @@ from diff_xsec.core.contracts import Target
 
 def total(parameters, energy, *, target: Target, hit_pdg, probe_pdg,
           assume_free_nucleon=False, mean_nucleon_mass=(.938272081+.939565413)/2,
-          cm2_in_gev_minus2=None):
+          cm2_in_gev_minus2=None, allow_other_probes=False):
     """GeV^-2 per requested hit-species contribution, or per free nucleon.
 
     ``energy`` is the incident energy in the struck-nucleon rest frame, matching
@@ -21,7 +21,9 @@ def total(parameters, energy, *, target: Target, hit_pdg, probe_pdg,
     numerical constants; callers must supply the exported value.
     """
     if set(parameters)!={'AMNuGamma-Gw'}:raise ValueError('H3 has exactly one active XML control: AMNuGamma-Gw')
-    if probe_pdg not in (12,-12,14,-14,16,-16):raise ValueError('Neutrino/antineutrino probe required')
+    if type(probe_pdg) is not int or probe_pdg==0 or (
+          not allow_other_probes and probe_pdg not in (12,-12,14,-14,16,-16)):
+        raise ValueError('Explicit admitted native probe identity required')
     if hit_pdg not in (2212,2112) or target.kind=='electron':raise ValueError('Nucleon hit required')
     if not isinstance(assume_free_nucleon,bool):raise ValueError('Free-nucleon selection is discrete')
     if cm2_in_gev_minus2 is None:raise ValueError('Explicit pinned cm2_in_gev_minus2 conversion required')

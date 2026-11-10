@@ -27,6 +27,24 @@ def channels():
           +tuple(Channel('HENuEl',p,'NC',11) for p in (14,16,-14,-16)))
 
 
+
+def valid_direct_channel(channel):
+    """Exact GLRES/HENuEl owning process predicates after typed no-hit binding."""
+    if (not isinstance(channel,Channel) or type(channel.probe) is not int or channel.probe==0 or
+            type(channel.outgoing_pdg) is not int or channel.outgoing_pdg==0):
+        return False
+    if channel.model=='GLRES':
+        return channel.probe==-12 and channel.current=='CC'
+    if channel.model!='HENuEl' or channel.probe==-12:
+        return False
+    if channel.probe==12:
+        return channel.current=='CC'
+    return not (channel.probe in (-14,-16) and channel.current=='CC')
+
+
+def pion_proxy(channel):
+    return channel.model=='GLRES' and channel.outgoing_pdg in (111,211,-211)
+
 def prediction(parameters,channel,energy,n1,n2,*,constants,electron_mass,
                outgoing_mass,target,assume_free_electron=False):
     if channel not in channels():raise NotImplementedError('Explicit native generated electron channel required')

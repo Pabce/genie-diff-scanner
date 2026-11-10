@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "algorithm": "genie::BergerSehgalFMCOHPiPXSec2015",
+  "configuration": "Default",
+  "reference_profile": "Pinned GENIE finite-mass Berger\u2013Sehgal ordinary and owner-capped projections",
+  "parameters": {
+    "COH-Ma": 1.0,
+    "COH-Ro": 1.0,
+    "CabibboAngle": 0.227780466682,
+    "integrator::COH-Q2-max": 1.0,
+    "integrator::COH-t-max": 0.25
+  },
+  "selectors": {
+    "COH-UseRSPionXSec": false,
+    "XSec-Integrator": "genie::COHXSec/Default"
+  },
+  "assets": [
+    {
+      "path": "audit/full-port-execution-2026-10-31/coherent-bs/source/pion-inputs.json",
+      "sha256": "9f40f8893098b1f076a875cc05b3224c2babb1c8036b8dfdc230cdbf987b04d8",
+      "kind": "berger_sehgal_pion_fit_and_carbon"
+    }
+  ],
+  "family_contract": "heading14-bs-fm-v1",
+  "target_catalogue": {
+    "path": "config/cevns-heading15-target-catalogue.json",
+    "sha256": "f60aa4c4d5d9a35212889a8d48f48605f1b4ffe1c95c8fa0b691e652c9db0ced"
+  }
+}

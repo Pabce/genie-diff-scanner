@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "family_contract": "heading14-ar-v1",
+  "algorithm": "genie::AlvarezRusoCOHPiPXSec",
+  "configuration": "Default",
+  "reference_profile": "Pinned GENIE ordinary current-state Alvarez–Ruso coherent-pion projection",
+  "parameters": {},
+  "selectors": {"XSec-Integrator": "genie::COHXSecAR/Default", "projection": "ordinary_current_state"},
+  "assets": {
+    "target_masses": {
+      "path": "config/cevns-heading15-target-catalogue.json",
+      "sha256": "f60aa4c4d5d9a35212889a8d48f48605f1b4ffe1c95c8fa0b691e652c9db0ced"
+    }
+  }
+}

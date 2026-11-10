@@ -5,6 +5,7 @@ import hashlib
 import json
 import math
 from pathlib import Path
+import re
 
 import jax
 import jax.numpy as jnp
@@ -38,6 +39,26 @@ SF_NAMES = frozenset(f'PhotonSF_hitnuc{hit}_hitlep{probe}.dat' for hit, probe in
 BIN_GEOMETRIES = ((2212, 14, 211), (2112, 12, 13))
 BIN_ROW = (1e5, -.5, .4, .3, .45)
 PANELS = ((0., .01, .03, .07, .15, .3, .5, 1.), (0., .1, .25, .5, 1.))
+
+def _direct_outgoing(tag_text, mass_override=None):
+    match=re.fullmatch(r'outgoing_pdg=(-?[1-9][0-9]*)',tag_text or '')
+    if match is None:
+        raise ValueError('Explicit nonzero outgoing PDG tag required')
+    tag=int(match.group(1))
+    # The known self-conjugate neutral pion has no negative PDG entry.
+    if tag==-111:
+        raise ValueError('Neutral pion requires its registered positive PDG code')
+    if mass_override is not None and (type(mass_override) not in (int,float) or
+                                      not math.isfinite(mass_override) or mass_override<0):
+        raise ValueError('A finite nonnegative resolved outgoing PDG mass is required')
+    known={**FINAL_MASSES,12:0.,14:0.,16:0.,111:.1349766}.get(abs(tag))
+    if known is not None:
+        if mass_override is not None and mass_override!=known:
+            raise ValueError('Explicit mass conflicts with the pinned outgoing PDG mass')
+        return tag,known
+    if type(mass_override) not in (int,float) or not math.isfinite(mass_override) or mass_override<0:
+        raise ValueError('Other registered outgoing tags require their explicit resolved PDG mass')
+    return tag,float(mass_override)
 
 
 @dataclass(frozen=True)
@@ -291,6 +312,10 @@ def _coh_bind(spec, interaction, observable, numerics):
 
 def compile_photon(spec, *, interaction, observable, numerics=None, free_parameters=None):
     """Bind one named stationary photon model and its checked native chart."""
+    if spec.get('family_contract') == 'heading18-v1':
+        from .photon_complete import compile_complete_photon
+        return compile_complete_photon(spec, interaction=interaction, observable=observable,
+                                       numerics=numerics, free_parameters=free_parameters)
     if not jax.config.x64_enabled:
         raise ValueError('Photon adapters require JAX x64')
     if not isinstance(interaction, Interaction):

@@ -209,3 +209,35 @@ def test_shared_identity_may_omit_proven_inactive_leaf():
     inactive=InactiveChild(**{**base.__dict__,'free_parameters':('a',)})
     model=compose({'one':child('one'),'two':inactive},shared=True)
     np.testing.assert_array_equal(model.jacobian({'a':1.,'b':2.},[[3.]]),[[6.,1.]])
+
+
+def test_checked_sum_only_checks_selected_derivative_domains():
+    @dataclass(frozen=True)
+    class CutChild(StatusChild):
+        def _prediction(self,p,x):
+            result=super()._prediction(p,x)
+            tie=(p['b']==0)&('b' in self.free_parameters)
+            gradient=jnp.where(tie,Status.UNDEFINED_DERIVATIVE,result.gradient_status)
+            return result._replace(gradient_status=gradient)
+
+    base=child('cut',kernel=lambda p,x:p['a']*x[:,0]+jnp.maximum(p['b'],0.))
+    cut=CutChild(**base.__dict__)
+    models={'cut':cut,'regular':child('regular')}
+    p={(label,key):1. for label,model in models.items() for key in model.parameter_names}
+    p[('cut','b')]=0.
+    points=[[2.],[3.]]
+    empty=compose(models,selected=())
+    assert empty.jacobian(p,points).shape==(2,0)
+    np.testing.assert_array_equal(empty.jvp(p,points,[])[1],[0.,0.])
+    assert empty.vjp(p,points,[1.,2.])[1].shape==(0,)
+    smooth=compose(models,selected=(('cut','a'),('regular','b')))
+    np.testing.assert_array_equal(smooth.jacobian(p,points),[[2.,1.],[3.,1.]])
+    np.testing.assert_array_equal(smooth.jvp(p,points,[2.,-1.])[1],[3.,5.])
+    np.testing.assert_array_equal(smooth.vjp(p,points,[1.,2.])[1],[8.,3.])
+    for operation in operations(compose(models),p,points,zero=True):
+        with pytest.raises(ValueError,match='required component'):
+            operation()
+    bad=replace(cut,kernel=lambda p,x:jnp.full((len(x),),jnp.nan))
+    for operation in operations(compose({'cut':bad,'regular':models['regular']},selected=()),p,points):
+        with pytest.raises(ValueError,match='required component'):
+            operation()

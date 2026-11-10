@@ -10,6 +10,7 @@ from diff_xsec.core.contracts import Current, Status
 from diff_xsec.models.inelastic_phase_space import dis_limits, positive_sqrt
 
 PARAMETER_KEYS=('DFR-Ma','DFR-Beta','phase::DFR-t-max')
+EM_FLOOR='phase::EM-Q2-min'
 
 class Constants(NamedTuple):
     gf: object
@@ -59,7 +60,8 @@ def t_lower(q2,nu,mass,pion_mass):
     return jnp.where((disc>=0)&(a1!=0),value,jnp.nan)
 
 
-def density(parameters,energy,x,y,t,*,mass,lepton_mass,current,table,constants,phase_constants):
+def density(parameters,energy,x,y,t,*,mass,lepton_mass,current,table,constants,phase_constants,
+            em_q2_min=None,probe_mass=0.):
     """Current-state d3sigma/dx dy d|t|, GeV^-4 per free H1 proton.
 
     E is in the struck-proton rest frame; this profile is stationary/on-shell.
@@ -73,7 +75,9 @@ def density(parameters,energy,x,y,t,*,mass,lepton_mass,current,table,constants,p
     if jnp.shape(table.total)!=(60,):raise ValueError('Native total pion table has 60 entries')
     e,xx,yy,tt,m,ml=map(jnp.asarray,(energy,x,y,t,mass,lepton_mass))
     valid=jnp.isfinite(e)&(e>=0)&jnp.isfinite(m)&(m>0)&jnp.isfinite(ml)&(ml>=0)
-    valid &= jnp.isfinite(xx)&jnp.isfinite(yy)&jnp.isfinite(tt)
+    valid &= jnp.isfinite(xx)&jnp.isfinite(yy)&jnp.isfinite(tt)&(e>=probe_mass)
+    if em_q2_min is not None:
+        valid &= jnp.isfinite(em_q2_min)
     for value in parameters.values():valid &= jnp.isfinite(value)
     valid &= (parameters['DFR-Ma']>0)&(parameters['phase::DFR-t-max']>0)
     for value in constants:valid &= jnp.isfinite(value)&(value>0)
@@ -83,10 +87,13 @@ def density(parameters,energy,x,y,t,*,mass,lepton_mass,current,table,constants,p
     # Mass conventions cannot silently mix off-shell phase space and PDG raw
     # factors. Their extension remains a separate profile.
     valid &= m==constants.proton_mass
+    if em_q2_min is not None:
+        phase_constants=phase_constants._replace(em_q2_min=jnp.maximum(0.,em_q2_min))
     se=jnp.where(valid&(e>0),e,3.);sm=jnp.where(valid,m,1.);sl=jnp.where(valid,ml,0.)
     sx=jnp.where(valid,xx,.1);sy=jnp.where(valid,yy,.4);st=jnp.where(valid,tt,.1)
     q=2*sm*se*sx*sy;w2=sm*sm+2*sm*se*sy-q;w=positive_sqrt(w2)
-    wl,wh,ql,qh,above=dis_limits(se,sm,sl,w,current=Current.CC if current=='CC' else Current.NC,constants=phase_constants)
+    phase_current=Current.EM if em_q2_min is not None else Current.CC if current=='CC' else Current.NC
+    wl,wh,ql,qh,above=dis_limits(se,sm,sl,w,current=phase_current,constants=phase_constants)
     wq=valid&(e>0)&above&(wl>=0)&(ql>=0)&(w>=wl)&(w<=wh)&(q>=ql)&(q<=qh)
     mpi=constants.pion_mass if current=='CC' else constants.neutral_pion_mass
     tl=t_lower(jnp.where(wq,q,.1),jnp.where(wq,se*sy,1.),sm,mpi)

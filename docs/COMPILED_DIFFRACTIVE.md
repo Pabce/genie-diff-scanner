@@ -67,3 +67,47 @@ verified before reuse. Raw unknown statuses remain visible; checked component
 composition preserves the adapter's status and selection contract. The native
 history-dependent integral, nuclear folding, wider total geometries, finite bins
 and complete tune closure remain open.
+
+## Heading 14 manifests
+
+The `heading14-dfr-v1` manifests accept native H1 with hit proton and the
+existing stationary free-proton alias. `physical_d3Sigma_dxdy_dt` restricts
+the point to the positive-energy pion sheet. `xyt_bin` takes the incident
+energy and lower/upper pairs for x, y and absolute t. The physical
+`current_state_total` and `xyt_bin` retain the source support and separate
+phase and owner cap inputs without an anchor allowlist. The active t cap
+uses its exact Leibniz face for the XML derivative. Independent equal active
+caps are undefined for a selected cap direction. Smooth Ma and Beta
+selections are separate. The raw native point and stale-W owner observations
+remain available under their existing distinct contracts.
+[Shared cap](../config/diffractive-rein-shared-heading14.json) ·
+[Independent caps](../config/diffractive-rein-independent-heading14.json)
+
+The independent manifest also describes point calls. The phase cap alone
+acts on the point and the owner cap is listed as inactive there. At a
+nonzero point exactly on the phase cap, its XML derivative is undefined.
+Fixed-geometry Ma and Beta partials remain ordinary at that point. At the
+strict incident-energy threshold the total is zero for every fixed-energy
+XML direction.
+
+`full_support_total` and `physical_xyt_bin` integrate the fresh positive-pion
+point domain with the phase cap live. The native W and Q² guards and the
+kinematic lower t root remain authoritative. These observables have no
+independent owner rectangle. `current_state_total` and `xyt_bin` instead
+keep the native owning x/y bounds and its positive lower t floor. The
+independent owner cap is active only for those two owner-rectangle calls.
+
+The [direct-current manifest](../config/diffractive-rein-direct-heading14.json)
+binds the complete native probe-mass snapshot. In addition to weak CC/NC,
+use the exact WeakMix marker `Weak[CC+NC+interference]` on
+`Current.MIXED`, `Current.EM` for direct electromagnetic phase space, or
+`Current.EXOTIC` with the exact native channel `DarkMatter` or `Dark[NC]`.
+An unavailable final-lepton mass fails at compile time. In the pinned
+runtime the latter channel lacks the required dark-neutrino PDG entry.
+The other literal non-CC amplitudes retain the neutral response.
+
+The direct EM profile exposes `phase::EM-Q2-min`. It is inactive in the
+other profiles. Its integral derivative is the negative active Q²-face
+measure, with exact point jumps and a positive-measure zero-floor tie
+reported for selected derivatives. The default value is the pinned native
+fallback of 0.02 GeV². An inactive t-cap tie retains its zero XML partials.

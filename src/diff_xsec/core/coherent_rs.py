@@ -9,6 +9,7 @@ from pathlib import Path
 import jax
 import jax.numpy as jnp
 
+from .coherent_current import is_native_weak_mix
 from .compiled import CompiledModel, Numerics
 from .contracts import Current, Interaction, Measure, Parameter, Prediction, Status
 from ..models import coherent_rs as rs
@@ -59,6 +60,7 @@ class CompiledCoherentRS(CompiledModel):
     geometry_tie_kernel: object = None
     parameter_registry: tuple = ()
     integrator_reads: tuple = ()
+    fixed_geometry_xml: bool = False
 
     def raw_prediction(self, parameters, points):
         """Keep all low-level value/gradient statuses and unknown raw errors."""
@@ -85,11 +87,18 @@ class CompiledCoherentRS(CompiledModel):
         if self.geometry_tie_kernel is not None:
             gradient = jnp.where((gradient <= Status.PHYSICAL_ZERO) & self.geometry_tie_kernel(points),
                                  Status.UNDEFINED_DERIVATIVE, gradient)
+        if self.fixed_geometry_xml:
+            # The low-level undefined marks kinematic and pion-table ties.
+            # None moves under this adapter's three owning XML coordinates.
+            gradient = jnp.where(gradient == Status.UNDEFINED_DERIVATIVE, status, gradient)
         gradient = jnp.where(status <= Status.PHYSICAL_ZERO, gradient, status)
         return Prediction(fine.values, status, gradient, error)
 
 
     def _operators(self, parameters, points):
+        if (len(set(self.free_parameters)) != len(self.free_parameters)
+                or not set(self.free_parameters) <= set(rs.PARAMETER_KEYS)):
+            raise ValueError('Select unique active model XML coordinates')
         fine, vector, coarse = self._selected(parameters, points)
         scale = jnp.maximum(jnp.abs(vector), .1)
         budget = None
@@ -161,9 +170,10 @@ def compile_coherent_rs(spec, *, interaction, observable, numerics=None, free_pa
         raise ValueError('Rein–Sehgal requires JAX x64')
     if not isinstance(interaction, Interaction):
         raise TypeError('Typed Interaction required')
-    _exact(spec, ('schema_version', 'algorithm', 'configuration', 'reference_profile',
-                  'parameters', 'selectors', 'assets', 'constants', 'integrator_reads'),
-           'Rein–Sehgal manifest')
+    broad = spec.get('family_contract') == 'heading14-rs-v1'
+    fields = ('schema_version', 'algorithm', 'configuration', 'reference_profile',
+              'parameters', 'selectors', 'assets', 'constants', 'integrator_reads')
+    _exact(spec, fields + (('family_contract','target_catalogue') if broad else ()), 'Rein–Sehgal manifest')
     if type(spec['schema_version']) is not int or spec['schema_version'] != 1:
         raise ValueError('Unsupported manifest schema')
     if (spec['algorithm'], spec['configuration']) != (ALGORITHM, 'Default'):
@@ -176,17 +186,23 @@ def compile_coherent_rs(spec, *, interaction, observable, numerics=None, free_pa
     pcac = selectors['COH-UseModifiedPCAC']
     if type(pcac) is not bool or selectors['XSec-Integrator'] != INTEGRATOR:
         raise NotImplementedError('Explicit modified PCAC choice and named COHXSec dependency required')
-    if interaction.process != 'COH' or interaction.hit_pdg is not None or interaction.native_channel is not None:
+    mixed = broad and is_native_weak_mix(interaction)
+    if (interaction.process != 'COH' or interaction.hit_pdg is not None
+            or (interaction.native_channel is not None and not mixed)):
         raise ValueError('Inclusive coherent interaction requires no hit species or channel selector')
-    current, probe, target = interaction.current, interaction.probe_pdg, interaction.target
+    current = Current.NC if mixed else interaction.current
+    probe, target = interaction.probe_pdg, interaction.target
     if current not in (Current.CC, Current.NC) or type(probe) is not int or abs(probe) not in LEPTON_MASSES:
         raise NotImplementedError('Signed neutrino CC or NC required')
-    if target.kind != 'nucleus' or target.pdg not in TARGET_MASSES:
-        raise NotImplementedError('Stationary C12 or Ar40 required')
-    if observable not in (POINT_OBSERVABLE, TOTAL_OBSERVABLE):
-        raise NotImplementedError('Only xy density or support-split total is supported')
-    integrated = observable == TOTAL_OBSERVABLE
-    if integrated and ((target.pdg, probe, current) not in TOTAL_PROFILES or (current == Current.CC and not pcac)):
+    if target.kind != 'nucleus' or target.A < 2 or (not broad and target.pdg not in TARGET_MASSES):
+        raise NotImplementedError('A stationary supported nuclear ion is required')
+    binned = broad and observable == 'xy_bin'
+    if observable not in (POINT_OBSERVABLE, TOTAL_OBSERVABLE) and not binned:
+        if not broad:
+            raise NotImplementedError('Only xy density or support-split total is supported')
+        raise NotImplementedError('Unknown checked RS xy observable')
+    integrated = observable == TOTAL_OBSERVABLE or binned
+    if not broad and integrated and ((target.pdg, probe, current) not in TOTAL_PROFILES or (current == Current.CC and not pcac)):
         raise NotImplementedError('Total requires one of the three bounded target/probe/current profiles and CC modified PCAC')
 
     keys = rs.PARAMETER_KEYS
@@ -214,7 +230,11 @@ def compile_coherent_rs(spec, *, interaction, observable, numerics=None, free_pa
     if not isinstance(numerics, CoherentRSNumerics):
         raise TypeError('Explicit CoherentRSNumerics required')
     table = _table(spec['assets'])
-    mt = TARGET_MASSES[target.pdg]
+    if broad:
+        from .coherent_ar import target_mass
+        mt = target_mass(spec['target_catalogue'],target)
+    else:
+        mt = TARGET_MASSES[target.pdg]
     ml = LEPTON_MASSES[abs(probe)] if current == Current.CC else 0.
     options = dict(mass_number=target.A, target_mass=mt, lepton_mass=ml,
                    current=current.value, modified_pcac=pcac, table=table, constants=CONSTANTS)
@@ -224,7 +244,8 @@ def compile_coherent_rs(spec, *, interaction, observable, numerics=None, free_pa
         def predict(p, x):
             if integrated:
                 rows = jax.lax.map(lambda row: rs.integral(p, row[0], y_order=order,
-                                                          x_order=order+4, x_panels=8, **options), x)
+                                                          x_order=order+4, x_panels=8,
+                                                          bounds=row[1:] if binned else None, **options), x)
             else:
                 rows = jax.vmap(lambda row: rs.density(p, row[0], row[1], row[2], **options))(x)
             return Prediction(*(field[None, :] for field in rows))
@@ -252,12 +273,15 @@ def compile_coherent_rs(spec, *, interaction, observable, numerics=None, free_pa
     fine = prediction_batch(numerics.fine_order)
     coarse = prediction_batch(numerics.order) if integrated else None
     coordinates = ('energy_GeV',) if integrated else ('energy_GeV', 'x', 'y')
-    measure = (Measure((), 'GeV^-2', 'per_nucleus', kind='total',
+    if binned:
+        coordinates += ('x_lower','x_upper','y_lower','y_upper')
+    measure = (Measure((), 'GeV^-2', 'per_nucleus', kind='integral' if binned else 'total',
                        support_description='Deterministic original RS xy support')
                if integrated else Measure(('x', 'y'), 'GeV^-2', 'per_nucleus',
                                           support_description='Native original RS xy density'))
     return CompiledCoherentRS(ALGORITHM, 'Default', spec['reference_profile'], interaction, observable,
                               coordinates, measure, keys, selected, jax.jit(lambda p, x: fine(p, x).total),
                               jax.jit(lambda p, x: coarse(p, x).total) if coarse else None, numerics,
-                              fine, coarse, geometry_tie if not integrated else None,
-                              registry, tuple((key, reads[key]) for key in INACTIVE_READS) if integrated else ())
+                              fine, coarse, geometry_tie if not integrated and not broad else None,
+                              registry, tuple((key, reads[key]) for key in INACTIVE_READS) if integrated else (),
+                              broad)

@@ -66,3 +66,25 @@ stochastic `COHXSec::Integral`, moving nuclear targets, arbitrary
 pion-table deformations and complete tune composition have separate
 qualification requirements. [Native evidence](COHERENT_RS_PORT.md) ·
 [Adapter acceptance](../audit/continuous-campaign-2026-11-09/integral-adapter-tranche/coherent-rs/REPORT.md)
+
+## Heading 14 manifests
+
+The `heading14-rs-v1` manifests use the sealed ion-mass catalogue and expose
+`xy_bin` with columns `(E, x_lower, x_upper, y_lower, y_upper)`. The rule
+intersects the box with live native support, including the modified PCAC
+boundary. The total and density keep their existing names and support signed
+CC/NC ions. Legacy manifests retain their recorded bounds.
+[PCAC on](../config/coherent-rs-heading14-pcac-on.json) ·
+[PCAC off](../config/coherent-rs-heading14-pcac-off.json)
+
+On the heading-14 manifests, the checked operators hold kinematics fixed and
+differentiate `COH-Ma`, `COH-Ro` and `COH-ReImAmpl`. Pion-table knots, PCAC
+support and phase-space endpoints stay fixed in these directions. A finite value at
+one of those fixed boundaries retains its ordinary XML derivatives. Raw
+predictions retain the kinematic boundary diagnostic and legacy manifests
+retain the original conservative operator policy.
+
+Heading-14 manifests accept the literal native WeakMix branch with
+`Current.MIXED` and `native_channel="Weak[CC+NC+interference]"`.
+It uses the NC amplitude, neutral pion and native neutral final-lepton
+branch. Other mixed-current markers are outside this direct interface.

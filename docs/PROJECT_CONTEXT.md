@@ -663,3 +663,23 @@ The completed original headings are **1, 2, 15 and 16: 4 of 22**, with 18
 remaining. The [current campaign](HEADING_CLOSURE_2_14_18.md) continues
 full headings 14 and 18. Catalogue closure does not add numerical physics or
 tune qualification; the C12 anchor and four bounded GVLE profiles are unchanged.
+
+## Original headings 2, 14 and 18 closed (10 November 2026)
+
+The [full-heading closure record](HEADING_CLOSURE_2_14_18.md) accepts the
+complete XML catalogue, coherent-pion/diffractive coverage, and high-energy
+lepton/photon/anomaly-gamma coverage after independent reviews. Coherent
+coverage includes RS, BS, finite-mass BS, Alvarez–Ruso and Rein diffraction,
+complete physical support, direct source branches, XML operators, native
+ownership and routing. The exact public AR adaptive replay passed its unchanged
+combined convergence gate; its saved state graph was independently reconstructed.
+
+The [high-energy interfaces](HEADING18_HIGH_ENERGY.md) retain divergent
+PhotonRES support explicitly and distinguish physical JAX calculations from the
+pinned-platform literal PhotonCOH helper. Final-source migrations reuse saved
+native observations; retained failures and source/runtime exclusions remain visible.
+
+The completed original headings are **1, 2, 14, 15, 16 and 18: 6 of 22**, with
+**16 remaining**. This counts original headings, not implementation subprojects
+or percentage of effort. The C12 anchor, four bounded GVLE profiles and zero
+globally qualified nominal/full-XML tunes remain unchanged.

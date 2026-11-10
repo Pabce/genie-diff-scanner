@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "family_contract": "heading18-v1",
+  "algorithm": "genie::HENuElPXSec",
+  "configuration": "Default",
+  "reference_profile": "Native high-energy lepton generated radiative chart",
+  "parameters": {},
+  "selectors": {
+    "XSec-Integrator": "genie::HELeptonXSec/Default",
+    "assume_free_electron": false
+  },
+  "assets": {},
+  "constants": {
+    "born": {
+      "fermi_constant": 1.16639e-05,
+      "mass_w": 80.385,
+      "mass_z": 91.1876,
+      "width_w": 2.07002,
+      "width_z": 2.48009
+    },
+    "electron_mass": 0.0005109989461,
+    "outgoing_masses_GeV": {
+      "11": 0.0005109989461,
+      "13": 0.1056583745,
+      "15": 1.77686,
+      "211": 0.13957018
+    }
+  }
+}

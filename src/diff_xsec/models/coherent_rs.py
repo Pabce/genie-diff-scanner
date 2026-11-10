@@ -153,7 +153,7 @@ def _edges(cuts):
 
 
 def nodes(energy,*,target_mass,lepton_mass,current,modified_pcac,table,constants,
-          y_order=12,x_order=16,x_panels=8):
+          y_order=12,x_order=16,x_panels=8,bounds=None):
     """Live log-pion-momentum and log-x rule for the native xy measure.
 
     Every native pion-table breakpoint is explicit. Modified PCAC support is
@@ -165,6 +165,12 @@ def nodes(energy,*,target_mass,lepton_mass,current,modified_pcac,table,constants
         raise ValueError('Static quadrature counts >=2 required')
     c=constants;e=jnp.asarray(energy);es=jnp.where(e>0,e,10.)
     xl,xh,yl,yh,above,_=limits(es,target_mass,lepton_mass,current=current,constants=c)
+    if bounds is not None:
+        bx0,bx1,by0,by1 = bounds
+        xl,xh = jnp.maximum(xl,bx0),jnp.minimum(xh,bx1)
+        yl,yh = jnp.maximum(yl,by0),jnp.minimum(yh,by1)
+        above = above & (xh > xl)
+        xl,xh = jnp.where(above,xl,.1),jnp.where(above,xh,.1)
     if current=='CC' and modified_pcac:yh=jnp.minimum(yh,1-lepton_mass**2/(2*c.nucleon_mass*es*xh))
     opened=above&(e>0)&(yh>yl)
     low=jnp.where(opened,yl,.2);high=jnp.where(opened,yh,.2);en=jnp.where(opened,es,10.)
@@ -190,7 +196,7 @@ def nodes(energy,*,target_mass,lepton_mass,current,modified_pcac,table,constants
 
 
 def integral(parameters,energy,*,mass_number,target_mass,lepton_mass,current,
-             modified_pcac,table,constants,y_order=12,x_order=16,x_panels=8):
+             modified_pcac,table,constants,y_order=12,x_order=16,x_panels=8,bounds=None):
     """Raw deterministic native-domain total, GeV^-2 per nucleus.
 
     numerical_error is NaN: the fixed rule alone estimates no error. Promotion
@@ -199,9 +205,15 @@ def integral(parameters,energy,*,mass_number,target_mass,lepton_mass,current,
     _selectors(parameters,mass_number,current,modified_pcac,table)
     if table is None:return Result(jnp.nan,Status.MISSING_ASSET,Status.MISSING_ASSET,jnp.nan)
     good=_valid(parameters,jnp.asarray(energy),jnp.asarray(target_mass),jnp.asarray(lepton_mass),table,constants)
+    if bounds is not None:
+        bounds = jnp.asarray(bounds)
+        if bounds.shape != (4,):
+            raise ValueError('RS bins require [x lower, x upper, y lower, y upper]')
+        good &= jnp.all(jnp.isfinite(bounds)) & (bounds[1] >= bounds[0]) & (bounds[3] >= bounds[2])
+        bounds = jnp.where(good,bounds,jnp.asarray([0.,0.,0.,0.]))
     e=jnp.where(good,energy,10.);mt=jnp.where(good,target_mass,10.);ml=jnp.where(good,lepton_mass,0.)
     pp={k:jnp.where(good,v,1.) for k,v in parameters.items()}
-    nd=nodes(e,target_mass=mt,lepton_mass=ml,current=current,modified_pcac=modified_pcac,table=table,constants=constants,y_order=y_order,x_order=x_order,x_panels=x_panels)
+    nd=nodes(e,target_mass=mt,lepton_mass=ml,current=current,modified_pcac=modified_pcac,table=table,constants=constants,y_order=y_order,x_order=x_order,x_panels=x_panels,bounds=bounds)
     active=nd.weights!=0
     raw=_raw(pp,jnp.where(nd.nonempty,e,10.),jnp.where(active,nd.x,.1),jnp.where(active,nd.y,.5),mass_number=mass_number,lepton_mass=ml,current=current,modified_pcac=modified_pcac,table=table,constants=constants)
     value=jnp.sum(jnp.where(active,nd.weights*raw,0.))

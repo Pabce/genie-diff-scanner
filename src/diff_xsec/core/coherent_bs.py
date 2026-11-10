@@ -8,6 +8,7 @@ from pathlib import Path
 import jax
 import jax.numpy as jnp
 
+from .coherent_current import is_native_weak_mix
 from .compiled import CompiledModel, Numerics
 from .contracts import Current, Interaction, Measure, Prediction, Status
 from ..models import coherent_bs as point, coherent_bs_integrals as total
@@ -153,6 +154,8 @@ class CompiledCoherentBS(CompiledModel):
         return Prediction(fine.values, status, gradient, error)
 
     def _operators(self, parameters, points):
+        if len(set(self.free_parameters)) != len(self.free_parameters) or not set(self.free_parameters) <= set(self.parameter_names):
+            raise ValueError('Select unique owning Berger–Sehgal XML coordinates')
         if set(self.free_parameters).intersection(self.inactive_parameters):
             raise ValueError('Inactive XML reads cannot be selected for derivatives')
         p, x = self._validate(parameters, points)
@@ -232,7 +235,8 @@ def compile_coherent_bs(spec, *, interaction, observable, numerics=None, free_pa
         raise TypeError('Typed Interaction required')
     fields = ('schema_version', 'algorithm', 'configuration', 'reference_profile',
               'parameters', 'selectors', 'assets', 'constants')
-    _exact(spec, fields, 'Berger–Sehgal manifest')
+    broad=spec.get('family_contract')=='heading14-bs-v1'
+    _exact(spec, fields + (('family_contract','target_catalogue') if broad else ()), 'Berger–Sehgal manifest')
     if type(spec['schema_version']) is not int or spec['schema_version'] != 1:
         raise ValueError('Unsupported manifest schema')
     if (spec['algorithm'], spec['configuration']) != (ALGORITHM, 'Default'):
@@ -244,23 +248,31 @@ def compile_coherent_bs(spec, *, interaction, observable, numerics=None, free_pa
     use_rs = selectors['COH-UseRSPionXSec']
     if type(use_rs) is not bool or selectors['XSec-Integrator'] != 'genie::COHXSec/Default':
         raise NotImplementedError('Explicit pion response and named COHXSec dependency required')
-    if interaction.process != 'COH' or interaction.hit_pdg is not None or interaction.native_channel is not None:
+    mixed = broad and is_native_weak_mix(interaction)
+    current = Current.NC if mixed else interaction.current
+    if (interaction.process != 'COH' or interaction.hit_pdg is not None
+            or (interaction.native_channel is not None and not mixed)):
         raise ValueError('Inclusive coherent interaction requires no hit species or channel selector')
-    if interaction.current not in (Current.CC, Current.NC) or abs(interaction.probe_pdg) not in LEPTON_MASSES:
+    if (current not in (Current.CC, Current.NC) or type(interaction.probe_pdg) is not int
+            or abs(interaction.probe_pdg) not in LEPTON_MASSES):
         raise NotImplementedError('Signed neutrino CC or NC required')
-    if interaction.target.kind != 'nucleus' or interaction.target.pdg not in TARGET_MASSES:
-        raise NotImplementedError('Stationary C12 or Ar40 required')
-    if observable not in (POINT_OBSERVABLE, TOTAL_OBSERVABLE):
-        raise NotImplementedError('Only Q²/y density or support-split total is supported')
-    integrated = observable == TOTAL_OBSERVABLE
-    if integrated and (interaction.target.pdg != 1000060120 or interaction.probe_pdg != 14):
+    if (interaction.target.kind != 'nucleus' or interaction.target.A<2 or
+            (not broad and interaction.target.pdg not in TARGET_MASSES)):
+        raise NotImplementedError('A stationary supported nuclear ion is required')
+    uncapped=broad and observable in ('full_support_total','q2y_bin')
+    binned=uncapped and observable=='q2y_bin'
+    if observable not in (POINT_OBSERVABLE, TOTAL_OBSERVABLE) and not uncapped:
+        raise NotImplementedError('Unknown checked non-FM Q²/y observable')
+    capped=observable==TOTAL_OBSERVABLE
+    integrated=capped or uncapped
+    if not broad and capped and (interaction.target.pdg != 1000060120 or interaction.probe_pdg != 14):
         raise NotImplementedError('Support-split total is bounded to C12 muon neutrino')
-    keys = total.PARAMETER_KEYS if integrated else point.PARAMETER_KEYS
+    keys = total.PARAMETER_KEYS if capped else point.PARAMETER_KEYS
     # The two response manifests declare both observables' source consumers.
     _exact(spec['parameters'], total.PARAMETER_KEYS, 'Configured XML consumers')
     if not all(type(v) in (int, float) and math.isfinite(v) for v in spec['parameters'].values()):
         raise ValueError('Finite scalar XML defaults required')
-    inactive = ('CabibboAngle',) if interaction.current == Current.NC else ()
+    inactive = ('CabibboAngle',) if current == Current.NC else ()
     active = tuple(k for k in keys if k not in inactive)
     selected = active if free_parameters is None else tuple(free_parameters)
     if len(set(selected)) != len(selected) or not set(selected) <= set(active):
@@ -275,18 +287,28 @@ def compile_coherent_bs(spec, *, interaction, observable, numerics=None, free_pa
     if not isinstance(numerics, CoherentBSNumerics):
         raise TypeError('Explicit CoherentBSNumerics required')
     fit, table = _load_asset(spec['assets'])
-    mt = TARGET_MASSES[interaction.target.pdg]
-    ml = LEPTON_MASSES[abs(interaction.probe_pdg)] if interaction.current == Current.CC else 0.
+    if broad:
+        from .coherent_ar import target_mass
+        mt=target_mass(spec['target_catalogue'],interaction.target)
+    else:
+        mt=TARGET_MASSES[interaction.target.pdg]
+    ml = LEPTON_MASSES[abs(interaction.probe_pdg)] if current == Current.CC else 0.
     options = dict(mass_number=interaction.target.A, target_mass=mt, lepton_mass=ml,
-                   current=interaction.current.value, use_rs_pion_xsec=use_rs, fit=fit,
+                   current=current.value, use_rs_pion_xsec=use_rs, fit=fit,
                    nucleus_table=table if not use_rs else None, constants=CONSTANTS)
 
     def prediction_batch(order):
         @jax.jit
         def predict(p, x):
             if integrated:
-                rows = jax.lax.map(lambda row: total.integral(p, row[0], y_order=order, q_order=order,
-                                                             y_panels=8, q_panels=6, **options), x)
+                def at_row(row):
+                    parameters=dict(p)
+                    if uncapped:
+                        parameters[CAP]=1.
+                    return total.integral(parameters,row[0],y_order=order,q_order=order,
+                                          y_panels=8,q_panels=6,owner_cut=capped,
+                                          bounds=row[1:] if binned else None,**options)
+                rows=jax.lax.map(at_row,x)
             else:
                 rows = jax.vmap(lambda row: point.density(p, row[0], row[1], row[2], **options))(x)
             return Prediction(*(field[None, :] for field in rows))
@@ -298,14 +320,46 @@ def compile_coherent_bs(spec, *, interaction, observable, numerics=None, free_pa
                                                fit=fit, table=options['nucleus_table'], use_rs=use_rs,
                                                orders=(numerics.order, numerics.fine_order)))(x[:, 0])
 
+    def differentiated_capped(order):
+        def raw_value(parameters, energy):
+            return total.integral(parameters,energy,y_order=order,q_order=order,**options).value
+
+        value=jax.custom_jvp(raw_value)
+
+        def derivative(primals,tangents):
+            parameters,energy=primals
+            direction,energy_direction=tangents
+            zero=jax.custom_derivatives.SymbolicZero
+            smooth={key:parameters[key] for key in point.PARAMETER_KEYS}
+            seeds={key:jnp.zeros_like(v) if isinstance(direction[key],zero) else direction[key]
+                   for key,v in smooth.items()}
+            def at(p,e):
+                return raw_value({**p,CAP:parameters[CAP]},e)
+            if isinstance(energy_direction,zero):
+                primal,tangent=jax.jvp(lambda p:at(p,energy),(smooth,),(seeds,))
+            else:
+                primal,tangent=jax.jvp(at,(smooth,energy),(seeds,energy_direction))
+            if not isinstance(direction[CAP],zero):
+                tangent+=total.q_cap_face(parameters,energy,y_order=order,**options)*direction[CAP]
+            return primal,tangent
+
+        value.defjvp(derivative,symbolic_zeros=True)
+        return jax.jit(lambda p,x:jax.lax.map(lambda row:value(p,row[0]),x))
+
     fine = prediction_batch(numerics.fine_order)
     coarse = prediction_batch(numerics.order) if integrated else None
     coordinates = ('energy_GeV',) if integrated else ('energy_GeV', 'Q2_GeV2', 'y')
-    measure = (Measure((), 'GeV^-2', 'per_nucleus', kind='total',
+    if binned:
+        coordinates += ('Q2_lower_GeV2','Q2_upper_GeV2','y_lower','y_upper')
+    measure = (Measure((), 'GeV^-2', 'per_nucleus', kind='integral' if binned else 'total',
                        support_description='Deterministic non-FM Q²/y support projection') if integrated else
                Measure(('Q2', 'y'), 'GeV^-4', 'per_nucleus',
                        support_description='Native non-FM Q²/y density with 100 fixed logarithmic t cells'))
+    fine_value=jax.jit(lambda p,x:fine(p,x).total)
+    coarse_value=jax.jit(lambda p,x:coarse(p,x).total) if coarse else None
+    if broad and capped:
+        fine_value=differentiated_capped(numerics.fine_order)
+        coarse_value=differentiated_capped(numerics.order)
     return CompiledCoherentBS(ALGORITHM, 'Default', spec['reference_profile'], interaction, observable,
-                              coordinates, measure, keys, selected, jax.jit(lambda p,x: fine(p,x).total),
-                              jax.jit(lambda p,x: coarse(p,x).total) if coarse else None, numerics,
-                              fine, coarse, inactive, cap_domain if integrated else None)
+                              coordinates, measure, keys, selected, fine_value, coarse_value, numerics,
+                              fine, coarse, inactive, cap_domain if capped and not broad else None)

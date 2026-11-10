@@ -74,3 +74,28 @@ non-FM density. The native stochastic `COHXSec::Integral`, the finite-mass
 model, arbitrary geometry or table derivatives, and complete tune
 composition retain their separate qualification requirements.
 [Density evidence](COHERENT_BS_PORT.md) · [Total evidence](COHERENT_BS_INTEGRALS.md)
+
+## Heading 14 manifests
+
+The `heading14-bs-v1` manifests use the sealed ion-mass catalogue for all
+signed weak coherent channels. `q2y_bin` takes `(E, Q2_lower, Q2_upper,
+y_lower, y_upper)`. `full_support_total` and `q2y_bin` integrate the native
+density without the numerical owner Q² rectangle. `support_split_total`
+keeps that rectangle and its separate active upper cap. Both constructions
+retain the original non-FM 100-cell t measure. Legacy manifests retain the
+recorded profiles.
+[Carbon response](../config/coherent-bs-heading14-carbon.json) ·
+[RS-style response](../config/coherent-bs-heading14-rs.json)
+
+For a cap above the owner's lower Q² edge, its XML derivative integrates the
+native density on the upper face over the supported y intervals. The affine
+x, COM and response boundaries and the charged-current PCAC boundary
+intersect a fixed cap at isolated y values. The face integral therefore has
+the same limit from both cap directions, including when a quadrature split
+coincides with that cap. Each operator checks the face at both numerical
+orders. The legacy manifests retain their original cap-domain checks.
+
+Heading-14 manifests accept the literal native WeakMix branch with
+`Current.MIXED` and `native_channel="Weak[CC+NC+interference]"`.
+It uses the NC amplitude, neutral pion and native neutral final-lepton
+branch. Other mixed-current markers are outside this direct interface.

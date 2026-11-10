@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "algorithm": "genie::PhotonCOHPXSec",
+  "configuration": "Default",
+  "reference_profile": "GENIE-b230cbdd/photon-coh/complete-chart",
+  "parameters": {},
+  "selectors": {
+    "XSec-Integrator": "genie::HELeptonXSec/Default",
+    "assume_free_nucleon": false
+  },
+  "assets": {},
+  "constants": {
+    "born": {
+      "fermi_constant": 1.16639e-05,
+      "mass_w": 80.385,
+      "mass_z": 91.1876,
+      "width_w": 2.07002,
+      "width_z": 2.48009
+    },
+    "proton_mass": 0.938272081,
+    "neutron_mass": 0.939565413,
+    "electron_mass": 0.0005109989461,
+    "muon_mass": 0.1056583745,
+    "tau_mass": 1.77686,
+    "fermi_unit": 5.067730717679395
+  },
+  "family_contract": "heading18-v1"
+}

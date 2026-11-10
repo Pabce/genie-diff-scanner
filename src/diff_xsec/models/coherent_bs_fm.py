@@ -13,7 +13,8 @@ from .coherent_bs import (PARAMETER_KEYS,Constants,PionNucleonFit,PionNucleusTab
     pion_nucleon_cross_sections,pion_nucleus_dsigma_dt,_valid)
 
 def density(parameters,energy,q2,y,t,*,mass_number,target_mass,lepton_mass,current,
-            use_rs_pion_xsec,fit,nucleus_table,constants):
+            use_rs_pion_xsec,fit,nucleus_table,constants,signed_native_compatibility=False,
+            literal_angular=False,physical_angular=False):
     """Native d³σ/dQ²dy dt, GeV^-6 per nucleus, stationary lab energy.
 
     `use_rs_pion_xsec` selects RS-style nuclear scaling of the Berger fit;
@@ -48,8 +49,13 @@ def density(parameters,energy,q2,y,t,*,mass_number,target_mass,lepton_mass,curre
     ppi=jnp.sqrt(jnp.where(ppi2>0,ppi2,1.));ppi=jnp.where(ppi2>0,ppi,0.)
     recoil=pn-epi
     denominator=2*(recoil*epi-ppi*jnp.sqrt(recoil*recoil+pt))
-    costheta=(pt-pq-mpi*mpi)/jnp.where(denominator!=0,denominator,1.)
+    numerator=pt-pq-mpi*mpi
+    costheta=numerator/jnp.where(denominator!=0,denominator,1.)
     angular=(denominator!=0)&(costheta>=-1)&(costheta<=1)
+    if literal_angular:
+        # Native IEEE nonzero/0 is rejected by the comparisons. Exact 0/0
+        # passes both comparisons, leaving the native response arithmetic.
+        angular|=(denominator==0)&(numerator==0)
     total,elastic=pion_nucleon_cross_sections(epi,current=current,fit=fit,constants=c)
     a13=mass_number**(1/3);ro2=(ro*c.fermi)**2;absorption=jnp.exp(-9*a13*(total-elastic)/(16*jnp.pi*ro2));slope=.33333*ro2*a13*a13
     rs=mass_number**2*absorption/(16*jnp.pi)*total**2*jnp.exp(-slope*pt)
@@ -63,9 +69,11 @@ def density(parameters,energy,q2,y,t,*,mass_number,target_mass,lepton_mass,curre
         qmin=sl*sl*yp/(1-yp);correction=(ga-.5*qmin/(pq+c.pion_mass**2))**2+.25*yp*qmin*(pq-qmin)/(pq+c.pion_mass**2)**2
         value=value/(ga*ga)*jnp.cos(jnp.where(good,parameters['CabibboAngle'],0.))**2*2*jnp.where(pq>qmin,correction,0.)
     value=jnp.where(active&angular,value,0.)
-    # A zero costheta denominator makes the literal native comparisons NaN.
-    # Retain that degenerate geometry as unqualified, never a physical zero.
-    value=jnp.where(active&(denominator==0),jnp.nan,value)
-    status=jnp.where(~good,Status.INVALID_INPUT,jnp.where(~jnp.isfinite(value)|(value<0),Status.UNQUALIFIED,jnp.where(value==0,Status.PHYSICAL_ZERO,Status.OK)))
+    # Exact 0/0 is a singular physical point. A nonzero numerator over zero
+    # instead gives |cosθ|=∞ and is excluded by the native comparisons.
+    if not literal_angular:
+        degenerate=(denominator==0)&((numerator==0)|(not physical_angular))
+        value=jnp.where(active&degenerate,jnp.nan,value)
+    status=jnp.where(~good,Status.INVALID_INPUT,jnp.where(~jnp.isfinite(value)|((value<0)&(not signed_native_compatibility)),Status.UNQUALIFIED,jnp.where(value==0,Status.PHYSICAL_ZERO,Status.OK)))
     # No arbitrary geometry/table derivative certificate before boundary audit.
     return Result(jnp.where(good,value,jnp.nan),status,jnp.where(status>1,status,Status.UNQUALIFIED),jnp.nan)

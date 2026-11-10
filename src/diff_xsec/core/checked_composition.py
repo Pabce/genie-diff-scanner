@@ -45,16 +45,24 @@ class CheckedCompiledSum(CompiledSum):
     def _derivative_inputs(self, parameters, points):
         x, children = self._children(parameters, points)
         prediction = self._predictions(children, x)
-        available = ((prediction.gradient_status == Status.OK) |
-                     (prediction.gradient_status == Status.PHYSICAL_ZERO))
-        # A finite signed value is valid. No failure status, including a raw
-        # UNQUALIFIED supplied by a child, is replaced using numeric finiteness.
-        if not bool(jnp.all(jnp.isfinite(prediction.total))) or not bool(jnp.all(available)):
+        # Check all required values even when the requested operator has no
+        # dependency on a component. Signed finite values remain valid.
+        if not bool(jnp.all(jnp.isfinite(prediction.total))):
             raise ValueError('Derivative unavailable for a required component prediction')
         selected = []
-        for (model, p), binding in zip(children, self.bindings):
+        for i, ((model, p), binding) in enumerate(zip(children, self.bindings)):
             local = tuple(key for key in model.free_parameters if binding[key] in self.free_parameters)
-            selected.append((replace(model, free_parameters=local), p, tuple(binding[key] for key in local)))
+            if not local:
+                continue
+            if local == model.free_parameters:
+                gradient = prediction.gradient_status[i]
+            else:
+                model = replace(model, free_parameters=local)
+                gradient = model.evaluate(p, x).gradient_status
+            available = (gradient == Status.OK) | (gradient == Status.PHYSICAL_ZERO)
+            if not bool(jnp.all(available)):
+                raise ValueError('Derivative unavailable for a required component prediction')
+            selected.append((model, p, tuple(binding[key] for key in local)))
         return x, prediction, tuple(selected)
 
     def jacobian(self, parameters, points):

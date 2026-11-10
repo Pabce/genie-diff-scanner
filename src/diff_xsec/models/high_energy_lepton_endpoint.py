@@ -9,13 +9,14 @@ The established open-square module remains unchanged.
 import jax.numpy as jnp
 from jax.scipy.special import gammaln
 from . import high_energy_born as born
-from .high_energy_lepton import channels,Channel,EULER_GAMMA
+from .high_energy_lepton import channels,pion_proxy,valid_direct_channel,EULER_GAMMA
 from ..core.contracts import Prediction,Status,Target
 
 
 def prediction(parameters,channel,energy,n1,n2,*,constants,electron_mass,
-               outgoing_mass,target,assume_free_electron=False):
-    if channel not in channels():raise NotImplementedError('Explicit native generated electron channel required')
+               outgoing_mass,target,assume_free_electron=False,allow_direct=False):
+    if channel not in channels() and not (allow_direct and valid_direct_channel(channel)):
+        raise NotImplementedError('Explicit native electron channel required')
     keys={'Xsec-Wmin'} if channel.model=='GLRES' else set()
     if set(parameters)!=keys:raise ValueError('Exact active continuous XML closure required')
     if not isinstance(target,Target):raise TypeError('Explicit target required')
@@ -45,7 +46,7 @@ def prediction(parameters,channel,energy,n1,n2,*,constants,electron_mass,
     elif channel.current=='CC':index=1
     else:index=4 if channel.probe>0 else 5
     value=jnp.pi/4./(s-mis*mis)*pdf_soft*jnp.maximum(0.,amplitudes[...,index])
-    if channel.outgoing_pdg==211:
+    if pion_proxy(channel):
         supported &= jnp.sqrt(jnp.maximum(sr,0.))>=parameters['Xsec-Wmin']
         value*=64.41/10.63
     if not assume_free_electron:value*=target.Z

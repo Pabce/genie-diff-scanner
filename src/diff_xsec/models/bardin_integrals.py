@@ -80,3 +80,20 @@ def energy_bin(parameters,energy,lower,upper,**options):
     valid=jnp.isfinite(lower)&jnp.isfinite(upper)&(lower>=0)&(lower<=upper)
     value=integral(parameters,energy,1-upper/energy,1-lower/energy,**options)
     return jnp.where(valid,value,jnp.nan)
+
+
+def native_cut_total(parameters,energy,*,constants=bardin_imd.Constants(),
+                     final_mass=bardin_imd.leptonic.MUON_MASS,
+                     epsilon=bardin_imd.leptonic.NATIVE_Y_EPSILON,**options):
+    """Deterministic native-cut projection with explicitly supplied count.
+
+    Reversed bounds above the threshold are invalid. Native owning adaptive
+    totals can still return a scalar there; it is retained only by the oracle.
+    """
+    e=jnp.asarray(energy)
+    lower,upper=bardin_imd.leptonic.native_leptonic_y_bounds(
+        e,final_mass,electron_mass=constants.electron_mass,epsilon=epsilon)
+    threshold=(constants.muon_mass**2-constants.electron_mass**2)/(2*constants.electron_mass)
+    result=integral(parameters,e,lower,upper,constants=constants,final_mass=final_mass,
+                    epsilon=epsilon,**options)
+    return jnp.where(jnp.isfinite(e)&(e>0),jnp.where(e>threshold,result,0.),jnp.nan)

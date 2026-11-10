@@ -117,3 +117,13 @@ the source cites Strumia/Vissani, Phys. Lett. B564 (2003), and
 Kolbe/Langanke/Vogel, Phys. Rev. D66 (2002). This is local independent numerical
 implementation and source-identified reference output. No publication or
 redistribution permission is asserted.
+
+## Checked source-domain extensions
+
+The [versioned common interface](COMPILED_LEPTONIC_IBD.md) adds SV
+energy/cosine rectangles, KLV total-only compilation and immutable native-map
+routing. Explicit corrected isotope lookup is available as a distinct
+policy. The literal default preserves native compatibility. The all-target
+observer checks the loaded PDG target catalogue, and the source rule accounts
+for every canonical key the native loader can visit. The native repeated
+configuration diagnostic also retains its stale-refinement behavior.

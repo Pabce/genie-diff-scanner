@@ -44,6 +44,10 @@ def radiative_term(re,r,y,*,li2_order=64,li2_profile='converged'):
     """Fa on the open internal domain 0<r<y<1 and re>0."""
     if li2_profile=='converged':li=lambda z:li2_truncated(z,order=li2_order)
     elif li2_profile=='native_qk31':li=lambda z:bardin_quadrature.native_li2(z).value
+    elif li2_profile=='native_qk31_ordered':
+        from jax.lax import optimization_barrier
+        r,y=optimization_barrier((r,y))
+        li=lambda z:bardin_quadrature.native_li2_ordered(optimization_barrier(z))[0]
     else:raise ValueError('Explicit converged or native_qk31 Li2 profile required')
     pp=polynomials(r,y);ry=r/y;yr=y/r
     return ((1-r)*(jnp.log(y*y/(r*re))*jnp.log1p(-ry)+jnp.log(yr)*jnp.log1p(-y)-li(r)+li(y)+li((r-y)/(1-y))+1.5*(1-r)*jnp.log1p(-r))
@@ -90,3 +94,26 @@ def density(parameters,energy,y,*,probe=14,electrons=1,constants=Constants(),
     re=jnp.where(accepted,re,1e-5);r=jnp.where(accepted,r,.4)
     value=2*gf*gf*me*e/jnp.pi*((1-r)+alpha/jnp.pi*radiative_term(re,r,ys,li2_order=li2_order,li2_profile=li2_profile))*electrons
     return jnp.where(valid,jnp.where(accepted,value,0.),jnp.nan)
+
+
+def native_mesh_density_envelope(energy,y,*,constants=Constants(),final_mass=leptonic.MUON_MASS,
+                                 epsilon=leptonic.NATIVE_Y_EPSILON,electrons=1):
+    """Radiative rate uncertainty from unresolved first-panel tie ordering."""
+    e,y=map(jnp.asarray,(energy,y))
+    me,mm,gf,alpha=constants
+    safe_e=jnp.where(jnp.isfinite(e)&(e>0),e,20.)
+    re=.5*me/safe_e
+    r=(mm*mm/(me*me))*re
+    yb=1-y
+    threshold=jnp.maximum(0.,.5*(mm*mm-me*me)/me)
+    phase_hi=1-(final_mass*final_mass+me*me)/(2*me*safe_e)-epsilon
+    accepted=((e>threshold)&(y>=epsilon)&(y<=phase_hi)&(yb>=r+re)&
+              (yb<=jnp.minimum(1+re+r*re/(1+re),1-1e-5)))
+    es=jnp.where(accepted,e,20.)
+    yb=jnp.where(accepted,yb,.8)
+    r=jnp.where(accepted,r,.4)
+    gap=bardin_quadrature.native_mesh_value_envelope
+    first=gap(r)+gap(yb)+gap((r-yb)/(1-yb))
+    second=gap((1-r/yb)/(1-r))+gap((yb-r)/(1-r))
+    value=2*gf**2*me*es/jnp.pi*electrons*(alpha/jnp.pi)*(first+.5*(1+3*r)*second)
+    return jnp.where(accepted,value,0.)

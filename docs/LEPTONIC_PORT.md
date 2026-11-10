@@ -117,3 +117,12 @@ existing output directory. The 12 focused tests also cover malformed inputs,
 unsupported parameter/current selections, physical zero, target multiplicity,
 native-total versus raw-support differences, JVP/VJP, moving bin edges and
 leading-component-axis `.total` behavior.
+
+## Checked source-domain extensions
+
+The versioned [common leptonic and IBD interface](COMPILED_LEPTONIC_IBD.md)
+adds native-y bins, outgoing spectra and annihilation energy/cosine
+rectangles. The new native-cut total restores the requested electron count
+while the literal native-total projection retains the native clone count.
+The owning native integrator is independently observed through the
+[heading 16 evidence](../audit/heading-closure-2026-11-10/heading16-leptonic-ibd/ACCEPTANCE_MATRIX.md).

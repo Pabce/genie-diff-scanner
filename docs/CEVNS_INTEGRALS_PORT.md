@@ -1,5 +1,9 @@
 # Checked Patton CEvNS numerical integration
 
+The original bounded evidence below is retained. The [full heading 15 interface
+and qualification](CEVNS_HEADING15.md) extends target, numerical and dispatch
+coverage while preserving these reference results.
+
 `models/cevns_integrals.py` adds numerical acceptance to the unchanged
 [direct Patton kernel](CEVNS_PORT.md). Its checks compare fixed quadrature rules;
 the differences are error estimates, not rigorous bounds or model uncertainty.

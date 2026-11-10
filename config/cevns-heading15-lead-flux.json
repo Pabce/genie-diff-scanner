@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "algorithm": "genie::PattonCEvNSPXSec",
+  "configuration": "Default",
+  "reference_profile": "heading15/lead-flux",
+  "parameters": {
+    "nuclear-density-moment-gsl-upper-limit": 10.0
+  },
+  "inactive_parameters": {
+    "WeinbergAngle": 0.501716712132
+  },
+  "constants": {
+    "gf": 1.16639e-05,
+    "hbarc": 0.19732698040000002,
+    "radius_coefficient": 6.081276861215274,
+    "q2_min": 1e-12
+  },
+  "target_mass_GeV": 193.6871218,
+  "selectors": {
+    "XSec-Integrator": "genie::CEvNSXSec/Default"
+  },
+  "numerical_profile": "converged",
+  "target_pdg": 1000822080,
+  "assets": {
+    "target_catalogue": "config/cevns-heading15-target-catalogue.json"
+  },
+  "flux": {
+    "energy_knots_GeV": [
+      0.0,
+      0.005,
+      0.03,
+      0.18,
+      0.8
+    ],
+    "heights": [
+      0.0,
+      1.0,
+      2.0,
+      0.35,
+      0.0
+    ],
+    "normalize": true,
+    "units": "relative/GeV"
+  }
+}

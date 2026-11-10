@@ -58,7 +58,10 @@ class CompiledCEvNS(CompiledModel):
     assessment_kernel: object = None
     prediction_kernel: object = None
     inactive_parameters: tuple = ('WeinbergAngle',)
-    parameter_dispositions: tuple = tuple(c.PARAMETER_DISPOSITIONS.items())
+    parameter_dispositions: tuple = tuple(c.PARAMETER_DISPOSITIONS.items()) + (
+        ('FermiConstant', 'inherited metadata; native uses compiled kGF'),
+        ('FineStructureConstant', 'inherited metadata; no Patton read'),
+    )
     parameter_registry: tuple = (
         Parameter(ALGORITHM, 'optional XML', UPPER, activity='active', units='dimensionless'),
         Parameter(ALGORITHM, 'Common XML', 'WeinbergAngle', activity='inactive', units='radians'),
@@ -72,6 +75,8 @@ class CompiledCEvNS(CompiledModel):
         return self.assessment_kernel(parameters, points)[0]
 
     def _operators(self, parameters, points):
+        if self.free_parameters not in ((), (UPPER,)):
+            raise ValueError('Only the active upper-limit XML coordinate can be selected')
         p, x = self._validate(parameters, points)
         prediction, derivative, _ = self.assessment_kernel(p, x)
         if not bool(jnp.all(prediction.gradient_status <= Status.PHYSICAL_ZERO)):
@@ -98,6 +103,10 @@ class CompiledCEvNS(CompiledModel):
 
 
 def compile_cevns(spec, *, interaction, observable, numerics=None, free_parameters=None):
+    if 'numerical_profile' in spec:
+        from .cevns_extended import compile_extended
+        return compile_extended(spec, interaction=interaction, observable=observable,
+                                numerics=numerics, free_parameters=free_parameters)
     if not jax.config.x64_enabled:
         raise ValueError('CEvNS requires JAX x64')
     if not isinstance(interaction, Interaction):

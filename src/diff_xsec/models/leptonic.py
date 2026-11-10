@@ -276,3 +276,110 @@ def imd_annihilation_native_total(parameters, energy, *, probe=-12, final_lepton
              & _valid(energy, me, options.get("fermi_constant", FERMI_CONSTANT), options.get("electrons", 1))
              & jnp.isfinite(mm) & (mm > me))
     return jnp.where(valid, value, jnp.nan)
+
+
+def _angular_energy_segments(lower, upper, cosine_lower, cosine_upper, *, mass, boost_ratio, offset,
+                             forward_discriminant=None):
+    """Partition a massive two-body curve c(U)=((1+r)U+b)/sqrt(U²-m²).
+
+    Both roots of the squared boundary equation are retained. Testing the
+    signed cosine in each open segment discards the spurious sign roots and
+    handles a turning point without assuming monotone outgoing angle.
+    """
+    if forward_discriminant is not None:
+        return _conditioned_angular_segments(lower, upper, cosine_lower, cosine_upper, mass,
+                                             boost_ratio, offset, forward_discriminant)
+    a = 1 + boost_ratio
+
+    def roots(c):
+        quadratic = (1-c+boost_ratio)*(1+c+boost_ratio)
+        discriminant = offset**2 - quadratic*mass**2
+        real = discriminant >= 0
+        root = jnp.where(discriminant > 0,
+                         jnp.sqrt(jnp.where(discriminant > 0, discriminant, 1.)), 0.)
+        midpoint = -a*offset
+        half_width = jnp.abs(c)*root
+        return [jnp.where(real, jnp.clip((midpoint-half_width)/quadratic, lower, upper), lower),
+                jnp.where(real, jnp.clip((midpoint+half_width)/quadratic, lower, upper), lower)]
+
+    edges = jnp.sort(jnp.stack([lower, upper, *roots(cosine_lower), *roots(cosine_upper)]))
+    start, end = edges[:-1], edges[1:]
+    midpoint = start + (end-start)/2
+    momentum = jnp.sqrt(jnp.where(midpoint > mass, (midpoint-mass)*(midpoint+mass), 1.))
+    cosine = (a*midpoint+offset)/momentum
+    # A physical endpoint may round a unit cosine by a few ulps. The
+    # interval test takes place in the interior after exact edge partition.
+    cosine = jnp.clip(cosine, -1., 1.)
+    keep = (cosine_upper > cosine_lower) & (end > start) & (midpoint > mass) & (cosine >= cosine_lower) & (cosine <= cosine_upper)
+    return start, jnp.where(keep, end, start)
+
+
+def _conditioned_angular_segments(lower, upper, c0, c1, mass, ratio, offset, forward):
+    """Resolve extremely forward massive two-body cones without subtracting b²−A m²."""
+    a = 1 + ratio
+
+    def quadratic(c):
+        leading = (1-c+ratio)*(1+c+ratio)
+        # D(1) is supplied from the factored Källén discriminant.
+        discriminant = forward - mass**2*(1-c)*(1+c)
+        center = -(a*offset)/leading
+        return leading, discriminant, center
+
+    def roots(c):
+        leading, discriminant, center = quadratic(c)
+        width = jnp.abs(c)*jnp.sqrt(jnp.maximum(discriminant, 0.))/leading
+        high = center+width
+        low = (offset**2+(c*mass)**2)/(leading*high)
+        return [jnp.where(discriminant >= 0, jnp.clip(root, lower, upper), lower) for root in (low, high)]
+
+    edges = jnp.sort(jnp.stack([lower, upper, *roots(c0), *roots(c1)]))
+    start, end = edges[:-1], edges[1:]
+    middle = start+(end-start)/2
+    numerator = a*middle+offset
+
+    def difference(c):
+        leading, discriminant, center = quadratic(c)
+        return (leading*(middle-center))**2-c*c*discriminant
+
+    # Compare the unsquared signs as well as the squared polynomial. This
+    # avoids rounding both cosines to one inside a narrow forward cone.
+    above = jnp.where(c0>=0, (numerator>=0)&(difference(c0)>=0),
+                      (numerator>=0)|(difference(c0)<=0)) | (c0==-1)
+    below = jnp.where(c1>=0, (numerator<=0)|(difference(c1)<=0),
+                      (numerator<=0)&(difference(c1)>=0)) | (c1==1)
+    keep = (c1>c0)&(end>start)&(middle>mass)&above&below
+    return start, jnp.where(keep,end,start)
+
+
+def imd_annihilation_lepton_density(parameters, energy, lepton_energy, **options):
+    """dσ/dE_mu in GeV^-3, where E_mu includes the rest mass."""
+    e, outgoing = map(jnp.asarray, (energy, lepton_energy))
+    mass = options.get("muon_mass", MUON_MASS)
+    value = imd_annihilation_dy(parameters, e, 1-outgoing/e, **options)/e
+    valid = jnp.isfinite(outgoing) & (outgoing >= mass)
+    return jnp.where(valid, value, jnp.nan)
+
+
+def imd_annihilation_lepton_bin(parameters, energy, lower, upper, *,
+                                cosine_lower=-1., cosine_upper=1., **options):
+    """Finite energy/cosine rectangle on the exact two-body curve."""
+    e, lower, upper, c0, c1 = map(jnp.asarray, (energy, lower, upper, cosine_lower, cosine_upper))
+    me = options.get("electron_mass", ELECTRON_MASS)
+    mm = options.get("muon_mass", MUON_MASS)
+    threshold = imd_annihilation_threshold(electron_mass=me, muon_mass=mm)
+    above = e > threshold
+    # Use safe geometry on rows outside the beam-energy domain.
+    es = jnp.where(above & jnp.isfinite(e), e, 20.)
+    ylo, yhi = imd_annihilation_y_support(es, electron_mass=me, muon_mass=mm)
+    lo = jnp.maximum(lower, es*(1-yhi))
+    hi = jnp.maximum(lo, jnp.minimum(upper, es*(1-ylo)))
+    start, end = _angular_energy_segments(lo, hi, c0, c1, mass=mm, boost_ratio=me/es,
+                                          offset=-me-(me**2+mm**2)/(2*es),
+                                          forward_discriminant=(me*(es-threshold)/es)**2)
+    integral = imd_annihilation_integral(parameters, es, 1-end/es, 1-start/es, **options)
+    value = jnp.where(above, jnp.sum(integral), 0.)
+    valid = (_valid(e, me, options.get("fermi_constant", FERMI_CONSTANT), options.get("electrons", 1))
+             & jnp.isfinite(mm) & (mm > me) & jnp.isfinite(lower) & jnp.isfinite(upper)
+             & (lower >= mm) & (lower <= upper) & jnp.isfinite(c0) & jnp.isfinite(c1)
+             & (c0 >= -1) & (c0 <= c1) & (c1 <= 1))
+    return jnp.where(valid, value, jnp.nan)

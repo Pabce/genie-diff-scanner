@@ -244,3 +244,85 @@ def select_native_ibd_model(target_pdg, *, default_model='genie::StrumiaVissaniI
         mapping[key]=refs[pdg];origins[key]=pdg
     if isotopes_use_same_model:ignored.extend(origins.values())
     return MapSelection(mapping.get(target_pdg,default_model),origins.get(target_pdg),tuple(sorted(ignored)))
+
+
+def strumia_vissani_lepton_angle_bin(p, energy, lower, upper, *, cosine_lower=-1.,
+                                      cosine_upper=1., probe=-12, hit=2212,
+                                      order=64, **options):
+    """Finite total-lepton-energy/cosine rectangle on the physical delta measure."""
+    import jax
+    from .leptonic import _angular_energy_segments
+
+    _channel(probe, hit)
+    e, lower, upper, c0, c1 = map(jnp.asarray, (energy, lower, upper, cosine_lower, cosine_upper))
+    ps = options.get('phase_space', PhaseSpace())
+    constants = options.get('constants', Constants())
+    epsilon = options.get('epsilon', 1e-10)
+    mi, mf = ((ps.proton_mass, ps.neutron_mass) if hit == 2212
+              else (ps.neutron_mass, ps.proton_mass))
+    qlo, qhi, above = q2_limits(e, probe=probe, hit=hit, phase_space=ps)
+    center = e + (mi**2-mf**2)/(2*mi)
+    lo = jnp.maximum(lower, center-qhi/(2*mi))
+    hi = jnp.maximum(lo, jnp.minimum(upper, center-qlo/(2*mi)))
+    es = jnp.where(above, e, 1.)
+    start, end = _angular_energy_segments(lo, hi, c0, c1, mass=ps.electron_mass,
+                                          boost_ratio=mi/es,
+                                          offset=-mi+(mf**2-mi**2-ps.electron_mass**2)/(2*es))
+    integral = jax.vmap(lambda a,b: strumia_vissani_energy_bin(
+        p, e, a, b, probe=probe, hit=hit, order=order, **options))(start,end)
+    value = jnp.where(above, jnp.sum(integral), 0.)
+    valid = (_valid(p,e,jnp.asarray(0.),constants,ps,epsilon)
+             & jnp.isfinite(lower) & jnp.isfinite(upper) & (lower >= ps.electron_mass) & (lower <= upper)
+             & jnp.isfinite(c0) & jnp.isfinite(c1) & (c0 >= -1) & (c0 <= c1) & (c1 <= 1))
+    return jnp.where(valid, value, jnp.nan)
+
+
+def is_native_map_refinement_key(pdg):
+    """Whether native LoadConfig visits this exact canonical registry key."""
+    if type(pdg) is not int:
+        return False
+    z,a=(pdg//10000)%1000,(pdg//10)%1000
+    return pdg==1000000000+10000*z+10*a and 1<=z<140 and z<=a<3*z
+
+
+def resolve_ibd_map(target, *, default_model, refinements, isotopes_use_same_model,
+                    policy='native_literal'):
+    """Resolve canonical native keys, with a separately named corrected policy.
+
+    The loading order and first-insert collision behavior are source-defined.
+    Only the lookup key differs in the opt-in corrected isotope policy.
+    """
+    from diff_xsec.core.contracts import Target
+
+    if not isinstance(target, Target):
+        raise TypeError('A typed target is required for IBD map routing')
+    if type(isotopes_use_same_model) is not bool:
+        raise ValueError('Isotope map mode is discrete')
+    if policy not in ('native_literal','isotope_z_corrected'):
+        raise ValueError('Unknown IBD map key policy')
+    if policy=='isotope_z_corrected' and not isotopes_use_same_model:
+        raise ValueError('Corrected element lookup requires isotope mode')
+    if any(type(pdg) is not int for pdg in refinements):
+        raise ValueError('Explicit integer native target PDG keys required')
+
+    def cell(pdg):
+        return (pdg//10000)%1000, (pdg//10)%1000
+
+    mapping, ignored = {}, []
+    for pdg in sorted(refinements, key=cell):
+        z,_=cell(pdg)
+        if not is_native_map_refinement_key(pdg):
+            ignored.append(pdg)
+            continue
+        key=z if isotopes_use_same_model else pdg
+        if key in mapping:
+            ignored.append(pdg)
+            continue
+        mapping[key]=(refinements[pdg],pdg)
+
+    if isotopes_use_same_model and policy=='native_literal':
+        ignored.extend(origin for _,origin in mapping.values())
+        return MapSelection(default_model,None,tuple(sorted(ignored)))
+    key=target.Z if policy=='isotope_z_corrected' and target.kind=='nucleus' else target.pdg
+    selected, origin=mapping.get(key,(default_model,None))
+    return MapSelection(selected,origin,tuple(sorted(ignored)))

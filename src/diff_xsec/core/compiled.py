@@ -196,6 +196,14 @@ def compile_model(spec, *, interaction, observable, numerics=None, free_paramete
         from .dark_neutrino import compile_dark_neutrino
         return compile_dark_neutrino(spec, interaction=interaction, observable=observable,
                                      numerics=numerics, free_parameters=free_parameters)
+    if spec['algorithm'] == 'genie::IMDAnnihilationPXSec' or (spec['algorithm'] == 'genie::NuElectronPXSec' and spec.get('family_contract') == 'heading16-v1'):
+        from .leptonic import compile_leptonic
+        return compile_leptonic(spec, interaction=interaction, observable=observable,
+                                numerics=numerics, free_parameters=free_parameters)
+    if spec['algorithm'] in ('genie::KLVOxygenIBDPXSec', 'genie::IBDXSecMap') or (spec['algorithm'] == 'genie::StrumiaVissaniIBDPXSec' and spec.get('family_contract') == 'heading16-v1'):
+        from .ibd import compile_ibd
+        return compile_ibd(spec, interaction=interaction, observable=observable,
+                           numerics=numerics, free_parameters=free_parameters)
     if spec['algorithm'] == 'genie::AhrensDMELPXSec':
         from .dark_elastic import compile_dark_elastic
         return compile_dark_elastic(spec, interaction=interaction, observable=observable,

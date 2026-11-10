@@ -55,3 +55,48 @@ dispatch or expand the native evidence to every numerically accepted input.
 [Tranche acceptance](../audit/continuous-campaign-2026-11-09/remaining-family-tranche/cevns/acceptance.json)
 records the source/runtime hashes, standalone guarded checks and native
 comparison matrix. No native calculation was repeated.
+
+## Full target and numerical profile interface
+
+Use `make_cevns_manifest` for any checked native catalogue isotope. The
+original four manifests continue to select the historical numerical profile.
+Extended manifests keep the native-default and converged profiles explicit.
+
+```python
+import jax
+from diff_xsec.core import Current, Interaction, Target, compile_model
+from diff_xsec.core.cevns_extended import make_cevns_manifest
+from diff_xsec.core.cevns_dispatch import compile_cevns_dispatch
+
+jax.config.update("jax_enable_x64", True)
+target = Target(1000010020, 2, 1)
+interaction = Interaction(-16, Current.NC, target, "CEvNS")
+spec = make_cevns_manifest(target.pdg, upper_multiplier=.2)
+model = compile_model(spec, interaction=interaction, observable="support_split_total")
+p = spec["parameters"]
+prediction = model.evaluate(p, [[.03], [.2]])
+jac = model.jacobian(p, [[.03], [.2]])
+
+owner = compile_cevns_dispatch(
+    tune="GVLE18_01a_00_000", generator_list="CEvNS",
+    interaction=interaction, observable="native_default_owning_integral",
+)
+native_numerical = owner.evaluate({"nuclear-density-moment-gsl-upper-limit": 10.}, [[.03]])
+```
+
+The extended interface adds the recoil-coordinate point `dSigma_dTA` with
+input `[E, TA]`, plus `flux_average_total`, `flux_average_Q2_bin`, and
+`flux_average_recoil_bin` in the converged profile. The flux manifest
+supplies `energy_knots_GeV`, `heights`, `units` and `normalize`. The
+total uses a zero-column input row `[[]]`. The two flux-bin observables
+take only the two bin endpoints. Normalized flux results are GeV⁻² per
+nucleus. An unnormalized flux result carries the declared flux-height units
+times GeV in addition to the cross-section units. Flux heights are separate
+experimental inputs fixed in that compiled recipe.
+
+The `native_default` profile exposes both differential measures and the
+actual owning numerical integral. Its raw numerical value may be zero
+because the native rule missed support. In that case the checked value is
+nonconverged and has no accepted total. `CEvNSExtendedNumerics` exposes
+independent moment, transfer, flux and adaptive workspace controls.
+[Full support, numerical profiles and dispatch](CEVNS_HEADING15.md)

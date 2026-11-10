@@ -1,0 +1,22 @@
+{
+  "algorithm": "genie::BardinIMDRadCorPXSec",
+  "assets": {},
+  "configuration": "Default",
+  "constants": {
+    "alpha": 0.007297352533285885,
+    "electron_mass": 0.0005109989461,
+    "epsilon": 1e-06,
+    "fermi_constant": 1.16639e-05,
+    "final_mass": 0.1056583745,
+    "muon_mass": 0.1056583745
+  },
+  "parameters": {},
+  "reference_profile": "Source-domain Bardin converged with checked numerical refinement",
+  "schema_version": 1,
+  "selectors": {
+    "assume_free_electron": false,
+    "li2_profile": "converged",
+    "XSec-Integrator": "genie::IMDXSec/Default"
+  },
+  "family_contract": "heading16-v1"
+}

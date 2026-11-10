@@ -114,3 +114,20 @@ Raw density/integral APIs still require per-profile refinement and branch-aware
 derivative interpretation. Global checked dispatch, broader numerical domains,
 finite-energy observable qualification and complete tune composition remain open.
 No full inclusive port or complete tune is qualified by this slice.
+
+## Source-domain helper and owning-integral observations
+
+The [source-domain common profiles](COMPILED_BARDIN.md) add checked outgoing
+energy spectra and bins and separate physical support, restored-count native
+cuts and literal-count compatibility. At active points the five helper
+arguments stay in the analytically bounded physical interval. An independent
+continuum envelope for the two half-panel errors and a fresh installed
+helper observation cover the broader argument domain. The first-panel mesh
+decision retains its numerical tie guard.
+
+The native owning-total observer records ROOT status, error and callback
+counts from a same-value, source-equivalent replay using the resolved
+integrator registry. Direct owning scalars and explicitly restored-bit
+replays remain separate. The replay observed non-success on some capped
+adaptive and non-adaptive runs even though the owning provider returned a
+finite scalar. The owning API does not return those diagnostics itself.

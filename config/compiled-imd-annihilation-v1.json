@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "algorithm": "genie::IMDAnnihilationPXSec",
+  "configuration": "Default",
+  "reference_profile": "G21_11a_00_000 direct IMD annihilation Default",
+  "parameters": {},
+  "assets": {},
+  "constants": {
+    "electron_mass": 0.0005109989461,
+    "fermi_constant": 1.16639e-05,
+    "final_lepton_mass": 0.1056583745,
+    "epsilon": 1e-06,
+    "muon_mass": 0.1056583745
+  },
+  "family_contract": "heading16-v1",
+  "selectors": {
+    "XSec-Integrator": "genie::IMDXSec/Default",
+    "assume_free_electron": false
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "family_contract": "heading16-v1",
+  "configuration": "Default",
+  "algorithm": "genie::IBDXSecMap",
+  "reference_profile": "Native IBDXSecMap default target dispatch",
+  "parameters": {},
+  "assets": {},
+  "selectors": {
+    "IBDNucXSecModel": "genie::StrumiaVissaniIBDPXSec/Default",
+    "IsotopesUseSameModel": true,
+    "refinements": {},
+    "key_policy": "native_literal"
+  },
+  "children": {
+    "genie::StrumiaVissaniIBDPXSec/Default": {
+      "schema_version": 1,
+      "algorithm": "genie::StrumiaVissaniIBDPXSec",
+      "configuration": "Default",
+      "reference_profile": "G21_11a_00_000 direct StrumiaVissani Default",
+      "parameters": {
+        "AnomMagnMoment-N": -1.913042,
+        "AnomMagnMoment-P": 2.793,
+        "CabibboAngle": 0.227780466682,
+        "QEL-FA0": -1.267,
+        "QEL-Ma": 0.99,
+        "QEL-Mv": 0.84
+      },
+      "assets": {},
+      "constants": {
+        "alpha": 0.007297352533285885,
+        "electron_mass": 0.0005109989461,
+        "gf": 1.16639e-05,
+        "neutron_mass": 0.939565413,
+        "pion_mass": 0.13957018,
+        "proton_mass": 0.938272081
+      },
+      "phase_space": {
+        "electron_mass": 0.0005109989461,
+        "neutron_mass": 0.939565413,
+        "proton_mass": 0.938272081,
+        "q2_min": 1e-10
+      },
+      "numerical_assertion_epsilon": 1e-10,
+      "family_contract": "heading16-v1",
+      "selectors": {
+        "XSec-Integrator": "genie::QELXSec/Default"
+      }
+    },
+    "genie::KLVOxygenIBDPXSec/Default": {
+      "schema_version": 1,
+      "family_contract": "heading16-v1",
+      "configuration": "Default",
+      "algorithm": "genie::KLVOxygenIBDPXSec",
+      "reference_profile": "Native KLV oxygen total-only source table",
+      "parameters": {},
+      "assets": {
+        "oxygen_tables": {
+          "path": "audit/full-port-execution-2026-10-31/ibd/oxygen-v2/tables.json",
+          "sha256": "d3fc69e50841b7d69bcb329ceed7b7eafe826b9c0961e2a125945bbca259a156"
+        }
+      },
+      "selectors": {}
+    }
+  }
+}

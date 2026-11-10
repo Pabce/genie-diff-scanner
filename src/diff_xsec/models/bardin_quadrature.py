@@ -113,3 +113,67 @@ def native_li2(z):
     away &= (z>-1e5)&(z<1)&(jnp.abs(z)>=1e-6)
     return NativeResult(jnp.where(defined,value,jnp.nan),jnp.where(defined,error,jnp.nan),
                         jnp.where(first_ok,1,2),defined,defined&away,margin)
+
+
+def native_mesh_value_envelope(z):
+    """Maximum one/two-panel value change at a conditioned decision tie."""
+    result = native_li2(z)
+    whole = embedded_rule(z,.01,.99).value
+    halves = embedded_rule(z,.01,.5).value + embedded_rule(z,.5,.99).value
+    gap = jnp.where(result.derivative_branch_defined,0.,jnp.abs(whole-halves))
+    return jnp.where(result.defined,gap,jnp.inf)
+
+
+def native_li2_ordered(z):
+    """Native-order first-panel arithmetic for scalar CPU x64 point evaluation.
+
+    Use a scalar map when batching. A vectorized map can lower the logarithm
+    and accumulation differently at adjacent installed mesh decisions.
+    """
+    import jax
+
+    barrier = jax.lax.optimization_barrier
+    valid = jnp.isfinite(z) & (z >= -1e5) & (z <= 1)
+    safe = jnp.where(valid, z, 0.)
+    k, g = jnp.asarray(_K), jnp.asarray(_G)
+    offsets = barrier(.49*jnp.asarray(_X[:-1]))
+
+    def integrand(t):
+        return jnp.log(1-barrier(safe*t))/t
+
+    middle = integrand(.5)
+    left, right = integrand(.5-offsets), integrand(.5+offsets)
+    pairs = left+right
+    absolute_pairs = jnp.abs(left)+jnp.abs(right)
+
+    def embedded_node(j, sums):
+        kronrod, gauss, absolute = sums
+        i = 2*j+1
+        return (k[i]*pairs[i]+kronrod, g[j]*pairs[i]+gauss,
+                k[i]*absolute_pairs[i]+absolute)
+
+    def added_node(j, sums):
+        kronrod, absolute = sums
+        i = 2*j
+        return k[i]*pairs[i]+kronrod, k[i]*absolute_pairs[i]+absolute
+
+    start = middle*k[-1]
+    kronrod, gauss, absolute = jax.lax.fori_loop(
+        0, 7, embedded_node, (start, middle*g[-1], jnp.abs(start)))
+    kronrod, absolute = jax.lax.fori_loop(0, 8, added_node, (kronrod, absolute))
+    mean = kronrod/2
+    distances = jnp.abs(left-mean)+jnp.abs(right-mean)
+    deviation = .49*jax.lax.fori_loop(
+        0, 15, lambda i,s: k[i]*distances[i]+s, k[-1]*jnp.abs(middle-mean))
+    difference = jnp.abs((kronrod-gauss)*.49)
+    ratio = 200*difference/jnp.where(deviation > 0, deviation, 1.)
+    error = jnp.where((deviation > 0) & (difference > 0),
+                      deviation*jnp.minimum(1., ratio**1.5), difference)
+    error = jnp.maximum(error, 50*jnp.finfo(jnp.float64).eps*.49*absolute)
+    first = ((error <= 1.) & (error != deviation)) | (error == 0)
+
+    def split():
+        return embedded_rule(safe,.01,.5).value + embedded_rule(safe,.5,.99).value
+
+    value = jax.lax.cond(first,lambda: kronrod*.49,split)
+    return jnp.where(valid,value,jnp.nan), jnp.where(first,1,2)

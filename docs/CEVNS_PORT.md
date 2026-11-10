@@ -1,5 +1,9 @@
 # Patton CEvNS: first P16 slice
 
+The original bounded evidence below is retained. The [full heading 15 interface
+and qualification](CEVNS_HEADING15.md) extends target, numerical and dispatch
+coverage while preserving these reference results.
+
 `models/cevns.py` implements standalone JAX/x64 differential recoil and Q2
 kernels, finite recoil bins and a converged Q2 projection of the pinned native
 Patton model. This promotes a direct-model numerical profile over its recorded

@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "family_contract": "heading16-v1",
+  "configuration": "Default",
+  "algorithm": "genie::KLVOxygenIBDPXSec",
+  "reference_profile": "Native KLV oxygen total-only source table",
+  "parameters": {},
+  "assets": {
+    "oxygen_tables": {
+      "path": "audit/full-port-execution-2026-10-31/ibd/oxygen-v2/tables.json",
+      "sha256": "d3fc69e50841b7d69bcb329ceed7b7eafe826b9c0961e2a125945bbca259a156"
+    }
+  },
+  "selectors": {}
+}

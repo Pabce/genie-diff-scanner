@@ -32,8 +32,8 @@ def test_unsupported_selectors_and_invalid_rule_contract():
     with pytest.raises(NotImplementedError, match='owns its interaction flags'):
         compile_model(fresh, interaction=interaction(), observable=TOTAL)
     charm = spec('charm-bin')
-    charm['selectors']['hit_quark'] = [3, True]
-    with pytest.raises(NotImplementedError, match='quark/sea'):
+    charm['selectors']['hit_quark'] = [3, 1]
+    with pytest.raises(ValueError, match='quark/sea'):
         compile_model(charm, interaction=interaction(charm=True), observable=BIN)
     with pytest.raises(ValueError, match='refine'):
         DISIntegralNumerics((4, 4, 3), (6, 3, 3))

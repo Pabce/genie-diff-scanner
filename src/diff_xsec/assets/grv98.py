@@ -43,14 +43,22 @@ def prepare(grid):
 
 
 REFERENCE_SHA256="8320112ee7446816d5352c30febdf538fffcc979f5ddbbf709ebd531909c9967"
+TOPOLOGY_SHA256="ed3b14194d15a906b28967e0c7e1bef542829a13871b5ea75857ddbfe0d8b196"
 
 
 def load(path):
+    return load_bytes(Path(path).read_bytes())
+
+
+def load_bytes(payload):
+    """Parse the same immutable bytes whose external identity was checked."""
     if not jax.config.x64_enabled:
         raise RuntimeError('Enable jax_enable_x64 before loading PDFs')
-    if hashlib.sha256(Path(path).read_bytes()).hexdigest()!=REFERENCE_SHA256:
+    if not isinstance(payload, bytes):
+        raise TypeError('Immutable GRV98 bytes required')
+    if hashlib.sha256(payload).hexdigest()!=REFERENCE_SHA256:
         raise ValueError("GRV98 asset hash mismatch")
-    text=Path(path).read_text().splitlines()
+    text=payload.decode('ascii').splitlines()
     if len(text)<36 or text[34]!="file: grv98lo_pdflib.grid (don't remove this line)":
         raise ValueError('Not the supported GRV98 LO grid format')
     axes=np.fromstring(' '.join(text[21:34]),sep=' ')
@@ -65,7 +73,10 @@ def load(path):
     a=x[:-1];b=1-a
     factors=np.stack([b**3*a**.5,b**4*a**.5,b**7*a**.5,b**7*a**(-.2),b**7*a**(-.2),b**5*a**(-.2)],axis=-1)
     coefficients=np.concatenate([data.reshape(67,27,6)/factors[:,None,:],np.zeros((1,27,6))])
-    topology=json.loads(Path(__file__).with_name("grv98_root640_topology.json").read_text())
+    topology_bytes=Path(__file__).with_name("grv98_root640_topology.json").read_bytes()
+    if hashlib.sha256(topology_bytes).hexdigest()!=TOPOLOGY_SHA256:
+        raise ValueError('Pinned ROOT 6.40 GRV98 topology identity mismatch')
+    topology=json.loads(topology_bytes)
     return Grid(jnp.asarray(x),jnp.asarray(q2),jnp.asarray(topology["diagonals"]),jnp.asarray(coefficients))
 
 

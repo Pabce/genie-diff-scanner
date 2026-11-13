@@ -57,3 +57,51 @@ def test_zero_mass_empty_bins_do_not_create_atoms():
     assert float(jnp.sum(rule.weights*rule.nodes))==pytest.approx(.75,abs=2e-14)
     with pytest.raises(ValueError,match='matching'):
         g.uniform_bins([],[],[],order=8)
+
+
+def test_narrow_fixed_support_preserves_live_moments_in_reverse_mode():
+    def quadrature(values):
+        left, width, mass = values
+        rule = g.uniform_bins(jnp.array([0., left, .97]),
+            jnp.array([0., left + width, 1.]), jnp.array([0., mass, 0.]),
+            order=64, fixed_support=True)
+        return jnp.dot(rule.weights, rule.nodes**3)
+
+    def exact(values):
+        left, width, mass = values
+        return mass * (left**3 + 1.5 * left**2 * width + left * width**2 + width**3 / 4)
+
+    inputs = jnp.array([.07, .00002, .015])
+    value, reverse = jax.jit(jax.value_and_grad(quadrature))(inputs)
+    assert float(value) == pytest.approx(float(exact(inputs)), rel=2e-13)
+    np.testing.assert_allclose(reverse, jax.grad(exact)(inputs), rtol=5e-10, atol=2e-13)
+    np.testing.assert_allclose(jax.jit(jax.jacfwd(quadrature))(inputs), reverse,
+                               rtol=5e-10, atol=2e-13)
+
+
+def test_default_zero_mass_preserves_an_independent_activation_tangent():
+    def first_moment(mass):
+        rule = g.uniform_bins(jnp.array([.2, .31]), jnp.array([.3, .4]),
+                              jnp.array([1., mass]), order=4)
+        return jnp.dot(rule.weights, rule.nodes)
+
+    value, tangent = jax.jvp(first_moment, (0.,), (1.,))
+    assert float(value) == pytest.approx(.25, abs=2e-14)
+    assert float(tangent) == pytest.approx(.355, abs=3e-13)
+
+
+def test_clipped_bin_entry_retains_distinct_one_sided_mass_fluxes():
+    low = jnp.array([.1, .2])
+    high = jnp.array([.2, .3])
+    density = jnp.array([1., 3.])
+
+    def cumulative(endpoint):
+        upper = jnp.maximum(low, jnp.minimum(high, endpoint))
+        rule = g.uniform_bins(low, upper, density * (upper - low), order=8, fixed_support=True)
+        return jnp.sum(rule.weights)
+
+    for offset, expected in ((-1e-5, 1.), (1e-5, 3.)):
+        assert float(jax.grad(cumulative)(.2 + offset)) == pytest.approx(expected, abs=2e-14)
+        step = 1e-6
+        fd = (cumulative(.2 + offset + step) - cumulative(.2 + offset - step)) / (2 * step)
+        assert float(fd) == pytest.approx(expected, abs=2e-9)

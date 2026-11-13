@@ -101,7 +101,7 @@ class Measure:
         if self.kind not in {"density", "delta", "integral", "total"}:
             raise ValueError("Unknown measure kind")
         if not self.units or self.normalization not in {
-            "per_nucleus", "per_nucleon", "per_electron", "probability"
+            "per_nucleus", "per_nucleon", "per_electron", "per_hit_cluster", "probability"
         }:
             raise ValueError("Explicit units and normalization are required")
         if len(set(self.coordinates)) != len(self.coordinates):

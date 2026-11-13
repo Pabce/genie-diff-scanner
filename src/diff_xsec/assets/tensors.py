@@ -15,6 +15,15 @@ import numpy as np
 G21_ZERO_TAIL_HASHES = {
     '991b6d79059538e646311188c1a6f00c305b863048272cf3e0fb1389efd59ddc',
     '194edf1f044ae7c5ddcdbe57f2d6541a004604db90343aa972ec0403702f411e',
+    '567e110b073036242ace0057fd263d1771b02597588afb832a5d320587cfffb1',
+}
+
+# Both nominal weak-MEC FullAll tables fail formatted extraction in the pinned
+# Darwin native loader before all five component variables are initialized.
+# A finite Python parse is not a native value reference for these exact bytes.
+NATIVE_INVALID_TENSOR_HASHES = {
+    'c3532aa17a0488c581cff9c09bad2e23ac3b54be1f9b22edf9e1c12a493eb77f',
+    '558f6522108ecb73eb72cbf01c18885e0cf0bef264acbfd2ff1bed0351283b37',
 }
 
 
@@ -36,13 +45,27 @@ class TensorAsset:
 
 
 def read_tensor(path, *, expected_sha256=None, policy="strict"):
+    path=Path(path).resolve()
+    return read_tensor_bytes(path.read_bytes(), expected_sha256=expected_sha256,
+                             policy=policy, source_name=str(path))
+
+
+def read_tensor_bytes(payload, *, expected_sha256=None, policy="strict", source_name='<bytes>'):
+    """Parse the same immutable bytes whose identity was verified.
+
+    The compatibility policy is confined to three exact C12 assets with a
+    source- and native-verified repeated zero tail. Known native parser failures
+    remain invalid; this loader never reproduces uninitialized memory.
+    """
     if not jax.config.x64_enabled:
         raise RuntimeError('Enable jax_enable_x64 before loading tensors')
     if policy not in ('strict','g21_verified_zero_tail'):raise ValueError('Unknown tensor policy')
-    path=Path(path).resolve();payload=path.read_bytes()
+    if not isinstance(payload,bytes):raise TypeError('Tensor payload must be immutable bytes')
     digest=hashlib.sha256(payload).hexdigest()
     if expected_sha256 is not None and digest!=expected_sha256:
-        raise ValueError('Tensor hash mismatch: '+str(path))
+        raise ValueError('Tensor hash mismatch: '+source_name)
+    if digest in NATIVE_INVALID_TENSOR_HASHES:
+        raise ValueError('Known native tensor parser failure before component initialization: '+source_name)
     lines=payload.decode().split('\n',1)
     if len(lines)!=2:raise ValueError('Missing tensor header')
     tokens=iter(lines[1].split());padding=0
@@ -68,7 +91,7 @@ def read_tensor(path, *, expected_sha256=None, policy="strict"):
             raise ValueError('Malformed tensor payload')
     except (StopIteration,IndexError) as e:raise ValueError('Truncated tensor header') from e
     return TensorAsset(Tensor(*map(jnp.asarray,axes),jnp.asarray(values.reshape(*sizes,5))),
-                       str(path),digest,z,a,kind,padding)
+                       source_name,digest,z,a,kind,padding)
 
 
 def interpolate(t: Tensor, q0, q3):

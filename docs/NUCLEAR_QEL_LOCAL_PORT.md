@@ -2,9 +2,10 @@
 
 The bounded C12 profile below is native validated. `models/nuclear_qel_local.py` implements a
 pure JAX/x64 momentum and isotropic-direction average at a specified nuclear
-radius. It does not yet provide the vertex-radius average or a complete
-NewQELXSec nuclear total. Raw fixed-rule results report unknown numerical error
-and require the separate recorded convergence checks before acceptance.
+radius. The [owning NewQELXSec expectation](../audit/heading-closure-3-4-5-2026-11-12/heading05-localfgm/REPORT.md)
+uses this layer for the vertex-radius average and adds the high-energy
+retained-removal and explicit held-state branches. Raw fixed-rule results
+report unknown numerical error and require separate convergence checks.
 
 The source contract is pinned GENIE `b230cbdd6b35bedcd0725cd0962a9ff57d58d695`:
 LocalFGM, NewQELXSec, QELUtils and LwlynSmithQELCCPXSec. GENIE and scanner sources
@@ -59,8 +60,10 @@ intersections. Those last intersections follow a quadratic in initial cosine.
 All endpoints, roots, partial masses and nodes remain parameter dependent.
 No smoothing, stopped gradients or straight-through derivatives are used.
 
-The standalone orientation map is sin² on each physical panel. Its inner
-angular integral uses the separately qualified beam-COM/log-Q² representation.
+The standalone orientation map is sin² on each physical panel. The original
+bounded profile uses the separately qualified beam-COM/log-Q² representation.
+The owning fold also provides a shifted-transfer representation with
+[exact azimuth moments](../audit/heading-closure-3-4-5-2026-11-12/heading05-localfgm/azimuth-derivation.md).
 The independent native development projection instead uses a cubic polynomial
 map in initial cosine, a cubic map of linear Q², and ordinary linear-phi Gauss
 rules. Both call the same linked native point cross section; the adaptive
@@ -145,9 +148,10 @@ changed to conceal those failures. Each native process/rule has source, binary,
 XML, PDG, loaded-image and request/output identities. Jobs checkpoint atomic
 completed cases and release the shared compute lock between bounded phases.
 
-Remaining work is the exact moving-shell vertex-radius average and its R0 dependence,
-native high-energy branch disposition, wider target/flavor/profile qualification
-and complete nuclear QE tune closure. Smith–Moniz/Nieves and other nuclear
-providers remain separate work packages.
+The [owning NewQELXSec qualification](../audit/heading-closure-3-4-5-2026-11-12/heading05-localfgm/REPORT.md)
+records the moving-shell vertex average, the continuous nominal R0 boundary,
+native high-energy retained removal, the held state, and active native MB law.
+Smith–Moniz, Nieves, other nuclear providers and complete tune qualification
+have separate evidence requirements.
 
-The [30-case prejoin-radius continuation](../audit/continuous-campaign-2026-11-09/parallel-tranche/prejoin/REPORT.md) adds an opt-in `q0-forward` momentum split on the q₀-controlled side of the join. All 31 momentum-refinement, two-step radius-FD and retained-value gates pass at the failing radius and two nearby anchors, including the zero-join postjoin case. The center scaled radius gap falls from 7.46e-6 to 1.12e-10 against the unchanged 1e-7 gate. Default and earlier `pauli-forward` paths remain bit-identical on the regression matrix. This closes the bounded prejoin case; general branch coverage, full radial/native derivative qualification and complete tunes remain open.
+The [30-case prejoin-radius continuation](../audit/continuous-campaign-2026-11-09/parallel-tranche/prejoin/REPORT.md) adds an opt-in `q0-forward` momentum split on the q₀-controlled side of the join. All 31 momentum-refinement, two-step radius-FD and retained-value gates pass at the failing radius and two nearby anchors, including the zero-join postjoin case. The center scaled radius gap falls from 7.46e-6 to 1.12e-10 against the unchanged 1e-7 gate. Default and earlier `pauli-forward` paths remain bit-identical on the regression matrix. The later owning qualification reuses these results.

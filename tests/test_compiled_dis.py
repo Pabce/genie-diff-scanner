@@ -60,10 +60,13 @@ def test_manifest_rejects_unbound_alias_totals_and_inactive_selection():
     ('dis-qpm.json', [4, True], False),
     ('dis-charm-grv.json', [3, True], True),
 ))
-def test_explicit_hit_quark_profiles_are_unqualified(observable, manifest, quark, charm):
+def test_explicit_hit_quark_profiles_have_named_checked_coordinates(observable, manifest, quark, charm):
     spec = fixture(manifest)
     spec['selectors']['hit_quark'] = quark
-    with pytest.raises(NotImplementedError, match='hit-quark/sea DIS profiles are unqualified'):
+    model = compile_fixture(spec, interaction=binding(charm=charm), observable=observable)
+    assert model.observable == observable
+    spec['selectors']['hit_quark'] = [quark[0], 1]
+    with pytest.raises(ValueError, match='quark/sea'):
         compile_dis(spec, interaction=binding(charm=charm), observable=observable)
 
 

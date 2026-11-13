@@ -66,7 +66,7 @@ def test_live_point_operators_and_exact_child(explicit_tensor,monkeypatch):
 @pytest.mark.parametrize('mutate,error',[
     (lambda s:s.update(configuration='SuSAv2'),NotImplementedError),
     (lambda s:s.update(schema_version=True),ValueError),
-    (lambda s:s['selectors'].update(MECScaleAlg='genie::MECScaleVsW/Default'),NotImplementedError),
+    (lambda s:s['selectors'].update(MECScaleAlg='genie::MECScaleVsW/Default'),ValueError),
     (lambda s:s['selectors'].update(FermiMomentumTable='Default'),NotImplementedError),
     (lambda s:s['profile'].update(target_pdg=1000180400),ValueError),
     (lambda s:s['profile'].update(kf_target_pdg=1000180400),ValueError),

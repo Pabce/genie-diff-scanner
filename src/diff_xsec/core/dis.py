@@ -1,6 +1,6 @@
 """Checked adapters for direct and stationary outgoing ordinary DIS densities."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import math
 from pathlib import Path
 
@@ -10,7 +10,7 @@ import jax.numpy as jnp
 from .compiled import CompiledModel, Numerics
 from .contracts import Current, Interaction, Measure, Parameter, Prediction, Status
 from ..assets import grv98
-from ..models import charm_dis, dis_general, dis_projection, dis_structure
+from ..models import charm_dis, dis_general, dis_native_total, dis_projection, dis_structure
 from ..models import inelastic_phase_space as phase
 
 QPM = 'genie::QPMDISPXSec'
@@ -97,7 +97,7 @@ def _profile(spec, interaction):
         if (not isinstance(item, (tuple, list)) or len(item) != 2
                 or type(item[0]) is not int or type(item[1]) is not bool or tuple(item) not in QUARKS):
             raise ValueError('Unsupported discrete hit-quark/sea pair')
-        raise NotImplementedError('Explicit hit-quark/sea DIS profiles are unqualified')
+        flags['hit_quark'] = tuple(item)
 
     current, probe, hit = interaction.current, interaction.probe_pdg, interaction.hit_pdg
     channel = None if qpm else 'charm'
@@ -246,14 +246,23 @@ def compile_dis(spec, *, interaction, observable, numerics=None, free_parameters
         raise NotImplementedError('Unsupported named ordinary DIS configuration')
     if not isinstance(spec['reference_profile'], str) or not spec['reference_profile'].strip():
         raise ValueError('Explicit DIS reference profile required')
-    if observable not in ('dSigma_dxdy', 'd2Sigma_dEprime_dcostheta'):
-        raise NotImplementedError('Only direct and stationary outgoing point densities are supported')
+    fresh = observable == 'dis_fresh_owner_integrand'
+    if observable not in ('dSigma_dxdy', 'd2Sigma_dEprime_dcostheta', 'dis_fresh_owner_integrand'):
+        raise NotImplementedError('Direct, stationary outgoing and explicit fresh-owner point densities are supported')
     if numerics is not None and not isinstance(numerics, Numerics):
         raise TypeError('Typed Numerics required')
 
     qpm, roles, aliases, flags = _profile(spec, interaction)
+    if fresh and (not qpm or flags['assume_free_nucleon'] or flags['no_nuclear_correction']):
+        raise NotImplementedError('Fresh QPM point owns its interaction flags')
     model, bindings, names, active, registry, sf_active, slow_enabled = _bindings(
         qpm, roles, aliases, flags, interaction, spec['parameters'])
+    if fresh and interaction.current == Current.EM and dis_native_total.em_charm_channel(flags['hit_quark']):
+        count = interaction.target.Z if interaction.hit_pdg == 2212 else interaction.target.A-interaction.target.Z
+        if count > 0:
+            active.update(bindings['charm'].values(), bindings['charm_pdf'].values())
+            registry = tuple(replace(leaf, activity='active') if name in active else leaf
+                             for name, leaf in zip(names, registry, strict=True))
     selected = tuple(name for name in names if name in active) if free_parameters is None else tuple(free_parameters)
     if len(set(selected)) != len(selected) or not set(selected) <= active:
         raise ValueError('Select unique structurally active XML coordinates')
@@ -279,6 +288,10 @@ def compile_dis(spec, *, interaction, observable, numerics=None, free_parameters
                     use2016=flags['Use2016Corrections'],charm_off=flags['Charm-Prod-Off'],
                     no_nuclear_correction=flags['no_nuclear_correction'])
     density = dis_general.qpm_dxy if qpm else charm_dis.aivazis_dxy
+    if fresh:
+        density = dis_native_total.qpm_fresh_integrand
+        opts.pop('assume_free_nucleon')
+        opts.pop('no_nuclear_correction')
     current = interaction.current
     assume = flags['assume_free_nucleon']
     normalization = 'per_nucleon' if assume or interaction.target.kind == 'nucleon' else 'per_nucleus'
@@ -286,7 +299,8 @@ def compile_dis(spec, *, interaction, observable, numerics=None, free_parameters
     coordinates = ('energy_GeV','Eprime_GeV','costheta') if projected else ('energy_GeV','x','y')
     measure = Measure(('Eprime','costheta') if projected else ('x','y'),
                       'GeV^-3' if projected else 'GeV^-2', normalization,
-                      support_description='Stationary struck-nucleon density; target factors as selected')
+                      support_description='Fresh native QPM owner bits and explicit charm child' if fresh else
+                      'Stationary struck-nucleon density; target factors as selected')
 
     def point(tree, row):
         e, second, third = row

@@ -116,6 +116,10 @@ class CompiledDarkNeutrino(CompiledModel):
 
 
 def compile_dark_neutrino(spec, *, interaction, observable, numerics=None, free_parameters=None):
+    if observable == 'native_default_total':
+        from .dark_neutrino_native import compile_native_dark_neutrino
+        return compile_native_dark_neutrino(spec, interaction=interaction, numerics=numerics,
+                                            free_parameters=free_parameters)
     if not jax.config.x64_enabled:raise ValueError('Dark-neutrino interface requires JAX x64')
     fields={'schema_version','algorithm','configuration','reference_profile','parameters','selectors','constants','anchors','assets'}
     if set(spec)!=fields or type(spec['schema_version']) is not int or spec['schema_version']!=1:

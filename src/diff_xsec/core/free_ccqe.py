@@ -30,6 +30,12 @@ class CompiledFreeCCQE(CompiledModel):
     requires_checked_composition = True
     boundary_kernel: object = None
 
+    @property
+    def parameter_registry(self):
+        from .nieves_stationary import form_factor_registry
+        return form_factor_registry({'algorithm': self.algorithm, 'configuration': self.configuration,
+                                     'parameters': self.parameter_names})
+
     def _prediction(self, parameters, points):
         result = super()._prediction(parameters, points)
         boundary = (self.boundary_kernel(points) | (parameters['QEL-CC-XSecScale'] == 0))[None, :]

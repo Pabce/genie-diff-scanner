@@ -12,6 +12,7 @@ import math
 import jax
 import jax.numpy as jnp
 from . import nuclear_general as n
+from . import nuclear_vertex_policy as vertex
 
 
 class RadialParameters(NamedTuple):
@@ -69,7 +70,7 @@ def conditional_rule(local,radial,target,mass,radius,spec,rule,*,hbarc=.19732698
     momentum=low[:,None]+(high-low)[:,None]*rule.nodes
     removal=n.local_removal_energy(momentum,kf,mass,radial.removal,momentum_dependent=spec.momentum_dependent)
     valid=histogram.valid&jnp.isfinite(acceptance)&(acceptance>0)
-    valid=valid&jnp.isfinite(radial.removal)&(radial.removal>=0)&jnp.isfinite(radius)&(radius>=0)
+    valid=valid&jnp.isfinite(radial.removal)&jnp.isfinite(radius)&(radius>=0)
     valid=valid&jnp.isfinite(mass)&(mass>0)&jnp.isfinite(hbarc)&(hbarc>0)
     weights=jnp.where(valid,probability[:,None]*rule.weights,jnp.nan)
     return ConditionalRule(momentum.reshape(-1),removal.reshape(-1),weights.reshape(-1),acceptance,valid)
@@ -139,12 +140,12 @@ def fermi_crossings(k,target,rmax,*,hbarc=.1973269804):
     return jnp.stack((inner,outer))
 
 
-def radial_partition(local,radial,target,mass,spec,*,hbarc=.1973269804):
+def radial_partition(local,radial,target,mass,spec,*,hbarc=.1973269804,split_removal_zero=False):
     """All moving histogram-activation and positive-removal clipping shells."""
     rmax=radius_limit(radial,target,spec)
     fills=n._native_fill_grid(jnp.asarray(local.pmax),spec.histogram)
     boundaries=[jnp.array([0.,rmax]),fermi_crossings(fills[1:],target,rmax,hbarc=hbarc).reshape(-1)]
-    if spec.force_positive and spec.momentum_dependent:
+    if (spec.force_positive or split_removal_zero) and spec.momentum_dependent:
         edges=jnp.arange(1,spec.histogram.nbins+1)*local.pmax/spec.histogram.nbins
         energy=jnp.sqrt(mass*mass+edges*edges)-radial.removal
         active=energy>mass
@@ -154,8 +155,14 @@ def radial_partition(local,radial,target,mass,spec,*,hbarc=.1973269804):
     return jnp.sort(jnp.concatenate(boundaries))
 
 
-def radial_rule(local,radial,target,mass,spec,rule,*,hbarc=.1973269804):
-    bounds=radial_partition(local,radial,target,mass,spec,hbarc=hbarc)
+def radial_rule(local,radial,target,mass,spec,rule,*,hbarc=.1973269804,
+                split_removal_zero=False,native_vertex=None,extra_boundaries=None):
+    bounds=radial_partition(local,radial,target,mass,spec,hbarc=hbarc,
+                            split_removal_zero=split_removal_zero)
+    if extra_boundaries is not None:
+        bounds=jnp.sort(jnp.concatenate((bounds,extra_boundaries)))
+    if native_vertex is not None:
+        return vertex.clipped_rule(bounds, target, rule, native_vertex)
     width=bounds[1:]-bounds[:-1]
     r=bounds[:-1,None]+width[:,None]*rule.nodes
     w=width[:,None]*rule.weights*r*r
@@ -203,7 +210,7 @@ def joint_statistics(local,radial,target,mass,spec,rule,*,hbarc=.1973269804):
         return carry+addition,None
     result,_=jax.lax.scan(jax.checkpoint(step),jnp.zeros(9),(radii,weights))
     finite=jnp.all(jnp.isfinite(jnp.asarray((*local,*radial,mass,hbarc))))
-    valid=finite&(radial.r0>0)&(radial.removal>=0)&(mass>0)&(hbarc>0)&(radial_norm>0)&(result[7]==0)&jnp.all(jnp.isfinite(result))
+    valid=finite&(radial.r0>0)&(mass>0)&(hbarc>0)&(radial_norm>0)&(result[7]==0)&jnp.all(jnp.isfinite(result))
     return RadialIntegral(jnp.where(valid,result[:7],jnp.nan),result[:7],result[7],result[8],radial_norm,valid,jnp.full((7,),jnp.nan))
 
 
@@ -228,11 +235,11 @@ def checked_statistics(local,radial,target,mass,spec,coarse_rule,fine_rule,*,rto
 def derivative_domain(local,radial,target,mass,spec,names,*,hbarc=.1973269804):
     allowed={'pmax','cutoff','src_fraction','r0','removal'}
     if set(names)-allowed:raise NotImplementedError('Unsupported radial dependencies: '+','.join(sorted(set(names)-allowed)))
-    if not all(math.isfinite(v) for v in (*local,*radial,mass,hbarc)) or min(radial.r0,mass,hbarc)<=0 or radial.removal<0:
+    if not all(math.isfinite(v) for v in (*local,*radial,mass,hbarc)) or min(radial.r0,mass,hbarc)<=0:
         raise ValueError('Invalid radial measure inputs')
     if int(1000*local.pmax)!=spec.histogram.nbins:
         raise ValueError('Native histogram topology mismatch')
-    if not 0<local.cutoff<=local.pmax or not 0<=local.src_fraction<=1:
+    if local.cutoff>local.pmax or not 0<=local.src_fraction<=1:
         raise ValueError('Invalid LocalFGM parameters')
     if 'pmax' in names and abs(local.pmax*1000-round(local.pmax*1000))<1e-9:
         raise ValueError('Native integer histogram-topology boundary')
@@ -242,7 +249,7 @@ def derivative_domain(local,radial,target,mass,spec,names,*,hbarc=.1973269804):
         if maxkf>=local.pmax or (local.src_fraction>0 and local.cutoff==local.pmax):
             raise ValueError('Final-fill rounding can carry mass; pmax derivative unqualified')
     if set(names)&{'pmax','cutoff'} and local.src_fraction>0:
-        fills=[i*(local.pmax/(spec.histogram.nbins-1)) for i in range(spec.histogram.nbins)]
+        fills=[i*(local.pmax/(spec.histogram.nbins-1)) for i in range(1,spec.histogram.nbins)]
         if min(abs(local.cutoff-x) for x in fills)<1e-12:raise ValueError('Cutoff is on a native histogram fill crossing')
     if 'cutoff' in names and local.cutoff==local.pmax:
         raise ValueError('Cutoff is at its native configuration boundary')

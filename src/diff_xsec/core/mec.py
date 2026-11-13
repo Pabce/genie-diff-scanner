@@ -26,8 +26,14 @@ WEAK_DIAGNOSTIC = 'explicit_one_subnormal_zeroed_diagnostic_not_nominal_G21'
 
 @dataclass(frozen=True)
 class CompiledSuSAv2MEC(CompiledModel):
+    requires_checked_composition = True
     prediction_kernel: object = None
     coarse_prediction_kernel: object = None
+
+    @property
+    def parameter_registry(self):
+        from .tensor_qe_rectangle import tensor_parameter
+        return tuple(tensor_parameter(self.algorithm, self.configuration, key) for key in self.parameter_names)
 
     def _prediction(self, parameters, points):
         fine = self.prediction_kernel(parameters, points)
@@ -60,7 +66,7 @@ def _exact(mapping, keys, label):
 
 
 def compile_susav2_mec(spec, *, interaction, observable, measure, numerics=None, free_parameters=None):
-    """Compile the explicit C12/Ar40 baseline; optional W maps are unavailable.
+    """Compile explicit C12/Ar40 MEC and pointwise optional W maps.
 
     All structural checks precede the only runtime I/O: one declared, hashed
     tensor. Weak profiles require the explicit diagnostic asset selector.
@@ -83,8 +89,11 @@ def compile_susav2_mec(spec, *, interaction, observable, measure, numerics=None,
         raise ValueError('Explicit reference profile required')
     selectors = dict(spec['selectors'])
     _exact(selectors, ('FermiMomentumTable','MECScaleAlg','QvalueShifterAlg','weak_asset_profile'), 'Discrete selectors')
-    if selectors['MECScaleAlg'] is not None:
-        raise NotImplementedError('MECScaleVsW maps require a separate adapter and topology contract')
+    scaler = selectors['MECScaleAlg']
+    if scaler not in (None, 'genie::MECScaleVsW/Default', 'genie::MECScaleVsW/MECScaleNieves1000060120'):
+        raise NotImplementedError('Explicit native MECScaleVsW consumer required')
+    if scaler is not None and observable != POINT_OBSERVABLE:
+        raise NotImplementedError('SuSAv2 MECScaleVsW is available for the native point; its projection needs moving support')
     if selectors['FermiMomentumTable'] != 'SuSA':
         raise NotImplementedError('Only explicit SuSA proton kF table records are supported')
     if selectors['QvalueShifterAlg'] not in (None,'genie::QvalueShifter/Default'):
@@ -110,9 +119,14 @@ def compile_susav2_mec(spec, *, interaction, observable, measure, numerics=None,
     shifter = selectors['QvalueShifterAlg'] is not None
     if not shifter and profile_data['reference_q_value'] is not None:
         raise ValueError('Inactive shifter reference must be None')
-    profile = child.Profile(NuclearTarget(interaction.target.A,interaction.target.Z),interaction.probe_pdg,'SuSA',record,1000060120,shifter,False,profile_data['reference_q_value'])
-    keys = tuple(sorted(child.parameter_keys(profile,spec['parameters'])))
-    _exact(spec['parameters'],keys,'Continuous consumer closure')
+    profile = child.Profile(NuclearTarget(interaction.target.A,interaction.target.Z),interaction.probe_pdg,'SuSA',record,1000060120,shifter,scaler is not None,profile_data['reference_q_value'])
+    keys = tuple(sorted(spec['parameters']))
+    if scaler is not None:
+        from .mec_map import controls
+        raw_keys, bind, identities = controls(spec['parameters'])
+    else:
+        raw_keys = set(keys)
+    _exact(raw_keys,child.parameter_keys(profile,raw_keys),'Continuous consumer closure')
     if not all(not isinstance(v,bool) and jnp.ndim(v)==0 and math.isfinite(float(v)) for v in spec['parameters'].values()):
         raise ValueError('Finite scalar continuous parameter defaults required')
     selected = keys if free_parameters is None else tuple(free_parameters)
@@ -145,6 +159,21 @@ def compile_susav2_mec(spec, *, interaction, observable, measure, numerics=None,
     if asset['policy'] != 'strict' or not isinstance(asset['path'],str) or not asset['path'] or not re.fullmatch('[0-9a-f]{64}',asset['sha256']):
         raise ValueError('Explicit strict tensor path and SHA256 required')
     tensor = child.load_tensor(asset['path'],profile,expected_sha256=asset['sha256']).tensor
+    if scaler is not None:
+        from .mec_map import scaler_parameter
+        from .prediction_adapter import compile_prediction
+        from .tensor_qe_rectangle import tensor_parameter
+
+        def identity(name):
+            key, index = identities[name]
+            if key.startswith(('MECScaleVsW-', 'MECScleVsW-')):
+                return scaler_parameter(scaler, key, index)
+            return tensor_parameter(spec['algorithm'], spec['configuration'], key)
+
+        return compile_prediction(spec, interaction=interaction, observable=observable, coordinates=coordinates,
+                                  measure=measure, numerics=numerics, free_parameters=free_parameters,
+                                  registry=tuple(map(identity, spec['parameters'])),
+                                  fine=lambda p, row: child.differential(tensor, profile, bind(p), *row, **constants))
     def batch_kernel(order=None):
         rule = gauss_legendre(order) if order is not None else None
         def one(parameters,row):

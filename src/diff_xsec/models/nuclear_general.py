@@ -122,13 +122,20 @@ def local_histogram(p, kf, spec):
     p=type(p)(*(jnp.asarray(v) for v in p));kf=jnp.asarray(kf)
     x=_native_fill_grid(p.pmax,spec)
     safe=jnp.where(x>0,x,1.)
-    tail_den=jnp.where(p.cutoff>kf,1/kf-1/p.cutoff,1.)
-    raw=jnp.where(x<=kf,3*(1-p.src_fraction)*x*x/kf**3,
-        jnp.where(x<p.cutoff,p.src_fraction/tail_den/safe**2,0.))
+    core=(x>0)&(x<=kf)
+    # The native p=0 fill has identically zero mass. A vanishing unused
+    # denominator would give that term a nonfinite reverse tangent.
+    core_kf=jnp.where(core,kf,1.)
+    tail=(kf>0)&(p.cutoff>kf)
+    tail_cutoff=jnp.where(tail,p.cutoff,1.)
+    tail_kf=jnp.where(tail,kf,1.)
+    tail_den=jnp.where(tail,1/tail_kf-1/tail_cutoff,1.)
+    raw=jnp.where(core,3*(1-p.src_fraction)*x*x/core_kf**3,
+        jnp.where((x>kf)&(x<p.cutoff),p.src_fraction/tail_den/safe**2,0.))
     raw=jnp.where(x<p.pmax,raw,0.)
     # Native core branch still defines a normalized histogram when kF exceeds
     # the maximum or cutoff. An absent SRC tail does not invalidate the core.
-    valid=jnp.isfinite(kf)&jnp.all(jnp.isfinite(jnp.asarray(p)))&(kf>0)&(p.cutoff>0)&(p.cutoff<=p.pmax)&(p.src_fraction>=0)&(p.src_fraction<=1)
+    valid=jnp.isfinite(kf)&jnp.all(jnp.isfinite(jnp.asarray(p)))&(kf>0)&(p.cutoff<=p.pmax)&(p.src_fraction>=0)&(p.src_fraction<=1)
     valid=valid&(jnp.floor(1000*p.pmax)==spec.nbins)
     return _histogram(raw,p.pmax,spec,valid)
 
@@ -252,6 +259,15 @@ def local_removal_energy(momentum,kf,mass,offset,*,momentum_dependent=False):
     return jnp.sqrt(mass*mass+kf*kf)+offset-jnp.sqrt(mass*mass+momentum*momentum)
 
 
+def positive_removal_cap(kf, mass, offset):
+    """Momentum cap for nonnegative correlated removal, including signed offsets."""
+    energy = jnp.sqrt(mass*mass + kf*kf) + offset
+    active = energy > mass
+    argument = energy*energy - mass*mass
+    cap = jnp.sqrt(jnp.where(active, argument, 1.))
+    return jnp.where(active, cap, 0.)
+
+
 def positive_removal_histogram(histogram,kf,mass,offset,*,momentum_dependent=False,use_mb=False):
     """Condition the joint deterministic-removal measure on E_removal>=0.
 
@@ -265,11 +281,12 @@ def positive_removal_histogram(histogram,kf,mass,offset,*,momentum_dependent=Fal
     # Fused AD compilation can otherwise turn max(edge,cap)-edge into tiny
     # signed residuals, violating the exact zero-width rejected-bin measure.
     edge=jax.lax.optimization_barrier(histogram.edges)
-    cap=jnp.sqrt(jnp.maximum(0.,(jnp.sqrt(mass*mass+kf*kf)+offset)**2-mass*mass)) if momentum_dependent else edge[-1]
+    cap = (positive_removal_cap(kf, mass, offset) if momentum_dependent else
+           jnp.where(offset >= 0., edge[-1], 0.))
     hi=jax.lax.optimization_barrier(jnp.maximum(edge[:-1],jnp.minimum(edge[1:],cap)))
     accepted=histogram.masses*(hi-edge[:-1])/(edge[1:]-edge[:-1])
     norm=jnp.sum(accepted)
-    valid=histogram.valid&jnp.isfinite(offset)&(offset>=0)&jnp.isfinite(norm)&(norm>0)
+    valid=histogram.valid&jnp.isfinite(offset)&jnp.isfinite(norm)&(norm>0)
     if momentum_dependent:
         valid=valid&jnp.isfinite(kf)&(kf>0)&jnp.isfinite(mass)&(mass>0)&jnp.isfinite(cap)
     return edge[:-1],hi,jnp.where(valid,accepted/jnp.where(norm>0,norm,1),jnp.nan),jnp.where(valid,norm,jnp.nan)
@@ -298,10 +315,9 @@ def table_fermi_momentum(table,target):
     return table[key][int(target.neutron)],key
 
 
+# Historical capability notes for this histogram module. Dedicated model
+# modules and their validation documents record each family's current scope.
 UNIMPLEMENTED={
-    'radius_integrated_local_measure':'Needs target-specific moving histogram-shell integration, including SRC normalization.',
-    'SRC-Ermv-C':'MB replacement requires explicit disposition of native saturated rejection acceptance.',
-    'SRC-Ermv-sigma':'MB replacement requires explicit disposition of native saturated rejection acceptance.',
     'SpectralFunc':'Portable joint (momentum,removal-energy) assets and interpolation not implemented.',
     'SpectralFunc1d':'Native asset parsing, target routing and joint removal prescription not implemented.',
     'EffectiveSF':'Native parameter graph and correlated removal measure not implemented.',

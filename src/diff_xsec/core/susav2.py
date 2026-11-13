@@ -34,8 +34,14 @@ class CompiledSuSAv2QE(CompiledModel):
     ``raw_prediction`` retains the child's UNQUALIFIED derivative certificate.
     ``evaluate`` reports numerical availability, never native qualification.
     """
+    requires_checked_composition = True
     prediction_kernel: object = None
     coarse_prediction_kernel: object = None
+
+    @property
+    def parameter_registry(self):
+        from .tensor_qe_rectangle import tensor_parameter
+        return tuple(tensor_parameter(self.algorithm, self.configuration, key) for key in self.parameter_names)
 
     def _prediction(self, parameters, points):
         fine = self.prediction_kernel(parameters, points)

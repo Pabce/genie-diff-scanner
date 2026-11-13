@@ -6,6 +6,7 @@ GENIE b230cbdd, SpectralFunc.cxx, is the implementation source (GENIE
 Collaboration/Costas Andreopoulos). No inclusive cross-section fold is implied.
 """
 from pathlib import Path
+from io import BytesIO
 from typing import NamedTuple
 import hashlib
 import json
@@ -31,14 +32,18 @@ class JointRule(NamedTuple):
 
 
 def load(path,topology_path,target):
+    return load_bytes(Path(path).read_bytes(),Path(topology_path).read_bytes(),target)
+
+
+def load_bytes(payload,topology_payload,target):
     """Load the externally supplied pinned table and native connectivity export."""
     if not jax.config.x64_enabled:raise RuntimeError('Spectral assets require JAX x64')
     if (target.a,target.z) not in ((12,6),(56,26)):
         raise NotImplementedError('Native 2D spectral assets exist only for exact C12/Fe56 targets')
-    checksum=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
-    if checksum(path)!=ASSET_SHA[target.a]:raise ValueError('Spectral-function asset hash mismatch')
-    if checksum(topology_path)!=TOPOLOGY_SHA.get(target.a):raise ValueError('Native connectivity hash mismatch')
-    topology=json.loads(Path(topology_path).read_text());data=np.loadtxt(path)
+    if not isinstance(payload,bytes) or not isinstance(topology_payload,bytes):raise TypeError('Immutable spectral bytes required')
+    if hashlib.sha256(payload).hexdigest()!=ASSET_SHA[target.a]:raise ValueError('Spectral-function asset hash mismatch')
+    if hashlib.sha256(topology_payload).hexdigest()!=TOPOLOGY_SHA.get(target.a):raise ValueError('Native connectivity hash mismatch')
+    topology=json.loads(topology_payload);data=np.loadtxt(BytesIO(payload))
     if data.shape!=(3200,3) or not np.all(np.isfinite(data)):raise ValueError('Invalid spectral asset data')
     values=data.reshape(40,80,3);p=values[:,0,0]*.001;w=values[0,:,1]*.001
     if not np.all(values[:,:,0]==values[:,0,0,None]) or not np.all(values[:,:,1]==values[0,:,1][None,:]):raise ValueError('Unexpected native grid ordering')

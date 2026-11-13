@@ -6,6 +6,7 @@ sampler saturation is not silently promoted as a physics distribution.
 """
 from dataclasses import dataclass
 from pathlib import Path
+from io import BytesIO
 from typing import NamedTuple
 import hashlib
 import jax
@@ -55,13 +56,18 @@ def resolve(registry,target):
 
 
 def load(momentum_path,removal_path,target):
+    return load_bytes(Path(momentum_path).read_bytes(),Path(removal_path).read_bytes(),target)
+
+
+def load_bytes(momentum_payload,removal_payload,target):
     """The native 1D selector is by Z, unlike exact-isotope 2D SpectralFunc."""
     if not jax.config.x64_enabled:raise RuntimeError('SF1d assets require JAX x64')
     if target.z not in ASSET_SHA:raise NotImplementedError('Native SF1d provides only Z=6 and Z=26 assets')
     result=[]
-    for path,digest in zip((momentum_path,removal_path),ASSET_SHA[target.z]):
-        if hashlib.sha256(Path(path).read_bytes()).hexdigest()!=digest:raise ValueError('SF1d asset hash mismatch')
-        data=np.loadtxt(path)
+    for payload,digest in zip((momentum_payload,removal_payload),ASSET_SHA[target.z]):
+        if not isinstance(payload,bytes):raise TypeError('Immutable SF1d bytes required')
+        if hashlib.sha256(payload).hexdigest()!=digest:raise ValueError('SF1d asset hash mismatch')
+        data=np.loadtxt(BytesIO(payload))
         if data.shape!=(40,2) or not np.all(np.isfinite(data)) or not np.all(np.diff(data[:,0])>0):raise ValueError('Invalid SF1d table')
         result.append(NativeSpline(cubic.not_a_knot(data[:,0],data[:,1]),jnp.asarray(data[:,1])))
     return Assets(*result)

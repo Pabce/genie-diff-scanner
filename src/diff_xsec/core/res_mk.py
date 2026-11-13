@@ -181,6 +181,10 @@ class CompiledMK(CompiledModel):
 
 def compile_mk(spec, *, interaction, observable, numerics=None, free_parameters=None):
     """Bind the retained MK NoPauliBlock provider graph to one native SPP channel."""
+    if 'nuclear_profile' in spec:
+        from .res_nuclear import compile_nuclear_res
+        return compile_nuclear_res(spec, interaction=interaction, observable=observable, numerics=numerics,
+                                   free_parameters=free_parameters)
     if not jax.config.x64_enabled:
         raise ValueError('MK resonance requires JAX x64')
     if set(spec) != FIELDS or type(spec['schema_version']) is not int or spec['schema_version'] != 1:

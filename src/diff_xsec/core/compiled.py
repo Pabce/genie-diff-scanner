@@ -43,6 +43,10 @@ class CompiledModel:
     coarse_kernel: Callable | None = None
     numerics: Numerics = Numerics()
 
+    @property
+    def component_labels(self):
+        return (self.interaction.native_channel or self.interaction.process,)
+
     def _validate(self,parameters,points):
         if set(parameters)!=set(self.parameter_names):
             raise ValueError('Parameters must exactly match resolved active XML dependencies')
@@ -73,6 +77,8 @@ class CompiledModel:
     def _selected(self,parameters,points):
         p,x=self._validate(parameters,points)
         result=self._prediction(p,x)
+        if not bool(jnp.all(jnp.isfinite(result.total))):
+            raise ValueError('Derivative unavailable for invalid or nonconverged prediction')
         if not bool(jnp.all((result.gradient_status==Status.OK)|(result.gradient_status==Status.PHYSICAL_ZERO))):
             raise ValueError('Derivative unavailable for invalid or nonconverged prediction')
         vector=jnp.asarray([p[k] for k in self.free_parameters],dtype=jnp.float64)
@@ -129,13 +135,85 @@ def _common(spec,interaction,free_parameters,keys):
     return selected
 
 
-def compile_model(spec, *, interaction, observable, numerics=None, free_parameters=None):
+def compile_model(spec, *, interaction, observable, numerics=None, free_parameters=None, asset_root=None):
     """Compile an explicit family profile; unsupported families fail closed.
 
-    Initial generic adapters cover H3 total-only, free SV IBD and NuElectron.
-    Existing free Rosenbluth remains available through compile_free_elastic.
-    All constants are explicit manifest inputs; none is mislabeled XML physics.
+    Asset-bearing profiles can resolve declared relative paths against an
+    explicit asset root. Family adapters own their native measure and domain.
     """
+    if spec['algorithm'] in ('genie::RosenbluthPXSec', 'genie::AhrensNCELPXSec',
+                             'genie::NormXSec', 'genie::evtlib::EvtLibPXSec'):
+        from .standalone_basics import compile_ahrens_nc, compile_event_library, compile_norm, compile_rosenbluth
+        if spec['algorithm'] == 'genie::evtlib::EvtLibPXSec':
+            return compile_event_library(spec, interaction=interaction, observable=observable,
+                                         numerics=numerics, free_parameters=free_parameters, asset_root=asset_root)
+        factory = {'genie::RosenbluthPXSec': compile_rosenbluth, 'genie::AhrensNCELPXSec': compile_ahrens_nc,
+                   'genie::NormXSec': compile_norm}[spec['algorithm']]
+        return factory(spec, interaction=interaction, observable=observable,
+                       numerics=numerics, free_parameters=free_parameters)
+    if spec['algorithm'] in ('genie::SuSAv2QELPXSec', 'genie::SuSAv2MECPXSec'):
+        from .tensor_dispatch import compile_tensor_model
+        return compile_tensor_model(spec, interaction=interaction, observable=observable,
+                                    numerics=numerics, free_parameters=free_parameters, asset_root=asset_root)
+    if spec['algorithm'] == 'genie::P33PaschosLalakulichPXSec':
+        from .p33 import compile_p33
+        return compile_p33(spec, interaction=interaction, observable=observable,
+                           numerics=numerics, free_parameters=free_parameters)
+    if spec['algorithm'] == 'genie::EmpiricalMECPXSec2015':
+        if observable == 'normal_susav2_tensor_total':
+            from .empirical_tensor import compile_empirical_tensor
+            return compile_empirical_tensor(spec, interaction=interaction, numerics=numerics,
+                                            free_parameters=free_parameters, asset_root=asset_root)
+        from .empirical_mec import compile_empirical_mec_shape
+        return compile_empirical_mec_shape(spec, interaction=interaction, observable=observable,
+                                           numerics=numerics, free_parameters=free_parameters)
+    if spec['algorithm'] == 'genie::HybridXSecAlgorithm':
+        from .hybrid import compile_hybrid
+        return compile_hybrid(spec, interaction=interaction, observable=observable,
+                              numerics=numerics, free_parameters=free_parameters, asset_root=asset_root)
+    if spec['algorithm'] == 'genie::SmithMonizQELCCPXSec':
+        from .smith_moniz import compile_smith_moniz
+        return compile_smith_moniz(spec, interaction=interaction, observable=observable,
+                                  numerics=numerics, free_parameters=free_parameters)
+    if spec['algorithm'] in ('genie::KovalenkoQELCharmPXSec', 'genie::SlowRsclCharmDISPXSecLO'):
+        from .charm_profiles import compile_kovalenko, compile_slow_charm
+        factory = compile_kovalenko if spec['algorithm'] == 'genie::KovalenkoQELCharmPXSec' else compile_slow_charm
+        return factory(spec, interaction=interaction, observable=observable,
+                       numerics=numerics, free_parameters=free_parameters, asset_root=asset_root)
+    if spec['algorithm'] == 'genie::KNOTunedQPMDISPXSec':
+        from .kno import compile_kno
+        return compile_kno(spec, interaction=interaction, observable=observable,
+                           numerics=numerics, free_parameters=free_parameters, asset_root=asset_root)
+    if spec['algorithm'] == 'genie::KuzminLyubushkinNaumovRESPXSec2014':
+        from .kln import compile_kln
+        return compile_kln(spec, interaction=interaction, observable=observable,
+                           numerics=numerics, free_parameters=free_parameters)
+    if spec['algorithm'] == 'genie::BostedChristyEMPXSec':
+        if 'tables' in spec:
+            from .bosted_nuclear import compile_bosted_nuclear
+            return compile_bosted_nuclear(spec, interaction=interaction, observable=observable,
+                                          numerics=numerics, free_parameters=free_parameters)
+        from .bosted_christy import compile_bosted_christy
+        return compile_bosted_christy(spec, interaction=interaction, observable=observable,
+                                      numerics=numerics, free_parameters=free_parameters)
+    if spec['algorithm'] == 'genie::NievesSimoVacasMECPXSec2016':
+        from .nieves_mec import compile_nieves_mec
+        return compile_nieves_mec(spec, interaction=interaction, observable=observable,
+                                  numerics=numerics, free_parameters=free_parameters, asset_root=asset_root)
+    if spec['algorithm'] == 'genie::NievesQELCCPXSec':
+        from .nieves_qe import compile_nieves_qe
+        return compile_nieves_qe(spec, interaction=interaction, observable=observable,
+                                 numerics=numerics, free_parameters=free_parameters)
+    if spec['algorithm'] == 'genie::MAIDRESPXSec':
+        from .maid import compile_maid
+        return compile_maid(spec, interaction=interaction, observable=observable,
+                            numerics=numerics, free_parameters=free_parameters)
+    if spec['algorithm'] == 'genie::ReinSehgalSPPPXSec':
+        raise NotImplementedError('Native SPP configurations fail their resolved RS child; the child also rejects no-skip SPP states')
+    if spec['algorithm'] == 'genie::XSecLinearCombinations':
+        from .linear import compile_linear
+        return compile_linear(spec, interaction=interaction, observable=observable,
+                              numerics=numerics, free_parameters=free_parameters, asset_root=asset_root)
     if spec['algorithm'] == 'genie::AlvarezRusoCOHPiPXSec':
         from .coherent_ar import compile_coherent_ar
         return compile_coherent_ar(spec, interaction=interaction, observable=observable,
@@ -154,6 +232,14 @@ def compile_model(spec, *, interaction, observable, numerics=None, free_paramete
         return compile_anomaly_gamma(spec, interaction=interaction, observable=observable,
                                      numerics=numerics, free_parameters=free_parameters)
     if spec['algorithm'] == 'genie::LwlynSmithQELCCPXSec':
+        if observable == 'new_qel_localfgm_expectation':
+            from .local_fgm import compile_local_fgm
+            return compile_local_fgm(spec, interaction=interaction, observable=observable,
+                                     numerics=numerics, free_parameters=free_parameters)
+        if observable in ('fixed_state_d2Sigma_dcostheta_star_dphi_star', 'fixed_state_angular_total'):
+            from .ls_fixed_state import compile_ls_fixed_state
+            return compile_ls_fixed_state(spec, interaction=interaction, observable=observable,
+                                          numerics=numerics, free_parameters=free_parameters)
         from .free_ccqe import compile_free_ccqe
         return compile_free_ccqe(spec, interaction=interaction, observable=observable,
                                  numerics=numerics, free_parameters=free_parameters)
@@ -161,10 +247,10 @@ def compile_model(spec, *, interaction, observable, numerics=None, free_paramete
         if observable in ('dis_xy_bin', 'dis_fresh_density_total'):
             from .dis_integrals import compile_dis_integral
             return compile_dis_integral(spec, interaction=interaction, observable=observable,
-                                        numerics=numerics, free_parameters=free_parameters)
+                                        numerics=numerics, free_parameters=free_parameters, asset_root=asset_root)
         from .dis import compile_dis
         return compile_dis(spec, interaction=interaction, observable=observable,
-                           numerics=numerics, free_parameters=free_parameters)
+                           numerics=numerics, free_parameters=free_parameters, asset_root=asset_root)
     if spec['algorithm'] == 'genie::BergerSehgalCOHPiPXSec2015':
         from .coherent_bs import compile_coherent_bs
         return compile_coherent_bs(spec, interaction=interaction, observable=observable,
@@ -180,7 +266,7 @@ def compile_model(spec, *, interaction, observable, numerics=None, free_paramete
     if spec['algorithm'] == 'genie::HEDISPXSec':
         from .hedis import compile_hedis
         return compile_hedis(spec, interaction=interaction, observable=observable,
-                             numerics=numerics, free_parameters=free_parameters)
+                             numerics=numerics, free_parameters=free_parameters, asset_root=asset_root)
     if spec['algorithm'] == 'genie::AlamSimoAtharVacasSKPXSec2014':
         from .strange_kaon import compile_strange_kaon
         return compile_strange_kaon(spec, interaction=interaction, observable=observable,
@@ -192,7 +278,7 @@ def compile_model(spec, *, interaction, observable, numerics=None, free_paramete
     if spec['algorithm'] in ('genie::ReinSehgalRESPXSec', 'genie::BergerSehgalRESPXSec2014'):
         from .weak_res import compile_weak_res
         return compile_weak_res(spec, interaction=interaction, observable=observable,
-                                numerics=numerics, free_parameters=free_parameters)
+                                numerics=numerics, free_parameters=free_parameters, asset_root=asset_root)
     if spec['algorithm'] in ('genie::PhotonRESPXSec', 'genie::PhotonCOHPXSec'):
         from .photon import compile_photon
         return compile_photon(spec, interaction=interaction, observable=observable,
@@ -202,6 +288,10 @@ def compile_model(spec, *, interaction, observable, numerics=None, free_paramete
         return compile_dark_electron(spec, interaction=interaction, observable=observable,
                                      numerics=numerics, free_parameters=free_parameters)
     if spec['algorithm'] == 'genie::MKSPPPXSec2020':
+        from .mk_integrals import OBSERVABLES as MK_INTEGRALS, compile_mk_integral
+        if observable in MK_INTEGRALS:
+            return compile_mk_integral(spec, interaction=interaction, observable=observable,
+                                       numerics=numerics, free_parameters=free_parameters)
         from .res_mk import compile_mk
         return compile_mk(spec, interaction=interaction, observable=observable,
                           numerics=numerics, free_parameters=free_parameters)

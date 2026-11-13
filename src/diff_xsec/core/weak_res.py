@@ -203,6 +203,14 @@ class CompiledWeakRes(CompiledModel):
 
 def compile_weak_res(spec, *, interaction, observable, numerics=None, free_parameters=None, asset_root=None):
     """Compile a single explicitly selected free hit and resonance."""
+    if spec['algorithm'] == RS and isinstance(interaction, Interaction) and interaction.current == Current.EM:
+        from .res_rs_em import compile_rs_em
+        return compile_rs_em(spec, interaction=interaction, observable=observable, numerics=numerics,
+                             free_parameters=free_parameters)
+    if 'nuclear_profile' in spec:
+        from .res_nuclear import compile_nuclear_res
+        return compile_nuclear_res(spec, interaction=interaction, observable=observable, numerics=numerics,
+                                   free_parameters=free_parameters, asset_root=asset_root)
     if not jax.config.x64_enabled:
         raise ValueError('Weak resonance requires JAX x64')
     if set(spec) != FIELDS or type(spec['schema_version']) is not int or spec['schema_version'] != 1:

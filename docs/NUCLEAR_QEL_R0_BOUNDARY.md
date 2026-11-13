@@ -49,13 +49,13 @@ It is not a finite difference of the owning native `Integral`. The native
 reference combines a p32 radial expectation and a p64 endpoint; the explicit
 momentum refinement is part of the evidence.
 
-## Limits retained
+## Finite-rule limitations
 
 At nominal R0=1.4, the cutoff lies in a tiny density tail. Radial order 4 gives
 the wrong derivative sign despite an accurate value; order 8 still differs
 from the pure boundary identity by 9.40e-5 relative. A value-scaled criterion
-alone would conceal this weakness. The nominal relative tail derivative stays
-unqualified.
+alone would conceal this weakness. The two finite rules retain that relative
+failure.
 
 Generic nuclear-gradient statuses, other nuclear XML coordinates, integrated
 form-factor gradients, joint convergence of all five axes, owning Integral
@@ -70,3 +70,26 @@ The independent measure, chain-rule and native readbacks launch no scientific
 workers. No costly native calculation was repeated for this review.
 
 The [nominal R0 continuous-boundary reference](NUCLEAR_QEL_R0_NOMINAL_REFERENCE.md) is independently accepted at 1.85e-7 relative to the native-derived composition. The literal finite-rule r4/r8 AD limitations remain, both one-ulp geometry conventions are explicit, and no production derivative or full-tune qualification changed.
+
+The later [owning NewQELXSec work](../audit/heading-closure-3-4-5-2026-11-12/heading05-localfgm/REPORT.md)
+uses the normalized continuous boundary derivative for unclipped vertices.
+At nominal R0 its joint-rule expectation and endpoint give
+`6.683142422193987e-22 GeV^-2` per nucleus per fm, within 1.848e-7 relative
+of the independent native composition. The finite-rule r4/r8 evidence remains
+available. The clipped vertex branch differentiates the live native rejection
+height and its support shells.
+
+The active R0=.7 fm continuous reference above supplies the strict relative
+qualification for that C12 fixture. The newer linked r2 full-fold stencils
+measure the same active control with a separate value-scaled criterion.
+
+For the clipped Ar40 fixture, the accepted weight is
+`w(r)=min(r²rho(r),H)`. The clipping-root terms cancel because both weight
+expressions equal H at each root. The derivative of the normalized average
+therefore contains the endpoint term and
+`H'/Z * integral_plateau (sigma(r)-I) dr`. The production rule divides the
+radial Pauli/q0 band at its live final-species levels. At radial orders 12 and
+20 the R0 derivative refines within 2.46e-12 relative, and the stronger value
+`6.244501403257712e-13 GeV^-2` per nucleus per fm agrees with the independent
+plateau-and-endpoint composition to 1.30e-13 relative. The original unsplit
+rule failures remain in the [owning report](../audit/heading-closure-3-4-5-2026-11-12/heading05-localfgm/REPORT.md).

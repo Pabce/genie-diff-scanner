@@ -1,5 +1,7 @@
 # Implementation plan
 
+**2026-11-13 closure:** [Original headings 4 and 5](HEADING_CLOSURE_3_4_5.md) are independently complete, bringing accepted accounting to **8/22 original headings**. Heading 3 remains open for the user-deferred real EvtLib asset; its available-asset work is reviewed. No new whole-tune qualification is claimed.
+
 **2026-11-02 GVLE flavor update:** [Four bounded free-H total profiles](TUNE_GVLE_FLAVORS_PORT.md) are accepted at 5, 20 and 80 MeV (+12, -12, +14, +16). The -14/-16 Default lists contain an IBD channel rejected by their selected native model; those inclusive totals remain unsupported. Full tune qualification remains open.
 
 **2026-11-01 reviewed campaign update:** [Six bounded component profiles](REVIEWED_CAMPAIGNS_2026_11_01.md) have passed saved-evidence review. Complete tune qualification remains open; the C12 36-control regression and its gates are unchanged. The resumed tranche uses at most two Sol/Luna subagents.

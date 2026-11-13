@@ -76,7 +76,11 @@ class CompiledDarkElastic(CompiledModel):
 
 
 def compile_dark_elastic(spec, *, interaction, observable, numerics=None, free_parameters=None):
-    """Bind the free stationary density to a retained Ahrens velocity profile."""
+    """Bind a stationary density to a retained Ahrens velocity profile."""
+    if 'fermi_table' in spec:
+        from .dark_elastic_nuclear import compile_nuclear_dark_elastic
+        return compile_nuclear_dark_elastic(spec, interaction=interaction, observable=observable,
+                                            numerics=numerics, free_parameters=free_parameters)
     if not jax.config.x64_enabled:
         raise ValueError('Dark-elastic density requires JAX x64')
     if set(spec) != FIELDS or type(spec['schema_version']) is not int or spec['schema_version'] != 1:

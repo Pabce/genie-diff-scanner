@@ -21,12 +21,18 @@ class Grid(NamedTuple):
 
 
 def load(path, *, expected_sha256, force_positive, interpolator):
+    return load_bytes(Path(path).read_bytes(), expected_sha256=expected_sha256,
+                      force_positive=force_positive, interpolator=interpolator)
+
+
+def load_bytes(data, *, expected_sha256, force_positive, interpolator):
     """Load a hash-identified member with explicitly resolved metadata."""
     if not jax.config.x64_enabled:
         raise RuntimeError('Enable jax_enable_x64 before loading PDFs')
     if force_positive not in (0, 1, 2) or interpolator != 'logcubic':
         raise ValueError('Expected resolved ForcePositive 0/1/2 and logcubic')
-    data = Path(path).read_bytes()
+    if not isinstance(data, bytes):
+        raise TypeError('Immutable LHAPDF bytes required')
     if hashlib.sha256(data).hexdigest() != expected_sha256:
         raise ValueError('LHAPDF member hash mismatch')
     sections = data.decode().split('---')

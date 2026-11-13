@@ -5,12 +5,31 @@ validation and consumer identities come from that constructor; actual child
 Predictions, rather than bare kernels, establish numeric availability here.
 Declared recipes confer no native channel or tune qualification.
 """
+from collections.abc import Mapping
 from dataclasses import dataclass, replace
 
 import jax.numpy as jnp
 
 from .composition import CompiledSum, _compile_sum
 from .contracts import Prediction, Status
+
+
+def _checked_gradient(model, gradient):
+    """Return whether an unevaluated status needs the model's checked operator."""
+    available = (gradient == Status.OK) | (gradient == Status.PHYSICAL_ZERO)
+    pending = gradient == Status.UNQUALIFIED
+    deferred = getattr(model, 'checks_gradient_status_in_operator', False)
+    if not bool(jnp.all(available | (deferred & pending))):
+        raise ValueError('Derivative unavailable for a required component prediction')
+    return deferred and bool(jnp.any(pending))
+
+
+def _leaf_channels(model):
+    if isinstance(model, CheckedCompiledSum):
+        return tuple(channel for child in model.components for channel in _leaf_channels(child))
+    if not hasattr(model, 'algorithm'):
+        raise TypeError('Only supported compiled family models can be summed')
+    return ((model.algorithm, model.configuration, model.interaction, model.observable),)
 
 
 @dataclass(frozen=True)
@@ -22,6 +41,19 @@ class CheckedCompiledSum(CompiledSum):
     wrapper's child-status checks and is not a checked evaluation.
     """
 
+    requires_checked_composition = True
+
+    def _restrict(self, selection):
+        return replace(self, operator=replace(self.operator, free_parameters=selection))
+
+    @property
+    def component_labels(self):
+        result = []
+        for label, model in zip(self.labels, self.components):
+            children = model.component_labels
+            result.extend((label,) if len(children) == 1 else ((label, child) for child in children))
+        return tuple(result)
+
     def _children(self, parameters, points):
         p, x = self.operator._validate(parameters, points)
         return x, tuple((model, {key: p[identity] for key, identity in binding.items()})
@@ -30,10 +62,10 @@ class CheckedCompiledSum(CompiledSum):
     @staticmethod
     def _predictions(children, points):
         predictions = tuple(model.evaluate(p, points) for model, p in children)
-        expected = (1, len(points))
-        for prediction in predictions:
+        for (model, _), prediction in zip(children, predictions):
+            expected = (len(model.component_labels), len(points))
             if not isinstance(prediction, Prediction) or any(jnp.shape(v) != expected for v in prediction):
-                raise ValueError('Every compiled component must return one Prediction row per point')
+                raise ValueError('Compiled prediction shape must match its component labels and points')
         return Prediction(*(jnp.concatenate([prediction[i] for prediction in predictions], axis=0)
                             for i in range(len(Prediction._fields))))
 
@@ -50,19 +82,25 @@ class CheckedCompiledSum(CompiledSum):
         if not bool(jnp.all(jnp.isfinite(prediction.total))):
             raise ValueError('Derivative unavailable for a required component prediction')
         selected = []
-        for i, ((model, p), binding) in enumerate(zip(children, self.bindings)):
+        offset = 0
+        for (model, p), binding in zip(children, self.bindings):
+            stop = offset + len(model.component_labels)
+            declared_gradient = prediction.gradient_status[offset:stop]
+            offset = stop
             local = tuple(key for key in model.free_parameters if binding[key] in self.free_parameters)
-            if not local:
-                continue
-            if local == model.free_parameters:
-                gradient = prediction.gradient_status[i]
+            if isinstance(model, CheckedCompiledSum):
+                model = model._restrict(local)
+                _, _, descendants = model._derivative_inputs(p, x)
+                pending = bool(descendants)
             else:
-                model = replace(model, free_parameters=local)
-                gradient = model.evaluate(p, x).gradient_status
-            available = (gradient == Status.OK) | (gradient == Status.PHYSICAL_ZERO)
-            if not bool(jnp.all(available)):
-                raise ValueError('Derivative unavailable for a required component prediction')
-            selected.append((model, p, tuple(binding[key] for key in local)))
+                if local != model.free_parameters:
+                    model = replace(model, free_parameters=local)
+                    declared_gradient = model.evaluate(p, x).gradient_status
+                pending = _checked_gradient(model, declared_gradient)
+            # A concrete pending operator must run even if its selected axis
+            # is empty. A successful ordinary empty child adds zero directly.
+            if local or pending:
+                selected.append((model, p, tuple(binding[key] for key in local)))
         return x, prediction, tuple(selected)
 
     def jacobian(self, parameters, points):
@@ -114,17 +152,30 @@ def compile_checked_sum(components, *, required_components, parameter_bindings=N
     dependent leaf. Proven inactive leaves may be omitted. All value bindings
     remain required. Neither constructor establishes native interaction-list closure.
     """
-    legacy = _compile_sum(components, required_components=required_components,
+    if not isinstance(components, Mapping) or not components:
+        raise ValueError('Named components required')
+    structural_components = components
+    if any(isinstance(model, CheckedCompiledSum) for model in components.values()):
+        channels = tuple(channel for model in components.values() for channel in _leaf_channels(model))
+        if len(set(channels)) != len(channels):
+            raise ValueError('Duplicate native channel in component sum')
+        structural_components = {
+            key: replace(model.operator, algorithm=f'explicit_component_sum/{i}')
+            if isinstance(model, CheckedCompiledSum) else model
+            for i, (key, model) in enumerate(components.items())
+        }
+    legacy = _compile_sum(structural_components, required_components=required_components,
                          parameter_bindings=parameter_bindings, free_parameters=())
-    eligible = tuple(dict.fromkeys(binding[key] for model, binding in zip(legacy.components, legacy.bindings)
+    models = tuple(components[label] for label in legacy.labels)
+    eligible = tuple(dict.fromkeys(binding[key] for model, binding in zip(models, legacy.bindings)
                                    for key in model.free_parameters))
     selected = eligible if free_parameters is None else tuple(free_parameters)
     if len(set(selected)) != len(selected) or not set(selected) <= set(eligible):
         raise ValueError('Select unique coordinates enabled by child selections')
-    for model, binding in zip(legacy.components, legacy.bindings):
+    for model, binding in zip(models, legacy.bindings):
         inactive = set(getattr(model, 'inactive_parameters', ()))
         for key, identity in binding.items():
             if identity in selected and key not in model.free_parameters and key not in inactive:
                 raise ValueError('Shared coordinate also binds an unselected child leaf; select it explicitly in that child')
     operator = replace(legacy.operator, free_parameters=selected)
-    return CheckedCompiledSum(legacy.labels, legacy.components, legacy.bindings, operator)
+    return CheckedCompiledSum(legacy.labels, models, legacy.bindings, operator)

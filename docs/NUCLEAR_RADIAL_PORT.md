@@ -5,14 +5,17 @@ ordinary nuclear vertex distribution, moving histogram shells, and deterministic
 momentum/removal-energy correlations. It is a state measure for use by a nuclear
 fold, not a qualified nuclear cross section or a complete P12/tune implementation.
 The native reference remains GENIE `b230cbdd6b35bedcd0725cd0962a9ff57d58d695`.
+The [owning LocalFGM NewQELXSec fold](../audit/heading-closure-3-4-5-2026-11-12/heading05-localfgm/REPORT.md)
+uses this shell geometry with its explicit native vertex rejection envelope,
+conditional MB replacement, and continuous radial-boundary operator.
 
 ## Measure and interfaces
 
 `models.nuclear_radial` provides `radial_rule`, `conditional_rule`,
 `joint_statistics`, and `checked_statistics`. The continuous inputs are
 `LocalParameters(pmax, cutoff, src_fraction)` and
-`RadialParameters(r0, removal)`. The removal input is the already resolved,
-nonnegative offset from the native first-isotope-by-Z map or binding fallback;
+`RadialParameters(r0, removal)`. The removal input is the resolved offset from
+the native first-isotope-by-Z map or signed Wapstra fallback.
 `nuclear_general.resolve_removal_energy` retains that lookup rule. Hardcoded
 nuclear density coefficients, masses and hbarc remain explicit low-level inputs
 or services, without being mislabeled XML controls.
@@ -33,8 +36,9 @@ Consequently positive-removal acceptance is divided out separately at every
 radius. It never reweights the radial distribution. The momentum-dependent
 removal energy is `sqrt(m²+kF(r)²) + offset - sqrt(m²+p²)`; the constant branch
 uses the resolved offset. The accepted cap and every clipped bin width remain
-inside differentiation. Maxwell–Boltzmann replacement is unavailable pending
-an explicit treatment of the native saturated rejection density.
+inside differentiation. The radial-moment interface covers constant,
+signed and force-positive removal. The owning QE fold adds the native
+saturated replacement conditional on momentum.
 
 Histogram masses, uniform sampling inside their bins, and the floating-point
 last-fill classification are inherited unchanged from `nuclear_general`.
@@ -59,6 +63,10 @@ inner and outer roots are retained. Their derivatives follow the implicit root
 equation. Woods–Saxon roots have a direct inverse. Positive-removal bin-clipping
 crossings add further moving shells. Normalization, shell endpoints and widths
 all remain live in AD.
+The owning clipped density fold adds the endpoints of the radial band where
+the recoil energy changes between the final-nucleon Pauli energy and the
+on-shell initial-nucleon energy. The endpoints use the final species and
+Pauli hbarc convention. The unnormalized native vertex weight is unchanged.
 
 `derivative_domain` rejects unknown controls, invalid native topology, integer
 histogram bin-count boundaries, cutoff/fill coincidences, active radial endpoint
@@ -71,7 +79,7 @@ contract, not a smoothed approximation.
 XML coordinates covered by the radial API are `LFG-MomentumMax`,
 `LFG-MomentumCutOff`, `SRC-Fraction`, the resolved `RFG-NucRemovalE@Pdg=...`, and
 `NUCL-R0`. Momentum-dependent removal, positive conditioning, and vertex method
-are discrete choices. MB controls remain unsupported rather than inactive.
+are discrete choices. MB controls are exposed by the owning QE interface.
 Controls selecting an unused removal-map entry are inactive in that target
 profile; native lookup precedes construction of the continuous parameter tree.
 

@@ -18,7 +18,7 @@ class HistogramRule(NamedTuple):
     valid: object
 
 
-def uniform_bins(low, high, masses, *, order=16):
+def uniform_bins(low, high, masses, *, order=16, fixed_support=False):
     """Compress the specified uniform-bin measure into a live Gaussian rule.
 
     Bins may be disjoint; zero-mass empty bins are allowed. The sum of the
@@ -30,6 +30,9 @@ def uniform_bins(low, high, masses, *, order=16):
     eigenvector components give the final nodes and weights. Every operation
     remains live under AD. Measure topology restrictions belong to the caller;
     this numerical constructor does not certify a model derivative domain.
+    With fixed_support, a zero mass is an identically zero term on the open
+    parameter cell. This option must not be used for a derivative that
+    turns on a previously empty bin.
     """
     if isinstance(order, bool) or not isinstance(order, int) or order < 2:
         raise ValueError('Gaussian order must be an integer >= 2')
@@ -53,9 +56,14 @@ def uniform_bins(low, high, masses, *, order=16):
     left, right = jnp.where(valid, left, 0.), jnp.where(valid, right, 1.)
     legendre, weights = np.polynomial.legendre.leggauss(order)
     u, weights = jnp.asarray((legendre+1)/2), jnp.asarray(weights/2)
-    points = (low[:, None] + (high-low)[:, None]*u).reshape(-1)
+    points = low[:, None] + (high-low)[:, None]*u
     probability = (masses[:, None]*weights/norm).reshape(-1)
-    x = 2*(points-left)/(right-left)-1
+    displacement = points - left
+    if fixed_support:
+        # Avoid overflowing recurrence residuals in bins which have
+        # identically zero mass throughout the open derivative cell.
+        displacement = jnp.where(masses[:, None] > 0, displacement, (right-left)/2)
+    x = (2*displacement/(right-left)-1).reshape(-1)
 
     def step(carry, index):
         previous, current, beta_previous, good = carry
@@ -105,7 +113,7 @@ def local_rule(local, parameters, target, mass, radius, spec, *, order=16, hbarc
             momentum_dependent=spec.momentum_dependent)
     rule = uniform_bins(low, high, probability, order=order)
     valid = histogram.valid & rule.valid & jnp.isfinite(acceptance) & (acceptance > 0)
-    valid = valid & jnp.isfinite(parameters.removal) & (parameters.removal >= 0)
+    valid = valid & jnp.isfinite(parameters.removal)
     valid = valid & jnp.isfinite(radius) & (radius >= 0) & jnp.isfinite(mass) & (mass > 0)
     valid = valid & jnp.isfinite(hbarc) & (hbarc > 0)
     removal = n.local_removal_energy(rule.nodes, kf, mass, parameters.removal,

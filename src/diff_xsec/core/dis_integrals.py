@@ -232,7 +232,7 @@ def compile_dis_integral(spec, *, interaction, observable, numerics=None, free_p
     grid = _asset(spec['assets'], asset_root)
     options = dict(target=interaction.target, hit_pdg=hit, probe_pdg=interaction.probe_pdg,
                    current=current, mass=mass, lepton_mass=ml, nucleon_mass=masses['pdg_nucleon_mass'],
-                   pdf_model=roles['pdf'].split('::')[1].split('/')[0], constants=constants,
+                   pdf_model=roles['pdf'].split('::')[1].split('/')[0], hit_quark=flags['hit_quark'], constants=constants,
                    phase_space=phase_space)
     if not fresh:
         options['assume_free_nucleon'] = flags['assume_free_nucleon']

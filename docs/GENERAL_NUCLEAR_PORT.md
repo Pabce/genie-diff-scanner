@@ -8,6 +8,9 @@ The subsequent [joint radial slice](NUCLEAR_RADIAL_PORT.md) adds moving LocalFGM
 shells, ordinary volume vertices and independently normalized positive-removal
 conditioning. The evidence and restrictions below describe the original
 conditional slice; the radial report records its separate qualification.
+The [LocalFGM NewQELXSec expectation](../audit/heading-closure-3-4-5-2026-11-12/heading05-localfgm/REPORT.md)
+connects the radial and conditional laws to LS CC BBA07/Dipole binding,
+boosts, Pauli blocking and checked value and derivative operators.
 [EffectiveSF's histogram, channel and binding slice](EFFECTIVE_SF_PORT.md) is
 also available with its own native fixtures and derivative scope.
 [The 2D spectral-function slice](SPECTRAL_FUNCTION_PORT.md) adds exact C12/Fe56
@@ -55,6 +58,8 @@ The nuclear removal registry has a non-obvious native convention: entries are
 inserted into a map keyed by Z, and the first isotope encountered for that Z
 wins. `resolve_removal_energy` retains that convention and returns the actual
 selected key. Equal XML key names in distinct resolved registries are not merged.
+When no eligible entry exists, the source Wapstra service supplies the signed
+resolved value and there is no removal XML coordinate.
 
 ## Parameter and derivative domain
 
@@ -81,8 +86,10 @@ For LocalFGM SRC, cutoff dependence remains live even between fill crossings
 through the tail coefficient. For BR, cutoff changes only fill membership, so
 its derivative is exactly zero between crossings and undefined at a crossing.
 That is the native finite-histogram model, not an approximation that freezes an
-XML parameter. Uncorrelated LocalFGM cutoff and MB parameters are inactive in
-that selected branch. For removal-energy overrides, the native nonnegative clamp
+XML parameter. A LocalFGM profile with no occupied SRC tail has a zero cutoff
+column between fill crossings. The MB shape is active only when the selected
+law replaces removal on nonzero latent probability. For removal-energy overrides,
+the native nonnegative clamp
 is nonsmooth at zero; the current native derivative checks use positive offsets.
 
 Density parameters are native hardcoded service constants, not recovered XML
@@ -164,17 +171,18 @@ Reproduce the native audit from the existing local linker receipt:
 .venv/bin/python -m pytest -q tests/test_nuclear_general.py
 ```
 
-## Remaining P12 tasks
+## LocalFGM and remaining P12 integrations
 
-1. Connect the qualified radial and EffectiveSF initial measures to model-specific
-   binding/boost/Pauli rules and nuclear cross-section folds. The separate radial
-   slice now covers moving shells and independent positive-removal normalization;
-   these measures alone do not establish a complete fold.
-2. Resolve MB replacement physics explicitly. Native `MaxwellBoltzmannRemovalE`
-   compares a dimensionful peaked expression to a unit-uniform variate; when it
-   exceeds one the accepted distribution is saturated. The intended MB density
-   and this sampling prescription differ. No sampler defect is copied into a
-   claimed physics kernel, and `SRC-Ermv-C/sigma` are unsupported for this branch.
+1. The [LocalFGM NewQELXSec fold](../audit/heading-closure-3-4-5-2026-11-12/heading05-localfgm/REPORT.md)
+   connects the qualified radial measure to the resolved LS CC binding, boosts,
+   Pauli blocking and standalone checked operators. Other initial-state measures,
+   including EffectiveSF, require their own model-specific integrations.
+2. The LocalFGM NewQELXSec expectation provides the versioned
+   [native accepted replacement law](../audit/heading-closure-3-4-5-2026-11-12/heading05-localfgm/mb-native-policy.md).
+   The law includes saturation, live `SRC-Ermv-C` and `SRC-Ermv-sigma`, and
+   ForcePositive precedence. Its derivation identifies the sampling prescription
+   and the distinct unsaturated Maxwell–Boltzmann distribution. The original
+   conditional histogram and radial-moment APIs retain their own scopes.
 3. The [NuclearModelMap dispatch](NUCLEAR_MODEL_MAP_PORT.md) now preserves
    native child/key selection and each probability measure. Its remaining work
    is connecting model-specific inclusive folds. The [SF1d public probability/removal

@@ -32,6 +32,11 @@ class PreparedGrid(NamedTuple):
 
 
 def load(path, *, expected_sha256, force_positive, interpolator):
+    return load_bytes(Path(path).read_bytes(), expected_sha256=expected_sha256,
+                      force_positive=force_positive, interpolator=interpolator)
+
+
+def load_bytes(data, *, expected_sha256, force_positive, interpolator):
     """Read one hash-identified lhagrid1 member; positivity is resolved metadata.
 
     Passing resolved metadata explicitly avoids silently inheriting the
@@ -43,7 +48,8 @@ def load(path, *, expected_sha256, force_positive, interpolator):
         raise ValueError("ForcePositive must be 0, 1 or 2")
     if interpolator != 'logcubic':
         raise ValueError("Only the resolved logcubic interpolator is supported")
-    data = Path(path).read_bytes()
+    if not isinstance(data, bytes):
+        raise TypeError('Immutable LHAPDF bytes required')
     if hashlib.sha256(data).hexdigest() != expected_sha256:
         raise ValueError("LHAPDF member hash mismatch")
     blocks = data.decode().split("---")

@@ -61,7 +61,7 @@ def _domain(name, local, rp, medium, spec, energy, influence_cutoff, mass):
     if energy <= influence_cutoff:
         try:
             radial.derivative_domain(local, rp, spec.interaction.target, mass, spec.radial,
-                                     (name,), hbarc=medium.local_hbarc)
+                                     (name,), hbarc=medium.local_hbarc,measure_profile='native_accepted_state')
         except ValueError:
             return Status.UNDEFINED_DERIVATIVE
         return Status.OK

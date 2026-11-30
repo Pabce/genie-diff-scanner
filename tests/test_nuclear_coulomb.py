@@ -56,3 +56,20 @@ def test_invalid_input_and_zero_scale_do_not_claim_gradient_convergence():
     assert zero.gradient_status[0]==Status.UNQUALIFIED
     assert jax.grad(lambda scale:c.potential(p._replace(scale=scale),target,1.3,rule).total)(0.)!=0
     with pytest.raises(NotImplementedError):c.maximum_radius(p,target,mode='unknown')
+
+
+def test_literal_argon_native_voltage_and_failed_refinement(monkeypatch):
+    from diff_xsec.models import bounded_qag31
+    from diff_xsec.models.bardin_quadrature import NativeResult
+
+    p = c.Parameters(hbarc=.19732698040000002)
+    target = Target(40,18)
+    result = c.literal_potential(p,target,2.4)
+    assert result.value_status[0] == Status.OK
+    np.testing.assert_allclose(result.total,-.008281038636308658,rtol=2e-14)
+    assert c.literal_potential(p,target,-1.).value_status[0] == Status.INVALID_INPUT
+    unresolved = NativeResult(jnp.nan,jnp.nan,2,False,False,0.)
+    monkeypatch.setattr(bounded_qag31,'two_panel',lambda *a, **k: unresolved)
+    failed = c.literal_potential(p,target,2.4)
+    assert np.isnan(failed.total)
+    assert failed.value_status[0] == failed.gradient_status[0] == Status.NONCONVERGED

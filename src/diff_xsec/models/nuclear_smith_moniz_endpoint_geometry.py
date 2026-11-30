@@ -87,15 +87,15 @@ def endpoint_switches(medium,residual_mass,energy,q_lower,q_upper):
     """Sixteen possible live cuts, with inactive entries sharing q_lower.
 
     The profile is scalar, regular, positive-Q2, positive masses/kF and
-    mi>binding>=0. Occupancy-join intersections require U²>mf²; otherwise
+    mi>binding. Occupancy-join intersections require U²>mf²; otherwise
     only the zero-momentum and numerical floor cuts remain. Exact root
     tangencies, endpoint coincidences and physical root collisions are ties.
     """
     x=jnp.asarray((*medium,residual_mass,energy));lo=jnp.asarray(q_lower);hi=jnp.asarray(q_upper)
     if x.shape!=(8,) or lo.ndim or hi.ndim:raise ValueError('Scalar regular medium and Q2 interval required')
     mi,mf,mt,ml,kf,er,mr,e=x;ef=jnp.sqrt(mi*mi+kf*kf);u=ef-er;kk=u*u-mf*mf
-    valid=(jnp.all(jnp.isfinite(x))&jnp.isfinite(lo)&jnp.isfinite(hi)&(mi>er)&(er>=0)
-           &(mf>0)&(mt>u)&(u>0)&(ml>0)&(kf>0)&(mr>0)&(e>0)&(lo>0)&(hi>lo))
+    valid=(jnp.all(jnp.isfinite(x))&jnp.isfinite(lo)&jnp.isfinite(hi)&(mi>er)
+           &(mf>0)&(mt>u)&(u>0)&(ml>0)&(kf>0)&(mr>0)&(e>0)&(lo>=0)&(hi>lo))
     safe=jnp.asarray((.939565413,.938272081,11.1748631,.1056583745,.221,.025,10.2540193,8.))
     xx=jnp.where(valid,x,safe);a=jnp.where(valid,lo,.00001);b=jnp.where(valid,hi,20.)
     mi,mf,mt,ml,kf,er,mr,e=xx;ef=jnp.sqrt(mi*mi+kf*kf);kk=(ef-er)**2-mf*mf

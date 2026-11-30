@@ -96,7 +96,30 @@ def histogram_rule(histogram, *, order=16):
                          jnp.where(valid, result.normalization, jnp.nan), valid)
 
 
-def local_rule(local, parameters, target, mass, radius, spec, *, order=16, hbarc=.1973269804):
+def partitioned_uniform_bins(low, high, masses, boundaries, *, order, valid):
+    """Keep one native bin normalization across live response subdivisions."""
+    left,right=low[0],high[-1]
+    edges=jnp.sort(jnp.concatenate((jnp.atleast_1d(left),jnp.atleast_1d(right),
+        jnp.clip(jnp.asarray(boundaries),left,right))))
+    width=high-low
+    denominator=jnp.where(width>0.,width,1.)
+
+    def piece(interval):
+        a,b=interval
+        lo=jnp.maximum(low,a)
+        hi=jnp.maximum(lo,jnp.minimum(high,b))
+        weights=masses*(hi-lo)/denominator
+        return jax.lax.cond(jnp.sum(weights)>0.,
+            lambda:uniform_bins(lo,hi,weights,order=order,fixed_support=True),
+            lambda:HistogramRule(jnp.zeros(order),jnp.zeros(order),jnp.asarray(0.),jnp.asarray(True)))
+
+    pieces=jax.lax.map(piece,(edges[:-1],edges[1:]))
+    valid=valid & jnp.all(pieces.valid) & jnp.all(jnp.isfinite(edges))
+    return HistogramRule(jnp.where(valid,pieces.nodes.ravel(),jnp.nan),
+        jnp.where(valid,pieces.weights.ravel(),jnp.nan),jnp.sum(pieces.normalization),valid)
+
+
+def local_rule(local, parameters, target, mass, radius, spec, *, order=16, hbarc=.1973269804, boundaries=None):
     """Conditional LocalFGM momentum/removal rule at a specified radius.
 
     ForcePositiveErmv clips and normalizes at this radius before constructing
@@ -111,7 +134,8 @@ def local_rule(local, parameters, target, mass, radius, spec, *, order=16, hbarc
         low, high, probability, acceptance = n.positive_removal_histogram(
             histogram, kf, mass, parameters.removal,
             momentum_dependent=spec.momentum_dependent)
-    rule = uniform_bins(low, high, probability, order=order)
+    rule = (uniform_bins(low,high,probability,order=order) if boundaries is None else
+            partitioned_uniform_bins(low,high,probability,boundaries,order=order,valid=histogram.valid))
     valid = histogram.valid & rule.valid & jnp.isfinite(acceptance) & (acceptance > 0)
     valid = valid & jnp.isfinite(parameters.removal)
     valid = valid & jnp.isfinite(radius) & (radius >= 0) & jnp.isfinite(mass) & (mass > 0)

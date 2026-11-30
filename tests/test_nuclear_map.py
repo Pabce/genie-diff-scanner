@@ -49,9 +49,13 @@ def test_sampler_defects_remain_unavailable_after_routing():
  local.require_profile('native_public_probability')
 
 
-def test_unsupported_2d_isotope_not_silently_substituted():
- with pytest.raises(NotImplementedError,match='asset unavailable'):
-  m.resolve_child(m.Selection(m.Algorithm('genie::SpectralFunc','Default'),'NuclearModel'),registry(),n.Target(13,6))
+def test_unprovided_2d_isotope_retains_native_zero_reset_not_another_asset():
+ child=m.resolve_child(m.Selection(m.Algorithm('genie::SpectralFunc','Default'),'NuclearModel'),registry(),n.Target(13,6))
+ assert child.flags['native_missing_target_reset']
+ assert child.probability_measure=='native_failed_generation_zero_state'
+ child.require_profile('native_generated_reset_state')
+ np.testing.assert_array_equal(m.public_probability(child,jnp.array([.1,.3]),.02,1.3),0.)
+ with pytest.raises(NotImplementedError):child.require_profile('joint_momentum_removal')
 
 
 def test_resolved_native_fixtures_route_all_children():

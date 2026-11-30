@@ -10,6 +10,7 @@ from typing import NamedTuple
 import jax.numpy as jnp
 from . import nuclear_general as n
 from . import free_weak as w
+from .qel_form_factors import Evaluation
 from .free_weak_com import _positive_sqrt
 from ..core.contracts import Prediction,Status,Measure
 
@@ -110,13 +111,14 @@ def kinematics(state,spec,energy,cosine,phi,*,initial_mass=None,final_mass=None,
     return Kinematics(hit,lepton,recoil,-dot(q,q),-dot(qt,qt),qt[3],low,high,pstar,root,above&allowed,bound)
 
 
-def differential(parameters,state,spec,energy,cosine,phi,*,initial_mass=None,final_mass=None,lepton_mass=None,gf=w.FERMI_CONSTANT,pion_mass=w.CHARGED_PION_MASS,q2_min=w.NATIVE_Q2_MIN):
+def differential(parameters,state,spec,energy,cosine,phi,*,initial_mass=None,final_mass=None,lepton_mass=None,gf=w.FERMI_CONSTANT,pion_mass=w.CHARGED_PION_MASS,q2_min=w.NATIVE_Q2_MIN,form_factors=None):
     """Native dσ/dcosθ* dφ*, per nucleus, at one initial nuclear state.
 
-    The first profile is BBA07/Dipole. Every active FF/XML parameter is explicit.
+    The default is BBA07/Dipole. A resolved provider callback receives the
+    live tree, effective Q², and keyword inputs lab_energy, hit_mass, target_a.
     No state-threshold acceptance factor or event proposal factor is inserted.
     """
-    if set(parameters)!=set(w.cc_parameter_keys()):raise ValueError('Expected the complete BBA07/Dipole LS CC parameter tree')
+    if form_factors is None and set(parameters)!=set(w.cc_parameter_keys()):raise ValueError('Expected the complete BBA07/Dipole LS CC parameter tree')
     mi=(w.NEUTRON_MASS if spec.target.neutron else w.PROTON_MASS) if initial_mass is None else initial_mass
     mf=(w.PROTON_MASS if spec.target.neutron else w.NEUTRON_MASS) if final_mass is None else final_mass
     ml=w.LEPTON_MASSES[abs(spec.probe_pdg)] if lepton_mass is None else lepton_mass
@@ -126,7 +128,12 @@ def differential(parameters,state,spec,energy,cosine,phi,*,initial_mass=None,fin
     support=k.above_threshold&(k.q2>=k.q2_low)&(k.q2<=k.q2_high)&(k.q2_tilde>0)&pauli
     if not on_shell:support=support&(k.q0_tilde>0)
     q2=jnp.where(support,k.q2_tilde,1.)
-    f1,f2,fa,fp=w.ls_cc_form_factors(parameters,q2,mi,pion_mass=pion_mass);mass=(mi+mf)/2;tau=q2/(4*mass*mass)
+    factors = (w.ls_cc_form_factors(parameters, q2, mi, pion_mass=pion_mass) if form_factors is None else
+               form_factors(parameters, q2, lab_energy=energy, hit_mass=mi, target_a=spec.target.a))
+    ff_boundary = support & factors.nonsmooth if isinstance(factors, Evaluation) else False
+    if isinstance(factors, Evaluation):
+        factors = factors.values
+    f1,f2,fa,fp=jnp.moveaxis(factors,-1,0);mass=(mi+mf)/2;tau=q2/(4*mass*mass)
     h1=fa*fa*(1+tau)+tau*(f1+f2)**2;h2=fa*fa+f1*f1+tau*f2*f2;h3=2*fa*(f1+f2);h4=.25*f2*f2*(1-tau)+.5*f1*f2+fa*fp-tau*fp*fp
     probe=jnp.array([0.,0.,energy,energy]);ni=k.hit.at[3].set(jnp.sqrt(mi*mi+jnp.dot(k.hit[:3],k.hit[:3])));qt=k.recoil-ni;l=k.lepton
     kl=dot(probe,l);kn=dot(probe,ni);nl=dot(ni,l);kq=dot(probe,qt);lq=dot(l,qt)
@@ -135,13 +142,14 @@ def differential(parameters,state,spec,energy,cosine,phi,*,initial_mass=None,fin
     # The native delta factor is exactly pstar*E_lepton*E_recoil/sqrt(s).
     # Cancelling these energies avoids artificial division by inactive values.
     raw=gf*gf*jnp.cos(parameters['CabibboAngle'])**2/(8*jnp.pi**2*ni[3]*energy)*contraction*k.pstar/k.sqrt_s*parameters['QEL-CC-XSecScale']*spec.target.count
-    valid=w._valid_inputs(parameters,energy,jnp.asarray(0.),mi,mf,ml,q2_min,gf)&k.bound.valid&jnp.isfinite(pion_mass)&(pion_mass>0)&(parameters['QEL-CC-XSecScale']>=0)&(parameters['AnomMagnMoment-P']!=0)
+    valid=w._valid_inputs(parameters,energy,jnp.asarray(0.),mi,mf,ml,q2_min,gf)&k.bound.valid&jnp.isfinite(pion_mass)&(pion_mass>0)&(parameters['QEL-CC-XSecScale']>=0)
+    if form_factors is None:valid=valid&(parameters['AnomMagnMoment-P']!=0)
     valid=valid&jnp.isfinite(cosine)&(cosine>=-1)&(cosine<=1)&jnp.isfinite(phi)
     if spec.do_pauli and not on_shell:valid=valid&jnp.isfinite(state.pauli_kf)&(state.pauli_kf>=0)
     valid=valid&(~support|jnp.isfinite(raw))
     value=jnp.where(valid,jnp.where(support,raw,0.),jnp.nan)
     status=jnp.where(~valid,Status.INVALID_INPUT,jnp.where(value==0,Status.PHYSICAL_ZERO,Status.OK))
-    boundary=(k.q2==k.q2_low)|(k.q2==k.q2_high)|(k.q2_tilde==0)|((k.q0_tilde==0)&(not on_shell))
+    boundary=(k.q2==k.q2_low)|(k.q2==k.q2_high)|(k.q2_tilde==0)|((k.q0_tilde==0)&(not on_shell))|ff_boundary
     total=k.hit+jnp.array([0.,0.,energy,energy])
     boundary=boundary|(dot(total,total)==(mf+ml)**2)|(jnp.abs(cosine)==1)
     # The native COM-axis rotation has no unique continuation at zero boost

@@ -50,8 +50,9 @@ def average(parameters, local, radial_parameters, medium, spec, radial_spec,
     """Raw ordinary-branch expectation over radius, momentum and direction.
 
     The finite vertex interval and every histogram activation/clipping shell
-    remain live. Empty or invalid conditional measures contribute to an
-    unresolved radial probability and invalidate the total; diagnostic partial
+    remain live. Finite empty histograms retain their accepted zero-momentum atom.
+    Invalid generating laws contribute to unresolved radial probability and
+    invalidate the total; diagnostic partial
     values do not replace it. This function does not dispatch the native
     high-energy zero-momentum branch or the AverageOverNucleons=false branch.
     """

@@ -13,7 +13,7 @@ total. The owning source is GENIE
 by Igor Kakorin and the GENIE Collaboration, adapted from the Kuzmin,
 Lyubushkin and Naumov implementation.
 
-The form-factor profile is BBA07/Dipole, reusing the independent pure LS
+The original reference profile uses BBA07/Dipole, reusing the independent pure LS
 provider. Form factors retain the physical initial nucleon mass; the native
 W1–W5/T1–T5 contraction uses its distinct fixed mean mass. CKM-Vud is live.
 The 3D density deliberately omits QEL-CC-XSecScale and species count. Both
@@ -91,21 +91,33 @@ test exposed a 6.13e-14 eager/JIT lower-endpoint cancellation difference;
 the existing independently checked 2e-13 endpoint allowance is propagated
 through its species/scale factor. Both original failures are preserved.
 
-The declared nuclear domain requires A>=4, regular positive momentum and
-Q², nonnegative transfer/binding, positive kF and finite positive flux. Zero
-momentum, singular lepton/flux endpoints, exact competing bounds and
-occupation/angle joins do not acquire ordinary derivative qualification.
-Raw APIs report errors as NaN and gradients as UNQUALIFIED (or the stronger
-UNDEFINED_DERIVATIVE at explicit joins). Receipt acceptance is limited to
-its exact source, parameters and domain; it is not a runtime convergence test.
+For A≥4 the direct nuclear density accepts finite nonnegative struck momentum
+and Q², positive kF, and signed energy transfer. At zero momentum the linked
+GENIE angular tests can return either a physical zero or a nonfinite result.
+The portable operator preserves that distinction, including at adjacent
+representable Q² values. The native96 projection can have a collapsed finite
+momentum interval when the angular denominator becomes negative. An infinite
+native endpoint gives an unqualified value. The compiled checks cover
+[648 direct points](../audit/heading-closure-6-7-8-2026-11-15/heading07-smith-moniz-nieves/smith-moniz-kinematics-production/compiled-3d.json)
+and [423 projected points](../audit/heading-closure-6-7-8-2026-11-15/heading07-smith-moniz-nieves/smith-moniz-kinematics-production/compiled-2d.json).
+For the exothermic hydrogen-4 electron-neutrino case, the direct response at
+Q²=0 and negative transfer can be positive. The corresponding native
+momentum interval collapses and the projected rate is zero.
+Raw kernels retain their derivative-status and error declarations. The
+checked interface applies its own coordinate and numerical qualification.
 
-The remaining work is the fixed-Q² transfer interval with actual residual
-mass, Q² overlap roots, the threshold/minimization contract and independently
-refined full totals. Native one-dimensional `XSec` is its separate stationary
-branch, not the RFG transfer integral; no alias substitutes one for the other.
-The A<4 branch, its radiative/Pauli factors and full nuclear response also
-remain separate. The exact source-backed next steps are retained in the
-[phase contract](../audit/full-port-execution-2026-10-31/nuclear-smith-moniz/phase-contract-v1/PLAN.md).
+The native one-dimensional `XSec` has its own hit-rest density and
+kinematic limits. The limits use the struck four-vector's invariant mass,
+the contraction uses the struck species' PDG mass, and RunningMA uses lab
+energy for A>2. The [linked heavy hit-rest comparison](../audit/heading-closure-6-7-8-2026-11-15/heading07-smith-moniz-nieves/smith-moniz-hit-rest-native-v1/summary.json)
+covers C12 moving and off-shell struck states, both sides of the public
+Q² support, and toggle checks for the assume-free bit. It agrees within
+9.55e-16 scaled across 36 points. The heavy owning total integrates the
+RFG Q²/transfer projection. The A<4 owner integrates its one-dimensional
+response with the native light-ion Pauli and free electron-flavor radiative
+factors. The [current acceptance matrix](../audit/heading-closure-6-7-8-2026-11-15/heading07-smith-moniz-nieves/ACCEPTANCE_MATRIX.md)
+links the threshold, projection and total results and tracks remaining
+coverage.
 
 The occupation derivative now uses an exact-primal numerical representation:
 `1 - 1/(1 + exp(x))` retains the native forward arithmetic, while its analytic
@@ -119,3 +131,52 @@ within 1.362e-17 scaled. Four tests include an independent Decimal derivative,
 JVP and VJP at ordinary and overflow exponents. Earlier native seals retain their
 original identities; this explicit source bridge carries their bounded evidence
 to the new helper. Full-total derivatives remain a separate qualification.
+
+### Exact geometry contacts
+
+The regular heavy owner reports a physical zero at the opening energy and
+excludes it from checked differentiation. Below a strictly separated, regular opening
+the zero has a zero derivative. The threshold utility also marks equality of
+the nuclear and bound analytic candidates and their active CM contacts. A
+corrected threshold requires a bracket below 50 GeV and uses the implicit
+root of the minimum transfer gap. The simple-root derivative keeps the live
+CM endpoint term `gap_q * dq/dparameter` when the minimizer is at an
+endpoint. This covers the independently witnessed He4 lower-endpoint and
+C12/Pb208 upper-endpoint contacts. An exact interior-to-endpoint transition
+has `gap_q = 0`, so the two formulas for the first derivative of the minimum
+agree when the energy root remains simple.
+
+For a supported rate the heavy owner carries outer root tangencies, coincident
+active roots, active transfer-domain contacts, and coincidences of requested
+Q² bin edges with the native Q² limits into the gradient status. Inactive
+zero-width quadrature panels contribute no rate or tangent. The compiled
+interface guards the selected removal clamp and scale boundary separately.
+These exact-contact exclusions apply to checked derivatives. The forward
+value still uses the same source inequalities and clipped measures.
+
+
+A [standalone replay](../audit/heading-closure-6-7-8-2026-11-15/heading07-smith-moniz-nieves/smith-moniz-light-standalone-v1/summary.json)
+checks the public point and total, Jacobian, JVP and VJP for Dipole, ZExp
+and RunningMA against both native steps for every selected 42, 47 and 43
+XML coordinate. The [source bridge](../audit/heading-closure-6-7-8-2026-11-15/heading07-smith-moniz-nieves/smith-moniz-light-current-bridge-v1.json)
+preserves those receipts through the shared optional validation hook.
+The optional [BBA03](../audit/heading-closure-6-7-8-2026-11-15/heading07-smith-moniz-nieves/smith-moniz-grouped-light-v1/BBA03-pilot/summary.json)
+and [MK/Galster](../audit/heading-closure-6-7-8-2026-11-15/heading07-smith-moniz-nieves/smith-moniz-grouped-light-v1/MKGalster-pilot/summary.json)
+pilots compare two linked shape columns each in the point and owning
+integral. BBA03's Q² join is inside the allowed interval and moves in both
+the recalculated native integral and the portable rule. Full grouped
+checked support remains open.
+
+
+A heavy-target total uses its threshold to decide whether the incident energy
+opens the channel. A tie internal to the threshold calculation affects the
+total's derivative status at the opening itself. At a different incident
+energy, the opening predicate is locally constant. The transfer limits and
+other active contacts still set the corresponding status.
+
+
+The compiled heavy branch also supports BBA03, Dipole/MK with Galster,
+ZExp and RunningMA. The C12 lab and physical Q² bins reproduce linked GENIE
+under simultaneous displacements of 30, 10, 49 and 45 active XML inputs
+respectively. The checks include the moving BBA03 switch and the resolved
+Dipole/MK registry. [Provider comparison](../audit/heading-closure-6-7-8-2026-11-15/heading07-smith-moniz-nieves/smith-moniz-provider-bin-contracts/mixed-directions/combined-review.json).

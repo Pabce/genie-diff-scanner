@@ -16,7 +16,7 @@ def form_factors(parameters,q2,hit_mass,*,hyperon_pdg,elastic_model='BBA07',axia
                  energy=None,target_a=None,elastic_isoscalar=False,
                  elastic_kmax=4,axial_kmax=4,elastic_q4_limit=True,axial_q4_limit=True):
     """Return native [F1V,xiF2V,FA,Fp] for Sigma−,Lambda0,Sigma0."""
-    if axial_model=='MArun' and (energy is None or target_a is None):raise ValueError('MArun requires explicit hit-rest energy and target A')
+    if axial_model=='MArun' and (energy is None or target_a is None):raise ValueError('MArun requires explicit lab energy and target A')
     if energy is None:energy=1.
     if target_a is None:target_a=1
     if type(target_a) is not int or target_a<0:raise ValueError('Target A is a nonnegative discrete integer')

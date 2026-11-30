@@ -20,6 +20,19 @@ class Inputs(NamedTuple):
     valid: object
 
 
+def local_species(target,radius,neutron,*,hbarc):
+    """The local native Fermi service also admits a zero-count species."""
+    count=target.a-target.z if neutron else target.z
+    if count==0:
+        return jnp.asarray(0.)
+    return (3*jnp.pi**2*count*nuclear.density(radius,target))**(1/3)*hbarc
+
+
+def table_species(table,target,neutron):
+    _,key=nuclear.table_fermi_momentum(table,target)
+    return table[key][int(neutron)],key
+
+
 def resolve(target,radius,*,local_branch,hbarc,table=None):
     """Resolve scalar CNCTCL inputs with live radius, hbarc and table cells.
 
@@ -29,22 +42,19 @@ def resolve(target,radius,*,local_branch,hbarc,table=None):
     Pauli-blocker inputs, state generation, event weights or a nuclear average.
     """
     if not isinstance(target,nuclear.Target):raise TypeError('Explicit nuclear target required')
-    if target.a<4 or target.z<=0 or target.z>=target.a:raise NotImplementedError('Regular nuclear A>=4 profile required')
     if not isinstance(local_branch,bool):raise TypeError('Actual empty-target provider branch must be static bool')
     r=jnp.asarray(radius);h=jnp.asarray(hbarc)
     if r.ndim or h.ndim:raise ValueError('Scalar radius and hbarc required')
     valid=jnp.isfinite(r)&(r>=0)&jnp.isfinite(h)&(h>0)
     rr=jnp.where(valid,r,1.3);hh=jnp.where(valid,h,.19732698040000002)
     rho=target.a*nuclear.density(rr,target);rho0=target.a*nuclear.density(0.,target)
-    other=nuclear.Target(target.a,target.z,not target.neutron)
     if local_branch:
-        first=nuclear.local_fermi_momentum(rr,target,hbarc=hh)
-        second=nuclear.local_fermi_momentum(rr,other,hbarc=hh);key=0
+        first=local_species(target,rr,target.neutron,hbarc=hh)
+        second=local_species(target,rr,not target.neutron,hbarc=hh);key=0
     else:
         if table is None:raise ValueError('Portable resolved Fermi table required for nonlocal branch')
-        first,key=nuclear.table_fermi_momentum(table,target)
-        second,other_key=nuclear.table_fermi_momentum(table,other)
-        if key!=other_key:raise ValueError('Native species pair must select the same table row')
+        first,key=table_species(table,target,target.neutron)
+        second,_=table_species(table,target,not target.neutron)
         first=jnp.asarray(first);second=jnp.asarray(second)
         if first.ndim or second.ndim:raise ValueError('Scalar table cells required')
         valid &= jnp.isfinite(first)&(first>=0)&jnp.isfinite(second)&(second>=0)

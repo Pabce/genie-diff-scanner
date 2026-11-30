@@ -9,6 +9,7 @@ These are conditional measures at a specified radius (LocalFGM) or target kF
 bin mass, not a density. Bin edges and fill abscissae are deliberately different.
 """
 from dataclasses import dataclass
+from pathlib import Path
 from typing import NamedTuple
 import math
 import xml.etree.ElementTree as ET
@@ -87,13 +88,28 @@ def density(radius, target, *, parameters=None, ring=0.):
     a,b=default if parameters is None else parameters
     if kind=='woods_saxon':
         norm=3/(4*jnp.pi*a**3)/(1+(jnp.pi*b/a)**2)
-        return norm/(1+jnp.exp((radius-a-jnp.minimum(ring,.75*a))/b))
+        # Equivalent logistic form avoids 0*inf tangents when a valid large
+        # vertex interval reaches the exponentially suppressed outer tail.
+        return norm*jax.nn.sigmoid((a+jnp.minimum(ring,.75*a)-radius)/b)
     u=(radius/(a+jnp.minimum(ring,.3*a)))**2
     return (1+b*u)*jnp.exp(-u)/((5.568+8.353*b)*a**3)
 
 
-def local_fermi_momentum(radius, target, *, hbarc=.1973269804, parameters=None):
-    return (3*jnp.pi**2*target.count*density(radius,target,parameters=parameters))**(1/3)*hbarc
+def local_fermi_momentum(radius, target, *, hbarc=.1973269804, parameters=None, neutron=None):
+    """Native local service, including a zero-count queried recoil species.
+
+    The target still identifies an actually present initial hit. A separate
+    species query does not construct an impossible generated-state target.
+    """
+    count=target.count if neutron is None else (target.a-target.z if neutron else target.z)
+    if count==0:
+        return jnp.zeros_like(jnp.asarray(radius,dtype=jnp.float64))
+    rho=density(radius,target,parameters=parameters)
+    zero=rho==0
+    momentum=(3*jnp.pi**2*count*jnp.where(zero,1.,rho))**(1/3)*hbarc
+    # The native floating-point tail has an exact zero-density branch. Its
+    # constant Fermi momentum must not acquire a spurious cube-root infinity.
+    return jnp.where(zero,0.,momentum)
 
 
 def _histogram(raw, pmax, spec, valid):
@@ -113,18 +129,32 @@ def _native_fill_grid(pmax,spec):
     return jnp.arange(spec.nbins)*dp
 
 
+
+# Minimum binary64 kF for finite 3 / pow(kF, 3.) at the native p=0 fill.
+# Its rounded cube must be at least (3 * 2**50 + 1) * 2**-1074.
+# The midpoint below that cube rounds down to even. The first kF strictly
+# above its cube root agrees with the linked ROOT/GENIE histogram.
+_LOCAL_HISTOGRAM_MIN_KF = float.fromhex('0x1.250bfe1b082f6p-341')
+
+
+def local_histogram_arithmetic_valid(kf):
+    """Whether GENIE's first-bin coefficient is finite in binary64."""
+    kf=jnp.asarray(kf, dtype=jnp.float64)
+    return jnp.isfinite(kf) & (kf>0.) & (kf>=_LOCAL_HISTOGRAM_MIN_KF)
+
+
 def local_histogram(p, kf, spec):
     """Native LocalFGM conditional momentum-bin masses, including SRC tail.
 
-    A zero/empty native histogram is invalid, not a manufactured p=0 atom.
-    Native scanner empty-grid conventions belong in that scanner's adapter.
+    A zero/empty public histogram has no normalized density. The explicitly
+    separate accepted-sampler law in nuclear_measure handles ROOT's p=0 draw.
     """
     p=type(p)(*(jnp.asarray(v) for v in p));kf=jnp.asarray(kf)
     x=_native_fill_grid(p.pmax,spec)
     safe=jnp.where(x>0,x,1.)
     core=(x>0)&(x<=kf)
-    # The native p=0 fill has identically zero mass. A vanishing unused
-    # denominator would give that term a nonfinite reverse tangent.
+    # Suppress the arithmetic in the p=0 fill for regular kF. Its unsafe
+    # native overflow branch is represented by the histogram validity guard.
     core_kf=jnp.where(core,kf,1.)
     tail=(kf>0)&(p.cutoff>kf)
     tail_cutoff=jnp.where(tail,p.cutoff,1.)
@@ -135,9 +165,26 @@ def local_histogram(p, kf, spec):
     raw=jnp.where(x<p.pmax,raw,0.)
     # Native core branch still defines a normalized histogram when kF exceeds
     # the maximum or cutoff. An absent SRC tail does not invalidate the core.
-    valid=jnp.isfinite(kf)&jnp.all(jnp.isfinite(jnp.asarray(p)))&(kf>0)&(p.cutoff<=p.pmax)&(p.src_fraction>=0)&(p.src_fraction<=1)
+    arithmetic=local_histogram_arithmetic_valid(kf)
+    raw=jnp.where(arithmetic,raw,jnp.nan)
+    valid=arithmetic&jnp.all(jnp.isfinite(jnp.asarray(p)))&(p.cutoff<=p.pmax)&(p.src_fraction>=0)&(p.src_fraction<=1)
     valid=valid&(jnp.floor(1000*p.pmax)==spec.nbins)
     return _histogram(raw,p.pmax,spec,valid)
+
+
+def local_empty_histogram(p, kf, spec):
+    """Finite empty histogram in a structurally valid LocalFGM configuration.
+
+    Public probabilities remain undefined as a normalized law. Only the
+    accepted-sampler compatibility profile may turn this case into a p=0 atom.
+    Malformed inputs are never rescued by this predicate.
+    """
+    source = local_histogram(p, kf, spec)
+    valid = (local_histogram_arithmetic_valid(kf) &
+             jnp.all(jnp.isfinite(jnp.asarray(p))) &
+             (p.cutoff <= p.pmax) & (p.src_fraction >= 0) &
+             (p.src_fraction <= 1) & (jnp.floor(1000*p.pmax) == spec.nbins))
+    return valid & (source.normalization == 0)
 
 
 def br_histogram(p, kf, spec):
@@ -231,9 +278,10 @@ def parameterized_binding_energy(target):
     return .05042772591+x*(-.11377355795+x*(.151598904-.08825307197*x))
 
 
-def parameterized_fermi_momentum(target):
+def parameterized_fermi_momentum(target, *, neutron=None):
     x=1/target.a
-    return (.27+x*(-1.12887857491+x*(9.72670908033-39.53095724456*x)))*(2*target.count/target.a)**(1/3)
+    count=target.count if neutron is None else (target.a-target.z if neutron else target.z)
+    return (.27+x*(-1.12887857491+x*(9.72670908033-39.53095724456*x)))*(2*count/target.a)**(1/3)
 
 
 def resolve_removal_energy(registry,target,*,model='local',use_parametrization=False):
@@ -252,6 +300,16 @@ def resolve_removal_energy(registry,target,*,model='local',use_parametrization=F
         if model=='local' and not (1<=z<140 and z<=a<3*z):continue
         return jnp.maximum(registry[key],0.),key
     return binding_energy_per_nucleon(target),'NuclearUtils::BindEnergyPerNucleon'
+
+
+def local_sampler_configuration_valid(src_fraction, replacement_sigma):
+    """Native LocalFGM::LoadConfig gate, independent of replacement use."""
+    return (src_fraction <= 0.) | (replacement_sigma > 0.)
+
+
+def validate_local_sampler_configuration(src_fraction, replacement_sigma):
+    if not local_sampler_configuration_valid(src_fraction, replacement_sigma):
+        raise ValueError('Native LocalFGM requires positive SRC-Ermv-sigma when SRC-Fraction is positive')
 
 
 def local_removal_energy(momentum,kf,mass,offset,*,momentum_dependent=False):
@@ -294,7 +352,13 @@ def positive_removal_histogram(histogram,kf,mass,offset,*,momentum_dependent=Fal
 
 def load_fermi_table(path,name='Default'):
     """Portable XML asset reader; absent named tables fail rather than fallback."""
-    root=ET.parse(path).getroot()
+    return load_fermi_table_bytes(Path(path).read_bytes(),name)
+
+
+def load_fermi_table_bytes(payload,name='Default'):
+    """Parse the same immutable bytes whose identity the caller verified."""
+    if not isinstance(payload,bytes):raise TypeError('Immutable Fermi table bytes required')
+    root=ET.fromstring(payload)
     if root.tag!='fermi_momentum_const':raise ValueError('Unexpected Fermi table XML root')
     selected=[e for e in root.findall('kf_table') if e.attrib.get('name','').strip()==name]
     if len(selected)!=1:raise ValueError('Missing or duplicate Fermi table: '+name)
@@ -308,11 +372,11 @@ def load_fermi_table(path,name='Default'):
     return result
 
 
-def table_fermi_momentum(table,target):
+def table_fermi_momentum(table,target, *, neutron=None):
     """Native exact-PDG match, then closest Z; sorted-PDG wins equal distances."""
     if not table:raise ValueError('Empty Fermi momentum table')
     key=target.pdg if target.pdg in table else min(sorted(table),key=lambda p:abs((p//10000)%1000-target.z))
-    return table[key][int(target.neutron)],key
+    return table[key][int(target.neutron if neutron is None else neutron)],key
 
 
 # Historical capability notes for this histogram module. Dedicated model

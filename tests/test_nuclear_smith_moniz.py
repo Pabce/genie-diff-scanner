@@ -41,9 +41,20 @@ def test_inactive_3d_scale_and_active_ckm_derivatives():
     np.testing.assert_allclose(grad[1],2*value/x[1],rtol=2e-13)
 
 
+def test_stationary_contact_matches_adjacent_native_zero():
+    parameters,constants,_=fixture()
+    medium=sm.Medium(.939565413,.938272081,11.1748631,.0005109989461,.221,.02)
+    state=sm.Spec(Target(12,6,True),12)
+    q2=.13076782514178986
+    points=jnp.array([np.nextafter(q2,0.),q2])
+    result=jax.jit(lambda q:sm.density(parameters,medium,state,.8,q,.09,0.,constants=constants))(points)
+    np.testing.assert_array_equal(result.value_status[0],[Status.PHYSICAL_ZERO,Status.UNQUALIFIED])
+    assert result.total[0]==0. and np.isnan(result.total[1])
+
+
 def test_invalid_input_and_native_zero_are_distinct():
     parameters,constants,rows=fixture();state=medium(rows[2]);spec=sm.Spec(Target(12,6,True),14)
-    for e,q,v,p,current in [(8.,.5,.3,0.,state),(8.,jnp.nan,.3,.13,state),(8.,.5,.3,.13,state._replace(fermi_momentum=jnp.inf))]:
+    for e,q,v,p,current in [(8.,.5,.3,-.1,state),(8.,jnp.nan,.3,.13,state),(8.,.5,.3,.13,state._replace(fermi_momentum=jnp.inf))]:
         result=sm.density(parameters,current,spec,e,q,v,p,constants=constants)
         assert int(result.value_status[0])==Status.INVALID_INPUT and np.isnan(result.total)
     zero=sm.density(parameters,state,spec,8.,.5,.3,.4,constants=constants)

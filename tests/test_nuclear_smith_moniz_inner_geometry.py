@@ -60,3 +60,15 @@ def test_live_root_derivatives_and_malformed_domain():
         assert not result.valid and np.isnan(result.cuts).all()
     unsupported=g.inner_switches(M,.0001,0.,.06)
     assert not unsupported.valid and np.isnan(unsupported.cuts).all()
+
+
+def test_signed_effective_transfer_splits_beryllium_without_losing_the_fermi_join():
+    medium = (.939565413, .938272081, 14.0201278, .0005109989461, .169, .003034299981788968)
+    q2, low, high = 3e-8, .001496, .00214
+    regular = g.inner_switches(medium, q2, low, high)
+    signed = g.inner_switches(medium, q2, low, high, signed_transfer=True)
+    er = medium[-1]
+    assert not regular.valid and signed.valid
+    assert signed.active[4]
+    np.testing.assert_allclose(q2 + 2*er*signed.cuts[4], er**2, rtol=2e-15)
+    assert np.any(signed.active[2:4])

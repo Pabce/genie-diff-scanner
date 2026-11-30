@@ -106,3 +106,30 @@ def test_equal_angle_bounds_are_exact_zero_even_at_rounded_midpoint():
     panels=lab.energy_panels(5.,lo,hi,c,c,mi,mf,ml,com.NATIVE_Q2_MIN)
     assert not np.any(panels.active)
     assert lab.energy_angle_bin(P,5.,lo,hi,cosine_lower=c,cosine_upper=c,**options(14))==0
+
+
+@pytest.mark.parametrize(
+    'probe,energy,outgoing,bin_edges,native_density,native_bin',
+    [
+        (14, 1., .894860256697098, (.2, .9, -.6, .95), 7.036404032190347e-11, 1.703569587831213e-11),
+        (-14, 1., .8921268833310889, (.25, .85, -.4, .9), 3.2686834647795705e-11, 2.3085484028228126e-12),
+        (16, 5., 4.469131516084123, (0., 7., .97, 1.), 6.721184533745034e-12, 7.903653955126018e-12),
+    ],
+)
+def test_historical_free_projection_against_native_q2(probe, energy, outgoing, bin_edges,
+                                                      native_density, native_bin):
+    # Linked QELXSec/Default, including both accepted CM intervals in the tau bin.
+    spec = dict(SPEC, configuration='DipoleAndOldIntegrator')
+    hit = 2112 if probe > 0 else 2212
+    interaction = Interaction(probe, Current.CC, Target(hit, 1, int(hit == 2212), 'nucleon'), 'QEL', hit)
+
+    def project(observable, row):
+        compiled = compile_model(spec, interaction=interaction, observable=observable)
+        result = compiled.evaluate(P, [row])
+        assert result.value_status[0, 0] == Status.OK
+        return float(result.total[0])
+
+    np.testing.assert_allclose(project('dSigma_dEprime', [energy, outgoing]), native_density, rtol=2e-11, atol=0.)
+    np.testing.assert_allclose(project('lepton_energy_angle_bin', [energy, *bin_edges]), native_bin, rtol=2e-11, atol=0.)
+    np.testing.assert_allclose(project('lepton_energy_bin', [energy, 0., energy + 2.]),
+                               project('legacy_qelxsec_total', [energy]), rtol=2e-11, atol=0.)

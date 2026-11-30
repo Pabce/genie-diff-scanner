@@ -4,6 +4,7 @@ At fixed de Forest transfer, the hadronic form factors do not depend on
 azimuth. The remaining contraction is affine in the cosine of azimuth,
 and each native angular cut gives a linear inequality in that cosine.
 """
+import jax
 import jax.numpy as jnp
 
 from . import free_weak as weak
@@ -60,8 +61,44 @@ def _azimuth_moments(axis, constraints):
     return 2 * width, 4 * jnp.cos(mid) * jnp.sin(width / 2)
 
 
+def _weighted_azimuth_moments(axis, constraints, energy0, energy_axis,
+                              energy_plane, total_energy, final_mass, measure, order):
+    """Live (1,cos phi) moments after a separately normalized vertex average."""
+    sine = com._positive_sqrt(1-axis*axis)
+    lower, upper = jnp.full_like(axis,-1.), jnp.full_like(axis,1.)
+    active = jnp.ones_like(axis,dtype=bool)
+    for constant,longitudinal,transverse in constraints:
+        center = constant+longitudinal*axis
+        width = transverse*sine
+        edge = -center/jnp.where(width!=0,width,1.)
+        lower = jnp.where(width>0,jnp.maximum(lower,edge),lower)
+        upper = jnp.where(width<0,jnp.minimum(upper,edge),upper)
+        active &= (width!=0)|(center>=0)
+    left = angles._clipped_acos(upper)
+    right = jnp.maximum(left,angles._clipped_acos(lower))
+    right = jnp.where(active,right,left)
+    center = total_energy-energy0-energy_axis*axis
+    plane = energy_plane*sine
+    momenta = jnp.asarray(measure.recoil_boundaries())
+    cosine = (center[...,None]-jnp.sqrt(final_mass*final_mass+momenta*momenta))/jnp.where(plane[...,None]!=0,plane[...,None],1.)
+    joins = angles._clipped_acos(cosine)
+    joins = jnp.where(plane[...,None]!=0,jnp.clip(joins,left[...,None],right[...,None]),left[...,None])
+    edges = jnp.sort(jnp.concatenate((left[...,None],right[...,None],joins),axis=-1),axis=-1)
+    widths = jnp.diff(edges,axis=-1)
+    rule = gauss_legendre(order)
+    u = jnp.sin(jnp.pi*rule.nodes/2)**2
+    du = jnp.pi*jnp.sin(jnp.pi*rule.nodes)/2
+    phi = edges[...,:-1,None]+widths[...,None]*u
+    cosphi = jnp.cos(phi)
+    recoil_energy = center[...,None,None]-plane[...,None,None]*cosphi
+    momentum = com._positive_sqrt(recoil_energy*recoil_energy-final_mass*final_mass)
+    weights = 2*widths[...,None]*du*rule.weights*measure(momentum)
+    return jnp.sum(weights,axis=(-1,-2)),jnp.sum(weights*cosphi,axis=(-1,-2))
+
+
 def _contraction(parameters, t, transfer, moments, *, s, kn, on_shell_energy,
-                 shift, mi, mf, ml, energy, probe_pdg, pion_mass, prepared):
+                 shift, mi, mf, ml, energy, probe_pdg, pion_mass, prepared,
+                 form_factors, target_a):
     m0, m1 = moments
     transfer0, transfer1 = transfer
     # At fixed t, Q² and lab lepton energy satisfy Q²-2*shift*E_l =
@@ -74,7 +111,15 @@ def _contraction(parameters, t, transfer, moments, *, s, kn, on_shell_energy,
     kl_integral = (m0 * (transfer0 + ml * ml) + m1 * transfer1) / 2
     kq_integral = -kl_integral - shift_energy * m0
 
-    if prepared is None:
+    ff_boundary = jnp.zeros_like(t, dtype=bool)
+    if form_factors is not None:
+        from .qel_form_factors import Evaluation
+        factors = form_factors(parameters, t, lab_energy=energy, hit_mass=mi, target_a=target_a)
+        if isinstance(factors, Evaluation):
+            ff_boundary = factors.nonsmooth
+            factors = factors.values
+        f1, f2, fa, fp = jnp.moveaxis(factors, -1, 0)
+    elif prepared is None:
         f1, f2, fa, fp = jnp.moveaxis(
             weak.ls_cc_form_factors(parameters, t, mi, pion_mass=pion_mass), -1, 0)
     else:
@@ -90,28 +135,43 @@ def _contraction(parameters, t, transfer, moments, *, s, kn, on_shell_energy,
     l3 = (-1 if probe_pdg > 0 else 1) * (kn * lq * m0 - kq_integral * nl)
     l4 = -t * kl_integral - 2 * kq_integral * lq
     l5 = kn * lq * m0 + nl * kq_integral - kl_integral * nq
-    return 2 * (l1 * h1 + (l2 + l5) * h2 + l3 * h3 + l4 * h4)
+    return 2 * (l1 * h1 + (l2 + l5) * h2 + l3 * h3 + l4 * h4), ff_boundary
 
 
 def integral(parameters, state, spec, energy, *, order=24, initial_mass=None,
              final_mass=None, lepton_mass=None, q2_min=weak.NATIVE_Q2_MIN,
-             gf=weak.FERMI_CONSTANT, pion_mass=weak.CHARGED_PION_MASS):
+             gf=weak.FERMI_CONSTANT, pion_mass=weak.CHARGED_PION_MASS, form_factors=None,
+             fixed_collinear=False, azimuth_measure=None, azimuth_order=12):
     """Integrate the native COM density by exact azimuth and moving transfer rule.
 
     The remaining quadrature is in shifted transfer. A positive coordinate
     offset permits logarithmic spacing down to the physical zero boundary.
     No azimuth order or unrecorded physics parameter enters this rule.
+    ``fixed_collinear`` admits scalar XML derivatives whose state remains
+    collinear for every perturbation. Transverse momentum derivatives must use
+    the unrestricted topology flag.
     """
     return _integral(parameters, None, state, spec, energy, order=order,
                      initial_mass=initial_mass, final_mass=final_mass,
-                     lepton_mass=lepton_mass, q2_min=q2_min, gf=gf, pion_mass=pion_mass)
+                     lepton_mass=lepton_mass, q2_min=q2_min, gf=gf, pion_mass=pion_mass,
+                     form_factors=form_factors, fixed_collinear=fixed_collinear,
+                     azimuth_measure=azimuth_measure, azimuth_order=azimuth_order)
 
 
 def _integral(parameters, prepared, state, spec, energy, *, order=24, initial_mass=None,
               final_mass=None, lepton_mass=None, q2_min=weak.NATIVE_Q2_MIN,
-              gf=weak.FERMI_CONSTANT, pion_mass=weak.CHARGED_PION_MASS):
-    if set(parameters) != set(weak.cc_parameter_keys()):
+              gf=weak.FERMI_CONSTANT, pion_mass=weak.CHARGED_PION_MASS, form_factors=None,
+              fixed_collinear=False, azimuth_measure=None, azimuth_order=12):
+    if azimuth_measure is not None and (spec.do_pauli or spec.binding_mode == 'OnShell'):
+        raise ValueError('Vertex Pauli average requires its separate no-Pauli off-shell kernel')
+    if type(azimuth_order) is not int or azimuth_order < 2:
+        raise ValueError('Weighted azimuth order must be >=2')
+    if type(fixed_collinear) is not bool:
+        raise TypeError('Collinear derivative profile must be a static boolean')
+    if form_factors is None and set(parameters) != set(weak.cc_parameter_keys()):
         raise ValueError('Expected the complete BBA07/Dipole LS CC parameter tree')
+    if form_factors is not None and prepared is not None:
+        raise ValueError('Prepared BBA07 fast path cannot be combined with an alternate provider')
     mi = initial_mass
     if mi is None:
         mi = weak.NEUTRON_MASS if spec.target.neutron else weak.PROTON_MASS
@@ -148,6 +208,25 @@ def _integral(parameters, prepared, state, spec, energy, *, order=24, initial_ma
     constraints = jnp.stack((lepton_cut, transfer_cut))
     lower = jnp.clip(-t_center / safe_span, -1., 1.)
     edges, degenerate = _panels(constraints, lower)
+    if hasattr(form_factors, 'transfer_boundaries'):
+        transfer_boundaries = form_factors.transfer_boundaries(parameters)
+        if transfer_boundaries:
+            joins = (jnp.asarray(transfer_boundaries) - t_center) / safe_span
+            degenerate |= jnp.any((joins == lower) | (joins == 1.))
+            joins = jnp.where(joins <= lower, lower, jnp.where(joins >= 1., 1., joins))
+            edges = jnp.sort(jnp.concatenate((edges, joins)))
+
+    if azimuth_measure is not None:
+        extra = []
+        for momentum in azimuth_measure.recoil_boundaries():
+            ceiling = frame.total_energy-jnp.sqrt(mf*mf+momentum*momentum)
+            boundary = jnp.array([ceiling-energy0,-energy_axis,-energy_plane])
+            for other in (lepton_cut,transfer_cut):
+                panels,tangent = _panels(jnp.stack((boundary,other)),lower)
+                degenerate |= tangent
+                extra.append(panels)
+        if extra:
+            edges = jnp.sort(jnp.concatenate((edges,*extra)))
 
     rule = gauss_legendre(order)
     smooth = jnp.sin(jnp.pi * rule.nodes / 2)**2
@@ -161,7 +240,19 @@ def _integral(parameters, prepared, state, spec, energy, *, order=24, initial_ma
     axis = left + linear / safe_span
     t = t_left + linear
     weights = (t + offset) * log_width * smooth_derivative * rule.weights / safe_span
-    moments = _azimuth_moments(axis, constraints)
+    if azimuth_measure is None:
+        moments = _azimuth_moments(axis,constraints)
+    else:
+        def panel(entry):
+            panel_axis,panel_weights=entry
+            # Repeated physical joins produce exactly zero-width panels.
+            # Skip their expensive CDF evaluations without dropping any
+            # positive-measure response or changing normalization.
+            return jax.lax.cond(jnp.any(panel_weights>0),
+                lambda:_weighted_azimuth_moments(panel_axis,constraints,energy0,energy_axis,energy_plane,
+                    frame.total_energy,mf,azimuth_measure,azimuth_order),
+                lambda:(jnp.zeros_like(panel_axis),jnp.zeros_like(panel_axis)))
+        moments=jax.lax.map(panel,(axis,weights))
     active = (weights > 0) & (moments[0] > 0) & frame.above_threshold
     safe_t = jnp.where(active, t, 1.)
     sine = com._positive_sqrt(1 - axis * axis)
@@ -171,10 +262,11 @@ def _integral(parameters, prepared, state, spec, energy, *, order=24, initial_ma
     s = frame.total_energy**2 - jnp.dot(total_momentum, total_momentum)
     root_s = jnp.sqrt(jnp.where(frame.above_threshold, s, 1.))
     kn = energy * (on_shell_energy - state.momentum[2])
-    contraction = _contraction(parameters, safe_t, transfer, moments, s=s,
-                               kn=kn, on_shell_energy=on_shell_energy, shift=shift,
-                               mi=mi, mf=mf, ml=ml, energy=energy,
-                               probe_pdg=spec.probe_pdg, pion_mass=pion_mass, prepared=prepared)
+    contraction, ff_boundary = _contraction(parameters, safe_t, transfer, moments, s=s,
+                                            kn=kn, on_shell_energy=on_shell_energy, shift=shift,
+                                            mi=mi, mf=mf, ml=ml, energy=energy,
+                                            probe_pdg=spec.probe_pdg, pion_mass=pion_mass, prepared=prepared,
+                                            form_factors=form_factors, target_a=spec.target.a)
     prefactor = (gf * gf * jnp.cos(parameters['CabibboAngle'])**2 /
                  (8 * jnp.pi**2 * on_shell_energy * energy))
     value = (prefactor * frame.pstar / root_s * parameters['QEL-CC-XSecScale'] *
@@ -182,13 +274,22 @@ def _integral(parameters, prepared, state, spec, energy, *, order=24, initial_ma
 
     valid = weak._valid_inputs(parameters, energy, jnp.asarray(0.), mi, mf, ml, q2_min, gf)
     valid &= frame.valid & jnp.isfinite(pion_mass) & (pion_mass > 0)
-    valid &= (parameters['QEL-CC-XSecScale'] >= 0) & (parameters['AnomMagnMoment-P'] != 0)
+    valid &= parameters['QEL-CC-XSecScale'] >= 0
+    if fixed_collinear:
+        valid &= jnp.all(state.momentum[:2] == 0.)
+    if form_factors is None:
+        valid &= parameters['AnomMagnMoment-P'] != 0
     if spec.do_pauli and not on_shell:
         valid &= jnp.isfinite(state.pauli_kf) & (state.pauli_kf >= 0)
     valid &= jnp.isfinite(value)
+    if azimuth_measure is not None:
+        # A malformed positive-measure CDF must not disappear when the
+        # active-contraction predicate compares its NaN moment with zero.
+        valid &= jnp.all((weights<=0)|(
+            jnp.isfinite(moments[0])&jnp.isfinite(moments[1])&(moments[0]>=0)))
     if not on_shell and spec.do_pauli:
         degenerate |= q0_ceiling == pauli_ceiling
-    degenerate |= (frame.beta_perpendicular == 0) | (t_center == span)
+    degenerate |= ((frame.beta_perpendicular == 0) & (not fixed_collinear)) | (t_center == span) | jnp.any(active & ff_boundary)
     unsupported = (span == 0) & frame.above_threshold
     status = jnp.where(~valid, Status.INVALID_INPUT,
         jnp.where(unsupported, Status.UNSUPPORTED,
@@ -196,6 +297,8 @@ def _integral(parameters, prepared, state, spec, energy, *, order=24, initial_ma
     gradient = jnp.where((status == Status.OK) | (status == Status.PHYSICAL_ZERO),
                          jnp.where(degenerate, Status.UNDEFINED_DERIVATIVE, Status.OK),
                          status)
+    if azimuth_measure is not None:
+        gradient = jnp.where(gradient == Status.OK,Status.UNQUALIFIED,gradient)
     value = jnp.where(valid & ~unsupported, value, jnp.nan)
     return Prediction(jnp.atleast_1d(value), jnp.atleast_1d(status),
                       jnp.atleast_1d(gradient), jnp.full((1,), jnp.nan))

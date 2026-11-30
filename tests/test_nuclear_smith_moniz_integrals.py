@@ -5,6 +5,9 @@ import numpy as np
 from diff_xsec.core.contracts import Prediction, Status
 from diff_xsec.models import nuclear_smith_moniz as sm, nuclear_smith_moniz_integrals as m
 
+from diff_xsec.models.nuclear_general import Target
+
+SPEC = sm.Spec(Target(12, 6, True), 14)
 MEDIUM=sm.Medium(.939565413,.938272081,11.1748631,.1056583745,.221,.02)
 MR=10.2540193
 
@@ -33,7 +36,7 @@ def test_full_bin_guard_is_sufficient_and_rejects_other_surfaces():
 
 def test_closed_form_area_and_live_boundary_derivatives(monkeypatch):
     monkeypatch.setattr(m.projection,'density',child(Status.OK))
-    def f(q):return m.integral({},MEDIUM,None,8.,MR,q[0],q[1],q_order=16,nu_order=6).values[0]
+    def f(q):return m.integral({},MEDIUM,SPEC,8.,MR,q[0],q[1],q_order=16,nu_order=6).values[0]
     q=jnp.array([.3,.6])
     np.testing.assert_allclose(f(q),area(q),rtol=3e-14)
     np.testing.assert_allclose(jax.grad(f)(q),jax.grad(area)(q),rtol=3e-13)
@@ -43,10 +46,10 @@ def test_closed_form_area_and_live_boundary_derivatives(monkeypatch):
 
 def test_child_and_empty_domain_statuses(monkeypatch):
     monkeypatch.setattr(m.projection,'density',child(Status.UNQUALIFIED))
-    r=m.integral({},MEDIUM,None,8.,MR,.3,.6,q_order=2,nu_order=2)
+    r=m.integral({},MEDIUM,SPEC,8.,MR,.3,.6,q_order=2,nu_order=2)
     assert r.value_status[0]==Status.UNQUALIFIED and jnp.isnan(r.values[0])
-    empty=m.integral({},MEDIUM,None,8.,MR,.3,.3,q_order=2,nu_order=2)
+    empty=m.integral({},MEDIUM,SPEC,8.,MR,.3,.3,q_order=2,nu_order=2)
     assert empty.value_status[0]==Status.PHYSICAL_ZERO and empty.values[0]==0
     monkeypatch.setattr(m.projection,'density',child(Status.INVALID_INPUT))
-    invalid=m.integral({},MEDIUM,None,8.,MR,.3,.3,q_order=2,nu_order=2)
+    invalid=m.integral({},MEDIUM,SPEC,8.,MR,.3,.3,q_order=2,nu_order=2)
     assert invalid.value_status[0]==Status.INVALID_INPUT and jnp.isnan(invalid.values[0])

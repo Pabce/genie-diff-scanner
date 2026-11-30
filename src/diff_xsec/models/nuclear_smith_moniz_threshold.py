@@ -114,13 +114,12 @@ def _correction_jvp(primals, tangents):
 
 
 def threshold(medium, residual_mass):
-    """Equation-defined threshold on a regular endothermic nuclear branch.
+    """Equation-defined threshold for regular signed-removal nuclear states.
 
-    Scalar, finite positive masses/kF and nonnegative removal are required,
-    with U>0, b>0, Mt>U, Mr+Mf>Mt and analytic lower threshold <50 GeV.
-    Native nonbracketing fallback, exothermic and free branches are unsupported.
-    Ties and numerical acceptance must be checked by the caller. This function
-    does not declare the native finite-tolerance threshold numerically exact.
+    Finite positive masses and kF, U>0, b>0 and Mt>U define the mass domain.
+    A regular positive opening uses the analytic condition or a bracketed
+    root below 50 GeV. A negative native starting threshold is clamped to
+    zero when the below-pole gap has negative endpoint bounds.
     """
     x = jnp.asarray((*medium, residual_mass), dtype=jnp.float64)
     if x.shape != (7,):
@@ -128,10 +127,9 @@ def threshold(medium, residual_mass):
     mi, mf, mt, ml, kf, er, mr = x
     u = jnp.sqrt(mi*mi+kf*kf)-er
     b = u*u-kf*kf
-    w = mr+mf
     valid = (jnp.all(jnp.isfinite(x)) & (mi>0) & (mf>0) & (mt>0)
-             & (ml>0) & (kf>0) & (er>=0) & (mr>0) & (u>0)
-             & (b>0) & (mt>u) & (w>mt))
+             & (ml>0) & (kf>0) & (mr>0) & (u>0)
+             & (b>0) & (mt>u))
     # Invalid inputs never gain acceptance through this inactive safe state.
     fallback = jnp.asarray((.94, .939, 11.17, .105, .22, .02, 10.25))
     y = jnp.where(valid, x, fallback)
@@ -150,19 +148,35 @@ def threshold(medium, residual_mass):
     low, high = _cm(y, base)
     gap_nuclear = _gap(y, nuclear, q_nuclear)
     nuclear_ok = gap_nuclear <= 0
-    bound_ok = (q_bound >= low) & (q_bound <= high) & (q_bound > 0)
+    bound_ok = (q_bound >= low) & (q_bound <= high)
     analytic = jnp.where(nuclear_dominates, nuclear_ok, bound_ok)
-    regular = (base>0) & (base<50) & (q_nuclear>0) & jnp.isfinite(base)
+    # Native minimizes over unclipped CM Q². In an exothermic electron
+    # channel that range can start below zero while remaining above both
+    # the lepton pole and the nearer bound-state radicand root.
+    radicand_root=-(jnp.sqrt(b)-mf)**2
+    regular=(base>0)&(low+ml*ml>0)&(low>radicand_root)&jnp.isfinite(base)
     correction_needed = valid & regular & ~analytic
     bracket = jax.lax.cond(correction_needed,
-                          lambda _: (_minimum_gap(y, base)>0) & (_minimum_gap(y, 50.)<0),
+                          lambda _: (base<50.) & (_minimum_gap(y, base)>0) &
+                                    (_minimum_gap(y, 50.)<0),
                           lambda _: jnp.asarray(True), None)
     value = jax.lax.cond(correction_needed & bracket,
                          lambda _: _correction(y, base), lambda _: base, None)
     branch = jnp.where(analytic, jnp.where(nuclear_dominates, 0, 1), 2)
-    tie = ((nuclear==bound)
+    # Equal starting bounds affect the threshold only if they remain active.
+    # A strictly higher bracketed root depends on the overlap equation alone.
+    seed_tie = (nuclear==bound) & ~(correction_needed & bracket & (value>base))
+    tie = (seed_tie
            | jnp.where(nuclear_dominates, gap_nuclear==0,
                        (q_bound==low) | (q_bound==high)))
-    accepted = valid & regular & bracket & jnp.isfinite(value)
+    # The native threshold helper finally clamps its starting energy to
+    # zero when the minimizer cannot request an upward correction. A regular
+    # negative starting energy with both CM endpoints below the lepton pole
+    # has a convex gap over the full interval. Prove its sign by both endpoints.
+    qleft, qright = jnp.minimum(low,high), jnp.maximum(low,high)
+    negative_start = (base<0) & (qright+ml*ml<0) & (qleft>-(jnp.sqrt(b)-mf)**2)
+    zero = valid & negative_start & (_gap(y,base,qleft)<0) & (_gap(y,base,qright)<0)
+    accepted = valid & ((regular & bracket & jnp.isfinite(value)) | zero)
+    value = jnp.where(zero,0.,value)
     return Threshold(jnp.where(accepted, value, jnp.nan), accepted, branch,
                      accepted & tie, valid & regular & ~bracket)

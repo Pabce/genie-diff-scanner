@@ -14,6 +14,7 @@ from . import nuclear_qel_com as q, nuclear_qel_angular_integral as angular
 from . import nuclear_qel_bba07 as bba07, nuclear_qel_invariants as invariants
 from . import nuclear_qel_forward as forward_geometry
 from . import nuclear_local_mb as mb
+from . import nuclear_measure as accepted_measure
 from . import nuclear_qel_mb_geometry as mb_geometry
 from .nuclear_qel_boundaries import Boundary, marker
 from . import free_weak as w
@@ -71,8 +72,8 @@ def _momentum_rule(local, parameters, medium, spec, radial_spec, radius, *, orde
         return h.local_rule(local,parameters,spec.target,mi,radius,radial_spec,
                             order=order,hbarc=medium.local_hbarc),jnp.asarray(False)
     kf=n.local_fermi_momentum(radius,spec.target,hbarc=medium.local_hbarc)
-    final_target=n.Target(spec.target.a,spec.target.z,not spec.target.neutron)
-    pauli=n.local_fermi_momentum(radius,final_target,hbarc=medium.pauli_hbarc) if spec.do_pauli else 0.
+    pauli=n.local_fermi_momentum(radius,spec.target,neutron=not spec.target.neutron,
+        hbarc=medium.pauli_hbarc) if spec.do_pauli else 0.
     hist=n.local_histogram(local,kf,radial_spec.histogram)
     low,high,probability=hist.edges[:-1],hist.edges[1:],hist.masses
     acceptance=jnp.asarray(1.)
@@ -127,12 +128,11 @@ def _momentum_rule(local, parameters, medium, spec, radial_spec, radius, *, orde
 def state(momentum, removal, cosine, radius, medium, spec):
     """Representative initial azimuth zero, using axial beam symmetry."""
     transverse=momentum*jnp.sqrt(jnp.maximum(0.,1-cosine*cosine))
-    final_target=n.Target(spec.target.a,spec.target.z,not spec.target.neutron)
     return q.State(jnp.array([transverse,0.,momentum*cosine]),removal,
                    medium.nucleus_mass,medium.remnant_mass,medium.isobar_mass,
                    n.local_fermi_momentum(radius,spec.target,hbarc=medium.local_hbarc),
-                   n.local_fermi_momentum(radius,final_target,hbarc=medium.local_hbarc),
-                   n.local_fermi_momentum(radius,final_target,hbarc=medium.pauli_hbarc))
+                   n.local_fermi_momentum(radius,spec.target,neutron=not spec.target.neutron,hbarc=medium.local_hbarc),
+                   n.local_fermi_momentum(radius,spec.target,neutron=not spec.target.neutron,hbarc=medium.pauli_hbarc))
 
 
 def pauli_forward_boundary(radius, removal, medium, spec, energy, *,
@@ -392,6 +392,22 @@ def kinematic_momentum_rule(local, parameters, medium, spec, radial_spec, energy
 
 def orientation_rule(momentum, removal, radius, medium, spec, energy, *, order=8,
                      initial_mass=None, final_mass=None, lepton_mass=None,q2_min=w.NATIVE_Q2_MIN):
+    """LocalFGM state constructor for the common isotropic orientation rule."""
+    initial=state(momentum,removal,jnp.asarray(0.),radius,medium,spec)
+    result=orientation_rule_for_state(initial,momentum,spec,energy,order=order,
+        initial_mass=initial_mass,final_mass=final_mass,lepton_mass=lepton_mass,q2_min=q2_min)
+    valid=result.valid&jnp.isfinite(radius)&(radius>=0)
+    valid=valid&jnp.isfinite(medium.local_hbarc)&(medium.local_hbarc>0)
+    valid=valid&jnp.isfinite(medium.pauli_hbarc)&(medium.pauli_hbarc>0)
+    return result._replace(cosine=jnp.where(valid,result.cosine,jnp.nan),
+        weights=jnp.where(valid,result.weights,jnp.nan),
+        threshold_fraction=jnp.where(valid,result.threshold_fraction,jnp.nan),
+        valid=valid,edges=jnp.where(valid,result.edges,jnp.nan))
+
+
+def orientation_rule_for_state(initial, momentum, spec, energy, *, order=8,
+                               initial_mass=None, final_mass=None,
+                               lepton_mass=None,q2_min=w.NATIVE_Q2_MIN):
     """Isotropic dc/2 measure with its live two-body threshold endpoint.
 
     The omitted angular interval contributes zero. Weights retain its loss and
@@ -403,7 +419,6 @@ def orientation_rule(momentum, removal, radius, medium, spec, energy, *, order=8
     mi=(w.NEUTRON_MASS if spec.target.neutron else w.PROTON_MASS) if initial_mass is None else initial_mass
     mf=(w.PROTON_MASS if spec.target.neutron else w.NEUTRON_MASS) if final_mass is None else final_mass
     ml=w.LEPTON_MASSES[abs(spec.probe_pdg)] if lepton_mass is None else lepton_mass
-    initial=state(momentum,removal,jnp.asarray(0.),radius,medium,spec)
     bound=q.bind(initial,spec,mi)
     safe_energy=jnp.where(jnp.isfinite(energy)&(energy>0),energy,1.)
     safe_bound=jnp.where(bound.valid,bound.energy,mi)
@@ -460,14 +475,12 @@ def orientation_rule(momentum, removal, radius, medium, spec, energy, *, order=8
     valid=bound.valid&jnp.isfinite(momentum)&(momentum>=0)&jnp.isfinite(energy)&(energy>0)
     valid=valid&jnp.isfinite(mf)&(mf>0)&jnp.isfinite(ml)&(ml>=0)
     valid=valid&jnp.isfinite(q2_min)&(q2_min>=0)
-    valid=valid&jnp.isfinite(radius)&(radius>=0)&jnp.isfinite(medium.local_hbarc)&(medium.local_hbarc>0)
-    valid=valid&jnp.isfinite(medium.pauli_hbarc)&(medium.pauli_hbarc>0)
     return OrientationRule(jnp.where(valid,cosine.reshape(-1),jnp.nan),jnp.where(valid,weights.reshape(-1),jnp.nan),
                            jnp.where(valid,(high+1)/2,jnp.nan),valid,degenerate|(momentum==0),
                            jnp.where(valid,boundaries,jnp.nan))
 
 
-def fixed_radius(parameters, local, radial_parameters, medium, spec, radial_spec,
+def _fixed_histogram_radius(parameters, local, radial_parameters, medium, spec, radial_spec,
                  energy, radius, *, momentum_order=8, orientation_order=8,
                  angular_order=16, phi_order=12, momentum_partition='join',
                  angular_method='beam', maxwell_boltzmann=None, mb_order=16,
@@ -633,3 +646,74 @@ def fixed_radius(parameters, local, radial_parameters, medium, spec, radial_spec
     prediction = Prediction(jnp.atleast_1d(jnp.where(valid&~unsupported,value,jnp.nan)),
         jnp.atleast_1d(status),jnp.atleast_1d(gradient),jnp.full((1,),jnp.nan))
     return (prediction, flags) if _boundary_details else prediction
+
+
+def fixed_radius(parameters,local,radial_parameters,medium,spec,radial_spec,
+                 energy,radius,*,momentum_order=8,orientation_order=8,
+                 angular_order=16,phi_order=12,momentum_partition='join',
+                 angular_method='beam',maxwell_boltzmann=None,mb_order=16,
+                 measure_profile='native_accepted_state',_boundary_details=False,**options):
+    """Native accepted state average; the public histogram remains opt-in.
+
+    A finite empty LocalFGM histogram yields the accepted zero-momentum atom.
+    Its removal/rejection/replacement law is shared with the general nuclear
+    owner. Nonempty rules retain the existing support partitions unchanged.
+    """
+    if measure_profile not in ('native_accepted_state','native_public_probability'):
+        raise ValueError('Unknown LocalFGM measure profile')
+    if momentum_partition not in ('join','native-bins','pauli-forward','q0-forward','support','kinematic'):
+        raise ValueError('Unknown fixed-radius momentum partition')
+    def histogram():
+        return _fixed_histogram_radius(parameters,local,radial_parameters,medium,spec,radial_spec,
+            energy,radius,momentum_order=momentum_order,orientation_order=orientation_order,
+            angular_order=angular_order,phi_order=phi_order,momentum_partition=momentum_partition,
+            angular_method=angular_method,maxwell_boltzmann=maxwell_boltzmann,mb_order=mb_order,
+            _boundary_details=_boundary_details,**options)
+    if measure_profile=='native_public_probability':return histogram()
+    if angular_method not in ('beam','shifted-transfer'):
+        raise ValueError('Unknown fixed-radius angular method')
+    mi=options.get('initial_mass')
+    if mi is None:mi=w.NEUTRON_MASS if spec.target.neutron else w.PROTON_MASS
+    kf=n.local_fermi_momentum(radius,spec.target,hbarc=medium.local_hbarc)
+    def atom():
+        replacement=maxwell_boltzmann if not radial_spec.force_positive else None
+        size=1 if replacement is None else 5*mb_order
+        draw=accepted_measure.local_empty_rule(radial_parameters.removal,kf,mi,
+            momentum_dependent=radial_spec.momentum_dependent,force_positive=radial_spec.force_positive,
+            replacement_parameters=replacement,nucleus_mass=medium.nucleus_mass,
+            replacement_order=mb_order,size=size,
+            valid=jnp.isfinite(radius)&(radius>=0)&jnp.isfinite(mi)&(mi>0)&
+                jnp.isfinite(medium.local_hbarc)&(medium.local_hbarc>0))
+        def one(er):
+            initial=state(jnp.asarray(0.),er,jnp.asarray(0.),radius,medium,spec)
+            # The atom stays exactly p=0 under every scalar XML variation.
+            # Its azimuth is therefore integrated exactly for either angular
+            # option. The unrestricted transverse-state topology flag does
+            # not apply; physical threshold/constraint ties remain flagged.
+            return invariants.integral(parameters,initial,spec,energy,
+                order=angular_order,fixed_collinear=True,**options)
+        def step(carry,entry):
+            er,weight=entry
+            def active():
+                result=one(er);status=result.value_status[0]
+                good=(status==Status.OK)|(status==Status.PHYSICAL_ZERO)
+                return (carry[0]+weight*jnp.where(good,result.values[0],0.),carry[1]&good,
+                    carry[2]|(status==Status.UNSUPPORTED),
+                    carry[3]|(result.gradient_status[0]==Status.UNDEFINED_DERIVATIVE))
+            return jax.lax.cond(draw.valid&(weight>0),active,lambda:carry),None
+        value,valid,unsupported,degenerate=jax.lax.scan(jax.checkpoint(step),
+            (jnp.asarray(0.),draw.valid,jnp.asarray(False),jnp.asarray(False)),
+            (draw.removal,draw.weights))[0]
+        valid &= jnp.isfinite(value)
+        removal=n.local_removal_energy(jnp.asarray(0.),kf,mi,radial_parameters.removal,
+            momentum_dependent=radial_spec.momentum_dependent)
+        activation=(removal==0) if replacement is not None else jnp.asarray(False)
+        flags=marker(degenerate,Boundary.ANGULAR)|marker(activation,Boundary.MB_ACTIVATION)
+        status=jnp.where(unsupported,Status.UNSUPPORTED,jnp.where(~valid,Status.INVALID_INPUT,
+            jnp.where(value==0,Status.PHYSICAL_ZERO,Status.OK)))
+        gradient=jnp.where(status>Status.PHYSICAL_ZERO,status,
+            jnp.where(flags!=0,Status.UNDEFINED_DERIVATIVE,Status.UNQUALIFIED))
+        result=Prediction(jnp.atleast_1d(jnp.where(valid&~unsupported,value,jnp.nan)),
+            jnp.atleast_1d(status),jnp.atleast_1d(gradient),jnp.full((1,),jnp.nan))
+        return (result,flags) if _boundary_details else result
+    return jax.lax.cond(n.local_empty_histogram(local,kf,radial_spec.histogram),atom,histogram)

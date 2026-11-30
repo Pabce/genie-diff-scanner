@@ -3,7 +3,8 @@
 Native VertexGenerator method1 samples r²Density on [0,3*R0*A^(1/3)];
 method0 samples uniform volume on [0,R0*A^(1/3)]. ForcePositiveErmv resamples
 momentum at fixed radius, so acceptance never reweights the radial measure.
-Empty native histograms remain explicitly invalid, without an invented atom.
+This normalized-histogram interface rejects empty histograms. The distinct
+accepted-sampler interface in nuclear_measure preserves the native p=0 atom.
 Fixed rules report no numerical acceptance; qualify by independent refinement.
 """
 from dataclasses import dataclass
@@ -232,7 +233,17 @@ def checked_statistics(local,radial,target,mass,spec,coarse_rule,fine_rule,*,rto
     return fine._replace(values=jnp.where(valid,fine.values,jnp.nan),valid=valid,errors=errors)
 
 
-def derivative_domain(local,radial,target,mass,spec,names,*,hbarc=.1973269804):
+def derivative_domain(local,radial,target,mass,spec,names,*,hbarc=.1973269804,
+                      measure_profile='conditional_histogram'):
+    """Check source topology; numerical convergence remains a consumer gate.
+
+    The legacy conditional-histogram profile rejects empty radii. The explicit
+    accepted-state profile permits ROOT's zero-momentum atom, retaining its
+    moving first-fill shell and negative-removal rejection checks.
+    """
+    if measure_profile not in ('conditional_histogram','native_accepted_state'):
+        raise ValueError('Unknown LocalFGM radial measure profile')
+    accepted = measure_profile == 'native_accepted_state'
     allowed={'pmax','cutoff','src_fraction','r0','removal'}
     if set(names)-allowed:raise NotImplementedError('Unsupported radial dependencies: '+','.join(sorted(set(names)-allowed)))
     if not all(math.isfinite(v) for v in (*local,*radial,mass,hbarc)) or min(radial.r0,mass,hbarc)<=0:
@@ -258,7 +269,7 @@ def derivative_domain(local,radial,target,mass,spec,names,*,hbarc=.1973269804):
     rmax=float(radius_limit(radial,target,spec))
     endpoint_kf=float(n.local_fermi_momentum(rmax,target,hbarc=hbarc))
     first_fill=local.pmax/(spec.histogram.nbins-1)
-    if endpoint_kf<=first_fill and (local.src_fraction==0 or local.cutoff<=first_fill):
+    if not accepted and endpoint_kf<=first_fill and (local.src_fraction==0 or local.cutoff<=first_fill):
         raise ValueError('Empty native histogram has nonzero radial probability')
     fills=[i*first_fill for i in range(1,spec.histogram.nbins)]
     kind,(a,b)=n.density_parameters(target)
@@ -266,6 +277,12 @@ def derivative_domain(local,radial,target,mass,spec,names,*,hbarc=.1973269804):
     maxkf=float(n.local_fermi_momentum(peak,target,hbarc=hbarc))
     for kf in (endpoint_kf,maxkf):
         histogram=n.local_histogram(local,kf,spec.histogram)
+        if accepted and bool(n.local_empty_histogram(local,kf,spec.histogram)):
+            removal = float(n.local_removal_energy(0.,kf,mass,radial.removal,
+                                                   momentum_dependent=spec.momentum_dependent))
+            if spec.force_positive and removal < 0:
+                raise ValueError('Native empty-histogram atom is rejected indefinitely')
+            continue
         if not bool(histogram.valid):
             raise ValueError('Invalid conditional histogram in radial domain')
         if spec.force_positive:

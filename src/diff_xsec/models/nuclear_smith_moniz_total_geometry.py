@@ -114,7 +114,7 @@ def outer_switches(medium,residual_mass,energy,q_lower,q_upper):
     """Up to six live changes of the competing transfer surfaces.
 
     Scalar regular nuclear inputs require mt>U>0, b>0, positive masses,
-    kF>0, binding>=0, and 0<q_lower<q_upper. This helper does not assert that
+    kF>0, and 0<=q_lower<q_upper. This helper does not assert that
     the interval is above threshold or that every transfer interval is open.
     Inactive cuts share the lower endpoint. Exact coincident physical roots,
     tangent roots and endpoint switches have no ordinary derivative claim.
@@ -123,7 +123,7 @@ def outer_switches(medium,residual_mass,energy,q_lower,q_upper):
     if x.shape!=(8,) or lo.ndim or hi.ndim:raise ValueError('Scalar regular medium and Q2 interval required')
     mi,mf,mt,ml,kf,er,mr,e=x;u=jnp.sqrt(mi*mi+kf*kf)-er;b=u*u-kf*kf
     valid=(jnp.all(jnp.isfinite(x))&jnp.isfinite(lo)&jnp.isfinite(hi)&(mi>0)&(mf>0)
-           &(mt>u)&(u>0)&(b>0)&(ml>0)&(kf>0)&(er>=0)&(mr>0)&(e>0)&(lo>0)&(hi>lo))
+           &(mt>u)&(u>0)&(b>0)&(ml>0)&(kf>0)&(mr>0)&(e>0)&(lo>=0)&(hi>lo))
     safe=jnp.asarray((.939565413,.938272081,11.1748631,.1056583745,.221,.025,10.2540193,8.))
     xx=jnp.where(valid,x,safe);a=jnp.where(valid,lo,.001);z=jnp.where(valid,hi,10.)
     # Lower gap is strictly convex: its derivative is strictly increasing.

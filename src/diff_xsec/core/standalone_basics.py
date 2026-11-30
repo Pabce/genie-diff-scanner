@@ -190,10 +190,35 @@ def compile_ahrens_nc(spec, *, interaction, observable, numerics=None, free_para
     numerics = _policy(numerics)
 
     def point(p, row):
-        return _prediction(p, free_weak.ahrens_nc(p, *row, **options))
+        energy, transfer = row
+        prediction = _prediction(p, free_weak.ahrens_nc(p, energy, transfer, **options))
+        low, high, above = free_weak.weak_q2_limits(energy, mass, mass, 0., q2_min=options['q2_min'])
+        boundary = above & ((transfer == low) | (transfer == high))
+        return prediction._replace(gradient_status=jnp.where(
+            (prediction.value_status <= Status.PHYSICAL_ZERO) & boundary,
+            Status.UNDEFINED_DERIVATIVE, prediction.gradient_status))
+
+    def angle_transfer(energy, cosine):
+        return 2*mass*energy**2*(1-cosine)/(mass+energy*(1-cosine))
 
     def integrated(order):
-        return lambda p, row: _prediction(p, free_weak.q2_integral('AhrensNC', p, row[0], order=order, **options))
+        def evaluate(p, row):
+            energy = row[0]
+            interval = {}
+            valid = jnp.asarray(True)
+            if observable in ('lepton_energy_bin', 'lepton_energy_angle_bin'):
+                lower, upper = row[1], row[2]
+                valid &= jnp.isfinite(lower) & jnp.isfinite(upper) & (lower >= 0) & (lower <= upper)
+                qlow, qhigh = 2*mass*(energy-upper), 2*mass*(energy-lower)
+                if observable == 'lepton_energy_angle_bin':
+                    clo, chi = row[3], row[4]
+                    valid &= jnp.isfinite(clo) & jnp.isfinite(chi) & (clo >= -1) & (chi <= 1) & (clo <= chi)
+                    qlow = jnp.maximum(qlow, angle_transfer(energy, chi))
+                    qhigh = jnp.minimum(qhigh, angle_transfer(energy, clo))
+                interval = dict(q2_lower=qlow, q2_upper=qhigh)
+            value = free_weak.q2_integral('AhrensNC', p, energy, order=order, **interval, **options)
+            return _prediction(p, jnp.where(valid, value, jnp.nan))
+        return evaluate
 
     def _prediction(p, value):
         valid = (p['QEL-Ma'] != 0) & (p['QEL-Mv'] != 0)
@@ -203,13 +228,43 @@ def compile_ahrens_nc(spec, *, interaction, observable, numerics=None, free_para
     if observable == 'dSigma_dQ2':
         coordinates, fine = _Q2, point
         measure = Measure(('Q2',), 'GeV^-4', 'per_nucleon')
-    elif observable == 'support_split_total':
+    elif observable in ('total', 'support_split_total'):
         coordinates = _TOTAL
         measure = Measure((), 'GeV^-2', 'per_nucleon', kind='total',
                           support_description='Native Q² density with explicit support integration')
         coarse, fine = integrated(numerics.order), integrated(2*numerics.order)
+    elif observable == 'dSigma_dEprime':
+        coordinates = ('energy_GeV', 'Eprime_GeV')
+        measure = Measure(('Eprime',), 'GeV^-3', 'per_nucleon',
+                          support_description='Exact two-body recoil energy map; full azimuth')
+
+        def fine(p, row):
+            energy, outgoing = row
+            transfer = 2*mass*(energy-outgoing)
+            value = free_weak.ahrens_nc(p, energy, jnp.maximum(0., transfer), **options)
+            valid = jnp.isfinite(outgoing) & (outgoing >= 0)
+            return _prediction(p, jnp.where(valid, 2*mass*value, jnp.nan))
+    elif observable == 'dSigma_dcostheta':
+        coordinates = ('energy_GeV', 'costheta')
+        measure = Measure(('costheta',), 'GeV^-2', 'per_nucleon',
+                          support_description='Exact two-body outgoing direction map; full azimuth')
+
+        def fine(p, row):
+            energy, cosine = row
+            transfer = angle_transfer(energy, cosine)
+            jacobian = 2*mass**2*energy**2/(mass+energy*(1-cosine))**2
+            value = free_weak.ahrens_nc(p, energy, transfer, **options)
+            valid = jnp.isfinite(cosine) & (jnp.abs(cosine) <= 1)
+            return _prediction(p, jnp.where(valid, jacobian*value, jnp.nan))
+    elif observable in ('lepton_energy_bin', 'lepton_energy_angle_bin'):
+        coordinates = ('energy_GeV', 'Eprime_lower_GeV', 'Eprime_upper_GeV')
+        if observable == 'lepton_energy_angle_bin':
+            coordinates += ('costheta_lower', 'costheta_upper')
+        measure = Measure((), 'GeV^-2', 'per_nucleon', kind='integral',
+                          support_description='Exact two-body curve in the lab energy/angle rectangle; full azimuth')
+        coarse, fine = integrated(numerics.order), integrated(2*numerics.order)
     else:
-        raise NotImplementedError('Use dSigma_dQ2 or support_split_total for this stationary free NC profile')
+        raise NotImplementedError('Unsupported stationary free NC elastic observable')
     owner = 'genie::AhrensNCELPXSec/Default'
     registry = []
     for key in spec['parameters']:

@@ -99,7 +99,15 @@ def z_coefficients(coefficients, normalization, t0, tcut, *, q4_limit: bool):
                      -jnp.sum(coefficients*powers*(powers-1)),
                      -jnp.sum(coefficients*powers*(powers-1)*(powers-2))))
     solved = jnp.linalg.solve(matrix, rhs)
-    return jnp.concatenate((solved[:1], coefficients, solved[1:]))
+    full = jnp.concatenate((solved[:1], coefficients, solved[1:]))
+    # The homogeneous polynomial with only the constant and four tail
+    # powers is proportional to (1-z)^4 * sum(comb(j+3,3)*z^j).
+    # Floating LU can report finite coefficients at an exact zero of this
+    # normalization determinant (for example k=1, z0=-1/4).
+    normalized_tail = jnp.polyval(jnp.asarray([math.comb(j+3,3) for j in range(kmax,-1,-1)],
+                                              dtype=coefficients.dtype), z0)
+    nonsingular = (z0 != 1.) & (normalized_tail != 0.)
+    return jnp.where(nonsingular, full, jnp.nan)
 
 
 def _z_value(q2, coefficients, normalization, t0, tcut, q4_limit):
@@ -176,6 +184,19 @@ def axial_form_factor(model: str, p, q2, *, energy=1., target_a: int = 1,
     return jnp.where(jnp.isfinite(q2)&(q2>=0)&(energy>0),result,jnp.nan)
 
 
+def transverse_radicand(q2, amplitude, width):
+    """Native magnetic multiplier squared and its zero-amplitude overflow flag."""
+    safe_width = jnp.where(width == 0., 1., width)
+    exponent = -q2/safe_width
+    effective_amplitude = jnp.where(width == 0., 0., amplitude)
+    # Native returns the bare form factors before evaluating exp when A=0.
+    # Preserve the live A derivative on the ordinary finite exponential branch.
+    overflow = (effective_amplitude == 0.) & ~jnp.isfinite(jnp.exp(exponent))
+    safe_exponent = jnp.where(overflow, 0., exponent)
+    safe_amplitude = jnp.where(overflow, 0., effective_amplitude)
+    return 1. + safe_amplitude*q2*jnp.exp(safe_exponent), overflow
+
+
 def transverse_enhancement(form_factors, q2, amplitude, width):
     """Apply already-resolved native isotope/range A,B to magnetic factors.
 
@@ -184,6 +205,5 @@ def transverse_enhancement(form_factors, q2, amplitude, width):
     derivative of a selected zero-amplitude branch. B=0 uses native fallback;
     its B derivative is not qualified.
     """
-    safe_width = jnp.where(width == 0, 1., width)
-    rt = 1+jnp.where(width == 0, 0., amplitude)*q2*jnp.exp(-q2/safe_width)
+    rt, _ = transverse_radicand(q2,amplitude,width)
     return jnp.asarray(form_factors)*jnp.stack((jnp.ones_like(rt),jnp.sqrt(rt),jnp.ones_like(rt),jnp.sqrt(rt)),axis=-1)

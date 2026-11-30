@@ -24,6 +24,16 @@ def test_moving_bounds_match_public_native_utility():
         np.testing.assert_allclose([r.low,r.high],row['momentum_bounds'],rtol=5e-11,atol=2e-13)
 
 
+def test_lightlike_transfer_and_singular_native_interval():
+    medium=smith.Medium(.939565413,.938272081,3.7500865,.0005109989461,.055,-.001630013511556844)
+    q2=jnp.array([0.,2.6569440478578738e-6])
+    nu=jnp.array([-.08,0.])
+    bounds=jax.jit(lambda q,v:projection.momentum_bounds(medium,q,v))(q2,nu)
+    np.testing.assert_array_equal(bounds.valid,[True,False])
+    np.testing.assert_allclose([bounds.low[0],bounds.high[0]],2.1567240971842137,rtol=1e-13)
+    assert np.isnan(bounds.low[1]) and np.isnan(bounds.high[1])
+
+
 def test_constant_integrand_measure_and_live_endpoint_derivative(monkeypatch):
     def constant(parameters,medium,spec,e,q,v,p,**kw):
         return Prediction(jnp.ones((1,)+p.shape),jnp.zeros((1,)+p.shape,dtype=int),jnp.zeros((1,)+p.shape,dtype=int),jnp.full((1,)+p.shape,jnp.nan))
@@ -60,3 +70,26 @@ def test_native_per_z_first_key_clamp_and_a6_selector():
     assert he.fermi_momentum==.18
     carbon=projection.resolve_utility(registry,{},Target(12,6,False),use_parametrization=True)
     assert carbon.fermi_momentum>0 and carbon.binding_energy>0
+
+
+def test_grouped_form_factor_cut_has_one_sided_slopes_in_an_occupied_density():
+    from diff_xsec.core import Current, Interaction, Target as InteractionTarget, compile_model
+
+    folder = ROOT / 'audit/heading-closure-6-7-8-2026-11-15/heading07-smith-moniz-nieves'
+    manifest = json.loads((folder / 'smith-moniz-heavy-grouped-public-v2/BBA03/manifest.json').read_text())
+    del manifest['medium']['residual_mass']
+    parameters = manifest['parameters']
+    parameters['BBA03-Q2Max'] = .35
+    interaction = Interaction(14, Current.CC, InteractionTarget(1000060120, 12, 6), 'QEL', 2112)
+    transfers = [.33, .35, .37]
+    for observable in ('d3Sigma_dQ2_dnu_dp', 'native96_d2Sigma_dQ2_dnu'):
+        bound = compile_model(manifest, interaction=interaction, observable=observable,
+                              free_parameters=['BBA03-Q2Max'])
+        rows = [[.8, q2, .16] for q2 in transfers]
+        if observable == 'd3Sigma_dQ2_dnu_dp':
+            rows = [row + [.13] for row in rows]
+        result = bound.evaluate(parameters, rows)
+        assert np.all(np.asarray(result.total) > 0.)
+        np.testing.assert_array_equal(np.ravel(result.value_status), [Status.OK] * 3)
+        np.testing.assert_array_equal(np.ravel(result.gradient_status),
+                                      [Status.OK, Status.UNDEFINED_DERIVATIVE, Status.OK])

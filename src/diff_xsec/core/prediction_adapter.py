@@ -54,12 +54,16 @@ class PredictionAdapter(CompiledModel):
 
     def _prediction(self, parameters, points):
         fine = self.prediction_kernel(parameters, points)
-        if self.coarse_prediction_kernel is None:
+        coarse = None if self.coarse_prediction_kernel is None else self.coarse_prediction_kernel(parameters, points)
+        return self._qualify_predictions(fine, coarse, parameters, points)
+
+    def _qualify_predictions(self, fine, coarse, parameters, points):
+        """Apply the common status, convergence and selected-domain checks."""
+        if coarse is None:
             status = _consistent_value_status(fine)
             fine = fine._replace(value_status=status,
                                  gradient_status=jnp.where(valid_status(status), fine.gradient_status, status))
             return self._boundaries(fine, parameters, points)
-        coarse = self.coarse_prediction_kernel(parameters, points)
         fine_status, coarse_status = map(_consistent_value_status, (fine, coarse))
         valid_fine, valid_coarse = map(valid_status, (fine_status, coarse_status))
         error = jnp.where(valid_fine & valid_coarse, jnp.abs(fine.values - coarse.values), jnp.nan)
@@ -74,6 +78,10 @@ class PredictionAdapter(CompiledModel):
         return self._boundaries(Prediction(fine.values, status, gradient, error), parameters, points)
 
     def _selected(self, parameters, points):
+        fine, vector, coarse, _ = self._selected_with_prediction(parameters, points)
+        return fine, vector, coarse
+
+    def _selected_with_prediction(self, parameters, points):
         p, x = self._validate(parameters, points)
         result = self._prediction(p, x)
         if not bool(jnp.all(jnp.isfinite(result.total))):
@@ -82,7 +90,7 @@ class PredictionAdapter(CompiledModel):
         if not bool(jnp.all(valid_status(result.gradient_status))):
             raise ValueError('Derivative unavailable for a required component prediction')
         if not self.free_parameters:
-            return lambda _: result.total, vector, None
+            return lambda _: result.total, vector, None, result
 
         def select(kernel):
             def selected(vector):
@@ -92,7 +100,7 @@ class PredictionAdapter(CompiledModel):
             return selected
 
         coarse = None if self.coarse_kernel is None else select(self.coarse_kernel)
-        return select(self.kernel), vector, coarse
+        return select(self.kernel), vector, coarse, result
 
 
 def _consistent_value_status(prediction):
@@ -104,12 +112,14 @@ def _consistent_value_status(prediction):
 
 def compile_prediction(spec, *, interaction, observable, coordinates, measure, fine,
                        coarse=None, numerics=None, free_parameters=None, registry=(), boundary=None,
-                       available=None, sequential_rows=False):
+                       available=None, sequential_rows=False, parameter_validator=None):
     """Batch one-component predictions with public value and AD status gates.
 
     A family compiler validates its source-specific interaction, manifest,
     assets and coordinate semantics before calling this factory. The returned
-    adapter assumes a scalar point kernel with one component.
+    adapter assumes a scalar point kernel with one component. An optional
+    host parameter validator sees the complete supplied scalar tree, including
+    coordinates that do not participate in the selected derivative.
     """
     if not jax.config.x64_enabled:
         raise ValueError('Compiled family profiles require JAX x64')
@@ -145,4 +155,5 @@ def compile_prediction(spec, *, interaction, observable, coordinates, measure, f
                              interaction, observable, coordinates, measure, names, selected,
                              lambda p, x: fine(p, x).total,
                              None if coarse is None else lambda p, x: coarse(p, x).total,
-                             numerics, fine, coarse, tuple(registry), boundary, available)
+                             numerics, fine, coarse, tuple(registry), boundary, available,
+                             parameter_validator=parameter_validator)

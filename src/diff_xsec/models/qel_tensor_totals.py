@@ -114,7 +114,11 @@ def integral(tensors,profile,parameters,energy,rule,*,incident_mass,final_mass,
                 inner=_ordered_edges(jnp.concatenate((jnp.asarray([lo,hi]),jnp.clip(knots,lo,hi))))
                 widths=jnp.diff(inner);q=inner[:-1,None]+widths[:,None]*nodes;q=jnp.where(widths[:,None]>0,q,(lo+hi)/2)
                 def density(q3):
-                    cosine=(e*e+kf*kf-q3*q3)/(2*e*kf)
+                    # These nodes were constructed inside the analytic rectangle.
+                    # Recover its angle without rejecting endpoint roundoff.
+                    forward_q3=jnp.abs(e-kf)
+                    cosine=1-(q3-forward_q3)*(q3+forward_q3)/(2*e*kf)
+                    cosine=jnp.clip(cosine,d.cosine_lower,1.)
                     return point.differential(tensors,profile,p,e,kinetic,cosine,incident_mass=mi,final_mass=mf,alpha=alpha,fermi_constant=fermi_constant).total*q3/(e*kf)
                 values=jax.vmap(density)(q.ravel()).reshape(q.shape)
                 return jnp.einsum('i,j,ij->',widths,weights,values)

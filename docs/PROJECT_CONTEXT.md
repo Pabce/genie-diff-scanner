@@ -1,6 +1,8 @@
 # Project context
 
-**2026-11-13 closure:** [Original headings 4 and 5](HEADING_CLOSURE_3_4_5.md) are independently complete, bringing accepted accounting to **8/22 original headings**. Heading 3 remains open for the user-deferred real EvtLib asset; its available-asset work is reviewed. No new whole-tune qualification is claimed.
+**2026-11-15 correction and campaign:** [Heading 5 is reopened](PORT_HEADING_STATUS.md) after a native LocalFGM empty-histogram sampler counterexample. **7/22 original headings remain accepted.** Its sealed nonempty-histogram results remain valid in their documented domains. Full headings 6, 7 and 8 are in progress; heading 3 remains deferred for a real EvtLib asset. No new whole-tune qualification is claimed.
+
+The in-progress [general NewQEL interface](NUCLEAR_GENERAL_QEL_PORT.md) distinguishes the conditional-success state law from explicit finite spectral histories. The newly identified SF2D retry exhaustion and unprovided-target zero reset are implemented and under qualification. It also preserves the accepted LocalFGM empty-histogram atom. The Pauli-CDF reduction, optional EffectiveSF component quadrature and resumable public operator execution remain under qualification. Complete source measures, support checks and separate value/derivative gates are retained.
 
 **2026-11-02 GVLE flavor update:** [Four bounded free-H total profiles](TUNE_GVLE_FLAVORS_PORT.md) are accepted at 5, 20 and 80 MeV (+12, -12, +14, +16). The -14/-16 Default lists contain an IBD channel rejected by their selected native model; those inclusive totals remain unsupported. Full tune qualification remains open.
 

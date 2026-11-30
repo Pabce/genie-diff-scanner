@@ -191,6 +191,11 @@ def compile_local_fgm(spec, *, interaction, observable, numerics=None, free_para
         controls.update(_MB)
     if set(p0) != set(ff) | set(controls) or any(type(v) not in (int, float) or not math.isfinite(v) for v in p0.values()):
         raise ValueError('Complete finite named form-factor and nuclear XML controls required')
+    def validate_parameters(parameters):
+        nuclear_general.validate_local_sampler_configuration(
+            parameters['SRC-Fraction'], parameters.get('SRC-Ermv-sigma', .100))
+
+    validate_parameters(p0)
     if type(options['nbins']) is not int or radial.histogram != nuclear_general.HistogramSpec.at(p0['LFG-MomentumMax']):
         raise ValueError('Declared histogram count differs from the native nominal momentum topology')
     names = tuple(p0)
@@ -259,4 +264,5 @@ def compile_local_fgm(spec, *, interaction, observable, numerics=None, free_para
     return CompiledLocalFGM(spec['algorithm'], spec['configuration'], spec['reference_profile'], interaction,
                             observable, ('energy_GeV',), nuclear_qel_total.MEASURE, names, selected,
                             lambda p, x: prediction(p, x)[0].total, None, numerics,
-                            prediction, check, tuple(map(identity, names)), removal, topology, removal_source)
+                            prediction, check, tuple(map(identity, names)), removal, topology, removal_source,
+                            parameter_validator=validate_parameters)

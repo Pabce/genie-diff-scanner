@@ -1,5 +1,10 @@
 # Complete inclusive GENIE port: implementation plan
 
+Current original-heading accounting and the user-deferred EvtLib item are in
+[Port heading status](PORT_HEADING_STATUS.md). As of 2026-11-15, **7/22** original
+headings are accepted; heading 5 is reopened for the native empty-histogram
+sampler law, and the full heading 6, 7 and 8 campaign is in progress.
+
 Decision: 2026-10-31. This expands the programme from G21 to **all inclusive
 cross-section models and tunes in a versioned GENIE inventory**. This document
 records the original plan and inventory; implementation is now tracked in the

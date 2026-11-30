@@ -29,7 +29,7 @@ def transfer_surfaces(medium,residual_mass,energy,q2):
     """Four live native transfer surfaces on the positive-energy, b>0 branch."""
     mi,mf,mt,ml,kf,binding=medium
     e,q=jnp.broadcast_arrays(jnp.asarray(energy),jnp.asarray(q2));mr=jnp.asarray(residual_mass)
-    valid=jnp.all(jnp.isfinite(jnp.asarray(medium)))&(mi>0)&(mf>0)&(mt>0)&(ml>=0)&(kf>0)&(binding>=0)
+    valid=jnp.all(jnp.isfinite(jnp.asarray(medium)))&(mi>0)&(mf>0)&(mt>0)&(ml>=0)&(kf>0)&(mi>binding)
     valid &= jnp.isfinite(mr)&(mr>0)&jnp.isfinite(e)&(e>0)&jnp.isfinite(q)&(q>0)
     se=jnp.where(valid,e,1.);sq=jnp.where(valid,q,1.)
     kinetic=jnp.sqrt(kf*kf+mi*mi);effective=kinetic-binding;b=effective*effective-kf*kf

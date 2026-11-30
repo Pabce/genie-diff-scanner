@@ -1,5 +1,12 @@
 # Joint LocalFGM radial measure
 
+**2026-11-15 correction:** the historical normalized-histogram API below rejects
+empty outer histograms. A native sampler witness shows LocalFGM accepts a p=0
+state there; blanket generated-law invalidity was incorrect. The separate
+`nuclear_measure` accepted-state profile implements that source behavior.
+[Heading 5 is reopened](PORT_HEADING_STATUS.md) pending full fold/derivative
+qualification. Retained nonempty-profile evidence is unchanged.
+
 This extends the [conditional nuclear measure](GENERAL_NUCLEAR_PORT.md) with the
 ordinary nuclear vertex distribution, moving histogram shells, and deterministic
 momentum/removal-energy correlations. It is a state measure for use by a nuclear
@@ -117,9 +124,10 @@ JAX 8→16 refinement differs by at most 5.92e-11. Budgets were 2e-9 relative pl
 Two native finite-difference steps (1e-5 and 3e-6) check all five XML coordinates
 in finite-radius density and uniform-volume C12 profiles. The largest scaled
 derivative difference is 1.97e-8 against a 3e-6 budget. Forward/reverse AD also
-agree. The native C12 SRC=0 density profile has invalid outer probability
-1.07e-7, which the JAX calculation reports rather than concealing. Values there
-are diagnostic partial moments, not accepted normalized predictions.
+agree. The C12 SRC=0 density profile has empty-histogram outer probability
+1.07e-7. This historical normalized-histogram API reports diagnostic partial
+moments there. That is not proof of an invalid native generated-state law;
+the accepted-sampler correction above preserves its p=0 probability.
 
 Recorded profiles use pmax=1.0005 GeV, cutoff=.70037 GeV, SRC fraction=.2,
 offset=.0317 GeV, and R0=1.4 fm unless a named branch changes that input. The

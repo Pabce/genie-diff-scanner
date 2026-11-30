@@ -49,8 +49,27 @@ def test_analytic_gradient_and_corrected_jvp_vjp():
     np.testing.assert_allclose(jvp,jnp.dot(gradient,direction),rtol=3e-12)
 
 
+def test_equal_inactive_starting_bounds_do_not_flag_corrected_helium_tau_opening():
+    def opening(pair):
+        medium = sm.Medium(.939565413, .938272081, 3.7273793, 1.77686, *pair)
+        return t.threshold(medium, 2.8083915)
+
+    pair = jnp.array([.4269127651060424, .0022132243882313496])
+    value = jax.jit(opening)(pair)
+    assert value.valid and value.branch == 2 and not value.tie
+    np.testing.assert_allclose(value.value, 2.2681542098381895, rtol=1e-13)
+    # Displacing either medium input exchanges the analytic lower bounds.
+    # The physical threshold follows the same higher root on both sides.
+    gradient = jax.jit(jax.grad(lambda x: opening(x).value))(pair)
+    evaluate = jax.jit(lambda x: opening(x).value)
+    for i, axis in enumerate(jnp.eye(2)):
+        step = 3e-6 * axis
+        fd = (evaluate(pair+step) - evaluate(pair-step)) / 6e-6
+        np.testing.assert_allclose(gradient[i], fd, rtol=2e-7)
+
+
 def test_invalid_conditioning_is_not_physical_zero():
-    for index,value in [(0,jnp.nan),(4,0.),(5,-.01),(6,0.),(6,C12[2]-C12[1]-.1)]:
+    for index,value in [(0,jnp.nan),(4,0.),(5,1e2),(6,0.),(2,-1.)]:
         x=C12.copy();x[index]=value;r=evaluate(x)
         assert not r.valid and jnp.isnan(r.value)
 
@@ -64,3 +83,31 @@ def test_batched_jit_reverse_preserves_all_threshold_branches():
     forward=jax.jit(jax.vmap(jax.jacfwd(single)))(points)
     reverse=jax.jit(jax.grad(lambda x:jnp.dot(fn(x),coefficients)))(points)
     np.testing.assert_allclose(reverse,forward*coefficients[:,None],rtol=3e-12,atol=1e-12)
+
+
+def test_native_exothermic_negative_start_yields_zero_threshold_and_live_upper_Q2():
+    from diff_xsec.models import nuclear_smith_moniz_q2
+    x = jnp.asarray([.939565413,.938272081,3.7500865,.0005109989461,
+                     .055,-.001630013511556844,2.8089211])
+    value = evaluate(x)
+    assert value.valid and value.value == 0.
+    grad = jax.jacfwd(lambda y:evaluate(y).value)(x)
+    np.testing.assert_array_equal(grad, 0.)
+    bounds = nuclear_smith_moniz_q2.q2_bounds(sm.Medium(*x[:6]),x[6],.5)
+    assert bounds.valid and bounds.low==0. and not bounds.tie
+    np.testing.assert_allclose(bounds.high,.53146554290024983,rtol=2e-13)
+
+
+
+def test_positive_near_zero_threshold_accepts_negative_unclipped_opening_q2():
+    x=jnp.asarray([.939565413,.938272081,6.569083,.0005109989461,
+                   .055,-.0062482044932093556,5.6303293])
+    result=jax.jit(evaluate)(x)
+    assert result.valid and result.branch==0 and not result.tie
+    np.testing.assert_allclose(result.value,2.9380011799996744e-05,rtol=3e-11)
+    q0,_=t._cm(x,result.value)
+    assert -x[3]**2<q0<0.
+    from diff_xsec.models import nuclear_smith_moniz_q2
+    bounds=nuclear_smith_moniz_q2.q2_bounds(sm.Medium(*x[:6]),x[6],result.value+1e-9)
+    assert bounds.valid and bounds.empty and bounds.low==0.
+    np.testing.assert_allclose(bounds.high,-2.3103326417410416e-7,rtol=2e-7)

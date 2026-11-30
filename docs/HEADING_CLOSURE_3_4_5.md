@@ -1,10 +1,12 @@
 # Full-heading campaign 3, 4 and 5
 
-Status: reviewed, 2026-11-13. Original headings **4 and 5 are complete**.
-Heading **3 remains open for the user-deferred real EvtLib asset**; all currently
-available asset work is reviewed. The accepted count is **8/22: 1, 2, 4, 5, 14,
-15, 16 and 18**. Neither adapter counts nor completed internal jobs count as
-headings. No additional whole nominal or full-XML tune is qualified.
+Status corrected 2026-11-15: original heading **4 remains complete; heading 5
+is reopened** for the native empty-histogram accepted-state law. The
+[current ledger and correction](PORT_HEADING_STATUS.md) now count **7/22**.
+The 2026-11-13 evidence below is retained for its tested nonempty-histogram
+domains; its broader full-heading acceptance is superseded. Heading 3 remains
+open for the user-deferred real EvtLib asset. No new whole nominal or full-XML
+tune is qualified.
 
 The [frozen contract](../audit/heading-closure-3-4-5-2026-11-12/contract.json)
 defines acceptance, ownership and bounded shared-compute units. GENIE
@@ -104,7 +106,10 @@ source identities and no native GENIE/ROOT modules loaded. Earlier APFEL 16x16/3
 profiles remain diagnostics; the selected native tunes request 400x400 grids.
 The real EvtLib ROOT asset is **open and user-deferred**: the user has no such
 file and requested discussion after the other work. Synthetic graphs do not
-close that requirement.
+close that requirement. On 2026-11-13 the user explicitly chose to keep it
+pending and move on to other original headings. The [current heading status and
+resumption criteria](PORT_HEADING_STATUS.md) record that decision; the frozen
+contract and accepted count remain unchanged.
 
 ## 4. Common standalone interfaces
 
@@ -146,7 +151,8 @@ convergence or any whole tune.
 The [LocalFGM requirement matrix](../audit/heading-closure-3-4-5-2026-11-12/heading05-localfgm/acceptance-matrix.md)
 and [gate readback](../audit/heading-closure-3-4-5-2026-11-12/heading05-localfgm/review_gates.py)
 track the whole heading. The [root acceptance](../audit/heading-closure-3-4-5-2026-11-12/heading05-localfgm/root-acceptance.json)
-closes all five frozen requirements after independent review. All 3,128 finest
+recorded acceptance of all five frozen requirements on 2026-11-13; that full-heading
+claim is now superseded by the empty-histogram correction above. All 3,128 finest
 radii and all 12 native derivative pairs are complete. The complete
 joint value reproduces the four retained campaigns within `2.822e-8` relative;
 their 38,983.571121 seconds of prior work are reused. The nominal continuous

@@ -92,12 +92,29 @@ def compile_strange_pais(spec, *, interaction, observable, numerics=None, free_p
                 'parameters', 'selectors', 'assets', 'constants'}
     if set(spec) != expected or type(spec['schema_version']) is not int or spec['schema_version'] != 1:
         raise ValueError('Exact version-1 Pais manifest required')
-    if (spec['algorithm'], spec['configuration'], observable) != (ALGORITHM, 'Default', POINT):
-        raise NotImplementedError('Only the selected Pais differential density is supported')
+    if (spec['algorithm'], spec['configuration']) != (ALGORITHM, 'Default'):
+        raise NotImplementedError('Pais has one source configuration')
     if not isinstance(spec['reference_profile'], str) or not spec['reference_profile'].strip():
         raise ValueError('Explicit reference profile required')
     if spec['assets'] or spec['constants'] != CONSTANTS:
         raise NotImplementedError('Pais requires the pinned masses and constants and has no external assets')
+    if not isinstance(interaction, Interaction):
+        raise TypeError('Typed Interaction required')
+    extended = (observable != POINT or spec['selectors'].get('form_factor_layout') == 'grouped' or
+                'state_representation' in spec['selectors'])
+    if ((not extended and interaction.target not in TARGETS) or interaction.target.kind not in ('nucleus','nucleon') or interaction.process != 'StrangeQE' or
+            interaction.current not in (Current.CC, Current.NC) or
+            type(interaction.probe_pdg) is not int or type(interaction.hit_pdg) is not int or
+            abs(interaction.probe_pdg) not in CC_LEPTON_MASSES or interaction.hit_pdg not in HIT_MASSES):
+        raise NotImplementedError('Only the selected weak Pais interactions are supported')
+    channels = {f'hyperon_pdg={pdg}': pdg for pdg in HYPERON_MASSES}
+    if interaction.native_channel not in channels:
+        raise ValueError('Specify the native Pais hyperon channel explicitly')
+
+    if extended:
+        from .strange_pais_observables import compile_observables
+        return compile_observables(spec, interaction=interaction, observable=observable,
+                                   numerics=numerics, free_parameters=free_parameters)
     selectors = spec['selectors']
     if (set(selectors) != set(SELECTORS) | {'assume_free_nucleon'} or
             any(selectors[k] != v for k, v in SELECTORS.items()) or
@@ -108,17 +125,6 @@ def compile_strange_pais(spec, *, interaction, observable, numerics=None, free_p
     if set(parameters) != set(KEYS) or any(type(v) not in (float, int) or not math.isfinite(v)
                                           for v in parameters.values()):
         raise ValueError('Exactly 43 finite Pais XML defaults required')
-    if not isinstance(interaction, Interaction):
-        raise TypeError('Typed Interaction required')
-    if (interaction.target not in TARGETS or interaction.process != 'StrangeQE' or
-            interaction.current not in (Current.CC, Current.NC) or
-            type(interaction.probe_pdg) is not int or type(interaction.hit_pdg) is not int or
-            abs(interaction.probe_pdg) not in CC_LEPTON_MASSES or interaction.hit_pdg not in HIT_MASSES):
-        raise NotImplementedError('Only the selected stationary weak Pais interactions are supported')
-    channels = {f'hyperon_pdg={pdg}': pdg for pdg in HYPERON_MASSES}
-    if interaction.native_channel not in channels:
-        raise ValueError('Specify the native Pais hyperon channel explicitly')
-
     hyperon = channels[interaction.native_channel]
     inactive = _inactive(hyperon)
     selected = tuple(k for k in KEYS if k not in inactive) if free_parameters is None else tuple(free_parameters)

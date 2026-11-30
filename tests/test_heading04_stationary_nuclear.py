@@ -18,7 +18,7 @@ FF = {'FormFactorsAlg': 'genie::LwlynSmithFFCC/Dipole',
       'AxialFormFactorModel': 'genie::DipoleAxialFormFactorModel/Default'}
 
 
-def test_smith_moniz_regular_q2_bin_native_measure():
+def _smith_bin_manifest():
     f = json.loads((AUDIT/'nuclear-smith-moniz-integrals/standalone-v1/inputs.json').read_text())
     row = f['rows'][0]
     kf, removal = 'FermiMomentumTable::Default::n@Pdg=1000060120', 'RFG-NucRemovalE@Pdg=1000060120'
@@ -30,6 +30,12 @@ def test_smith_moniz_regular_q2_bin_native_measure():
                 selectors={**FF, 'FermiMomentumTable': 'Default', 'UseParametrization': False},
                 medium={k: row[k] for k in ('initial_mass', 'final_mass', 'target_mass', 'lepton_mass', 'residual_mass')},
                 fermi_cell={'target_pdg': CARBON.pdg, 'species': 'n'}, removal_key=removal)
+    return spec, row
+
+
+def test_smith_moniz_regular_q2_bin_native_measure():
+    spec, row = _smith_bin_manifest()
+    p = spec['parameters']
     interaction = Interaction(row['probe'], Current.CC, CARBON, 'QEL', row['hit'])
     key = 'QEL-CC-XSecScale'
     with jax.enable_x64():
@@ -39,6 +45,27 @@ def test_smith_moniz_regular_q2_bin_native_measure():
         value, tangent = model.jvp(p, [[row['energy'], row['qlo'], row['qhi']]], [1.])
         np.testing.assert_allclose(value, row['value'], rtol=3e-7)
         np.testing.assert_allclose(tangent, value/p[key], rtol=1e-10)
+
+
+def test_smith_regular_bin_with_mass_formula_binding():
+    spec, _ = _smith_bin_manifest()
+    parameters = spec['parameters']
+    del parameters[spec['removal_key']], parameters['FermiMomentumTable::Default::n@Pdg=1000060120']
+    kf = 'FermiMomentumTable::Default::n@Pdg=1000030060'
+    parameters[kf] = .169
+    spec.update(removal_key=None, fermi_cell={'target_pdg': 1000030060, 'species': 'n'})
+    spec['medium'].update(target_mass=8.3927513, residual_mass=7.4548504,
+                          initial_mass=.939565413, final_mass=.938272081, lepton_mass=.1056583745)
+    interaction = Interaction(14, Current.CC, Target(1000040090, 9, 4), 'QEL', 2112)
+    with jax.enable_x64():
+        model = compile_model(spec, interaction=interaction, observable='regular_Q2_bin',
+                              numerics=Numerics(order=16, relative_tolerance=3e-6,
+                                                absolute_tolerance=1e-28), free_parameters=(kf,))
+        value, slope = model.jvp(parameters, [[.8, .31, .39]], [1.])
+    # Be9 selects the Li6 neutron cell. Both numbers use the linked GENIE
+    # bin, with the second obtained by varying that table entry on both sides.
+    np.testing.assert_allclose(value, 1.20130975053697e-11, rtol=3e-6, atol=0.)
+    np.testing.assert_allclose(slope, 6.8774883e-13, rtol=3e-6, atol=0.)
 
 
 @pytest.mark.parametrize('rpa', (False, True))

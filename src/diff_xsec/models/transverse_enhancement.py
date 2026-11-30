@@ -8,7 +8,7 @@ from dataclasses import dataclass
 import re
 from typing import NamedTuple
 import jax.numpy as jnp
-from .elastic_form_factors import transverse_enhancement
+from .elastic_form_factors import transverse_enhancement, transverse_radicand
 
 
 @dataclass(frozen=True)
@@ -77,8 +77,7 @@ def apply(parameters, selection: Selection, form_factors, q2) -> Enhancement:
     if not selection.active_keys:
         return Enhancement(jnp.where(valid[...,None],ff,jnp.nan),valid,jnp.zeros_like(q2,dtype=bool))
     a,b=(parameters[k] for k in selection.active_keys)
-    safe_b=jnp.where(b==0,1.,b)
-    rt=1+jnp.where(b==0,0.,a)*q2*jnp.exp(-q2/safe_b)
+    rt, overflow = transverse_radicand(q2,a,b)
     values=transverse_enhancement(ff,q2,a,b)
     valid &= jnp.isfinite(rt)&(rt>=0)
-    return Enhancement(jnp.where(valid[...,None],values,jnp.nan),valid,(b==0)|(rt==0))
+    return Enhancement(jnp.where(valid[...,None],values,jnp.nan),valid,(b==0)|(rt==0)|overflow)

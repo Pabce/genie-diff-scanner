@@ -18,11 +18,15 @@ _FORM_FACTORS = {'FormFactorsAlg': 'genie::LwlynSmithFFCC/Dipole',
 
 def form_factor_registry(spec):
     owner = spec['algorithm']+'/'+spec['configuration']
+    selected = spec.get('selectors',{})
+    axial = selected.get('AxialFormFactorModel',_FORM_FACTORS['AxialFormFactorModel'])
+    elastic = selected.get('ElasticFormFactorsModel',_FORM_FACTORS['ElasticFormFactorsModel'])
     result = []
     for key in spec['parameters']:
-        consumer = (_FORM_FACTORS['AxialFormFactorModel'] if key in ('QEL-Ma', 'QEL-FA0') else owner
-                    if key in ('CabibboAngle', 'QEL-CC-XSecScale') else _FORM_FACTORS['ElasticFormFactorsModel'])
-        units = 'GeV' if key == 'QEL-Ma' else 'radians' if key == 'CabibboAngle' else '1'
+        axial_key = key in ('QEL-Ma','QEL-FA0','QEL-E0','QEL-T0','QEL-Tcut') or key.startswith('QEL-Z_A')
+        consumer = axial if axial_key else owner if key in ('CabibboAngle','QEL-CC-XSecScale') else elastic
+        units = ('GeV' if key in ('QEL-Ma','QEL-E0') else 'GeV^2' if key in ('QEL-T0','QEL-Tcut')
+                 else 'radians' if key == 'CabibboAngle' else '1')
         result.append(Parameter(consumer, 'resolved XML', key, activity='active', units=units))
     return tuple(result)
 

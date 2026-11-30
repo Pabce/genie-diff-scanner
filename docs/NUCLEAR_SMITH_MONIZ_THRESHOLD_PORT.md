@@ -1,6 +1,6 @@
 # Regular Smith–Moniz equation threshold
 
-`nuclear_smith_moniz_threshold.threshold` solves the regular endothermic
+`nuclear_smith_moniz_threshold.threshold` solves the regular nuclear
 overlap equations behind the pinned native `SmithMonizUtils::E_nu_thr_SM`.
 It is a geometry service. It does not implement the finite-tolerance native
 minimizer's numerical threshold, its nonbracketing fallback, a cross-section
@@ -10,9 +10,14 @@ The inputs are the physical initial/final/lepton masses, nuclear target and
 residual masses, kF and removal energy. They remain live in the energy root,
 its center-of-mass Q² interval, and the inner minimum. For
 `U=sqrt(mi²+kF²)-Er`, `b=U²-kF²` and `W=Mr+mf`, the explicit profile requires
-positive finite masses and kF, nonnegative removal, U>0, b>0, Mt>U and W>Mt.
-The larger of the two analytic lower thresholds must lie between 0 and 50 GeV.
-Unsupported or nonbracketing inputs return NaN with a separate validity flag.
+positive finite masses and kF with U>0, b>0 and Mt>U. The resolved removal
+energy can be signed, and the remnant plus recoil can be lighter than the
+target. For a positive starting energy the lower CM endpoint must lie above
+the lepton pole and the nearer bound-state square-root boundary. When an
+upward correction is needed, the gap must change sign before 50 GeV. For
+a negative starting energy the service returns zero if both CM endpoints
+lie below the lepton pole, above the square-root boundary, and have negative
+gaps. Other unsupported inputs carry a separate validity flag and NaN.
 
 The nuclear-opening threshold is `((W+ml)²-Mt²)/(2Mt)`; the bound-nucleon
 threshold is `((mf+ml)²-b)/(2(U+kF))`. Their respective contact Q² values are
@@ -83,3 +88,61 @@ recorded by `nuclear-smith-moniz-threshold/seal.json`. Source-only reviews are
 `review-nuclear-smith-moniz-threshold/{result.json,observer-result.json}`.
 The regular Q² bounds and transfer geometry have their own independent sealed
 contracts; none of these pieces alone establishes a full Smith–Moniz total.
+
+The [branch index](../audit/heading-closure-6-7-8-2026-11-15/heading07-smith-moniz-nieves/smith-moniz-threshold-branches.json)
+reuses the 72 linked receipts. It identifies 28 nuclear openings, 41 bound
+nucleon openings, and three corrected roots at the upper CM endpoint. In 17
+bound-analytic cases the finite-precision native minimizer reports a correction
+smaller than 1e-15 GeV. The index preserves each reported value and receipt
+identity. The [signed-removal evidence](../audit/heading-closure-6-7-8-2026-11-15/heading07-smith-moniz-nieves/smith-moniz-exothermic-gradient-v1/summary.json)
+checks additional configurations on the extended regular and zero-opening domains.
+
+For a nonnegative bound-nucleon tangent Q², a strictly convex physical gap
+cannot acquire a corrected root at an interior minimum. At the bound-nucleon
+threshold its gap vanishes at that tangent. Its energy derivative at fixed
+nonnegative Q² is strictly negative, so above the bound threshold the same
+tangent gives a negative gap. Any interior stationary point minimizes the
+strictly convex gap over the common smooth domain and has gap at most that
+negative value. Corrected roots in this domain therefore come from a moving
+CM endpoint. This argument assumes the nonnegative tangent and the absence
+of a pole or radicand boundary between it and the interval.
+
+The lower CM endpoint has a linked He4 ντ witness with the configured
+neutron Fermi momentum 0.4 GeV and removal energy 0.02 GeV. The corrected
+opening is 2.3333900702467556 GeV and the lower-endpoint slope is positive.
+The exact portable root agrees with the independently solved native
+endpoint within 4.45e−16 GeV scaled by energy. The native default threshold
+utility reports 2.333390082515598 GeV under its finite numerical tolerance.
+Both exact-source XML columns pass two native steps, with worst scaled
+error 2.65e−10, and the portable VJP and JVP agree.
+[Lower-endpoint receipt](../audit/heading-closure-6-7-8-2026-11-15/heading07-smith-moniz-nieves/smith-moniz-lower-threshold-v1/summary.json)
+
+When the two analytic starting energies coincide, a strictly higher corrected opening follows the overlap equation. A He4 ντ case gives both starting energies as 2.2289060177 GeV and the physical root as 2.2681542098 GeV. Across the central point and eight Fermi-momentum and removal-energy shifts, the native minimizer stays within 1.76×10⁻¹⁴ GeV² of the lower CM endpoint. Its gap slope exceeds 0.0847 throughout. The checked derivatives are −1.069721706 in kF and +0.992045738 in removal energy. [Native threshold and derivative comparison](../audit/heading-closure-6-7-8-2026-11-15/heading07-smith-moniz-nieves/corrected-threshold-inactive-seed-v1/summary.json)
+
+### Resolving physical masses from the GENIE particle table
+
+A resolved Smith–Moniz manifest can supply `assets.pdg_table` with the ROOT
+PDG table's `path` and `sha256`. Pass its base directory as `asset_root` to
+`compile_model` for relative paths. Use an empty `medium` for a heavy target
+or an empty `masses` for a light target. Any masses supplied alongside the
+asset must agree with the table. The compiler looks up the signed outgoing
+lepton, the struck nucleon and the recoil nucleon. For A ≥ 4 it also requires
+both the target and residual isotope, as GENIE does at interaction setup.
+
+The stock table gives 3,347 heavy isotopes and 6,694 target/hit combinations.
+The residual plus final nucleon is heavier than the target for 6,297
+combinations and lighter for 107, before including the charged lepton. The
+290 missing residuals have no native mass. Direct setup exits for both the
+Be5 neutron and H4 proton examples. [Linked mass census](../audit/heading-closure-6-7-8-2026-11-15/heading07-smith-moniz-nieves/smith-moniz-runtime-isotope-masses-v1/summary.json)
+
+### All stock heavy-target openings
+
+The [stock opening census](../audit/heading-closure-6-7-8-2026-11-15/heading07-smith-moniz-nieves/smith-moniz-stock-openings/complete-review.json) covers
+57,669 signed electron, muon and tau rows. Both table names enter independently
+where GENIE reads them. Above A=5 the parametrized branch is table independent.
+All 5,063 differences beyond the comparison tolerance were positive shifts in
+GENIE's reported threshold. The linked gap changed sign across the portable
+opening in every case. The largest difference was 2.265423 keV for Rg280
+νe. Three [literal owning calls](../audit/heading-closure-6-7-8-2026-11-15/heading07-smith-moniz-nieves/smith-moniz-stock-opening-band/summary.json)
+at energies inside these narrow intervals returned zero. This completes the
+stock threshold census within requirement 7.1.

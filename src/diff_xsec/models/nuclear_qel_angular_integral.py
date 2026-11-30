@@ -119,7 +119,10 @@ def integral(parameters,state,spec,energy,*,order=24,phi_order=16,coordinate='lo
     finite=jnp.all(jnp.isfinite(predictions.values[:,0]));valid=r.valid&finite
     value=jnp.where(valid&r.supported_coordinate,jnp.sum(r.weights*predictions.values[:,0]),jnp.nan)
     status=jnp.where(~valid,Status.INVALID_INPUT,jnp.where(~r.supported_coordinate,Status.UNSUPPORTED,jnp.where(value==0,Status.PHYSICAL_ZERO,Status.OK)))
-    gradient=jnp.where(status==Status.INVALID_INPUT,Status.INVALID_INPUT,jnp.where(status==Status.UNSUPPORTED,Status.UNSUPPORTED,jnp.where(r.degenerate,Status.UNDEFINED_DERIVATIVE,Status.OK)))
+    boundary = r.degenerate
+    if options.get('form_factors') is not None:
+        boundary |= jnp.any((r.weights > 0) & (predictions.gradient_status[:, 0] == Status.UNDEFINED_DERIVATIVE))
+    gradient=jnp.where(status==Status.INVALID_INPUT,Status.INVALID_INPUT,jnp.where(status==Status.UNSUPPORTED,Status.UNSUPPORTED,jnp.where(boundary,Status.UNDEFINED_DERIVATIVE,Status.OK)))
     return Prediction(jnp.atleast_1d(value),jnp.atleast_1d(status),jnp.atleast_1d(gradient),jnp.full((1,),jnp.nan))
 
 

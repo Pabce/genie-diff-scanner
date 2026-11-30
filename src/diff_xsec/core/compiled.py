@@ -4,7 +4,7 @@ This layer checks structure outside JIT and compiles only pure numerical
 functions. A successful evaluation does not extend a family's qualification
 domain. Native-reference receipt metadata stays separate from numeric validity.
 """
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Callable
 import math
 
@@ -42,6 +42,7 @@ class CompiledModel:
     kernel: Callable
     coarse_kernel: Callable | None = None
     numerics: Numerics = Numerics()
+    parameter_validator: Callable | None = field(default=None, kw_only=True)
 
     @property
     def component_labels(self):
@@ -53,6 +54,8 @@ class CompiledModel:
         for value in parameters.values():
             if jnp.ndim(value)!=0 or not math.isfinite(float(value)):
                 raise ValueError('This adapter requires finite scalar XML coordinates')
+        if self.parameter_validator is not None:
+            self.parameter_validator(parameters)
         points=jnp.asarray(points,dtype=jnp.float64)
         if points.ndim!=2 or points.shape[0]==0 or points.shape[1]!=len(self.point_coordinates):
             raise ValueError(f'Points require nonempty shape (N,{len(self.point_coordinates)}): {self.point_coordinates}')
@@ -144,6 +147,11 @@ def compile_model(spec, *, interaction, observable, numerics=None, free_paramete
     if spec['algorithm'] in ('genie::RosenbluthPXSec', 'genie::AhrensNCELPXSec',
                              'genie::NormXSec', 'genie::evtlib::EvtLibPXSec'):
         from .standalone_basics import compile_ahrens_nc, compile_event_library, compile_norm, compile_rosenbluth
+        if (spec['algorithm'] in ('genie::RosenbluthPXSec', 'genie::AhrensNCELPXSec') and
+                spec.get('selectors', {}).get('state_representation') in ('hit_four_vector', 'stationary_free', 'fermi_mover')):
+            from .nuclear_elastic import compile_nuclear_elastic
+            return compile_nuclear_elastic(spec, interaction=interaction, observable=observable,
+                                           numerics=numerics, free_parameters=free_parameters, asset_root=asset_root)
         if spec['algorithm'] == 'genie::evtlib::EvtLibPXSec':
             return compile_event_library(spec, interaction=interaction, observable=observable,
                                          numerics=numerics, free_parameters=free_parameters, asset_root=asset_root)
@@ -174,7 +182,7 @@ def compile_model(spec, *, interaction, observable, numerics=None, free_paramete
     if spec['algorithm'] == 'genie::SmithMonizQELCCPXSec':
         from .smith_moniz import compile_smith_moniz
         return compile_smith_moniz(spec, interaction=interaction, observable=observable,
-                                  numerics=numerics, free_parameters=free_parameters)
+                                   numerics=numerics, free_parameters=free_parameters, asset_root=asset_root)
     if spec['algorithm'] in ('genie::KovalenkoQELCharmPXSec', 'genie::SlowRsclCharmDISPXSecLO'):
         from .charm_profiles import compile_kovalenko, compile_slow_charm
         factory = compile_kovalenko if spec['algorithm'] == 'genie::KovalenkoQELCharmPXSec' else compile_slow_charm
@@ -203,7 +211,7 @@ def compile_model(spec, *, interaction, observable, numerics=None, free_paramete
     if spec['algorithm'] == 'genie::NievesQELCCPXSec':
         from .nieves_qe import compile_nieves_qe
         return compile_nieves_qe(spec, interaction=interaction, observable=observable,
-                                 numerics=numerics, free_parameters=free_parameters)
+                                 numerics=numerics, free_parameters=free_parameters, asset_root=asset_root)
     if spec['algorithm'] == 'genie::MAIDRESPXSec':
         from .maid import compile_maid
         return compile_maid(spec, interaction=interaction, observable=observable,
@@ -232,6 +240,14 @@ def compile_model(spec, *, interaction, observable, numerics=None, free_paramete
         return compile_anomaly_gamma(spec, interaction=interaction, observable=observable,
                                      numerics=numerics, free_parameters=free_parameters)
     if spec['algorithm'] == 'genie::LwlynSmithQELCCPXSec':
+        from .ls_legacy_owner import OBSERVABLES as legacy_observables, compile_legacy_owner
+        if observable in legacy_observables:
+            return compile_legacy_owner(spec, interaction=interaction, observable=observable,
+                                        numerics=numerics, free_parameters=free_parameters, asset_root=asset_root)
+        if observable == 'new_qel_nuclear_expectation':
+            from .nuclear_qel import compile_nuclear_qel
+            return compile_nuclear_qel(spec, interaction=interaction, observable=observable,
+                                       numerics=numerics, free_parameters=free_parameters, asset_root=asset_root)
         if observable == 'new_qel_localfgm_expectation':
             from .local_fgm import compile_local_fgm
             return compile_local_fgm(spec, interaction=interaction, observable=observable,

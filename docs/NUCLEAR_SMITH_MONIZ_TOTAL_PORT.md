@@ -87,3 +87,29 @@ nominal node arrays and verifies hashes covering all 10,460,288 native node
 records and archive parts; it does not reparse every derivative-node JSON row.
 The conditional 42-control composition proof and the native-reference sensitivity
 limits remain explicit and unchanged.
+
+The signed-muon Ar40 parameterized route resolves the Fermi momenta
+0.25522048 GeV and 0.23870717 GeV and the analytic binding energy
+0.03367832 GeV. The linked observers include a dormant 0.055 GeV table
+removal XML override and verify the parameterized selection. The native96
+projected density and regular Q² bin agree with the portable formulas
+within 6.69e−15 relative, and the bin order12 to order24 change is
+2.03e−10 relative.
+[Parameterized Ar40 comparison](../audit/heading-closure-6-7-8-2026-11-15/heading07-smith-moniz-nieves/smith-moniz-parameterized-bin-v2/summary.json)
+
+
+The finite-bin integrator retains negative effective transfer squared
+`D = Q² + 2ν Er − Er²` inside the native support. The physical Q² remains
+positive in both qualified forward Be15 electron-neutrino bins at 0.8 GeV.
+The negative-D region supplies 2.18% of the narrow bin. A separate lab
+rectangle lies wholly in that region and reproduces the native integral to
+2.43e-9 relative. Its Fermi-momentum and removal-energy derivatives agree
+within 1.82e-6 on the parameter- and rate-scaled comparison. The passing
+step sizes and the earlier failures are recorded in the
+[lab-bin comparison](../audit/heading-closure-6-7-8-2026-11-15/heading07-smith-moniz-nieves/smith-moniz-effective-transfer-domain/review-laboratory.json).
+
+The regular finite Q² bin differentiates the selected Fermi table cell when the removal energy comes from the Wapstra mass formula. At 0.8 GeV on Be9, the Default Li6 neutron cell gives a bin integral of 1.20130975054e−11 GeV⁻² between 0.31 and 0.39 GeV². Its Fermi derivative is 6.87748829e−13 GeV⁻³. Two linked GENIE table displacements and the general Q² bin agree. [Production replay](../audit/heading-closure-6-7-8-2026-11-15/heading07-smith-moniz-nieves/smith-moniz-regular-fallback/production-readback.json).
+
+At 2.5 MeV on Be15, integration over the entire native Q² range gives 6.71737225444e−17 GeV⁻² per nucleus. The refined linked integral gives 6.71737225048e−17 GeV⁻². Two Fermi-cell displacements reproduce the production derivative of −6.14138071735e−16 GeV⁻³, with a maximum scaled difference of 5.29e−8 on the finer native rule. [Near-opening full integral](../audit/heading-closure-6-7-8-2026-11-15/heading07-smith-moniz-nieves/smith-moniz-effective-transfer-domain/finite-bin/low-energy-owner/refined-native-review.json)
+
+The checked whole-nucleus interface integrates each beam energy separately. This preserves the scalar phase-space decisions when the same call contains a closed and an open energy. For C12 the 10 MeV row and its scale derivative are zero. The 0.8 GeV row gives 1.38517293984e−10 GeV⁻² against 1.38517293985e−10 from the linked reference. The Z-expansion Fermi-momentum and removal-energy regression completes in 37 seconds with the existing quadrature. [Mixed-energy comparison](../audit/heading-closure-6-7-8-2026-11-15/heading07-smith-moniz-nieves/smith-moniz-regular-fallback/installed-mixed-rows.json) · [Regression accounting](../audit/heading-closure-6-7-8-2026-11-15/heading07-smith-moniz-nieves/smith-moniz-regular-fallback/whole-row-regressions.json)

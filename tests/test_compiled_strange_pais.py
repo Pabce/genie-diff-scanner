@@ -139,3 +139,52 @@ def test_extreme_fixed_zero_does_not_poison_reverse_operator():
     np.testing.assert_allclose(value, m.evaluate(p, mixed).total, rtol=3e-13, atol=1e-27)
     np.testing.assert_allclose(reverse, -.3*j[0], rtol=3e-13, atol=1e-27)
     np.testing.assert_array_equal(m.vjp(p, vetoed, [.8])[1], np.zeros(2))
+
+
+def test_pais_total_copy_and_stationary_outgoing_bins():
+    from diff_xsec.core.compiled import Numerics
+    _, spec = model(free=True)
+    interaction = Interaction(-14,Current.CC,C12,'StrangeQE',2212,'hyperon_pdg=3122')
+    p = spec['parameters']
+    options = {'interaction':interaction,'free_parameters':('SU3-F',),
+               'numerics':Numerics(order=64,relative_tolerance=3e-7,absolute_tolerance=1e-25)}
+    total = compile_model(spec,observable='total',**options)
+    split = compile_model(spec,observable='support_split_total',**options)
+    energy_bin = compile_model(spec,observable='lepton_energy_bin',**options)
+    angular_bin = compile_model(spec,observable='lepton_energy_angle_bin',**options)
+    energy = 2.0
+    split_value = float(split.evaluate(p,[[energy]]).total[0])
+    assert split_value > 0.
+    np.testing.assert_allclose(total.evaluate(p,[[energy]]).total[0],6*split_value,rtol=2e-7)
+    np.testing.assert_allclose(energy_bin.evaluate(p,[[energy,0.,energy]]).total[0],split_value,rtol=2e-7)
+    rows = [[energy,0.,energy,-1.,.5],[energy,0.,energy,.5,1.]]
+    np.testing.assert_allclose(np.sum(angular_bin.evaluate(p,rows).total),split_value,rtol=2e-7)
+    value, direction = split.jvp(p,[[energy]],[1.])
+    np.testing.assert_allclose(split.vjp(p,[[energy]],[1.])[1],direction,rtol=3e-13)
+    assert value[0] == split_value and direction[0] != 0.
+    assert total.evaluate(p,[[.05]]).value_status[0,0] == Status.PHYSICAL_ZERO
+
+
+def test_moving_pais_preserves_stationary_limit_and_partitions_outgoing_support():
+    from diff_xsec.core.compiled import Numerics
+    old, spec = model(free_parameters=('SU3-F',))
+    moving = {**spec, 'selectors': {**spec['selectors'], 'state_representation':'hit_four_vector'}}
+    opts = {'interaction':old.interaction,'free_parameters':('SU3-F',),
+            'numerics':Numerics(order=24,relative_tolerance=3e-6,absolute_tolerance=1e-25)}
+    params = spec['parameters']
+    density = compile_model(moving,observable=POINT,**opts)
+    cabibbo = compile_model(moving,observable=POINT,**{**opts,'free_parameters':('CabibboAngle',)})
+    stationary = [2.,0.,0.,0.,spec['constants']['hit_masses']['2212']]
+    cabibbo_value = cabibbo.evaluate(params,[stationary+[.2]]).total[0]
+    cabibbo_slope = cabibbo.jacobian(params,[stationary+[.2]])[0,0]
+    np.testing.assert_allclose(cabibbo_slope,2*cabibbo_value/np.tan(params['CabibboAngle']),rtol=3e-13)
+    np.testing.assert_allclose(density.evaluate(params,[stationary+[.2]]).total,
+                               old.evaluate(params,[[2.,.2]]).total,rtol=3e-13)
+    assert density.evaluate(params,[[2.,0.,0.,1.2,.95,.2]]).value_status[0,0] == Status.INVALID_INPUT
+
+    total = compile_model(moving,observable='total',**opts)
+    outgoing = compile_model(moving,observable='lepton_energy_angle_bin',**opts)
+    row = [2., .16,-.08,.22,.91]
+    bins = [row+[0.,3.,-1.,.55],row+[0.,3.,.55,1.]]
+    np.testing.assert_allclose(np.sum(outgoing.evaluate(params,bins).total),
+                               total.evaluate(params,[row]).total[0],rtol=3e-7)

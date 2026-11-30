@@ -70,7 +70,9 @@ def resolve(registry,target):
         selected=next(_candidate_suffixes(registry,target,(native,)),None)
         key=native+selected if selected is not None else None
         extra.append(registry[key] if key else default);keys[public]=key
-    keys.update(pmax='MomentumMax' if 'MomentumMax' in registry else None,cutoff='MomentumCutOff' if 'MomentumCutOff' in registry else None)
+    # Optional GetParamDef controls remain XML coordinates when their resolved
+    # baseline comes from the native default rather than an explicit XML leaf.
+    keys.update(pmax='MomentumMax',cutoff='MomentumCutOff')
     continuous=(registry.get('MomentumMax',1.),registry.get('MomentumCutOff',.65),*values,*extra)
     return Parameters(*(jnp.asarray(v,dtype=jnp.float64) for v in continuous)),keys
 
@@ -86,6 +88,34 @@ def histogram(p,spec):
     raw=jnp.where((x<=p.cutoff)&(x<p.pmax),raw,0.)
     valid=jnp.all(jnp.isfinite(jnp.asarray(p[:9])))&(p.pmax>0)&(p.cutoff>0)&(p.cutoff<=p.pmax)&(p.beta>=0)&(jnp.floor(1000*p.pmax)==spec.histogram.nbins)
     return n._histogram(raw,p.pmax,spec.histogram,valid)
+
+
+def positive_component_mixture(p,spec):
+    """Exact s/shell/tail mixture for optional component-wise quadrature.
+
+    The native histogram remains the measure. Unit-coefficient basis laws
+    carry no c1/c2/c3 dependence in their Gaussian abscissae; all coefficient
+    dependence is retained in their common mixture normalization. This
+    numerical representation requires three positive, nonempty components.
+    The combined histogram continues to support other valid coefficient sets.
+    """
+    coefficients=jnp.asarray([p.c1,p.c2,p.c3])
+    basis=tuple(histogram(p._replace(c1=float(i==0),c2=float(i==1),c3=float(i==2)),spec)
+                for i in range(3))
+    amplitudes=coefficients*jnp.stack([h.normalization for h in basis])
+    total=jnp.sum(amplitudes)
+    valid=(jnp.all(jnp.isfinite(coefficients))&jnp.all(coefficients>0)&
+           jnp.all(jnp.stack([h.valid for h in basis]))&jnp.isfinite(total)&(total>0)&
+           histogram(p,spec).valid)
+    return basis,jnp.where(valid,amplitudes/total,jnp.nan),valid
+
+
+def positive_component_histograms(p,spec):
+    """Positive submeasures whose sum is the combined normalized histogram."""
+    basis,probabilities,valid=positive_component_mixture(p,spec)
+    coefficients=(p.c1,p.c2,p.c3)
+    return tuple(h._replace(masses=h.masses*probabilities[i],valid=valid,
+        normalization=coefficients[i]*h.normalization) for i,h in enumerate(basis))
 
 
 def binding_energy(p):

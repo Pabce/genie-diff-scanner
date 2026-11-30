@@ -45,3 +45,14 @@ def test_zero_amplitude_has_live_gradient_zero_width_has_explicit_boundary():
     assert missing.valid and not missing.nonsmooth
     np.testing.assert_array_equal(missing.values,ff)
     assert not te.apply({ak:-100.,bk:.4},s,ff,q).valid
+
+
+def test_native_zero_amplitude_short_circuits_signed_width_overflow():
+    ak,bk='MagFF_RT_A@LowA=1;HighA=11','MagFF_RT_B@LowA=1;HighA=11'
+    values={ak:0.,bk:-1e-8}
+    selection=te.select(values,target_a=1,target_z=1)
+    bare=jnp.array([1.,2.,3.,4.])
+    result=te.apply(values,selection,bare,.35)
+    assert result.valid and result.nonsmooth
+    np.testing.assert_array_equal(result.values,bare)
+    assert not te.apply({**values,ak:1.},selection,bare,.35).valid

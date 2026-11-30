@@ -9,6 +9,7 @@ import jax
 import jax.numpy as jnp
 from diff_xsec.core.contracts import Prediction, Status, Measure
 from diff_xsec.numerics.moving_boundary import gauss_legendre
+from .res_mk_panels import continuous_panels
 from . import nuclear_smith_moniz as sm
 from . import nuclear_smith_moniz_projection as projection
 
@@ -72,7 +73,11 @@ def integral(parameters,medium,spec,energy,residual_mass,q_lower,q_upper,*,
     e=jnp.where(active,energy,8.);mr=jnp.where(active,residual_mass,10.2540193)
     lo=jnp.where(active,q_lower,.3);hi=jnp.where(active,q_upper,.6)
     z,w=gauss_legendre(q_order);nz,nw=gauss_legendre(nu_order)
-    span=jnp.log(hi/lo);qs=lo*jnp.exp(span*z);qw=span*qs*w
+    cuts=jnp.asarray(spec.form_factors.transfer_cuts(parameters))
+    edges=continuous_panels(lo,hi,cuts,jnp.empty(0))
+    span=jnp.log(edges[1:]/edges[:-1])[:,None]
+    nodes=edges[:-1,None]*jnp.exp(span*z)
+    qs=nodes.ravel();qw=(span*nodes*w).ravel()
     def ordinate(pair):
         q,weight=pair
         lower,upper,_,_,_=_surfaces(m,mr,e,q)

@@ -1,5 +1,12 @@
 # LocalFGM vertex-radius CCQE average: development status
 
+**2026-11-15 correction:** the historical normalized-histogram API below rejects
+empty outer histograms. A native sampler witness shows LocalFGM accepts a p=0
+state there; blanket generated-law invalidity was incorrect. The separate
+`nuclear_measure` accepted-state profile implements that source behavior.
+[Heading 5 is reopened](PORT_HEADING_STATUS.md) pending full fold/derivative
+qualification. Retained nonempty-profile evidence is unchanged.
+
 The separate `models/nuclear_qel_radial.py` composes the live-shell
 [joint nuclear measure](NUCLEAR_RADIAL_PORT.md) with the
 [fixed-radius CCQE state average](NUCLEAR_QEL_LOCAL_PORT.md). The complete matched native radial value for the explicit fixture below
@@ -61,8 +68,13 @@ The initial radial cross-section pilot deliberately uses the explicit
 SRC=.2, pmax=1.0005 GeV, cutoff=.70037 GeV, removal=.0317 GeV,
 momentum-dependent and positive-removal profile already used for the
 fixed-radius slice. This is an XML override fixture, not a baseline tune claim.
-The baseline's previously established empty outer-radius histogram region
-remains invalid; it is not removed or assigned zero cross section.
+The baseline's empty outer-radius histogram is invalid as a normalized PDF.
+Its native accepted state is a p=0 atom, now handled by the shared accepted-state
+profile. The legacy fixed-radius/owning calculation also uses this law, while
+`measure_profile='native_public_probability'` retains the distinct normalized
+histogram diagnostic. Its nonempty integration kernel is unchanged. Full
+radial native/derivative and regression reclosure remains in progress; see the
+correction above.
 
 Native `VertexGenerator` samples `r² Density(r,A)` on `[0,3 R0 A^(1/3)]`.
 For this C12 fixture, the native source-order envelope loop executes 121

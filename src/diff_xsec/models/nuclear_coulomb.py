@@ -27,6 +27,31 @@ def maximum_radius(parameters, target, *, mode='VertexGenerator'):
     raise NotImplementedError('Native Coulomb RmaxMode must be VertexGenerator or Nieves')
 
 
+def literal_potential(parameters, target, radius, *, mode='VertexGenerator'):
+    """Scalar native QAG31 potential, retaining failed refinement status."""
+    from .bounded_qag31 import two_panel
+    end = maximum_radius(parameters, target, mode=mode)
+    vertex = jnp.minimum(radius, end)
+    def charge(r):
+        ratio = r / jnp.where(vertex > 0., vertex, 1.)
+        shell = jnp.where(vertex > 0., jnp.minimum(1., ratio), 1.)
+        return target.z * density(r, target) * r * shell
+
+    panel = two_panel(charge, 0., end, absolute_tolerance=1., relative_tolerance=1e-4)
+    factor = -4*jnp.pi*parameters.alpha*parameters.hbarc*parameters.scale
+    valid = (jnp.isfinite(radius) & (radius >= 0.) & jnp.isfinite(end) & (end > 0.)
+             & jnp.isfinite(factor) & (parameters.alpha > 0.) & (parameters.hbarc > 0.))
+    value = jnp.where(valid, factor*panel.value, jnp.nan)
+    status = jnp.where(~valid, Status.INVALID_INPUT,
+                       jnp.where(~panel.defined, Status.NONCONVERGED,
+                                 jnp.where(value == 0., Status.PHYSICAL_ZERO, Status.OK)))
+    boundary = (radius == end) | ~panel.derivative_branch_defined
+    gradient = jnp.where(status > Status.PHYSICAL_ZERO, status,
+                         jnp.where(boundary, Status.UNDEFINED_DERIVATIVE, Status.UNQUALIFIED))
+    return Prediction(*(jnp.atleast_1d(x) for x in
+                        (value, status, gradient, jnp.abs(factor)*panel.estimated_error)))
+
+
 def potential(parameters, target, radius, rule, *, mode='VertexGenerator'):
     """Raw fixed-rule potential, with one component axis and radius point axes.
 

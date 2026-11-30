@@ -20,4 +20,4 @@ testpaths = ["tests"]
 addopts = "-ra"
 
 [tool.setuptools.package-data]
-"diff_xsec.assets" = ["*.json"]
+"diff_xsec.assets" = ["*.json", "nieves_g18_signed_plan.json.gz", "FermiMomentumTables.xml"]

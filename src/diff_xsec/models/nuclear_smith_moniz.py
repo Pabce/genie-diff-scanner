@@ -11,11 +11,70 @@ from typing import NamedTuple
 import jax
 import jax.numpy as jnp
 from diff_xsec.core.contracts import Measure,Prediction,Status
-from diff_xsec.models import free_weak
+from diff_xsec.models import qel_form_factors
+from diff_xsec.models.transverse_enhancement import Selection as EnhancementSelection
 from diff_xsec.models.nuclear_general import Target
 
 
-PARAMETER_KEYS=tuple('CKM-Vud' if k=='CabibboAngle' else k for k in free_weak.cc_parameter_keys())
+@dataclass(frozen=True)
+class FormFactors:
+    # Static LwlynSmithFFCC selectors; selected XML values remain live.
+    elastic_model: str = 'BBA07'
+    axial_model: str = 'Dipole'
+    kmax: int = 4
+    q4_limit: bool = True
+    elastic_kmax: int | None = None
+    elastic_q4_limit: bool | None = None
+    galster_isoscalar: bool = False
+    enhancement: EnhancementSelection | None = None
+
+    current_model: str = 'LwlynSmithCC'
+
+    def __post_init__(self):
+        if self.current_model not in ('LwlynSmithCC','MKCC'):
+            raise ValueError('Smith–Moniz requires a charged-current form-factor provider')
+
+    @property
+    def definition(self):
+        return qel_form_factors.Provider(self.current_model,self.elastic_model,self.axial_model,
+            self.kmax if self.elastic_kmax is None else self.elastic_kmax,self.kmax,
+            self.q4_limit if self.elastic_q4_limit is None else self.elastic_q4_limit,
+            self.q4_limit,self.galster_isoscalar)
+
+    @property
+    def coordinates(self):
+        elastic,axial=self.definition.parameter_keys().values()
+        both=set(elastic)&set(axial)
+        return {
+            'elastic': {key:f'elastic::{key}' if key in both else key for key in elastic},
+            'axial': {key:f'axial::{key}' if key in both else key for key in axial},
+        }
+
+    @property
+    def parameter_keys(self):
+        groups=self.coordinates
+        te=self.enhancement.active_keys if self.enhancement is not None else ()
+        return (*groups['elastic'].values(),*groups['axial'].values(),'CKM-Vud','QEL-CC-XSecScale',*te)
+
+    def transfer_cuts(self, parameters):
+        if self.elastic_model == 'BBA03':
+            return (parameters[self.coordinates['elastic']['BBA03-Q2Max']],)
+        return ()
+
+    def evaluate(self, parameters, q2, mass, *, energy, target_a, pion_mass):
+        te, te_parameters = self.enhancement, None
+        if te is not None:
+            # The selected target consumes just the winning loaded XML pair.
+            te = EnhancementSelection(te.amplitude_key,te.width_key,te.active_keys,te.ignored_keys)
+            te_parameters = {k:parameters[k] for k in te.active_keys}
+        groups={group:{key:parameters[coordinate] for key,coordinate in keys.items()}
+                for group,keys in self.coordinates.items()}
+        return qel_form_factors.evaluate(self.definition,groups,q2,mass,lab_energy=energy,
+            target_a=target_a,pion_mass=pion_mass,enhancement_parameters=te_parameters,
+            enhancement_selection=te)
+
+
+PARAMETER_KEYS = FormFactors().parameter_keys
 MEASURE=Measure(('Q2','nu','p'),'GeV^-6','per_nucleon',
                 support_description='Native interior 3D density before momentum projection and species factor')
 
@@ -41,6 +100,7 @@ class Constants(NamedTuple):
 class Spec:
     target: Target
     probe: int
+    form_factors: FormFactors = FormFactors()
 
     def __post_init__(self):
         if self.target.a<4 or self.probe not in (12,-12,14,-14,16,-16):
@@ -68,7 +128,7 @@ def _fermi_empty_jvp(primals,tangents):
     return _fermi_empty(exponent),small/(1+small)**2*tangent
 
 
-def _raw(parameters,medium,constants,energy,q2,nu,momentum,sign):
+def _raw(parameters,medium,constants,energy,q2,nu,momentum,sign,form_factors,target_a):
     """Literal tensor contraction, returning its explicit native support tests."""
     mi,mf,mt,ml,kf,binding=medium;c=constants;mn=c.mean_nucleon_mass
     p=momentum;p2=p*p;ep=jnp.sqrt(mi*mi+p2)-binding
@@ -88,7 +148,7 @@ def _raw(parameters,medium,constants,energy,q2,nu,momentum,sign):
     factor=parameters['CKM-Vud']**2*mn*mn*jnp.pi*(mt*p/((4*jnp.pi/3)*kf**3*q3*root))*(p<=kf)*final_empty
     a2=p2/(mn*mn);a3=a2*sp*sp;a6=p*sp/mn;a7=ep/mn
     a4=a7*a7;a5=2*a7*a6;k3=nu/q3;k4=(3*a3-a2)/q3sq;k5=(a7-a6*k3)*mt/mn
-    f1,f2,fa,fp=jnp.moveaxis(free_weak.ls_cc_form_factors(parameters,q2,mi,pion_mass=c.pion_mass),-1,0)
+    f1,f2,fa,fp=jnp.moveaxis(form_factors.evaluate(parameters,q2,mi,energy=energy,target_a=target_a,pion_mass=c.pion_mass),-1,0)
     tau=q2/(4*mn*mn)
     w1=fa*fa*(1+tau)+tau*(f1+f2)**2
     w2=fa*fa+f1*f1+tau*f2*f2;w3=-2*fa*(f1+f2)
@@ -110,25 +170,69 @@ def _raw(parameters,medium,constants,energy,q2,nu,momentum,sign):
     return raw,supported,regular,(p==kf)|(jnp.abs(cp)==1)|(jnp.abs(cl)==1)|(jnp.abs(ck)==1),finite
 
 
-def density(parameters,medium,spec,energy,q2,nu,momentum,*,constants=Constants()):
+def _undefined_zero_denominator(medium,energy,q2,nu,p):
+    """Native 3D status when 2 p |q| is zero, including subsequent angular vetoes."""
+    from .he_native_arithmetic import fused
+    rounded = jax.lax.optimization_barrier
+    mi,mf,_,ml,_,er = medium
+    mi2,mf2,ml2 = (rounded(x*x) for x in (mi,mf,ml))
+    ep = rounded(jnp.sqrt(rounded(rounded(p*p)+mi2))-er)
+    qmag2 = fused(nu,nu,q2)
+    qmag = jnp.sqrt(qmag2)
+    # A zero numerator makes the native cosine NaN. Its ordered range test
+    # then falls through. Keep the linked contractions at this singular face.
+    term = rounded(fused(2.,ep,nu)+er)
+    numerator = rounded(rounded(fused(rounded(nu-er),term,-qmag2)+mi2)-mf2)
+    el = rounded(energy-nu)
+    k6 = rounded(q2+ml2)/(2*energy)
+    pl = jnp.sqrt(jnp.maximum(fused(el,el,-ml2),0.))
+    # For a zero lepton or transfer momentum, a nonzero numerator gives
+    # infinite cosine and is vetoed. A second 0/0 falls through in GENIE.
+    def veto(n,d):
+        return jnp.where(d>0.,jnp.abs(n/jnp.where(d>0.,d,1.))>1.,n!=0.)
+    return (numerator==0.) & (el>=ml) & ~veto(el-k6,pl) & ~veto(nu+k6,qmag)
+
+
+def density(parameters,medium,spec,energy,q2,nu,momentum,*,constants=Constants(),interior_quadrature=False):
     """Raw d³sigma/dQ²/dnu/dp for supplied interior nuclear utility values.
 
     QEL-CC-XSecScale and species count are deliberately absent in native 3D;
-    they belong to the subsequent momentum projection. BBA07/Dipole is the
-    only initial form-factor profile. Zero momentum and singular boundary
-    evaluations are outside this initial numerical domain. Raw errors and
-    gradients are unqualified; no native-value acceptance is asserted yet.
+    they belong to the subsequent momentum projection. At p=0 the native
+    angular tests may return a physical zero or leave a nonfinite 0/0.
+    The momentum projection samples positive p in a finite heavy interval.
     """
-    if set(parameters)!=set(PARAMETER_KEYS):raise ValueError('All Smith-Moniz BBA07/Dipole XML coordinates required')
+    if set(parameters)!=set(spec.form_factors.parameter_keys):raise ValueError('Supply exactly the selected Smith-Moniz XML dependencies')
     e,q,v,p=jnp.broadcast_arrays(jnp.asarray(energy),jnp.asarray(q2),jnp.asarray(nu),jnp.asarray(momentum))
     mi,mf,mt,ml,kf,binding=medium
-    valid=jnp.all(jnp.isfinite(jnp.asarray(medium)))&(mi>0)&(mf>0)&(mt>0)&(ml>=0)&(kf>0)&(binding>=0)
+    valid=jnp.all(jnp.isfinite(jnp.asarray(medium)))&(mi>0)&(mf>0)&(mt>0)&(ml>=0)&(kf>0)&(mi>binding)
     valid&=jnp.all(jnp.isfinite(jnp.asarray(constants)))&jnp.all(jnp.asarray(constants)>0)
     valid&=jnp.all(jnp.isfinite(jnp.stack(tuple(parameters.values()))))
-    valid&=jnp.isfinite(e)&(e>0)&jnp.isfinite(q)&(q>0)&jnp.isfinite(v)&(v>=0)&jnp.isfinite(p)&(p>0)
-    raw,supported,regular,tie,finite=_raw(parameters,medium,constants,jnp.where(valid,e,5.),jnp.where(valid,q,.2),jnp.where(valid,v,.15),jnp.where(valid,p,.1),1 if spec.probe>0 else -1)
+    valid&=jnp.isfinite(e)&(e>0)&jnp.isfinite(q)&jnp.isfinite(v)&jnp.isfinite(p)
+    if interior_quadrature:
+        valid &= (q>=0)&(p>0)
+        face = (q==0)&(v==0)
+        ordinary = valid & ~face
+    else:
+        valid &= (q>=0)&(p>=0)
+        face = (p==0)|((q==0)&(v==0))
+        ordinary = valid & ~face
+    raw,supported,regular,tie,finite=_raw(parameters,medium,constants,jnp.where(ordinary,e,5.),jnp.where(ordinary,q,.2),jnp.where(ordinary,v,.15),jnp.where(ordinary,p,.1),1 if spec.probe>0 else -1,spec.form_factors,spec.target.a)
     domain=valid&finite&(~supported|regular)
     value=jnp.where(domain,jnp.where(supported,raw,0.),jnp.nan)
-    status=jnp.where(~valid,Status.INVALID_INPUT,jnp.where(~domain,Status.UNQUALIFIED,jnp.where(value==0,Status.PHYSICAL_ZERO,Status.OK)))
+    status=jnp.where(~valid,Status.INVALID_INPUT,jnp.where(~domain|(value<0),Status.UNQUALIFIED,jnp.where(value==0,Status.PHYSICAL_ZERO,Status.OK)))
+    for cut in spec.form_factors.transfer_cuts(parameters):
+        tie |= (q==cut) & (value>0.)
     gradient=jnp.where(status>1,status,jnp.where(supported&tie,Status.UNDEFINED_DERIVATIVE,Status.UNQUALIFIED))
+    if interior_quadrature:
+        # For the physical charged-lepton masses the subsequent cosine-k
+        # test always vetoes a zero transfer vector. Preserve the massless
+        # singularity for the low-level diagnostic.
+        undefined = jax.lax.cond(jnp.any(valid & face & (ml==0)),
+            lambda: _undefined_zero_denominator(medium,e,q,v,p),lambda: jnp.zeros_like(valid))
+    else:
+        undefined = _undefined_zero_denominator(medium,e,q,v,p)
+    face_status = jnp.where(undefined,Status.UNQUALIFIED,Status.PHYSICAL_ZERO)
+    status = jnp.where(valid & face,face_status,status)
+    gradient = jnp.where(valid & face,face_status,gradient)
+    value = jnp.where(valid & face,jnp.where(undefined,jnp.nan,0.),value)
     return Prediction(value[None,...],status[None,...],gradient[None,...],jnp.full_like(value[None,...],jnp.nan))

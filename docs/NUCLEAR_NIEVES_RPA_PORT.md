@@ -6,13 +6,31 @@ CN/CT/CL polarization coefficients from pinned GENIE
 return explicit finite-validity and branch-tie information. They do not
 provide a nuclear average, cross-section total or numerical error bound.
 
-The relativistic helper preserves the two real-log terms at ±q0 and twice the
-symmetric imaginary contribution. Units convert through the explicit hbarc;
-the complex function is in GeV². The Delta helper retains the native literal
-fm⁻¹ masses/coupling, thresholded width and three pzeta expressions at
-|z|<.01, ordinary complex log, and |z|>50. No singularity regulator, density
-fit or replacement logarithm branch is introduced. Singular nonfinite native
-expressions remain outside the qualified finite profile.
+The relativistic helper combines the two real terms at ±q0 and preserves twice
+the symmetric imaginary contribution. The complex function is in GeV². The
+Delta helper retains the native literal fm⁻¹ masses and coupling, thresholded
+width and three pzeta expressions at |z|<.01, the ordinary complex log, and
+|z|>50.
+
+High-order angular refinement exposed cancellation in the native real-log
+formula. The log odd in q0 cancels before evaluation. For q² = q0² − |q|² and
+EF² = m² + kF², define A(s,t) = q² + 2s EF q0 + 2t kF |q| with s,t = ±1.
+The product of the two factors in the remaining log ratio equals
+(m/q²)⁴ times the product of the four A(s,t). This identity permits using the
+larger of those two factors and the four A(s,t) to recover the log ratio.
+At a Fermi endpoint its cancelling logarithmic coefficient is evaluated
+from the product A(s,+) A(s,−). The exact value limit is zero for a vanishing
+coefficient times its singular log. The Delta log term likewise tends to
+zero at z=±1. Both endpoint values are continuous and the point derivative
+status records the tie.
+
+A [linked Ar40 angular-node probe](../audit/heading-closure-6-7-8-2026-11-15/heading07-smith-moniz-nieves/nieves-rpa-log-limits-v1/summary.json)
+retains the literal native values at four affected nodes and on both sides.
+At one node the linked native density at the refined potential was
+3.20418e-10 GeV⁻² while nearby native densities were approximately
+2.79792e-10 GeV⁻². The portable formula remained finite through all four
+interfaces. These are point-value limits at isolated interfaces of the
+integral, with no positive-width clipping of the kernel.
 
 Polarization takes A*rho(r), A*rho(0), mean nucleon mass and the ordered species
 Fermi inputs explicitly. Its imaginary helper applies the native additional
@@ -52,3 +70,23 @@ source/runtime/asset/checkpoint lock is
 `nuclear-nieves/rpa-seal-v1/seal.json`. RPA-on fixed-state composition is a
 separate module and evidence package. Coulomb, QvalueShifter, nuclear-state
 folds and native Integral remain independent obligations.
+
+### Stock G18 antineutrino dispatch
+
+The wheel includes `diff_xsec.assets/nieves_g18_signed_manifest.json` for
+`compile_model` with `nieves_owning_total`, a 1 GeV muon antineutrino,
+C12, CCQE, and a struck proton. Enable JAX float64. The fixed LocalFGM source
+uses 0.025 GeV removal, a normalized shell measure and tabulated stock
+potentials. The two rules contain 544 and 816 radii. The wheel also contains
+the pinned Fermi table. Both manifest and rule identities are checked.
+
+Use `free_parameters` to select columns. The total is proportional to
+`QEL-CC-XSecScale * cos(CabibboAngle)^2`. At positive scale the two
+derivatives are the rate divided by scale and minus twice the rate times the
+tangent of the angle in radians. Selecting the scale at zero yields an
+undefined derivative. The cutoff of the unoccupied SRC tail, the two MB removal
+parameters and the nuclear-influence energy threshold have zero columns inside
+the stock branch. The CoulombScale column is available at nominal scale.
+Evaluation compares both rules and derivatives require successful value and
+gradient statuses. Focused installation tests exercise moving and stationary
+rows. Independent whole-rate and Coulomb-stencil qualification remains open.

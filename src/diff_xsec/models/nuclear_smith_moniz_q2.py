@@ -87,20 +87,22 @@ def _root2_jvp(primals,tangents):
 def q2_bounds(medium,residual_mass,energy):
     """Regular nuclear Q2 overlap; no native fatal/fallback becomes a zero.
 
-    Scalar inputs only. Requires positive CM lower Q2, above the residual
-    nuclear two-body threshold, positive effective bound-nucleon energy and
-    b>0, and target_mass>effective_energy. An absent nu1/nuMax overlap is
-    returned as invalid with native_no_overlap=True, matching native fatal
-    semantics rather than claiming a physical zero. The separate nuMin/nu2
-    rejection retains native upper-endpoint collapse.
+    The native overlap solve starts on the signed CM interval. The nonnegative
+    public floor applies afterward. A signed upper endpoint below that floor
+    is retained for diagnosis and flagged as empty for physical integration.
+    No nu1/nuMax overlap carries the native fatal disposition. The separate
+    nuMin/nu2 rejection retains native upper-endpoint collapse.
     """
     x=jnp.asarray((*medium,residual_mass,energy));mi,mf,mt,ml,kf,er,mr,e=x
     if x.shape!=(8,):raise ValueError('Scalar regular medium, residual mass and energy required')
     finite=jnp.all(jnp.isfinite(x));u=jnp.sqrt(mi*mi+kf*kf)-er;b=u*u-kf*kf
-    valid=finite&(mi>0)&(mf>0)&(mt>0)&(ml>0)&(kf>0)&(er>=0)&(mr>0)&(e>0)&(u>0)&(b>0)&(mt>u)
+    valid=finite&(mi>0)&(mf>0)&(mt>0)&(ml>0)&(kf>0)&(mr>0)&(e>0)&(u>0)&(b>0)&(mt>u)
     ss=2*e*mt+mt*mt;root_s=jnp.sqrt(jnp.where(ss>0,ss,1.));enu=(ss-mt*mt)/(2*root_s);el=(ss+ml*ml-(mr+mf)**2)/(2*root_s)
-    pl=jnp.sqrt(jnp.where(el>ml,el*el-ml*ml,1.));lo=2*enu*(el-pl)-ml*ml;hi=2*enu*(el+pl)-ml*ml
-    valid &= (el>ml)&(lo>0)&(hi>lo)&jnp.isfinite(lo)&jnp.isfinite(hi)
+    pl=jnp.sqrt(jnp.where(el>ml,el*el-ml*ml,1.))
+    lo,hi=2*enu*(el-pl)-ml*ml,2*enu*(el+pl)-ml*ml
+    radicand_root=-(jnp.sqrt(jnp.where(b>0,b,1.))-mf)**2
+    valid &= ((el>ml)&(hi>lo)&(lo+ml*ml>0)&(lo>radicand_root)
+              &jnp.isfinite(lo)&jnp.isfinite(hi))
     # Safe inactive state keeps rejected inputs out of root arithmetic. It
     # cannot acquire acceptance: the original valid flag controls all output.
     fallback=jnp.asarray((.94,.939,11.17,.105,.22,.025,10.25,2.))
@@ -118,6 +120,9 @@ def q2_bounds(medium,residual_mass,energy):
     qhi=jax.lax.cond(overlap&(fh>0),lambda _:_root1(xx,qstar,high),lambda _:high,None)
     g0=_gap2(xx,qlo);g1=_gap2(xx,qhi);collapsed=(g0>0)&(g1>0)
     qlo=jax.lax.cond((g0>0)&(g1<=0),lambda _:_root2(xx,qlo,qhi),lambda _:jnp.where(collapsed,qhi,qlo),None)
-    tie=(fmin==0)|(fl==0)|(fh==0)|(g0==0)|(g1==0)|(qlo==0)
+    floored=jnp.maximum(qlo,0.)
+    empty=collapsed|(qhi<=floored)
+    tie=(fmin==0)|(fl==0)|(fh==0)|(g0==0)|(g1==0)|(qlo==0)|(qhi==0)
     accepted=valid&overlap&jnp.isfinite(qlo)&jnp.isfinite(qhi)
-    return Q2Bounds(jnp.where(accepted,jnp.maximum(qlo,0.),jnp.nan),jnp.where(accepted,qhi,jnp.nan),accepted,accepted&collapsed,accepted&tie,valid&~overlap)
+    return Q2Bounds(jnp.where(accepted,floored,jnp.nan),jnp.where(accepted,qhi,jnp.nan),
+                    accepted,accepted&empty,accepted&tie,valid&~overlap)

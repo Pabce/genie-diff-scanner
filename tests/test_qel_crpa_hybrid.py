@@ -71,3 +71,32 @@ def test_negative_blend_width_is_live_zero_width_explicitly_unsupported(monkeypa
  assert int(r.value_status[0])==Status.OK and jnp.isfinite(r.total)
  r=m.differential(bank,p,pars|{'q-Blend-del':0.},1.,.7,.8,incident_mass=0.,final_mass=.105)
  assert int(r.value_status[0])==Status.UNSUPPORTED
+
+
+def test_compiled_microscopic_shared_proton_cell_is_inactive(monkeypatch):
+    from diff_xsec.core import Current, Interaction, Target as CoreTarget, compile_model
+    from diff_xsec.core import microscopic_qe
+
+    ion, reference = 1000080170, 1000080160
+    profile = m.Profile(Target(17,8),14,2112,'CRPA',kf_target_pdg=reference,
+                        kf_reference_pdg=reference,blend_mode=0)
+    cell = m.susa.kf_key('SuSA',reference)
+    values = parameters(profile)
+    bank = m.Tensors(tensor(1),tensor(2),tensor(3))
+    monkeypatch.setattr(microscopic_qe,'_load',lambda spec,profile,asset_root:bank)
+    spec = {'schema_version':1,'algorithm':'genie::SuSAv2QELPXSec','configuration':'CRPA',
+        'reference_profile':'O17 with an O16 target/reference table-cell tie','parameters':values,'assets':[],
+        'selectors':{'Model-Config':m.CONFIGS['CRPA'],'Blend-Mode':0,'FermiMomentumTable':'SuSA',
+                     'QvalueShifterAlg':None},
+        'constants':{'final_mass':.1056583745,'alpha':1/137.03599976,'fermi_constant':1.16639e-5},
+        'profile':{'target_pdg':ion,'reference_pdg':reference,'kf_target_pdg':reference,
+                   'kf_reference_pdg':reference,'reference_q_value':None}}
+    reaction = Interaction(14,Current.CC,CoreTarget(ion,17,8),'QEL',2112)
+    observable = 'd2Sigma_dTl_dcostheta'
+    model = compile_model(spec,interaction=reaction,observable=observable)
+    assert cell in model.parameter_names
+    assert cell in model.inactive_parameters and cell not in model.free_parameters
+    with pytest.raises(ValueError,match='active continuous'):
+        compile_model(spec,interaction=reaction,observable=observable,free_parameters=(cell,))
+    for kf in (.18,.28):
+        assert m.per_atom_scale(profile,{**values,cell:kf}) == 9/8

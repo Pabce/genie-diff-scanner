@@ -41,3 +41,32 @@ def test_malformed_moments_rejected_without_clamping_signed_transverse_moment():
     # literal algebra. This dependency must not invent an occupation clamp.
     signed=model.contraction(K,L,.2,.6,.939,FF,.2,.1,probe_sign=1)
     assert bool(signed.valid) and np.isfinite(signed.value)
+
+
+def test_coalescing_moment_faces_preserve_proton_fermi_derivative():
+    import jax.numpy as jnp
+    from diff_xsec.models import nuclear_general, nuclear_nieves_transfer, nuclear_qel_com
+    from test_nuclear_nieves_coulomb import fixture
+
+    meta, _, parameters, _, _ = fixture()
+    target = nuclear_general.Target(12, 6, True)
+    spec = nuclear_qel_com.Spec(target, 14, 'UseNuclearModel', False)
+    state = nuclear_qel_com.State(jnp.zeros(3), .02, 11.1748631, 10.2540193, 11.1916902, 0., 0., 0.)
+
+    def rate(proton_kf):
+        result = nuclear_nieves_transfer.momentum_average(
+            parameters, state, spec, .8, .0995, orders=(24, 24, 12), radius=0.,
+            lindhard_table={1000060120: (proton_kf, .228)}, averaged_tensor=True,
+            initial_mass=meta['masses']['2112'], final_mass=meta['masses']['2212'],
+            lepton_mass=meta['masses']['13'], gf=meta['gf'], pion_mass=meta['pion_mass'],
+            hbarc=meta['pauli_hbarc'], q2_min=meta['q2_min'],
+        )
+        return result.total
+
+    center = jnp.asarray(.228)
+    evaluate = jax.jit(rate)
+    value, slope = jax.jit(lambda k: jax.jvp(rate, (k,), (jnp.ones_like(k),)))(center)
+    assert value > 0 and slope > 0
+    for step in (3e-7, 1e-7):
+        finite = (evaluate(center+step)-evaluate(center-step))/(2*step)
+        np.testing.assert_allclose(slope, finite, rtol=3e-6, atol=0.)

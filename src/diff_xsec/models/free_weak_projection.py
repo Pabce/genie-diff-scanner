@@ -1,4 +1,4 @@
-"""Exact stationary two-body push-forwards of the free CCQE COM measure.
+"""Exact stationary two-body push-forwards of a selected free CCQE contraction.
 
 The outgoing energy and lab angle live on a one-dimensional curve. Rectangles
 are integrated along that curve, including both massive-lepton angular branches;
@@ -9,7 +9,7 @@ from typing import NamedTuple
 import jax
 import jax.numpy as jnp
 
-from . import free_weak_com as com
+from . import free_weak_com as com, free_weak as weak
 
 
 def energy_from_q2(energy, q2, mi, mf):
@@ -26,13 +26,14 @@ def lab_cosine(energy, outgoing, mi, mf, ml):
     return (2*energy*outgoing-q2-ml*ml)/(2*energy*jnp.where(momentum > 0, momentum, 1.))
 
 
-def energy_density(parameters, energy, outgoing, *, probe_pdg, hit_pdg, **options):
+def energy_density(parameters, energy, outgoing, *, probe_pdg, hit_pdg, historical=False, **options):
     """dσ/dEprime, GeV^-3 per free nucleon, including the full azimuth."""
     mi, mf, ml = com._masses(probe_pdg, hit_pdg, options.get('initial_mass'),
                              options.get('final_mass'), options.get('lepton_mass'))
     energy, outgoing = jnp.asarray(energy), jnp.asarray(outgoing)
     transfer = q2_from_energy(energy, outgoing, mi, mf)
-    density = com.full_dq2(parameters, energy, jnp.maximum(transfer, 0.),
+    contraction = weak.llewellyn_smith_cc if historical else com.full_dq2
+    density = contraction(parameters, energy, jnp.maximum(transfer, 0.),
                            probe_pdg=probe_pdg, hit_pdg=hit_pdg, **options)
     # Keep malformed underlying inputs visible even in an empty physical region.
     value = jnp.where(jnp.isfinite(density),
@@ -94,7 +95,7 @@ def energy_panels(energy, lower, upper, cosine_lower, cosine_upper, mi, mf, ml, 
 
 
 def energy_angle_bin(parameters, energy, lower, upper, *, cosine_lower=-1.,
-                     cosine_upper=1., probe_pdg, hit_pdg, order=64, **options):
+                     cosine_upper=1., probe_pdg, hit_pdg, order=64, historical=False, **options):
     """Integrated energy/angle rectangle, GeV^-2 per free nucleon.
 
     Full azimuth is included. This is an integral, not a bin average. An empty
@@ -110,9 +111,13 @@ def energy_angle_bin(parameters, energy, lower, upper, *, cosine_lower=-1.,
         # underlying total still validates every physics parameter.
         qlow = q2_from_energy(energy, hi, mi, mf)
         qhigh = q2_from_energy(energy, lo, mi, mf)
+        upper_q2 = jnp.where(active, qhigh, qlow)
+        if historical:
+            return weak.q2_integral('LlewellynSmithCC', parameters, energy,
+                probe_pdg=probe_pdg, hit_pdg=hit_pdg, order=order,
+                q2_lower=qlow, q2_upper=upper_q2, **options)
         return com.com_total(parameters, energy, probe_pdg=probe_pdg, hit_pdg=hit_pdg,
-                             order=order, q2_lower=qlow,
-                             q2_upper=jnp.where(active, qhigh, qlow), **options)
+                             order=order, q2_lower=qlow, q2_upper=upper_q2, **options)
 
     values = jax.vmap(piece)(panels.edges[:-1], panels.edges[1:], panels.active)
     return jnp.where(panels.valid, jnp.sum(values), jnp.nan)

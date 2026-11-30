@@ -128,12 +128,12 @@ def azimuth_interval(f,state,spec,energy,q2,*,final_mass=None):
     return AzimuthInterval(jnp.where(valid,jnp.where(nonempty,low_phi,0.),jnp.nan),jnp.where(valid,jnp.where(nonempty,high_phi,0.),jnp.nan),nonempty,lower,upper,jnp.asarray(2.),valid)
 
 
-def differential(parameters,state,spec,energy,q2,phi,*,initial_mass=None,final_mass=None,lepton_mass=None,gf=w.FERMI_CONSTANT,pion_mass=w.CHARGED_PION_MASS,q2_min=w.NATIVE_Q2_MIN):
+def differential(parameters,state,spec,energy,q2,phi,*,initial_mass=None,final_mass=None,lepton_mass=None,gf=w.FERMI_CONSTANT,pion_mass=w.CHARGED_PION_MASS,q2_min=w.NATIVE_Q2_MIN,form_factors=None):
     """Native dσ/(dQ² dphi_beam*) with exact Jacobian 1/(2 E_beam* p*)."""
     mf=(w.PROTON_MASS if spec.target.neutron else w.NEUTRON_MASS) if final_mass is None else final_mass
     options=dict(initial_mass=initial_mass,final_mass=final_mass,lepton_mass=lepton_mass,q2_min=q2_min)
     f=frame(state,spec,energy,**options);p=point(f,energy,q2,phi,mf)
-    native=q.differential(parameters,state,spec,energy,p.native_cosine,p.native_phi,**options,gf=gf,pion_mass=pion_mass)
+    native=q.differential(parameters,state,spec,energy,p.native_cosine,p.native_phi,**options,gf=gf,pion_mass=pion_mass,form_factors=form_factors)
     valid=f.valid&jnp.isfinite(q2)&(q2>=0)&jnp.isfinite(phi)&(native.value_status[0]!=Status.INVALID_INPUT)
     value=jnp.where(valid,jnp.where(p.active,native.total/jnp.where(f.q2_slope>0,f.q2_slope,1.),0.),jnp.nan)
     status=jnp.where(valid,jnp.where(value==0,Status.PHYSICAL_ZERO,Status.OK),Status.INVALID_INPUT)

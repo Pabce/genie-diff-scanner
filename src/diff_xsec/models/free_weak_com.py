@@ -8,11 +8,13 @@ from the older native dσ/dQ² contraction in free_weak.py.
 """
 from __future__ import annotations
 from typing import NamedTuple
+import jax
 import jax.numpy as jnp
 import numpy as np
 from .free_weak import (FERMI_CONSTANT,CHARGED_PION_MASS,NATIVE_Q2_MIN,
     PROTON_MASS,NEUTRON_MASS,LEPTON_MASSES,cc_parameter_keys,ls_cc_form_factors,
-    weak_q2_limits,_valid_inputs)
+    weak_q2_limits,_valid_inputs,transfer_panels)
+from .qel_form_factors import Evaluation
 
 
 class COMKinematics(NamedTuple):
@@ -54,9 +56,14 @@ def com_kinematics(energy,cosine,initial_mass,final_mass,lepton_mass):
     return COMKinematics(q2,el,en,pstar,sqrt_s,slope)
 
 
-def _contraction(p,energy,q2,mi,mf,ml,*,probe_pdg,elastic_model,axial_model,kmax,q4_limit,pion_mass):
-    f1,f2,fa,fp=jnp.moveaxis(ls_cc_form_factors(p,q2,mi,elastic_model=elastic_model,
-        axial_model=axial_model,energy=energy,kmax=kmax,q4_limit=q4_limit,pion_mass=pion_mass),-1,0)
+def _contraction(p,energy,q2,mi,mf,ml,*,probe_pdg,elastic_model,axial_model,kmax,q4_limit,pion_mass,form_factors=None):
+    if form_factors is None:
+        factors=ls_cc_form_factors(p,q2,mi,elastic_model=elastic_model,axial_model=axial_model,
+                                  energy=energy,kmax=kmax,q4_limit=q4_limit,pion_mass=pion_mass)
+    else:
+        factors=form_factors(p,q2,lab_energy=energy,hit_mass=mi,target_a=1)
+        if isinstance(factors,Evaluation):factors=factors.values
+    f1,f2,fa,fp=jnp.moveaxis(factors,-1,0)
     mean_mass=(mi+mf)/2;tau=q2/(4*mean_mass**2)
     h1=fa**2*(1+tau)+tau*(f1+f2)**2
     h2=fa**2+f1**2+tau*f2**2
@@ -75,23 +82,23 @@ def _contraction(p,energy,q2,mi,mf,ml,*,probe_pdg,elastic_model,axial_model,kmax
     return 2*(l1*h1+l2*h2+l3*h3+l4*h4+l5*h2)
 
 
-def _valid(p,energy,mi,mf,ml,q2_min,gf,pion_mass,elastic_model):
+def _valid(p,energy,mi,mf,ml,q2_min,gf,pion_mass,elastic_model,form_factors=None):
     valid=_valid_inputs(p,energy,jnp.asarray(0.),mi,mf,ml,q2_min,gf)
     valid=valid&jnp.isfinite(pion_mass)&(pion_mass>0)&(p['QEL-CC-XSecScale']>=0)
-    if elastic_model=='BBA07':valid=valid&(p['AnomMagnMoment-P']!=0)
+    if form_factors is None and elastic_model=='BBA07':valid=valid&(p['AnomMagnMoment-P']!=0)
     return valid
 
 
 def full_dq2(p,energy,q2,*,probe_pdg:int,hit_pdg:int,initial_mass=None,
              final_mass=None,lepton_mass=None,elastic_model='BBA07',axial_model='Dipole',
-             kmax=4,q4_limit=True,gf=FERMI_CONSTANT,pion_mass=CHARGED_PION_MASS,q2_min=NATIVE_Q2_MIN):
+             kmax=4,q4_limit=True,gf=FERMI_CONSTANT,pion_mass=CHARGED_PION_MASS,q2_min=NATIVE_Q2_MIN,form_factors=None):
     """Native full COM contraction transformed to dσ/dQ², in GeV^-4.
 
     This is a distinct named density from the historical LS Q² formula. The
     native COM delta-function factor reduces to p_star*E_l*E_N/sqrt(s), and
     integrating azimuth and dividing by |dQ²/dcos(theta_star)| gives this factor.
     """
-    if set(p)!=set(cc_parameter_keys(elastic_model,axial_model,kmax)):raise ValueError('CC parameter set must contain exactly its active dependencies')
+    if form_factors is None and set(p)!=set(cc_parameter_keys(elastic_model,axial_model,kmax)):raise ValueError('CC parameter set must contain exactly its active dependencies')
     mi,mf,ml=_masses(probe_pdg,hit_pdg,initial_mass,final_mass,lepton_mass)
     energy,q2=map(jnp.asarray,(energy,q2))
     low,high,above=weak_q2_limits(energy,mi,mf,ml,q2_min=q2_min)
@@ -101,9 +108,9 @@ def full_dq2(p,energy,q2,*,probe_pdg:int,hit_pdg:int,initial_mass=None,
     # exact zero throughout this open forbidden domain.
     safe_q2=jnp.where(support,q2,1.)
     lh=_contraction(p,energy,safe_q2,mi,mf,ml,probe_pdg=probe_pdg,elastic_model=elastic_model,
-        axial_model=axial_model,kmax=kmax,q4_limit=q4_limit,pion_mass=pion_mass)
+        axial_model=axial_model,kmax=kmax,q4_limit=q4_limit,pion_mass=pion_mass,form_factors=form_factors)
     value=gf**2*jnp.cos(p['CabibboAngle'])**2/(8*jnp.pi*mi**2*energy**2)*lh*p['QEL-CC-XSecScale']
-    valid=_valid(p,energy,mi,mf,ml,q2_min,gf,pion_mass,elastic_model)&jnp.isfinite(q2)&(q2>=0)
+    valid=_valid(p,energy,mi,mf,ml,q2_min,gf,pion_mass,elastic_model,form_factors)&jnp.isfinite(q2)&(q2>=0)
     return jnp.where(valid,jnp.where(support,value,0.),jnp.nan)
 
 
@@ -142,18 +149,21 @@ def com_total(p,energy,*,probe_pdg:int,hit_pdg:int,order=64,
     if q2_upper is not None:high=jnp.minimum(high,q2_upper)
     width=jnp.where(above,jnp.maximum(high-low,0.),0.)
     x,w=map(jnp.asarray,np.polynomial.legendre.leggauss(order))
-    if coordinate=='log_q2':
-        safe_low=jnp.where(low>0,low,1.);span=jnp.log1p(width/safe_low)
-        q=safe_low*jnp.exp(.5*span*(x+1));weights=.5*span*w*q
-        value=jnp.dot(weights,full_dq2(p,energy,q,probe_pdg=probe_pdg,hit_pdg=hit_pdg,**options))
-    else:
+    def panel(coordinate_lower, width, coordinate_upper):
+        if coordinate=='log_q2':
+            safe_low=jnp.where(coordinate_lower>0,coordinate_lower,1.);span=jnp.log1p(width/safe_low)
+            q=safe_low*jnp.exp(.5*span*(x+1));weights=.5*span*w*q
+            return jnp.dot(weights,full_dq2(p,energy,q,probe_pdg=probe_pdg,hit_pdg=hit_pdg,**options))
         kine=com_kinematics(energy,0.,mi,mf,ml);slope=kine.abs_dq2_dcosine
         safe_slope=jnp.where(slope>0,slope,1.)
-        cmin=(kine.q2-high)/safe_slope;span=width/safe_slope
+        cmin=(kine.q2-coordinate_upper)/safe_slope;span=width/safe_slope
         cs=cmin+.5*span*(x+1)
         cs=jnp.where(width>0,cs,0.)
-        value=jnp.pi*span*jnp.dot(w,com_differential(p,energy,cs,probe_pdg=probe_pdg,hit_pdg=hit_pdg,**options))
-    valid=_valid(p,energy,mi,mf,ml,options.get('q2_min',NATIVE_Q2_MIN),options.get('gf',FERMI_CONSTANT),options.get('pion_mass',CHARGED_PION_MASS),options.get('elastic_model','BBA07'))
+        return jnp.pi*span*jnp.dot(w,com_differential(p,energy,cs,probe_pdg=probe_pdg,hit_pdg=hit_pdg,**options))
+    pieces=transfer_panels(p,low,width,options.get('form_factors'))
+    value=panel(low,width,high) if pieces is None else jnp.sum(jax.vmap(
+        lambda left, span: panel(left, span, left+span))(*pieces))
+    valid=_valid(p,energy,mi,mf,ml,options.get('q2_min',NATIVE_Q2_MIN),options.get('gf',FERMI_CONSTANT),options.get('pion_mass',CHARGED_PION_MASS),options.get('elastic_model','BBA07'),options.get('form_factors'))
     if coordinate=='log_q2':valid=valid&(low>0)
     if q2_lower is not None:valid=valid&jnp.isfinite(q2_lower)
     if q2_upper is not None:valid=valid&jnp.isfinite(q2_upper)

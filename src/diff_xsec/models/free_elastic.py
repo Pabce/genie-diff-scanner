@@ -28,19 +28,31 @@ def q2_from_cosine(energy, cosine, mass, lepton_mass=.0005109989461):
     return 2*mass*(energy-elastic_energy(energy,cosine,mass,lepton_mass))
 
 
-def native_em_q2_limits(energy,mass,lepton_mass=.0005109989461,q2_min=.02):
-    """Exact pinned electromagnetic::InelQ2Lim_W algebra at W=mass.
+def native_em_q2_limits(energy,mass,lepton_mass=.0005109989461,q2_min=.02,*,recoil_mass=None):
+    """Pinned electromagnetic::InelQ2Lim_W with explicit recoil mass.
 
     This native support prescription differs slightly from exact two-body
     kinematics. Keep its identity distinct from the physical angle projection.
     """
+    if recoil_mass is None:
+        recoil_mass = mass
     s=mass**2+2*mass*energy+lepton_mass**2
     c=.5*(s-mass**2-lepton_mass**2)/s
-    a=s+lepton_mass**2-mass**2
-    b=jnp.sqrt(jnp.maximum(a*a-4*s*lepton_mass**2,0.))
+    a=s+lepton_mass**2-recoil_mass**2
+    discriminant = a*a-4*s*lepton_mass**2
+    b = jnp.where(discriminant > 0, jnp.sqrt(jnp.where(discriminant > 0, discriminant, 1.)), 0.)
     low=jnp.maximum(jnp.maximum(-lepton_mass**2+c*(a-b),0.),q2_min)
     high=jnp.maximum(-lepton_mass**2+c*(a+b),0.)
     return low,high
+
+
+def rosenbluth_contraction(energy, q2, mass, form_factors, *, proton, alpha):
+    """Elementary massless Rosenbluth factor at fixed hit-rest energy."""
+    ep = energy-q2/(2*mass)
+    sh = q2/(4*energy*ep)
+    tau = q2/(4*mass**2)
+    ge, gm = (form_factors[..., 0], form_factors[..., 1]) if proton else (form_factors[..., 2], form_factors[..., 3])
+    return 4*jnp.pi*alpha**2*ep/(energy*q2**2)*((1-sh)*(ge**2+tau*gm**2)/(1+tau)+2*tau*sh*gm**2)
 
 
 def rosenbluth_dq2(energy, q2, mass, form_factors, *, proton: bool,
@@ -62,12 +74,8 @@ def rosenbluth_dq2(energy, q2, mass, form_factors, *, proton: bool,
         threshold=lepton_mass+.5*lepton_mass**2/mass
         support=support&(q2>=low)&(q2<=high)&(energy>threshold)
     safeq = jnp.where(support,q2,qmax/2)
-    ep = energy-safeq/(2*mass)
-    sh = safeq/(4*energy*ep)
-    tau = safeq/(4*mass**2)
-    ge,gm = (form_factors[...,0],form_factors[...,1]) if proton else (form_factors[...,2],form_factors[...,3])
     # Cancel epsilon's backward-angle infinity analytically.
-    result = 4*jnp.pi*alpha**2*ep/(energy*safeq**2)*((1-sh)*(ge**2+tau*gm**2)/(1+tau)+2*tau*sh*gm**2)
+    result = rosenbluth_contraction(energy,safeq,mass,form_factors,proton=proton,alpha=alpha)
     if not assume_free_nucleon:
         result = result*scale
     result = jnp.where(support,result,0.)

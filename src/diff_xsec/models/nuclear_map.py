@@ -4,7 +4,7 @@ Input registries must already have native inheritance/global precedence resolved
 A map routes by Z, with the first sorted isotope key winning. It never converts
 one child's probability measure into another or supplies a missing model.
 """
-from dataclasses import dataclass
+from dataclasses import dataclass,replace
 from types import MappingProxyType
 from typing import NamedTuple
 import re
@@ -51,6 +51,14 @@ class ModelMap:
     def select(self,target):
         return next((selection for z,selection in self.refinements if z==target.z),self.default)
 
+    def select_empty_target(self):
+        """Native ModelType(Target()) dispatch used by several QE consumers.
+
+        A default-constructed Target has no charge refinement. This is distinct
+        from selecting the model for the actual interacting isotope.
+        """
+        return self.default
+
     def resolve(self,target,child_registries,*,global_fermi_table=None):
         selected=self.select(target)
         try:registry=child_registries[selected.algorithm]
@@ -86,10 +94,18 @@ class Child:
             raise NotImplementedError(f'{self.selection.algorithm.name} does not provide qualified {profile}; available profiles: {self.profiles}')
 
 
+def validate_configuration(algorithm, registry):
+    if algorithm.name == 'genie::LocalFGM':
+        frac = registry.get('SRC-Fraction', 0.)
+        sigma = registry.get('SRC-Ermv-sigma', .100)
+        n.validate_local_sampler_configuration(frac, sigma)
+
+
 def resolve_child(selection,registry,target,*,global_fermi_table=None):
     name=selection.algorithm.name;keys={};flags={};table=registry.get('FermiMomentumTable',global_fermi_table)
     if not isinstance(table,str) or not table:raise ValueError('Resolved FermiMomentumTable or global fallback is required')
     if name=='genie::LocalFGM':
+        validate_configuration(selection.algorithm, registry)
         momentum=n.LocalParameters(*(jnp.asarray(x,dtype=jnp.float64) for x in (registry.get('LFG-MomentumMax',1.),registry['LFG-MomentumCutOff'],registry.get('SRC-Fraction',0.))))
         removal,key=n.resolve_removal_energy(registry,target,model='local')
         p=LocalParameters(momentum,removal,jnp.asarray(registry.get('SRC-Ermv-C',.120)),jnp.asarray(registry.get('SRC-Ermv-sigma',.100)))
@@ -103,24 +119,60 @@ def resolve_child(selection,registry,target,*,global_fermi_table=None):
     elif name=='genie::EffectiveSF':
         p,keys=effective.resolve(registry,target);spec=effective.Spec(n.HistogramSpec.at(float(p.pmax)),bool(registry['UseElFFTransverseEnhancement']),bool(registry.get('EjectSecondNucleon2p2h',False)));kind=3;measure='native_histogram_bin_mass';profiles=('native_public_probability','conditional_momentum','initial_channel_measure')
     elif name=='genie::SpectralFunc':
-        if (target.a,target.z) not in ((12,6),(56,26)):raise NotImplementedError('Native 2D spectral asset unavailable for selected target')
         p=();spec=None;kind=2;measure='native_raw_joint_spectral_weight';profiles=('native_public_probability','joint_momentum_removal')
+        if (target.a,target.z) not in ((12,6),(56,26)):
+            flags['native_missing_target_reset']=True
+            measure='native_failed_generation_zero_state'
+            profiles=('native_public_probability','native_generated_reset_state')
     elif name=='genie::SpectralFunc1d':
-        if target.z not in (6,26):raise NotImplementedError('Native SF1d asset unavailable for selected Z')
         p,spec,keys=spectral1d.resolve(registry,target);kind=0;measure='native_raw_momentum_weight';profiles=('native_public_probability','explicit_public_shape_projection')
+        if target.z not in (6,26):
+            flags['native_missing_target_reset']=True
+            measure='native_failed_generation_zero_state'
+            profiles=('native_public_probability','native_generated_reset_state')
     else:raise NotImplementedError(f'Unported nuclear model {name}/{selection.algorithm.config}')
     return Child(selection,target,p,spec,MappingProxyType(keys),MappingProxyType(flags),table,kind,measure,profiles)
 
 
-def fermi_momenta(child,radius,table):
+def fermi_momenta(child,radius,table, *, neutron=None):
     """Native delegated (global, local) kF; table values remain caller supplied."""
     if child.selection.algorithm.name=='genie::FGMBodekRitchie' and child.flags['use_parametrization'] and child.target.a>=6:
-        kf=n.parameterized_fermi_momentum(child.target)
+        kf=n.parameterized_fermi_momentum(child.target,neutron=neutron)
     else:
         if table is None:raise ValueError(f'Missing portable Fermi table {child.fermi_table}')
-        kf,_=n.table_fermi_momentum(table,child.target)
-    local=n.local_fermi_momentum(radius,child.target) if child.model_type==1 else kf
+        kf,_=n.table_fermi_momentum(table,child.target,neutron=neutron)
+    local=n.local_fermi_momentum(radius,child.target,neutron=neutron) if child.model_type==1 else kf
     return kf,local
+
+
+def with_xml(child, values):
+    """Rebind selected continuous XML leaves without freezing derived caches.
+
+    Selection, inherited source keys, discrete switches and histogram topology
+    stay fixed. Histogram/spline/state construction is performed by the live
+    consuming rule. This function is JIT-safe; it confers no derivative-domain
+    or numerical qualification and does not turn source-inactive leaves active.
+    """
+    keys={key for key in child.keys.values() if key is not None and '::' not in key}
+    if set(values)-keys:
+        raise ValueError('Unknown or source-derived nuclear XML key')
+    changed={field:values[key] for field,key in child.keys.items() if key in values}
+    name=child.selection.algorithm.name
+    p=child.parameters
+    if name in ('genie::LocalFGM','genie::FGMBodekRitchie'):
+        momentum={field:changed.pop(field) for field in p.momentum._fields if field in changed}
+        if 'removal' in changed:
+            changed['removal']=jnp.maximum(changed['removal'],0.)
+        return replace(child,parameters=p._replace(momentum=p.momentum._replace(**momentum),**changed))
+    if name=='genie::EffectiveSF':
+        return replace(child,parameters=p._replace(**changed))
+    if name=='genie::SpectralFunc1d':
+        if 'removal' in changed:
+            changed['removal']=jnp.maximum(changed['removal'],0.)
+        return replace(child,parameters=p._replace(**changed))
+    if name=='genie::SpectralFunc' and not values:
+        return child
+    raise NotImplementedError('No continuous nuclear XML rebinder for '+name)
 
 
 def public_probability(child,momentum,removal,radius,*,table=None,assets=None):
@@ -131,6 +183,15 @@ def public_probability(child,momentum,removal,radius,*,table=None,assets=None):
     never normalizes raw weights or divides bin masses by widths.
     """
     child.require_profile('native_public_probability');name=child.selection.algorithm.name
+    if child.flags.get('native_missing_target_reset',False):
+        # Native Prob is zero, whereas GenerateNucleon resets p,w and returns
+        # false. Consumers that ignore that return observe a unit state atom.
+        p=jnp.asarray(momentum,dtype=jnp.float64)
+        if name=='genie::SpectralFunc':
+            # Retain the supported joint interface's p,w broadcasting. The
+            # one-dimensional model ignores removal on both target routes.
+            p,_=jnp.broadcast_arrays(p,jnp.asarray(removal))
+        return jnp.zeros_like(p)
     if name=='genie::LocalFGM':
         hist=n.local_histogram(child.parameters.momentum,n.local_fermi_momentum(radius,child.target),child.spec)
         return _histogram_prob(hist,momentum,removal)

@@ -1,0 +1,4995 @@
+{
+  "G18_10a_02_11b": {
+    "1000060120": {
+      "14": {
+        "schema_version": 1,
+        "algorithm": "genie::NievesQELCCPXSec",
+        "configuration": "Dipole",
+        "reference_profile": "G18_10a_02_11b-1000060120-14",
+        "nuclear_inputs": {
+          "fermi_table_default": "Default",
+          "fermi_tables": {
+            "Default": {
+              "path": "FermiMomentumTables.xml",
+              "sha256": "d50cc42cb1c4aa68d2cde6de5526f871f713a1fb545bbf0666ea8b7a48b34381"
+            }
+          },
+          "global": {
+            "algorithm": {
+              "config": "Default",
+              "name": "genie::LocalFGM"
+            },
+            "bindings": {},
+            "children": [],
+            "registry": {
+              "CommonParam": "FermiGas",
+              "DIS-CC-XSecScale": 1.062213,
+              "FermiMomentumTable": "Default",
+              "LFG-ForcePositiveErmv": false,
+              "LFG-MomentumCutOff": 0.7,
+              "LFG-MomentumDependentErmv": false,
+              "RES-CC-XSecScale": 0.83873,
+              "RES-Ma": 1.088962,
+              "RFG-MomentumCutOff": 0.5,
+              "RFG-NucRemovalE@Pdg=1000030060": 0.017,
+              "RFG-NucRemovalE@Pdg=1000060120": 0.025,
+              "RFG-NucRemovalE@Pdg=1000080160": 0.027,
+              "RFG-NucRemovalE@Pdg=1000120240": 0.032,
+              "RFG-NucRemovalE@Pdg=1000180400": 0.0295,
+              "RFG-NucRemovalE@Pdg=1000200400": 0.028,
+              "RFG-NucRemovalE@Pdg=1000220480": 0.03,
+              "RFG-NucRemovalE@Pdg=1000260560": 0.036,
+              "RFG-NucRemovalE@Pdg=1000280580": 0.036,
+              "RFG-NucRemovalE@Pdg=1000822080": 0.044,
+              "RFG-UseParametrization": false
+            }
+          },
+          "integral": {
+            "algorithm": {
+              "config": "Default",
+              "name": "genie::NuclearModelMap"
+            },
+            "bindings": {
+              "LFG-MomentumCutOff": "nuclear::LFG-MomentumCutOff",
+              "LFG-MomentumMax": "nuclear::LFG-MomentumMax",
+              "RFG-NucRemovalE@Pdg=1000060120": "nuclear::RFG-NucRemovalE@Pdg=1000060120",
+              "SRC-Ermv-C": "nuclear::SRC-Ermv-C",
+              "SRC-Ermv-sigma": "nuclear::SRC-Ermv-sigma",
+              "SRC-Fraction": "nuclear::SRC-Fraction"
+            },
+            "children": [
+              {
+                "algorithm": {
+                  "config": "Default",
+                  "name": "genie::LocalFGM"
+                },
+                "registry": {
+                  "CommonParam": "FermiGas",
+                  "DIS-CC-XSecScale": 1.06221,
+                  "FermiMomentumTable": "Default",
+                  "LFG-ForcePositiveErmv": false,
+                  "LFG-MomentumCutOff": 0.7,
+                  "LFG-MomentumDependentErmv": false,
+                  "RES-CC-XSecScale": 0.83873,
+                  "RES-Ma": 1.08896,
+                  "RFG-MomentumCutOff": 0.5,
+                  "RFG-NucRemovalE@Pdg=1000030060": 0.017,
+                  "RFG-NucRemovalE@Pdg=1000060120": 0.025,
+                  "RFG-NucRemovalE@Pdg=1000080160": 0.027,
+                  "RFG-NucRemovalE@Pdg=1000120240": 0.032,
+                  "RFG-NucRemovalE@Pdg=1000180400": 0.0295,
+                  "RFG-NucRemovalE@Pdg=1000200400": 0.028,
+                  "RFG-NucRemovalE@Pdg=1000220480": 0.03,
+                  "RFG-NucRemovalE@Pdg=1000260560": 0.036,
+                  "RFG-NucRemovalE@Pdg=1000280580": 0.036,
+                  "RFG-NucRemovalE@Pdg=1000822080": 0.044,
+                  "RFG-UseParametrization": false
+                }
+              }
+            ],
+            "registry": {
+              "DIS-CC-XSecScale": 1.06221,
+              "NuclearModel": {
+                "config": "Default",
+                "name": "genie::LocalFGM"
+              },
+              "RES-CC-XSecScale": 0.83873,
+              "RES-Ma": 1.08896
+            }
+          },
+          "pauli_fermi_table": "Default",
+          "schema_version": 1,
+          "spectral_assets": {}
+        },
+        "assets": [],
+        "selectors": {
+          "axial_model": "Dipole",
+          "IntegralNucleonBindingMode": "UseNuclearModel",
+          "DoPauliBlocking": true,
+          "AverageOverNucleons": true,
+          "RPA": true,
+          "Coulomb": true,
+          "PrintDebugData": false,
+          "LindhardLocal": true,
+          "PauliLocal": true,
+          "VertexMethod": "density",
+          "RmaxMode": "VertexGenerator",
+          "XSec-Integrator": "genie::NewQELXSec/Default"
+        },
+        "control_keys": {
+          "vertex_r0": "NUCL-R0",
+          "coulomb_r0": "NUCL-R0",
+          "coulomb_scale": "CoulombScale",
+          "influence_cutoff": "IntegralNuclearInfluenceCutoffEnergy",
+          "qvalue_shift": null
+        },
+        "parameters": {
+          "BBA07-Gep-a1": -0.24,
+          "BBA07-Gep-b1": 10.98,
+          "BBA07-Gep-b2": 12.82,
+          "BBA07-Gep-b3": 21.97,
+          "BBA07-Gmp-a1": 0.1717,
+          "BBA07-Gmp-b1": 11.26,
+          "BBA07-Gmp-b2": 19.32,
+          "BBA07-Gmp-b3": 8.33,
+          "BBA07-Gep-p1": 1,
+          "BBA07-Gep-p2": 0.9927,
+          "BBA07-Gep-p3": 0.9898,
+          "BBA07-Gep-p4": 0.9975,
+          "BBA07-Gep-p5": 0.9812,
+          "BBA07-Gep-p6": 0.934,
+          "BBA07-Gep-p7": 1,
+          "BBA07-Gmp-p1": 1,
+          "BBA07-Gmp-p2": 1.0011,
+          "BBA07-Gmp-p3": 0.9992,
+          "BBA07-Gmp-p4": 0.9974,
+          "BBA07-Gmp-p5": 1.001,
+          "BBA07-Gmp-p6": 1.0003,
+          "BBA07-Gmp-p7": 1,
+          "BBA07-Gen-p1": 1,
+          "BBA07-Gen-p2": 1.1011,
+          "BBA07-Gen-p3": 1.1392,
+          "BBA07-Gen-p4": 1.0203,
+          "BBA07-Gen-p5": 1.1093,
+          "BBA07-Gen-p6": 1.5429,
+          "BBA07-Gen-p7": 0.9706,
+          "BBA07-Gmn-p1": 1,
+          "BBA07-Gmn-p2": 0.9958,
+          "BBA07-Gmn-p3": 0.9877,
+          "BBA07-Gmn-p4": 1.0193,
+          "BBA07-Gmn-p5": 1.035,
+          "BBA07-Gmn-p6": 0.9164,
+          "BBA07-Gmn-p7": 0.73,
+          "AnomMagnMoment-P": 2.793,
+          "AnomMagnMoment-N": -1.913042,
+          "QEL-Ma": 0.994989,
+          "QEL-FA0": -1.267,
+          "CabibboAngle": 0.227780466682,
+          "QEL-CC-XSecScale": 1,
+          "nuclear::LFG-MomentumMax": 1.0,
+          "nuclear::LFG-MomentumCutOff": 0.7,
+          "nuclear::SRC-Fraction": 0.0,
+          "nuclear::RFG-NucRemovalE@Pdg=1000060120": 0.025,
+          "nuclear::SRC-Ermv-C": 0.12,
+          "nuclear::SRC-Ermv-sigma": 0.1,
+          "NUCL-R0": 1.4,
+          "IntegralNuclearInfluenceCutoffEnergy": 10,
+          "CoulombScale": 1.0
+        },
+        "state": {
+          "isobar_mass": 11.1916902,
+          "kf_final": 0.0,
+          "kf_initial": 0.0,
+          "momentum": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "nucleus_mass": 11.1748631,
+          "pauli_kf": 0.0,
+          "radius": 0.0,
+          "remnant_mass": 10.2540193,
+          "removal": 0.025
+        },
+        "constants": {
+          "alpha": 0.007297352533285885,
+          "gf": 1.16639e-05,
+          "pion_mass": 0.13957018,
+          "q2_min": 0.0001,
+          "hbarc": 0.19732698040000002,
+          "initial_mass": 0.939565413,
+          "final_mass": 0.938272081,
+          "lepton_mass": 0.1056583745
+        },
+        "rules": {
+          "coarse": {
+            "radius": 2,
+            "momentum": 2,
+            "orientation": 2,
+            "cosine": 8,
+            "azimuth": 8,
+            "cosine_scan": 4,
+            "rpa_scan": 4,
+            "literal_coulomb": true
+          },
+          "fine": {
+            "radius": 3,
+            "momentum": 3,
+            "orientation": 3,
+            "cosine": 12,
+            "azimuth": 12,
+            "cosine_scan": 6,
+            "rpa_scan": 6,
+            "literal_coulomb": true
+          }
+        }
+      },
+      "-14": {
+        "algorithm": "genie::NievesQELCCPXSec",
+        "assets": [],
+        "configuration": "Dipole",
+        "constants": {
+          "alpha": 0.007297352533285885,
+          "final_mass": 0.939565413,
+          "gf": 1.16639e-05,
+          "hbarc": 0.19732698040000002,
+          "initial_mass": 0.938272081,
+          "lepton_mass": 0.1056583745,
+          "pion_mass": 0.13957018,
+          "q2_min": 0.0001
+        },
+        "control_keys": {
+          "coulomb_r0": "NUCL-R0",
+          "coulomb_scale": "CoulombScale",
+          "influence_cutoff": "IntegralNuclearInfluenceCutoffEnergy",
+          "qvalue_shift": null,
+          "vertex_r0": "NUCL-R0"
+        },
+        "nuclear_inputs": {
+          "fermi_table_default": "Default",
+          "fermi_tables": {
+            "Default": {
+              "path": "FermiMomentumTables.xml",
+              "sha256": "d50cc42cb1c4aa68d2cde6de5526f871f713a1fb545bbf0666ea8b7a48b34381"
+            }
+          },
+          "global": {
+            "algorithm": {
+              "config": "Default",
+              "name": "genie::LocalFGM"
+            },
+            "bindings": {},
+            "children": [],
+            "registry": {}
+          },
+          "integral": {
+            "algorithm": {
+              "config": "Default",
+              "name": "genie::LocalFGM"
+            },
+            "bindings": {
+              "LFG-MomentumCutOff": "nuclear::LFG-MomentumCutOff",
+              "LFG-MomentumMax": "nuclear::LFG-MomentumMax",
+              "RFG-NucRemovalE@Pdg=1000060120": "nuclear::RFG-NucRemovalE@Pdg=1000060120",
+              "SRC-Ermv-C": "nuclear::SRC-Ermv-C",
+              "SRC-Ermv-sigma": "nuclear::SRC-Ermv-sigma",
+              "SRC-Fraction": "nuclear::SRC-Fraction"
+            },
+            "children": [],
+            "registry": {
+              "CommonParam": "FermiGas",
+              "FermiMomentumTable": "Default",
+              "LFG-ForcePositiveErmv": false,
+              "LFG-MomentumCutOff": 0.7,
+              "LFG-MomentumDependentErmv": false,
+              "RFG-MomentumCutOff": 0.0001,
+              "RFG-NucRemovalE@Pdg=1000020040": 0.015,
+              "RFG-NucRemovalE@Pdg=1000030060": 0.015,
+              "RFG-NucRemovalE@Pdg=1000060120": 0.025,
+              "RFG-NucRemovalE@Pdg=1000080160": 0.016,
+              "RFG-NucRemovalE@Pdg=1000120240": 0.025,
+              "RFG-NucRemovalE@Pdg=1000180400": 0.028,
+              "RFG-NucRemovalE@Pdg=1000200400": 0.028,
+              "RFG-NucRemovalE@Pdg=1000260560": 0.023,
+              "RFG-NucRemovalE@Pdg=1000280580": 0.03,
+              "RFG-NucRemovalE@Pdg=1000501190": 0.028,
+              "RFG-NucRemovalE@Pdg=1000791970": 0.031,
+              "RFG-NucRemovalE@Pdg=1000822080": 0.031,
+              "RFG-UseParametrization": false
+            }
+          },
+          "pauli_fermi_table": "Default",
+          "schema_version": 1,
+          "spectral_assets": {}
+        },
+        "parameters": {
+          "AnomMagnMoment-N": -1.91304,
+          "AnomMagnMoment-P": 2.793,
+          "BBA07-Gen-p1": 1,
+          "BBA07-Gen-p2": 1.1011,
+          "BBA07-Gen-p3": 1.1392,
+          "BBA07-Gen-p4": 1.0203,
+          "BBA07-Gen-p5": 1.1093,
+          "BBA07-Gen-p6": 1.5429,
+          "BBA07-Gen-p7": 0.9706,
+          "BBA07-Gep-a1": -0.24,
+          "BBA07-Gep-b1": 10.98,
+          "BBA07-Gep-b2": 12.82,
+          "BBA07-Gep-b3": 21.97,
+          "BBA07-Gep-p1": 1,
+          "BBA07-Gep-p2": 0.9927,
+          "BBA07-Gep-p3": 0.9898,
+          "BBA07-Gep-p4": 0.9975,
+          "BBA07-Gep-p5": 0.9812,
+          "BBA07-Gep-p6": 0.934,
+          "BBA07-Gep-p7": 1,
+          "BBA07-Gmn-p1": 1,
+          "BBA07-Gmn-p2": 0.9958,
+          "BBA07-Gmn-p3": 0.9877,
+          "BBA07-Gmn-p4": 1.0193,
+          "BBA07-Gmn-p5": 1.035,
+          "BBA07-Gmn-p6": 0.9164,
+          "BBA07-Gmn-p7": 0.73,
+          "BBA07-Gmp-a1": 0.1717,
+          "BBA07-Gmp-b1": 11.26,
+          "BBA07-Gmp-b2": 19.32,
+          "BBA07-Gmp-b3": 8.33,
+          "BBA07-Gmp-p1": 1,
+          "BBA07-Gmp-p2": 1.0011,
+          "BBA07-Gmp-p3": 0.9992,
+          "BBA07-Gmp-p4": 0.9974,
+          "BBA07-Gmp-p5": 1.001,
+          "BBA07-Gmp-p6": 1.0003,
+          "BBA07-Gmp-p7": 1,
+          "CabibboAngle": 0.22778,
+          "CoulombScale": 1.0,
+          "IntegralNuclearInfluenceCutoffEnergy": 10.0,
+          "NUCL-R0": 1.4,
+          "QEL-CC-XSecScale": 1,
+          "QEL-FA0": -1.267,
+          "QEL-Ma": 0.994989,
+          "nuclear::LFG-MomentumCutOff": 0.7,
+          "nuclear::LFG-MomentumMax": 1.0,
+          "nuclear::RFG-NucRemovalE@Pdg=1000060120": 0.025,
+          "nuclear::SRC-Ermv-C": 0.12,
+          "nuclear::SRC-Ermv-sigma": 0.1,
+          "nuclear::SRC-Fraction": 0.0
+        },
+        "reference_profile": "G18_10a_02_11b stock C12 antineutrino RPA and Coulomb at 1 GeV",
+        "rules": {
+          "coarse": {
+            "azimuth": 16,
+            "cosine": 64,
+            "cosine_scan": 48,
+            "momentum": 3,
+            "orientation": 2,
+            "radius": 2,
+            "split_momentum": true
+          },
+          "fine": {
+            "azimuth": 16,
+            "cosine": 64,
+            "cosine_scan": 64,
+            "momentum": 3,
+            "orientation": 2,
+            "radius": 2,
+            "split_momentum": true
+          }
+        },
+        "schema_version": 1,
+        "selectors": {
+          "AverageOverNucleons": true,
+          "Coulomb": true,
+          "DoPauliBlocking": true,
+          "IntegralNucleonBindingMode": "UseNuclearModel",
+          "LindhardLocal": true,
+          "PauliLocal": true,
+          "PrintDebugData": false,
+          "RPA": true,
+          "RmaxMode": "VertexGenerator",
+          "VertexMethod": "density",
+          "XSec-Integrator": "genie::NewQELXSec/Default",
+          "axial_model": "Dipole"
+        },
+        "state": {
+          "isobar_mass": 0.0,
+          "kf_final": 0.0,
+          "kf_initial": 0.0,
+          "momentum": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "nucleus_mass": 11.1748631,
+          "pauli_kf": 0.0,
+          "radius": 0.0,
+          "remnant_mass": 0.0,
+          "removal": 0.025
+        },
+        "generated_g18_signed_rule": true
+      }
+    },
+    "1000180400": {
+      "14": {
+        "schema_version": 1,
+        "algorithm": "genie::NievesQELCCPXSec",
+        "configuration": "Dipole",
+        "reference_profile": "G18_10a_02_11b-1000180400-14",
+        "nuclear_inputs": {
+          "fermi_table_default": "Default",
+          "fermi_tables": {
+            "Default": {
+              "path": "FermiMomentumTables.xml",
+              "sha256": "d50cc42cb1c4aa68d2cde6de5526f871f713a1fb545bbf0666ea8b7a48b34381"
+            }
+          },
+          "global": {
+            "algorithm": {
+              "config": "Default",
+              "name": "genie::LocalFGM"
+            },
+            "bindings": {},
+            "children": [],
+            "registry": {
+              "CommonParam": "FermiGas",
+              "DIS-CC-XSecScale": 1.062213,
+              "FermiMomentumTable": "Default",
+              "LFG-ForcePositiveErmv": false,
+              "LFG-MomentumCutOff": 0.7,
+              "LFG-MomentumDependentErmv": false,
+              "RES-CC-XSecScale": 0.83873,
+              "RES-Ma": 1.088962,
+              "RFG-MomentumCutOff": 0.5,
+              "RFG-NucRemovalE@Pdg=1000030060": 0.017,
+              "RFG-NucRemovalE@Pdg=1000060120": 0.025,
+              "RFG-NucRemovalE@Pdg=1000080160": 0.027,
+              "RFG-NucRemovalE@Pdg=1000120240": 0.032,
+              "RFG-NucRemovalE@Pdg=1000180400": 0.0295,
+              "RFG-NucRemovalE@Pdg=1000200400": 0.028,
+              "RFG-NucRemovalE@Pdg=1000220480": 0.03,
+              "RFG-NucRemovalE@Pdg=1000260560": 0.036,
+              "RFG-NucRemovalE@Pdg=1000280580": 0.036,
+              "RFG-NucRemovalE@Pdg=1000822080": 0.044,
+              "RFG-UseParametrization": false
+            }
+          },
+          "integral": {
+            "algorithm": {
+              "config": "Default",
+              "name": "genie::NuclearModelMap"
+            },
+            "bindings": {
+              "LFG-MomentumCutOff": "nuclear::LFG-MomentumCutOff",
+              "LFG-MomentumMax": "nuclear::LFG-MomentumMax",
+              "RFG-NucRemovalE@Pdg=1000180400": "nuclear::RFG-NucRemovalE@Pdg=1000180400",
+              "SRC-Ermv-C": "nuclear::SRC-Ermv-C",
+              "SRC-Ermv-sigma": "nuclear::SRC-Ermv-sigma",
+              "SRC-Fraction": "nuclear::SRC-Fraction"
+            },
+            "children": [
+              {
+                "algorithm": {
+                  "config": "Default",
+                  "name": "genie::LocalFGM"
+                },
+                "registry": {
+                  "CommonParam": "FermiGas",
+                  "DIS-CC-XSecScale": 1.06221,
+                  "FermiMomentumTable": "Default",
+                  "LFG-ForcePositiveErmv": false,
+                  "LFG-MomentumCutOff": 0.7,
+                  "LFG-MomentumDependentErmv": false,
+                  "RES-CC-XSecScale": 0.83873,
+                  "RES-Ma": 1.08896,
+                  "RFG-MomentumCutOff": 0.5,
+                  "RFG-NucRemovalE@Pdg=1000030060": 0.017,
+                  "RFG-NucRemovalE@Pdg=1000060120": 0.025,
+                  "RFG-NucRemovalE@Pdg=1000080160": 0.027,
+                  "RFG-NucRemovalE@Pdg=1000120240": 0.032,
+                  "RFG-NucRemovalE@Pdg=1000180400": 0.0295,
+                  "RFG-NucRemovalE@Pdg=1000200400": 0.028,
+                  "RFG-NucRemovalE@Pdg=1000220480": 0.03,
+                  "RFG-NucRemovalE@Pdg=1000260560": 0.036,
+                  "RFG-NucRemovalE@Pdg=1000280580": 0.036,
+                  "RFG-NucRemovalE@Pdg=1000822080": 0.044,
+                  "RFG-UseParametrization": false
+                }
+              }
+            ],
+            "registry": {
+              "DIS-CC-XSecScale": 1.06221,
+              "NuclearModel": {
+                "config": "Default",
+                "name": "genie::LocalFGM"
+              },
+              "RES-CC-XSecScale": 0.83873,
+              "RES-Ma": 1.08896
+            }
+          },
+          "pauli_fermi_table": "Default",
+          "schema_version": 1,
+          "spectral_assets": {}
+        },
+        "assets": [],
+        "selectors": {
+          "axial_model": "Dipole",
+          "IntegralNucleonBindingMode": "UseNuclearModel",
+          "DoPauliBlocking": true,
+          "AverageOverNucleons": true,
+          "RPA": true,
+          "Coulomb": true,
+          "PrintDebugData": false,
+          "LindhardLocal": true,
+          "PauliLocal": true,
+          "VertexMethod": "density",
+          "RmaxMode": "VertexGenerator",
+          "XSec-Integrator": "genie::NewQELXSec/Default"
+        },
+        "control_keys": {
+          "vertex_r0": "NUCL-R0",
+          "coulomb_r0": "NUCL-R0",
+          "coulomb_scale": "CoulombScale",
+          "influence_cutoff": "IntegralNuclearInfluenceCutoffEnergy",
+          "qvalue_shift": null
+        },
+        "parameters": {
+          "BBA07-Gep-a1": -0.24,
+          "BBA07-Gep-b1": 10.98,
+          "BBA07-Gep-b2": 12.82,
+          "BBA07-Gep-b3": 21.97,
+          "BBA07-Gmp-a1": 0.1717,
+          "BBA07-Gmp-b1": 11.26,
+          "BBA07-Gmp-b2": 19.32,
+          "BBA07-Gmp-b3": 8.33,
+          "BBA07-Gep-p1": 1,
+          "BBA07-Gep-p2": 0.9927,
+          "BBA07-Gep-p3": 0.9898,
+          "BBA07-Gep-p4": 0.9975,
+          "BBA07-Gep-p5": 0.9812,
+          "BBA07-Gep-p6": 0.934,
+          "BBA07-Gep-p7": 1,
+          "BBA07-Gmp-p1": 1,
+          "BBA07-Gmp-p2": 1.0011,
+          "BBA07-Gmp-p3": 0.9992,
+          "BBA07-Gmp-p4": 0.9974,
+          "BBA07-Gmp-p5": 1.001,
+          "BBA07-Gmp-p6": 1.0003,
+          "BBA07-Gmp-p7": 1,
+          "BBA07-Gen-p1": 1,
+          "BBA07-Gen-p2": 1.1011,
+          "BBA07-Gen-p3": 1.1392,
+          "BBA07-Gen-p4": 1.0203,
+          "BBA07-Gen-p5": 1.1093,
+          "BBA07-Gen-p6": 1.5429,
+          "BBA07-Gen-p7": 0.9706,
+          "BBA07-Gmn-p1": 1,
+          "BBA07-Gmn-p2": 0.9958,
+          "BBA07-Gmn-p3": 0.9877,
+          "BBA07-Gmn-p4": 1.0193,
+          "BBA07-Gmn-p5": 1.035,
+          "BBA07-Gmn-p6": 0.9164,
+          "BBA07-Gmn-p7": 0.73,
+          "AnomMagnMoment-P": 2.793,
+          "AnomMagnMoment-N": -1.913042,
+          "QEL-Ma": 0.994989,
+          "QEL-FA0": -1.267,
+          "CabibboAngle": 0.227780466682,
+          "QEL-CC-XSecScale": 1,
+          "nuclear::LFG-MomentumMax": 1.0,
+          "nuclear::LFG-MomentumCutOff": 0.7,
+          "nuclear::SRC-Fraction": 0.0,
+          "nuclear::RFG-NucRemovalE@Pdg=1000180400": 0.0295,
+          "nuclear::SRC-Ermv-C": 0.12,
+          "nuclear::SRC-Ermv-sigma": 0.1,
+          "NUCL-R0": 1.4,
+          "IntegralNuclearInfluenceCutoffEnergy": 10,
+          "CoulombScale": 1.0
+        },
+        "state": {
+          "isobar_mass": 37.2165193,
+          "kf_final": 0.0,
+          "kf_initial": 0.0,
+          "momentum": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "nucleus_mass": 37.2155259,
+          "pauli_kf": 0.0,
+          "radius": 0.0,
+          "remnant_mass": 36.2858295,
+          "removal": 0.025
+        },
+        "constants": {
+          "alpha": 0.007297352533285885,
+          "gf": 1.16639e-05,
+          "pion_mass": 0.13957018,
+          "q2_min": 0.0001,
+          "hbarc": 0.19732698040000002,
+          "initial_mass": 0.939565413,
+          "final_mass": 0.938272081,
+          "lepton_mass": 0.1056583745
+        },
+        "rules": {
+          "coarse": {
+            "radius": 2,
+            "momentum": 2,
+            "orientation": 2,
+            "cosine": 8,
+            "azimuth": 8,
+            "cosine_scan": 4,
+            "rpa_scan": 4,
+            "literal_coulomb": true
+          },
+          "fine": {
+            "radius": 3,
+            "momentum": 3,
+            "orientation": 3,
+            "cosine": 12,
+            "azimuth": 12,
+            "cosine_scan": 6,
+            "rpa_scan": 6,
+            "literal_coulomb": true
+          }
+        }
+      },
+      "-14": {
+        "schema_version": 1,
+        "algorithm": "genie::NievesQELCCPXSec",
+        "configuration": "Dipole",
+        "reference_profile": "G18_10a_02_11b-1000180400--14",
+        "nuclear_inputs": {
+          "fermi_table_default": "Default",
+          "fermi_tables": {
+            "Default": {
+              "path": "FermiMomentumTables.xml",
+              "sha256": "d50cc42cb1c4aa68d2cde6de5526f871f713a1fb545bbf0666ea8b7a48b34381"
+            }
+          },
+          "global": {
+            "algorithm": {
+              "config": "Default",
+              "name": "genie::LocalFGM"
+            },
+            "bindings": {},
+            "children": [],
+            "registry": {
+              "CommonParam": "FermiGas",
+              "DIS-CC-XSecScale": 1.062213,
+              "FermiMomentumTable": "Default",
+              "LFG-ForcePositiveErmv": false,
+              "LFG-MomentumCutOff": 0.7,
+              "LFG-MomentumDependentErmv": false,
+              "RES-CC-XSecScale": 0.83873,
+              "RES-Ma": 1.088962,
+              "RFG-MomentumCutOff": 0.5,
+              "RFG-NucRemovalE@Pdg=1000030060": 0.017,
+              "RFG-NucRemovalE@Pdg=1000060120": 0.025,
+              "RFG-NucRemovalE@Pdg=1000080160": 0.027,
+              "RFG-NucRemovalE@Pdg=1000120240": 0.032,
+              "RFG-NucRemovalE@Pdg=1000180400": 0.0295,
+              "RFG-NucRemovalE@Pdg=1000200400": 0.028,
+              "RFG-NucRemovalE@Pdg=1000220480": 0.03,
+              "RFG-NucRemovalE@Pdg=1000260560": 0.036,
+              "RFG-NucRemovalE@Pdg=1000280580": 0.036,
+              "RFG-NucRemovalE@Pdg=1000822080": 0.044,
+              "RFG-UseParametrization": false
+            }
+          },
+          "integral": {
+            "algorithm": {
+              "config": "Default",
+              "name": "genie::NuclearModelMap"
+            },
+            "bindings": {
+              "LFG-MomentumCutOff": "nuclear::LFG-MomentumCutOff",
+              "LFG-MomentumMax": "nuclear::LFG-MomentumMax",
+              "RFG-NucRemovalE@Pdg=1000180400": "nuclear::RFG-NucRemovalE@Pdg=1000180400",
+              "SRC-Ermv-C": "nuclear::SRC-Ermv-C",
+              "SRC-Ermv-sigma": "nuclear::SRC-Ermv-sigma",
+              "SRC-Fraction": "nuclear::SRC-Fraction"
+            },
+            "children": [
+              {
+                "algorithm": {
+                  "config": "Default",
+                  "name": "genie::LocalFGM"
+                },
+                "registry": {
+                  "CommonParam": "FermiGas",
+                  "DIS-CC-XSecScale": 1.06221,
+                  "FermiMomentumTable": "Default",
+                  "LFG-ForcePositiveErmv": false,
+                  "LFG-MomentumCutOff": 0.7,
+                  "LFG-MomentumDependentErmv": false,
+                  "RES-CC-XSecScale": 0.83873,
+                  "RES-Ma": 1.08896,
+                  "RFG-MomentumCutOff": 0.5,
+                  "RFG-NucRemovalE@Pdg=1000030060": 0.017,
+                  "RFG-NucRemovalE@Pdg=1000060120": 0.025,
+                  "RFG-NucRemovalE@Pdg=1000080160": 0.027,
+                  "RFG-NucRemovalE@Pdg=1000120240": 0.032,
+                  "RFG-NucRemovalE@Pdg=1000180400": 0.0295,
+                  "RFG-NucRemovalE@Pdg=1000200400": 0.028,
+                  "RFG-NucRemovalE@Pdg=1000220480": 0.03,
+                  "RFG-NucRemovalE@Pdg=1000260560": 0.036,
+                  "RFG-NucRemovalE@Pdg=1000280580": 0.036,
+                  "RFG-NucRemovalE@Pdg=1000822080": 0.044,
+                  "RFG-UseParametrization": false
+                }
+              }
+            ],
+            "registry": {
+              "DIS-CC-XSecScale": 1.06221,
+              "NuclearModel": {
+                "config": "Default",
+                "name": "genie::LocalFGM"
+              },
+              "RES-CC-XSecScale": 0.83873,
+              "RES-Ma": 1.08896
+            }
+          },
+          "pauli_fermi_table": "Default",
+          "schema_version": 1,
+          "spectral_assets": {}
+        },
+        "assets": [],
+        "selectors": {
+          "axial_model": "Dipole",
+          "IntegralNucleonBindingMode": "UseNuclearModel",
+          "DoPauliBlocking": true,
+          "AverageOverNucleons": true,
+          "RPA": true,
+          "Coulomb": true,
+          "PrintDebugData": false,
+          "LindhardLocal": true,
+          "PauliLocal": true,
+          "VertexMethod": "density",
+          "RmaxMode": "VertexGenerator",
+          "XSec-Integrator": "genie::NewQELXSec/Default"
+        },
+        "control_keys": {
+          "vertex_r0": "NUCL-R0",
+          "coulomb_r0": "NUCL-R0",
+          "coulomb_scale": "CoulombScale",
+          "influence_cutoff": "IntegralNuclearInfluenceCutoffEnergy",
+          "qvalue_shift": null
+        },
+        "parameters": {
+          "BBA07-Gep-a1": -0.24,
+          "BBA07-Gep-b1": 10.98,
+          "BBA07-Gep-b2": 12.82,
+          "BBA07-Gep-b3": 21.97,
+          "BBA07-Gmp-a1": 0.1717,
+          "BBA07-Gmp-b1": 11.26,
+          "BBA07-Gmp-b2": 19.32,
+          "BBA07-Gmp-b3": 8.33,
+          "BBA07-Gep-p1": 1,
+          "BBA07-Gep-p2": 0.9927,
+          "BBA07-Gep-p3": 0.9898,
+          "BBA07-Gep-p4": 0.9975,
+          "BBA07-Gep-p5": 0.9812,
+          "BBA07-Gep-p6": 0.934,
+          "BBA07-Gep-p7": 1,
+          "BBA07-Gmp-p1": 1,
+          "BBA07-Gmp-p2": 1.0011,
+          "BBA07-Gmp-p3": 0.9992,
+          "BBA07-Gmp-p4": 0.9974,
+          "BBA07-Gmp-p5": 1.001,
+          "BBA07-Gmp-p6": 1.0003,
+          "BBA07-Gmp-p7": 1,
+          "BBA07-Gen-p1": 1,
+          "BBA07-Gen-p2": 1.1011,
+          "BBA07-Gen-p3": 1.1392,
+          "BBA07-Gen-p4": 1.0203,
+          "BBA07-Gen-p5": 1.1093,
+          "BBA07-Gen-p6": 1.5429,
+          "BBA07-Gen-p7": 0.9706,
+          "BBA07-Gmn-p1": 1,
+          "BBA07-Gmn-p2": 0.9958,
+          "BBA07-Gmn-p3": 0.9877,
+          "BBA07-Gmn-p4": 1.0193,
+          "BBA07-Gmn-p5": 1.035,
+          "BBA07-Gmn-p6": 0.9164,
+          "BBA07-Gmn-p7": 0.73,
+          "AnomMagnMoment-P": 2.793,
+          "AnomMagnMoment-N": -1.913042,
+          "QEL-Ma": 0.994989,
+          "QEL-FA0": -1.267,
+          "CabibboAngle": 0.227780466682,
+          "QEL-CC-XSecScale": 1,
+          "nuclear::LFG-MomentumMax": 1.0,
+          "nuclear::LFG-MomentumCutOff": 0.7,
+          "nuclear::SRC-Fraction": 0.0,
+          "nuclear::RFG-NucRemovalE@Pdg=1000180400": 0.0295,
+          "nuclear::SRC-Ermv-C": 0.12,
+          "nuclear::SRC-Ermv-sigma": 0.1,
+          "NUCL-R0": 1.4,
+          "IntegralNuclearInfluenceCutoffEnergy": 10,
+          "CoulombScale": 1.0
+        },
+        "state": {
+          "isobar_mass": 37.223519,
+          "kf_final": 0.0,
+          "kf_initial": 0.0,
+          "momentum": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "nucleus_mass": 37.2155259,
+          "pauli_kf": 0.0,
+          "radius": 0.0,
+          "remnant_mass": 36.2897825,
+          "removal": 0.025
+        },
+        "constants": {
+          "alpha": 0.007297352533285885,
+          "gf": 1.16639e-05,
+          "pion_mass": 0.13957018,
+          "q2_min": 0.0001,
+          "hbarc": 0.19732698040000002,
+          "initial_mass": 0.938272081,
+          "final_mass": 0.939565413,
+          "lepton_mass": 0.1056583745
+        },
+        "rules": {
+          "coarse": {
+            "radius": 2,
+            "momentum": 2,
+            "orientation": 2,
+            "cosine": 8,
+            "azimuth": 8,
+            "cosine_scan": 4,
+            "rpa_scan": 4,
+            "literal_coulomb": true
+          },
+          "fine": {
+            "radius": 3,
+            "momentum": 3,
+            "orientation": 3,
+            "cosine": 12,
+            "azimuth": 12,
+            "cosine_scan": 6,
+            "rpa_scan": 6,
+            "literal_coulomb": true
+          }
+        }
+      }
+    },
+    "1000260560": {
+      "14": {
+        "schema_version": 1,
+        "algorithm": "genie::NievesQELCCPXSec",
+        "configuration": "Dipole",
+        "reference_profile": "G18_10a_02_11b-1000260560-14",
+        "nuclear_inputs": {
+          "fermi_table_default": "Default",
+          "fermi_tables": {
+            "Default": {
+              "path": "FermiMomentumTables.xml",
+              "sha256": "d50cc42cb1c4aa68d2cde6de5526f871f713a1fb545bbf0666ea8b7a48b34381"
+            }
+          },
+          "global": {
+            "algorithm": {
+              "config": "Default",
+              "name": "genie::LocalFGM"
+            },
+            "bindings": {},
+            "children": [],
+            "registry": {
+              "CommonParam": "FermiGas",
+              "DIS-CC-XSecScale": 1.062213,
+              "FermiMomentumTable": "Default",
+              "LFG-ForcePositiveErmv": false,
+              "LFG-MomentumCutOff": 0.7,
+              "LFG-MomentumDependentErmv": false,
+              "RES-CC-XSecScale": 0.83873,
+              "RES-Ma": 1.088962,
+              "RFG-MomentumCutOff": 0.5,
+              "RFG-NucRemovalE@Pdg=1000030060": 0.017,
+              "RFG-NucRemovalE@Pdg=1000060120": 0.025,
+              "RFG-NucRemovalE@Pdg=1000080160": 0.027,
+              "RFG-NucRemovalE@Pdg=1000120240": 0.032,
+              "RFG-NucRemovalE@Pdg=1000180400": 0.0295,
+              "RFG-NucRemovalE@Pdg=1000200400": 0.028,
+              "RFG-NucRemovalE@Pdg=1000220480": 0.03,
+              "RFG-NucRemovalE@Pdg=1000260560": 0.036,
+              "RFG-NucRemovalE@Pdg=1000280580": 0.036,
+              "RFG-NucRemovalE@Pdg=1000822080": 0.044,
+              "RFG-UseParametrization": false
+            }
+          },
+          "integral": {
+            "algorithm": {
+              "config": "Default",
+              "name": "genie::NuclearModelMap"
+            },
+            "bindings": {
+              "LFG-MomentumCutOff": "nuclear::LFG-MomentumCutOff",
+              "LFG-MomentumMax": "nuclear::LFG-MomentumMax",
+              "RFG-NucRemovalE@Pdg=1000260560": "nuclear::RFG-NucRemovalE@Pdg=1000260560",
+              "SRC-Ermv-C": "nuclear::SRC-Ermv-C",
+              "SRC-Ermv-sigma": "nuclear::SRC-Ermv-sigma",
+              "SRC-Fraction": "nuclear::SRC-Fraction"
+            },
+            "children": [
+              {
+                "algorithm": {
+                  "config": "Default",
+                  "name": "genie::LocalFGM"
+                },
+                "registry": {
+                  "CommonParam": "FermiGas",
+                  "DIS-CC-XSecScale": 1.06221,
+                  "FermiMomentumTable": "Default",
+                  "LFG-ForcePositiveErmv": false,
+                  "LFG-MomentumCutOff": 0.7,
+                  "LFG-MomentumDependentErmv": false,
+                  "RES-CC-XSecScale": 0.83873,
+                  "RES-Ma": 1.08896,
+                  "RFG-MomentumCutOff": 0.5,
+                  "RFG-NucRemovalE@Pdg=1000030060": 0.017,
+                  "RFG-NucRemovalE@Pdg=1000060120": 0.025,
+                  "RFG-NucRemovalE@Pdg=1000080160": 0.027,
+                  "RFG-NucRemovalE@Pdg=1000120240": 0.032,
+                  "RFG-NucRemovalE@Pdg=1000180400": 0.0295,
+                  "RFG-NucRemovalE@Pdg=1000200400": 0.028,
+                  "RFG-NucRemovalE@Pdg=1000220480": 0.03,
+                  "RFG-NucRemovalE@Pdg=1000260560": 0.036,
+                  "RFG-NucRemovalE@Pdg=1000280580": 0.036,
+                  "RFG-NucRemovalE@Pdg=1000822080": 0.044,
+                  "RFG-UseParametrization": false
+                }
+              }
+            ],
+            "registry": {
+              "DIS-CC-XSecScale": 1.06221,
+              "NuclearModel": {
+                "config": "Default",
+                "name": "genie::LocalFGM"
+              },
+              "RES-CC-XSecScale": 0.83873,
+              "RES-Ma": 1.08896
+            }
+          },
+          "pauli_fermi_table": "Default",
+          "schema_version": 1,
+          "spectral_assets": {}
+        },
+        "assets": [],
+        "selectors": {
+          "axial_model": "Dipole",
+          "IntegralNucleonBindingMode": "UseNuclearModel",
+          "DoPauliBlocking": true,
+          "AverageOverNucleons": true,
+          "RPA": true,
+          "Coulomb": true,
+          "PrintDebugData": false,
+          "LindhardLocal": true,
+          "PauliLocal": true,
+          "VertexMethod": "density",
+          "RmaxMode": "VertexGenerator",
+          "XSec-Integrator": "genie::NewQELXSec/Default"
+        },
+        "control_keys": {
+          "vertex_r0": "NUCL-R0",
+          "coulomb_r0": "NUCL-R0",
+          "coulomb_scale": "CoulombScale",
+          "influence_cutoff": "IntegralNuclearInfluenceCutoffEnergy",
+          "qvalue_shift": null
+        },
+        "parameters": {
+          "BBA07-Gep-a1": -0.24,
+          "BBA07-Gep-b1": 10.98,
+          "BBA07-Gep-b2": 12.82,
+          "BBA07-Gep-b3": 21.97,
+          "BBA07-Gmp-a1": 0.1717,
+          "BBA07-Gmp-b1": 11.26,
+          "BBA07-Gmp-b2": 19.32,
+          "BBA07-Gmp-b3": 8.33,
+          "BBA07-Gep-p1": 1,
+          "BBA07-Gep-p2": 0.9927,
+          "BBA07-Gep-p3": 0.9898,
+          "BBA07-Gep-p4": 0.9975,
+          "BBA07-Gep-p5": 0.9812,
+          "BBA07-Gep-p6": 0.934,
+          "BBA07-Gep-p7": 1,
+          "BBA07-Gmp-p1": 1,
+          "BBA07-Gmp-p2": 1.0011,
+          "BBA07-Gmp-p3": 0.9992,
+          "BBA07-Gmp-p4": 0.9974,
+          "BBA07-Gmp-p5": 1.001,
+          "BBA07-Gmp-p6": 1.0003,
+          "BBA07-Gmp-p7": 1,
+          "BBA07-Gen-p1": 1,
+          "BBA07-Gen-p2": 1.1011,
+          "BBA07-Gen-p3": 1.1392,
+          "BBA07-Gen-p4": 1.0203,
+          "BBA07-Gen-p5": 1.1093,
+          "BBA07-Gen-p6": 1.5429,
+          "BBA07-Gen-p7": 0.9706,
+          "BBA07-Gmn-p1": 1,
+          "BBA07-Gmn-p2": 0.9958,
+          "BBA07-Gmn-p3": 0.9877,
+          "BBA07-Gmn-p4": 1.0193,
+          "BBA07-Gmn-p5": 1.035,
+          "BBA07-Gmn-p6": 0.9164,
+          "BBA07-Gmn-p7": 0.73,
+          "AnomMagnMoment-P": 2.793,
+          "AnomMagnMoment-N": -1.913042,
+          "QEL-Ma": 0.994989,
+          "QEL-FA0": -1.267,
+          "CabibboAngle": 0.227780466682,
+          "QEL-CC-XSecScale": 1,
+          "nuclear::LFG-MomentumMax": 1.0,
+          "nuclear::LFG-MomentumCutOff": 0.7,
+          "nuclear::SRC-Fraction": 0.0,
+          "nuclear::RFG-NucRemovalE@Pdg=1000260560": 0.036,
+          "nuclear::SRC-Ermv-C": 0.12,
+          "nuclear::SRC-Ermv-sigma": 0.1,
+          "NUCL-R0": 1.4,
+          "IntegralNuclearInfluenceCutoffEnergy": 10,
+          "CoulombScale": 1.0
+        },
+        "state": {
+          "isobar_mass": 52.0938325,
+          "kf_final": 0.0,
+          "kf_initial": 0.0,
+          "momentum": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "nucleus_mass": 52.0897769,
+          "pauli_kf": 0.0,
+          "radius": 0.0,
+          "remnant_mass": 51.1614086,
+          "removal": 0.025
+        },
+        "constants": {
+          "alpha": 0.007297352533285885,
+          "gf": 1.16639e-05,
+          "pion_mass": 0.13957018,
+          "q2_min": 0.0001,
+          "hbarc": 0.19732698040000002,
+          "initial_mass": 0.939565413,
+          "final_mass": 0.938272081,
+          "lepton_mass": 0.1056583745
+        },
+        "rules": {
+          "coarse": {
+            "radius": 4,
+            "momentum": 2,
+            "orientation": 2,
+            "cosine": 8,
+            "azimuth": 8,
+            "cosine_scan": 4,
+            "rpa_scan": 4,
+            "literal_coulomb": true
+          },
+          "fine": {
+            "radius": 8,
+            "momentum": 3,
+            "orientation": 3,
+            "cosine": 12,
+            "azimuth": 12,
+            "cosine_scan": 6,
+            "rpa_scan": 6,
+            "literal_coulomb": true
+          }
+        }
+      },
+      "-14": {
+        "schema_version": 1,
+        "algorithm": "genie::NievesQELCCPXSec",
+        "configuration": "Dipole",
+        "reference_profile": "G18_10a_02_11b-1000260560--14",
+        "nuclear_inputs": {
+          "fermi_table_default": "Default",
+          "fermi_tables": {
+            "Default": {
+              "path": "FermiMomentumTables.xml",
+              "sha256": "d50cc42cb1c4aa68d2cde6de5526f871f713a1fb545bbf0666ea8b7a48b34381"
+            }
+          },
+          "global": {
+            "algorithm": {
+              "config": "Default",
+              "name": "genie::LocalFGM"
+            },
+            "bindings": {},
+            "children": [],
+            "registry": {
+              "CommonParam": "FermiGas",
+              "DIS-CC-XSecScale": 1.062213,
+              "FermiMomentumTable": "Default",
+              "LFG-ForcePositiveErmv": false,
+              "LFG-MomentumCutOff": 0.7,
+              "LFG-MomentumDependentErmv": false,
+              "RES-CC-XSecScale": 0.83873,
+              "RES-Ma": 1.088962,
+              "RFG-MomentumCutOff": 0.5,
+              "RFG-NucRemovalE@Pdg=1000030060": 0.017,
+              "RFG-NucRemovalE@Pdg=1000060120": 0.025,
+              "RFG-NucRemovalE@Pdg=1000080160": 0.027,
+              "RFG-NucRemovalE@Pdg=1000120240": 0.032,
+              "RFG-NucRemovalE@Pdg=1000180400": 0.0295,
+              "RFG-NucRemovalE@Pdg=1000200400": 0.028,
+              "RFG-NucRemovalE@Pdg=1000220480": 0.03,
+              "RFG-NucRemovalE@Pdg=1000260560": 0.036,
+              "RFG-NucRemovalE@Pdg=1000280580": 0.036,
+              "RFG-NucRemovalE@Pdg=1000822080": 0.044,
+              "RFG-UseParametrization": false
+            }
+          },
+          "integral": {
+            "algorithm": {
+              "config": "Default",
+              "name": "genie::NuclearModelMap"
+            },
+            "bindings": {
+              "LFG-MomentumCutOff": "nuclear::LFG-MomentumCutOff",
+              "LFG-MomentumMax": "nuclear::LFG-MomentumMax",
+              "RFG-NucRemovalE@Pdg=1000260560": "nuclear::RFG-NucRemovalE@Pdg=1000260560",
+              "SRC-Ermv-C": "nuclear::SRC-Ermv-C",
+              "SRC-Ermv-sigma": "nuclear::SRC-Ermv-sigma",
+              "SRC-Fraction": "nuclear::SRC-Fraction"
+            },
+            "children": [
+              {
+                "algorithm": {
+                  "config": "Default",
+                  "name": "genie::LocalFGM"
+                },
+                "registry": {
+                  "CommonParam": "FermiGas",
+                  "DIS-CC-XSecScale": 1.06221,
+                  "FermiMomentumTable": "Default",
+                  "LFG-ForcePositiveErmv": false,
+                  "LFG-MomentumCutOff": 0.7,
+                  "LFG-MomentumDependentErmv": false,
+                  "RES-CC-XSecScale": 0.83873,
+                  "RES-Ma": 1.08896,
+                  "RFG-MomentumCutOff": 0.5,
+                  "RFG-NucRemovalE@Pdg=1000030060": 0.017,
+                  "RFG-NucRemovalE@Pdg=1000060120": 0.025,
+                  "RFG-NucRemovalE@Pdg=1000080160": 0.027,
+                  "RFG-NucRemovalE@Pdg=1000120240": 0.032,
+                  "RFG-NucRemovalE@Pdg=1000180400": 0.0295,
+                  "RFG-NucRemovalE@Pdg=1000200400": 0.028,
+                  "RFG-NucRemovalE@Pdg=1000220480": 0.03,
+                  "RFG-NucRemovalE@Pdg=1000260560": 0.036,
+                  "RFG-NucRemovalE@Pdg=1000280580": 0.036,
+                  "RFG-NucRemovalE@Pdg=1000822080": 0.044,
+                  "RFG-UseParametrization": false
+                }
+              }
+            ],
+            "registry": {
+              "DIS-CC-XSecScale": 1.06221,
+              "NuclearModel": {
+                "config": "Default",
+                "name": "genie::LocalFGM"
+              },
+              "RES-CC-XSecScale": 0.83873,
+              "RES-Ma": 1.08896
+            }
+          },
+          "pauli_fermi_table": "Default",
+          "schema_version": 1,
+          "spectral_assets": {}
+        },
+        "assets": [],
+        "selectors": {
+          "axial_model": "Dipole",
+          "IntegralNucleonBindingMode": "UseNuclearModel",
+          "DoPauliBlocking": true,
+          "AverageOverNucleons": true,
+          "RPA": true,
+          "Coulomb": true,
+          "PrintDebugData": false,
+          "LindhardLocal": true,
+          "PauliLocal": true,
+          "VertexMethod": "density",
+          "RmaxMode": "VertexGenerator",
+          "XSec-Integrator": "genie::NewQELXSec/Default"
+        },
+        "control_keys": {
+          "vertex_r0": "NUCL-R0",
+          "coulomb_r0": "NUCL-R0",
+          "coulomb_scale": "CoulombScale",
+          "influence_cutoff": "IntegralNuclearInfluenceCutoffEnergy",
+          "qvalue_shift": null
+        },
+        "parameters": {
+          "BBA07-Gep-a1": -0.24,
+          "BBA07-Gep-b1": 10.98,
+          "BBA07-Gep-b2": 12.82,
+          "BBA07-Gep-b3": 21.97,
+          "BBA07-Gmp-a1": 0.1717,
+          "BBA07-Gmp-b1": 11.26,
+          "BBA07-Gmp-b2": 19.32,
+          "BBA07-Gmp-b3": 8.33,
+          "BBA07-Gep-p1": 1,
+          "BBA07-Gep-p2": 0.9927,
+          "BBA07-Gep-p3": 0.9898,
+          "BBA07-Gep-p4": 0.9975,
+          "BBA07-Gep-p5": 0.9812,
+          "BBA07-Gep-p6": 0.934,
+          "BBA07-Gep-p7": 1,
+          "BBA07-Gmp-p1": 1,
+          "BBA07-Gmp-p2": 1.0011,
+          "BBA07-Gmp-p3": 0.9992,
+          "BBA07-Gmp-p4": 0.9974,
+          "BBA07-Gmp-p5": 1.001,
+          "BBA07-Gmp-p6": 1.0003,
+          "BBA07-Gmp-p7": 1,
+          "BBA07-Gen-p1": 1,
+          "BBA07-Gen-p2": 1.1011,
+          "BBA07-Gen-p3": 1.1392,
+          "BBA07-Gen-p4": 1.0203,
+          "BBA07-Gen-p5": 1.1093,
+          "BBA07-Gen-p6": 1.5429,
+          "BBA07-Gen-p7": 0.9706,
+          "BBA07-Gmn-p1": 1,
+          "BBA07-Gmn-p2": 0.9958,
+          "BBA07-Gmn-p3": 0.9877,
+          "BBA07-Gmn-p4": 1.0193,
+          "BBA07-Gmn-p5": 1.035,
+          "BBA07-Gmn-p6": 0.9164,
+          "BBA07-Gmn-p7": 0.73,
+          "AnomMagnMoment-P": 2.793,
+          "AnomMagnMoment-N": -1.913042,
+          "QEL-Ma": 0.994989,
+          "QEL-FA0": -1.267,
+          "CabibboAngle": 0.227780466682,
+          "QEL-CC-XSecScale": 1,
+          "nuclear::LFG-MomentumMax": 1.0,
+          "nuclear::LFG-MomentumCutOff": 0.7,
+          "nuclear::SRC-Fraction": 0.0,
+          "nuclear::RFG-NucRemovalE@Pdg=1000260560": 0.036,
+          "nuclear::SRC-Ermv-C": 0.12,
+          "nuclear::SRC-Ermv-sigma": 0.1,
+          "NUCL-R0": 1.4,
+          "IntegralNuclearInfluenceCutoffEnergy": 10,
+          "CoulombScale": 1.0
+        },
+        "state": {
+          "isobar_mass": 52.0939835,
+          "kf_final": 0.0,
+          "kf_initial": 0.0,
+          "momentum": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "nucleus_mass": 52.0897769,
+          "pauli_kf": 0.0,
+          "radius": 0.0,
+          "remnant_mass": 51.1616885,
+          "removal": 0.025
+        },
+        "constants": {
+          "alpha": 0.007297352533285885,
+          "gf": 1.16639e-05,
+          "pion_mass": 0.13957018,
+          "q2_min": 0.0001,
+          "hbarc": 0.19732698040000002,
+          "initial_mass": 0.938272081,
+          "final_mass": 0.939565413,
+          "lepton_mass": 0.1056583745
+        },
+        "rules": {
+          "coarse": {
+            "radius": 2,
+            "momentum": 2,
+            "orientation": 2,
+            "cosine": 8,
+            "azimuth": 8,
+            "cosine_scan": 4,
+            "rpa_scan": 4,
+            "literal_coulomb": true
+          },
+          "fine": {
+            "radius": 3,
+            "momentum": 3,
+            "orientation": 3,
+            "cosine": 12,
+            "azimuth": 12,
+            "cosine_scan": 6,
+            "rpa_scan": 6,
+            "literal_coulomb": true
+          }
+        }
+      }
+    }
+  },
+  "AR23_20i_00_000": {
+    "1000060120": {
+      "-14": {
+        "schema_version": 1,
+        "algorithm": "genie::NievesQELCCPXSec",
+        "configuration": "ZExp",
+        "reference_profile": "AR23_20i_00_000-1000060120--14",
+        "nuclear_inputs": {
+          "fermi_table_default": "SuSA",
+          "fermi_tables": {
+            "SuSA": {
+              "path": "FermiMomentumTables.xml",
+              "sha256": "d50cc42cb1c4aa68d2cde6de5526f871f713a1fb545bbf0666ea8b7a48b34381"
+            }
+          },
+          "global": {
+            "algorithm": {
+              "config": "SpectralFunctionLikeWithCorrelation",
+              "name": "genie::LocalFGM"
+            },
+            "bindings": {},
+            "children": [],
+            "registry": {
+              "CommonParam": "FermiGas",
+              "DIS-XSecScale": 1.062213,
+              "FermiMomentumTable": "SuSA",
+              "LFG-ForcePositiveErmv": true,
+              "LFG-MomentumCutOff": 0.7,
+              "LFG-MomentumDependentErmv": true,
+              "RES-CC-XSecScale": 0.83873,
+              "RES-Ma": 1.088962,
+              "RFG-MomentumCutOff": 0.0001,
+              "RFG-NucRemovalE@Pdg=1000020040": 0.01,
+              "RFG-NucRemovalE@Pdg=1000030060": 0.01,
+              "RFG-NucRemovalE@Pdg=1000060120": 0.01,
+              "RFG-NucRemovalE@Pdg=1000080160": 0.01,
+              "RFG-NucRemovalE@Pdg=1000120240": 0.01,
+              "RFG-NucRemovalE@Pdg=1000180400": 0.01,
+              "RFG-NucRemovalE@Pdg=1000200400": 0.01,
+              "RFG-NucRemovalE@Pdg=1000260560": 0.01,
+              "RFG-NucRemovalE@Pdg=1000280580": 0.01,
+              "RFG-NucRemovalE@Pdg=1000501190": 0.01,
+              "RFG-NucRemovalE@Pdg=1000791970": 0.01,
+              "RFG-NucRemovalE@Pdg=1000822080": 0.01,
+              "RFG-UseParametrization": false,
+              "SRC-Fraction": 0.12
+            }
+          },
+          "integral": {
+            "algorithm": {
+              "config": "Default",
+              "name": "genie::NuclearModelMap"
+            },
+            "bindings": {
+              "LFG-MomentumCutOff": "nuclear::LFG-MomentumCutOff",
+              "LFG-MomentumMax": "nuclear::LFG-MomentumMax",
+              "RFG-NucRemovalE@Pdg=1000060120": "nuclear::RFG-NucRemovalE@Pdg=1000060120",
+              "SRC-Ermv-C": "nuclear::SRC-Ermv-C",
+              "SRC-Ermv-sigma": "nuclear::SRC-Ermv-sigma",
+              "SRC-Fraction": "nuclear::SRC-Fraction"
+            },
+            "children": [
+              {
+                "algorithm": {
+                  "config": "SpectralFunctionLikeWithCorrelation",
+                  "name": "genie::LocalFGM"
+                },
+                "registry": {
+                  "CommonParam": "FermiGas",
+                  "DIS-XSecScale": 1.06221,
+                  "FermiMomentumTable": "SuSA",
+                  "LFG-ForcePositiveErmv": true,
+                  "LFG-MomentumCutOff": 0.7,
+                  "LFG-MomentumDependentErmv": true,
+                  "RES-CC-XSecScale": 0.83873,
+                  "RES-Ma": 1.08896,
+                  "RFG-MomentumCutOff": 0.0001,
+                  "RFG-NucRemovalE@Pdg=1000020040": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000030060": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000060120": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000080160": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000120240": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000180400": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000200400": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000260560": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000280580": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000501190": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000791970": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000822080": 0.01,
+                  "RFG-UseParametrization": false,
+                  "SRC-Fraction": 0.12
+                }
+              }
+            ],
+            "registry": {
+              "DIS-XSecScale": 1.06221,
+              "NuclearModel": {
+                "config": "SpectralFunctionLikeWithCorrelation",
+                "name": "genie::LocalFGM"
+              },
+              "RES-CC-XSecScale": 0.83873,
+              "RES-Ma": 1.08896
+            }
+          },
+          "pauli_fermi_table": "SuSA",
+          "schema_version": 1,
+          "spectral_assets": {}
+        },
+        "assets": [],
+        "selectors": {
+          "axial_model": "ZExp",
+          "IntegralNucleonBindingMode": "UseNuclearModel",
+          "DoPauliBlocking": true,
+          "AverageOverNucleons": true,
+          "RPA": true,
+          "Coulomb": true,
+          "PrintDebugData": false,
+          "LindhardLocal": true,
+          "PauliLocal": true,
+          "VertexMethod": "density",
+          "RmaxMode": "VertexGenerator",
+          "XSec-Integrator": "genie::NewQELXSec/Default",
+          "QEL-Kmax": 4,
+          "QEL-Q4limit": true
+        },
+        "control_keys": {
+          "vertex_r0": "NUCL-R0",
+          "coulomb_r0": "NUCL-R0",
+          "coulomb_scale": "CoulombScale",
+          "influence_cutoff": "IntegralNuclearInfluenceCutoffEnergy",
+          "qvalue_shift": null
+        },
+        "parameters": {
+          "BBA07-Gep-a1": -0.24,
+          "BBA07-Gep-b1": 10.98,
+          "BBA07-Gep-b2": 12.82,
+          "BBA07-Gep-b3": 21.97,
+          "BBA07-Gmp-a1": 0.1717,
+          "BBA07-Gmp-b1": 11.26,
+          "BBA07-Gmp-b2": 19.32,
+          "BBA07-Gmp-b3": 8.33,
+          "BBA07-Gep-p1": 1,
+          "BBA07-Gep-p2": 0.9927,
+          "BBA07-Gep-p3": 0.9898,
+          "BBA07-Gep-p4": 0.9975,
+          "BBA07-Gep-p5": 0.9812,
+          "BBA07-Gep-p6": 0.934,
+          "BBA07-Gep-p7": 1,
+          "BBA07-Gmp-p1": 1,
+          "BBA07-Gmp-p2": 1.0011,
+          "BBA07-Gmp-p3": 0.9992,
+          "BBA07-Gmp-p4": 0.9974,
+          "BBA07-Gmp-p5": 1.001,
+          "BBA07-Gmp-p6": 1.0003,
+          "BBA07-Gmp-p7": 1,
+          "BBA07-Gen-p1": 1,
+          "BBA07-Gen-p2": 1.1011,
+          "BBA07-Gen-p3": 1.1392,
+          "BBA07-Gen-p4": 1.0203,
+          "BBA07-Gen-p5": 1.1093,
+          "BBA07-Gen-p6": 1.5429,
+          "BBA07-Gen-p7": 0.9706,
+          "BBA07-Gmn-p1": 1,
+          "BBA07-Gmn-p2": 0.9958,
+          "BBA07-Gmn-p3": 0.9877,
+          "BBA07-Gmn-p4": 1.0193,
+          "BBA07-Gmn-p5": 1.035,
+          "BBA07-Gmn-p6": 0.9164,
+          "BBA07-Gmn-p7": 0.73,
+          "AnomMagnMoment-P": 2.793,
+          "AnomMagnMoment-N": -1.913042,
+          "QEL-T0": -0.28,
+          "QEL-Tcut": 0.1764,
+          "QEL-FA0": -1.267,
+          "QEL-Z_A1": 2.3,
+          "QEL-Z_A2": -0.6,
+          "QEL-Z_A3": -3.8,
+          "QEL-Z_A4": 2.3,
+          "CabibboAngle": 0.227780466682,
+          "QEL-CC-XSecScale": 1,
+          "nuclear::LFG-MomentumMax": 1.0,
+          "nuclear::LFG-MomentumCutOff": 0.7,
+          "nuclear::SRC-Fraction": 0.12,
+          "nuclear::RFG-NucRemovalE@Pdg=1000060120": 0.01,
+          "nuclear::SRC-Ermv-C": 0.12,
+          "nuclear::SRC-Ermv-sigma": 0.1,
+          "NUCL-R0": 1.4,
+          "IntegralNuclearInfluenceCutoffEnergy": 10,
+          "CoulombScale": 1.0
+        },
+        "state": {
+          "isobar_mass": 11.1887436,
+          "kf_final": 0.0,
+          "kf_initial": 0.0,
+          "momentum": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "nucleus_mass": 11.1748631,
+          "pauli_kf": 0.0,
+          "radius": 0.0,
+          "remnant_mass": 10.2525479,
+          "removal": 0.025
+        },
+        "constants": {
+          "alpha": 0.007297352533285885,
+          "gf": 1.16639e-05,
+          "pion_mass": 0.13957018,
+          "q2_min": 0.0001,
+          "hbarc": 0.19732698040000002,
+          "initial_mass": 0.938272081,
+          "final_mass": 0.939565413,
+          "lepton_mass": 0.1056583745
+        },
+        "rules": {
+          "coarse": {
+            "radius": 2,
+            "momentum": 2,
+            "orientation": 2,
+            "cosine": 8,
+            "azimuth": 8,
+            "cosine_scan": 4,
+            "rpa_scan": 4,
+            "literal_coulomb": true
+          },
+          "fine": {
+            "radius": 3,
+            "momentum": 3,
+            "orientation": 3,
+            "cosine": 12,
+            "azimuth": 12,
+            "cosine_scan": 6,
+            "rpa_scan": 6,
+            "literal_coulomb": true
+          }
+        }
+      },
+      "14": {
+        "schema_version": 1,
+        "algorithm": "genie::NievesQELCCPXSec",
+        "configuration": "ZExp",
+        "reference_profile": "AR23_20i_00_000/C12/numu-CC/1GeV/ZExp/ForcePositive/RPA+Coulomb",
+        "generated_g24_source_rule": true,
+        "generated_g24_literal_coulomb_scale": true,
+        "generated_g24_literal_coulomb_source_mix": true,
+        "parameters": {
+          "nuclear::SRC-Fraction": 0.12,
+          "nuclear::LFG-MomentumCutOff": 0.7,
+          "CoulombScale": 1.0
+        }
+      }
+    },
+    "1000180400": {
+      "14": {
+        "schema_version": 1,
+        "algorithm": "genie::NievesQELCCPXSec",
+        "configuration": "ZExp",
+        "reference_profile": "AR23_20i_00_000-1000180400-14",
+        "nuclear_inputs": {
+          "fermi_table_default": "SuSA",
+          "fermi_tables": {
+            "SuSA": {
+              "path": "FermiMomentumTables.xml",
+              "sha256": "d50cc42cb1c4aa68d2cde6de5526f871f713a1fb545bbf0666ea8b7a48b34381"
+            }
+          },
+          "global": {
+            "algorithm": {
+              "config": "SpectralFunctionLikeWithCorrelation",
+              "name": "genie::LocalFGM"
+            },
+            "bindings": {},
+            "children": [],
+            "registry": {
+              "CommonParam": "FermiGas",
+              "DIS-XSecScale": 1.062213,
+              "FermiMomentumTable": "SuSA",
+              "LFG-ForcePositiveErmv": true,
+              "LFG-MomentumCutOff": 0.7,
+              "LFG-MomentumDependentErmv": true,
+              "RES-CC-XSecScale": 0.83873,
+              "RES-Ma": 1.088962,
+              "RFG-MomentumCutOff": 0.0001,
+              "RFG-NucRemovalE@Pdg=1000020040": 0.01,
+              "RFG-NucRemovalE@Pdg=1000030060": 0.01,
+              "RFG-NucRemovalE@Pdg=1000060120": 0.01,
+              "RFG-NucRemovalE@Pdg=1000080160": 0.01,
+              "RFG-NucRemovalE@Pdg=1000120240": 0.01,
+              "RFG-NucRemovalE@Pdg=1000180400": 0.01,
+              "RFG-NucRemovalE@Pdg=1000200400": 0.01,
+              "RFG-NucRemovalE@Pdg=1000260560": 0.01,
+              "RFG-NucRemovalE@Pdg=1000280580": 0.01,
+              "RFG-NucRemovalE@Pdg=1000501190": 0.01,
+              "RFG-NucRemovalE@Pdg=1000791970": 0.01,
+              "RFG-NucRemovalE@Pdg=1000822080": 0.01,
+              "RFG-UseParametrization": false,
+              "SRC-Fraction": 0.12
+            }
+          },
+          "integral": {
+            "algorithm": {
+              "config": "Default",
+              "name": "genie::NuclearModelMap"
+            },
+            "bindings": {
+              "LFG-MomentumCutOff": "nuclear::LFG-MomentumCutOff",
+              "LFG-MomentumMax": "nuclear::LFG-MomentumMax",
+              "RFG-NucRemovalE@Pdg=1000180400": "nuclear::RFG-NucRemovalE@Pdg=1000180400",
+              "SRC-Ermv-C": "nuclear::SRC-Ermv-C",
+              "SRC-Ermv-sigma": "nuclear::SRC-Ermv-sigma",
+              "SRC-Fraction": "nuclear::SRC-Fraction"
+            },
+            "children": [
+              {
+                "algorithm": {
+                  "config": "SpectralFunctionLikeWithCorrelation",
+                  "name": "genie::LocalFGM"
+                },
+                "registry": {
+                  "CommonParam": "FermiGas",
+                  "DIS-XSecScale": 1.06221,
+                  "FermiMomentumTable": "SuSA",
+                  "LFG-ForcePositiveErmv": true,
+                  "LFG-MomentumCutOff": 0.7,
+                  "LFG-MomentumDependentErmv": true,
+                  "RES-CC-XSecScale": 0.83873,
+                  "RES-Ma": 1.08896,
+                  "RFG-MomentumCutOff": 0.0001,
+                  "RFG-NucRemovalE@Pdg=1000020040": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000030060": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000060120": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000080160": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000120240": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000180400": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000200400": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000260560": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000280580": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000501190": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000791970": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000822080": 0.01,
+                  "RFG-UseParametrization": false,
+                  "SRC-Fraction": 0.12
+                }
+              }
+            ],
+            "registry": {
+              "DIS-XSecScale": 1.06221,
+              "NuclearModel": {
+                "config": "SpectralFunctionLikeWithCorrelation",
+                "name": "genie::LocalFGM"
+              },
+              "RES-CC-XSecScale": 0.83873,
+              "RES-Ma": 1.08896
+            }
+          },
+          "pauli_fermi_table": "SuSA",
+          "schema_version": 1,
+          "spectral_assets": {}
+        },
+        "assets": [],
+        "selectors": {
+          "axial_model": "ZExp",
+          "IntegralNucleonBindingMode": "UseNuclearModel",
+          "DoPauliBlocking": true,
+          "AverageOverNucleons": true,
+          "RPA": true,
+          "Coulomb": true,
+          "PrintDebugData": false,
+          "LindhardLocal": true,
+          "PauliLocal": true,
+          "VertexMethod": "density",
+          "RmaxMode": "VertexGenerator",
+          "XSec-Integrator": "genie::NewQELXSec/Default",
+          "QEL-Kmax": 4,
+          "QEL-Q4limit": true
+        },
+        "control_keys": {
+          "vertex_r0": "NUCL-R0",
+          "coulomb_r0": "NUCL-R0",
+          "coulomb_scale": "CoulombScale",
+          "influence_cutoff": "IntegralNuclearInfluenceCutoffEnergy",
+          "qvalue_shift": null
+        },
+        "parameters": {
+          "BBA07-Gep-a1": -0.24,
+          "BBA07-Gep-b1": 10.98,
+          "BBA07-Gep-b2": 12.82,
+          "BBA07-Gep-b3": 21.97,
+          "BBA07-Gmp-a1": 0.1717,
+          "BBA07-Gmp-b1": 11.26,
+          "BBA07-Gmp-b2": 19.32,
+          "BBA07-Gmp-b3": 8.33,
+          "BBA07-Gep-p1": 1,
+          "BBA07-Gep-p2": 0.9927,
+          "BBA07-Gep-p3": 0.9898,
+          "BBA07-Gep-p4": 0.9975,
+          "BBA07-Gep-p5": 0.9812,
+          "BBA07-Gep-p6": 0.934,
+          "BBA07-Gep-p7": 1,
+          "BBA07-Gmp-p1": 1,
+          "BBA07-Gmp-p2": 1.0011,
+          "BBA07-Gmp-p3": 0.9992,
+          "BBA07-Gmp-p4": 0.9974,
+          "BBA07-Gmp-p5": 1.001,
+          "BBA07-Gmp-p6": 1.0003,
+          "BBA07-Gmp-p7": 1,
+          "BBA07-Gen-p1": 1,
+          "BBA07-Gen-p2": 1.1011,
+          "BBA07-Gen-p3": 1.1392,
+          "BBA07-Gen-p4": 1.0203,
+          "BBA07-Gen-p5": 1.1093,
+          "BBA07-Gen-p6": 1.5429,
+          "BBA07-Gen-p7": 0.9706,
+          "BBA07-Gmn-p1": 1,
+          "BBA07-Gmn-p2": 0.9958,
+          "BBA07-Gmn-p3": 0.9877,
+          "BBA07-Gmn-p4": 1.0193,
+          "BBA07-Gmn-p5": 1.035,
+          "BBA07-Gmn-p6": 0.9164,
+          "BBA07-Gmn-p7": 0.73,
+          "AnomMagnMoment-P": 2.793,
+          "AnomMagnMoment-N": -1.913042,
+          "QEL-T0": -0.28,
+          "QEL-Tcut": 0.1764,
+          "QEL-FA0": -1.267,
+          "QEL-Z_A1": 2.3,
+          "QEL-Z_A2": -0.6,
+          "QEL-Z_A3": -3.8,
+          "QEL-Z_A4": 2.3,
+          "CabibboAngle": 0.227780466682,
+          "QEL-CC-XSecScale": 1,
+          "nuclear::LFG-MomentumMax": 1.0,
+          "nuclear::LFG-MomentumCutOff": 0.7,
+          "nuclear::SRC-Fraction": 0.12,
+          "nuclear::RFG-NucRemovalE@Pdg=1000180400": 0.01,
+          "nuclear::SRC-Ermv-C": 0.12,
+          "nuclear::SRC-Ermv-sigma": 0.1,
+          "NUCL-R0": 1.4,
+          "IntegralNuclearInfluenceCutoffEnergy": 10,
+          "CoulombScale": 1.0
+        },
+        "state": {
+          "isobar_mass": 37.2165193,
+          "kf_final": 0.0,
+          "kf_initial": 0.0,
+          "momentum": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "nucleus_mass": 37.2155259,
+          "pauli_kf": 0.0,
+          "radius": 0.0,
+          "remnant_mass": 36.2858295,
+          "removal": 0.025
+        },
+        "constants": {
+          "alpha": 0.007297352533285885,
+          "gf": 1.16639e-05,
+          "pion_mass": 0.13957018,
+          "q2_min": 0.0001,
+          "hbarc": 0.19732698040000002,
+          "initial_mass": 0.939565413,
+          "final_mass": 0.938272081,
+          "lepton_mass": 0.1056583745
+        },
+        "rules": {
+          "coarse": {
+            "radius": 2,
+            "momentum": 2,
+            "orientation": 2,
+            "cosine": 8,
+            "azimuth": 8,
+            "cosine_scan": 4,
+            "rpa_scan": 4,
+            "literal_coulomb": true
+          },
+          "fine": {
+            "radius": 3,
+            "momentum": 3,
+            "orientation": 3,
+            "cosine": 12,
+            "azimuth": 12,
+            "cosine_scan": 6,
+            "rpa_scan": 6,
+            "literal_coulomb": true
+          }
+        }
+      },
+      "-14": {
+        "schema_version": 1,
+        "algorithm": "genie::NievesQELCCPXSec",
+        "configuration": "ZExp",
+        "reference_profile": "AR23_20i_00_000-1000180400--14",
+        "nuclear_inputs": {
+          "fermi_table_default": "SuSA",
+          "fermi_tables": {
+            "SuSA": {
+              "path": "FermiMomentumTables.xml",
+              "sha256": "d50cc42cb1c4aa68d2cde6de5526f871f713a1fb545bbf0666ea8b7a48b34381"
+            }
+          },
+          "global": {
+            "algorithm": {
+              "config": "SpectralFunctionLikeWithCorrelation",
+              "name": "genie::LocalFGM"
+            },
+            "bindings": {},
+            "children": [],
+            "registry": {
+              "CommonParam": "FermiGas",
+              "DIS-XSecScale": 1.062213,
+              "FermiMomentumTable": "SuSA",
+              "LFG-ForcePositiveErmv": true,
+              "LFG-MomentumCutOff": 0.7,
+              "LFG-MomentumDependentErmv": true,
+              "RES-CC-XSecScale": 0.83873,
+              "RES-Ma": 1.088962,
+              "RFG-MomentumCutOff": 0.0001,
+              "RFG-NucRemovalE@Pdg=1000020040": 0.01,
+              "RFG-NucRemovalE@Pdg=1000030060": 0.01,
+              "RFG-NucRemovalE@Pdg=1000060120": 0.01,
+              "RFG-NucRemovalE@Pdg=1000080160": 0.01,
+              "RFG-NucRemovalE@Pdg=1000120240": 0.01,
+              "RFG-NucRemovalE@Pdg=1000180400": 0.01,
+              "RFG-NucRemovalE@Pdg=1000200400": 0.01,
+              "RFG-NucRemovalE@Pdg=1000260560": 0.01,
+              "RFG-NucRemovalE@Pdg=1000280580": 0.01,
+              "RFG-NucRemovalE@Pdg=1000501190": 0.01,
+              "RFG-NucRemovalE@Pdg=1000791970": 0.01,
+              "RFG-NucRemovalE@Pdg=1000822080": 0.01,
+              "RFG-UseParametrization": false,
+              "SRC-Fraction": 0.12
+            }
+          },
+          "integral": {
+            "algorithm": {
+              "config": "Default",
+              "name": "genie::NuclearModelMap"
+            },
+            "bindings": {
+              "LFG-MomentumCutOff": "nuclear::LFG-MomentumCutOff",
+              "LFG-MomentumMax": "nuclear::LFG-MomentumMax",
+              "RFG-NucRemovalE@Pdg=1000180400": "nuclear::RFG-NucRemovalE@Pdg=1000180400",
+              "SRC-Ermv-C": "nuclear::SRC-Ermv-C",
+              "SRC-Ermv-sigma": "nuclear::SRC-Ermv-sigma",
+              "SRC-Fraction": "nuclear::SRC-Fraction"
+            },
+            "children": [
+              {
+                "algorithm": {
+                  "config": "SpectralFunctionLikeWithCorrelation",
+                  "name": "genie::LocalFGM"
+                },
+                "registry": {
+                  "CommonParam": "FermiGas",
+                  "DIS-XSecScale": 1.06221,
+                  "FermiMomentumTable": "SuSA",
+                  "LFG-ForcePositiveErmv": true,
+                  "LFG-MomentumCutOff": 0.7,
+                  "LFG-MomentumDependentErmv": true,
+                  "RES-CC-XSecScale": 0.83873,
+                  "RES-Ma": 1.08896,
+                  "RFG-MomentumCutOff": 0.0001,
+                  "RFG-NucRemovalE@Pdg=1000020040": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000030060": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000060120": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000080160": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000120240": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000180400": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000200400": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000260560": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000280580": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000501190": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000791970": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000822080": 0.01,
+                  "RFG-UseParametrization": false,
+                  "SRC-Fraction": 0.12
+                }
+              }
+            ],
+            "registry": {
+              "DIS-XSecScale": 1.06221,
+              "NuclearModel": {
+                "config": "SpectralFunctionLikeWithCorrelation",
+                "name": "genie::LocalFGM"
+              },
+              "RES-CC-XSecScale": 0.83873,
+              "RES-Ma": 1.08896
+            }
+          },
+          "pauli_fermi_table": "SuSA",
+          "schema_version": 1,
+          "spectral_assets": {}
+        },
+        "assets": [],
+        "selectors": {
+          "axial_model": "ZExp",
+          "IntegralNucleonBindingMode": "UseNuclearModel",
+          "DoPauliBlocking": true,
+          "AverageOverNucleons": true,
+          "RPA": true,
+          "Coulomb": true,
+          "PrintDebugData": false,
+          "LindhardLocal": true,
+          "PauliLocal": true,
+          "VertexMethod": "density",
+          "RmaxMode": "VertexGenerator",
+          "XSec-Integrator": "genie::NewQELXSec/Default",
+          "QEL-Kmax": 4,
+          "QEL-Q4limit": true
+        },
+        "control_keys": {
+          "vertex_r0": "NUCL-R0",
+          "coulomb_r0": "NUCL-R0",
+          "coulomb_scale": "CoulombScale",
+          "influence_cutoff": "IntegralNuclearInfluenceCutoffEnergy",
+          "qvalue_shift": null
+        },
+        "parameters": {
+          "BBA07-Gep-a1": -0.24,
+          "BBA07-Gep-b1": 10.98,
+          "BBA07-Gep-b2": 12.82,
+          "BBA07-Gep-b3": 21.97,
+          "BBA07-Gmp-a1": 0.1717,
+          "BBA07-Gmp-b1": 11.26,
+          "BBA07-Gmp-b2": 19.32,
+          "BBA07-Gmp-b3": 8.33,
+          "BBA07-Gep-p1": 1,
+          "BBA07-Gep-p2": 0.9927,
+          "BBA07-Gep-p3": 0.9898,
+          "BBA07-Gep-p4": 0.9975,
+          "BBA07-Gep-p5": 0.9812,
+          "BBA07-Gep-p6": 0.934,
+          "BBA07-Gep-p7": 1,
+          "BBA07-Gmp-p1": 1,
+          "BBA07-Gmp-p2": 1.0011,
+          "BBA07-Gmp-p3": 0.9992,
+          "BBA07-Gmp-p4": 0.9974,
+          "BBA07-Gmp-p5": 1.001,
+          "BBA07-Gmp-p6": 1.0003,
+          "BBA07-Gmp-p7": 1,
+          "BBA07-Gen-p1": 1,
+          "BBA07-Gen-p2": 1.1011,
+          "BBA07-Gen-p3": 1.1392,
+          "BBA07-Gen-p4": 1.0203,
+          "BBA07-Gen-p5": 1.1093,
+          "BBA07-Gen-p6": 1.5429,
+          "BBA07-Gen-p7": 0.9706,
+          "BBA07-Gmn-p1": 1,
+          "BBA07-Gmn-p2": 0.9958,
+          "BBA07-Gmn-p3": 0.9877,
+          "BBA07-Gmn-p4": 1.0193,
+          "BBA07-Gmn-p5": 1.035,
+          "BBA07-Gmn-p6": 0.9164,
+          "BBA07-Gmn-p7": 0.73,
+          "AnomMagnMoment-P": 2.793,
+          "AnomMagnMoment-N": -1.913042,
+          "QEL-T0": -0.28,
+          "QEL-Tcut": 0.1764,
+          "QEL-FA0": -1.267,
+          "QEL-Z_A1": 2.3,
+          "QEL-Z_A2": -0.6,
+          "QEL-Z_A3": -3.8,
+          "QEL-Z_A4": 2.3,
+          "CabibboAngle": 0.227780466682,
+          "QEL-CC-XSecScale": 1,
+          "nuclear::LFG-MomentumMax": 1.0,
+          "nuclear::LFG-MomentumCutOff": 0.7,
+          "nuclear::SRC-Fraction": 0.12,
+          "nuclear::RFG-NucRemovalE@Pdg=1000180400": 0.01,
+          "nuclear::SRC-Ermv-C": 0.12,
+          "nuclear::SRC-Ermv-sigma": 0.1,
+          "NUCL-R0": 1.4,
+          "IntegralNuclearInfluenceCutoffEnergy": 10,
+          "CoulombScale": 1.0
+        },
+        "state": {
+          "isobar_mass": 37.223519,
+          "kf_final": 0.0,
+          "kf_initial": 0.0,
+          "momentum": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "nucleus_mass": 37.2155259,
+          "pauli_kf": 0.0,
+          "radius": 0.0,
+          "remnant_mass": 36.2897825,
+          "removal": 0.025
+        },
+        "constants": {
+          "alpha": 0.007297352533285885,
+          "gf": 1.16639e-05,
+          "pion_mass": 0.13957018,
+          "q2_min": 0.0001,
+          "hbarc": 0.19732698040000002,
+          "initial_mass": 0.938272081,
+          "final_mass": 0.939565413,
+          "lepton_mass": 0.1056583745
+        },
+        "rules": {
+          "coarse": {
+            "radius": 2,
+            "momentum": 2,
+            "orientation": 2,
+            "cosine": 8,
+            "azimuth": 8,
+            "cosine_scan": 4,
+            "rpa_scan": 4,
+            "literal_coulomb": true
+          },
+          "fine": {
+            "radius": 3,
+            "momentum": 3,
+            "orientation": 3,
+            "cosine": 12,
+            "azimuth": 12,
+            "cosine_scan": 6,
+            "rpa_scan": 6,
+            "literal_coulomb": true
+          }
+        }
+      }
+    },
+    "1000260560": {
+      "14": {
+        "schema_version": 1,
+        "algorithm": "genie::NievesQELCCPXSec",
+        "configuration": "ZExp",
+        "reference_profile": "AR23_20i_00_000-1000260560-14",
+        "nuclear_inputs": {
+          "fermi_table_default": "SuSA",
+          "fermi_tables": {
+            "SuSA": {
+              "path": "FermiMomentumTables.xml",
+              "sha256": "d50cc42cb1c4aa68d2cde6de5526f871f713a1fb545bbf0666ea8b7a48b34381"
+            }
+          },
+          "global": {
+            "algorithm": {
+              "config": "SpectralFunctionLikeWithCorrelation",
+              "name": "genie::LocalFGM"
+            },
+            "bindings": {},
+            "children": [],
+            "registry": {
+              "CommonParam": "FermiGas",
+              "DIS-XSecScale": 1.062213,
+              "FermiMomentumTable": "SuSA",
+              "LFG-ForcePositiveErmv": true,
+              "LFG-MomentumCutOff": 0.7,
+              "LFG-MomentumDependentErmv": true,
+              "RES-CC-XSecScale": 0.83873,
+              "RES-Ma": 1.088962,
+              "RFG-MomentumCutOff": 0.0001,
+              "RFG-NucRemovalE@Pdg=1000020040": 0.01,
+              "RFG-NucRemovalE@Pdg=1000030060": 0.01,
+              "RFG-NucRemovalE@Pdg=1000060120": 0.01,
+              "RFG-NucRemovalE@Pdg=1000080160": 0.01,
+              "RFG-NucRemovalE@Pdg=1000120240": 0.01,
+              "RFG-NucRemovalE@Pdg=1000180400": 0.01,
+              "RFG-NucRemovalE@Pdg=1000200400": 0.01,
+              "RFG-NucRemovalE@Pdg=1000260560": 0.01,
+              "RFG-NucRemovalE@Pdg=1000280580": 0.01,
+              "RFG-NucRemovalE@Pdg=1000501190": 0.01,
+              "RFG-NucRemovalE@Pdg=1000791970": 0.01,
+              "RFG-NucRemovalE@Pdg=1000822080": 0.01,
+              "RFG-UseParametrization": false,
+              "SRC-Fraction": 0.12
+            }
+          },
+          "integral": {
+            "algorithm": {
+              "config": "Default",
+              "name": "genie::NuclearModelMap"
+            },
+            "bindings": {
+              "LFG-MomentumCutOff": "nuclear::LFG-MomentumCutOff",
+              "LFG-MomentumMax": "nuclear::LFG-MomentumMax",
+              "RFG-NucRemovalE@Pdg=1000260560": "nuclear::RFG-NucRemovalE@Pdg=1000260560",
+              "SRC-Ermv-C": "nuclear::SRC-Ermv-C",
+              "SRC-Ermv-sigma": "nuclear::SRC-Ermv-sigma",
+              "SRC-Fraction": "nuclear::SRC-Fraction"
+            },
+            "children": [
+              {
+                "algorithm": {
+                  "config": "SpectralFunctionLikeWithCorrelation",
+                  "name": "genie::LocalFGM"
+                },
+                "registry": {
+                  "CommonParam": "FermiGas",
+                  "DIS-XSecScale": 1.06221,
+                  "FermiMomentumTable": "SuSA",
+                  "LFG-ForcePositiveErmv": true,
+                  "LFG-MomentumCutOff": 0.7,
+                  "LFG-MomentumDependentErmv": true,
+                  "RES-CC-XSecScale": 0.83873,
+                  "RES-Ma": 1.08896,
+                  "RFG-MomentumCutOff": 0.0001,
+                  "RFG-NucRemovalE@Pdg=1000020040": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000030060": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000060120": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000080160": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000120240": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000180400": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000200400": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000260560": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000280580": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000501190": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000791970": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000822080": 0.01,
+                  "RFG-UseParametrization": false,
+                  "SRC-Fraction": 0.12
+                }
+              }
+            ],
+            "registry": {
+              "DIS-XSecScale": 1.06221,
+              "NuclearModel": {
+                "config": "SpectralFunctionLikeWithCorrelation",
+                "name": "genie::LocalFGM"
+              },
+              "RES-CC-XSecScale": 0.83873,
+              "RES-Ma": 1.08896
+            }
+          },
+          "pauli_fermi_table": "SuSA",
+          "schema_version": 1,
+          "spectral_assets": {}
+        },
+        "assets": [],
+        "selectors": {
+          "axial_model": "ZExp",
+          "IntegralNucleonBindingMode": "UseNuclearModel",
+          "DoPauliBlocking": true,
+          "AverageOverNucleons": true,
+          "RPA": true,
+          "Coulomb": true,
+          "PrintDebugData": false,
+          "LindhardLocal": true,
+          "PauliLocal": true,
+          "VertexMethod": "density",
+          "RmaxMode": "VertexGenerator",
+          "XSec-Integrator": "genie::NewQELXSec/Default",
+          "QEL-Kmax": 4,
+          "QEL-Q4limit": true
+        },
+        "control_keys": {
+          "vertex_r0": "NUCL-R0",
+          "coulomb_r0": "NUCL-R0",
+          "coulomb_scale": "CoulombScale",
+          "influence_cutoff": "IntegralNuclearInfluenceCutoffEnergy",
+          "qvalue_shift": null
+        },
+        "parameters": {
+          "BBA07-Gep-a1": -0.24,
+          "BBA07-Gep-b1": 10.98,
+          "BBA07-Gep-b2": 12.82,
+          "BBA07-Gep-b3": 21.97,
+          "BBA07-Gmp-a1": 0.1717,
+          "BBA07-Gmp-b1": 11.26,
+          "BBA07-Gmp-b2": 19.32,
+          "BBA07-Gmp-b3": 8.33,
+          "BBA07-Gep-p1": 1,
+          "BBA07-Gep-p2": 0.9927,
+          "BBA07-Gep-p3": 0.9898,
+          "BBA07-Gep-p4": 0.9975,
+          "BBA07-Gep-p5": 0.9812,
+          "BBA07-Gep-p6": 0.934,
+          "BBA07-Gep-p7": 1,
+          "BBA07-Gmp-p1": 1,
+          "BBA07-Gmp-p2": 1.0011,
+          "BBA07-Gmp-p3": 0.9992,
+          "BBA07-Gmp-p4": 0.9974,
+          "BBA07-Gmp-p5": 1.001,
+          "BBA07-Gmp-p6": 1.0003,
+          "BBA07-Gmp-p7": 1,
+          "BBA07-Gen-p1": 1,
+          "BBA07-Gen-p2": 1.1011,
+          "BBA07-Gen-p3": 1.1392,
+          "BBA07-Gen-p4": 1.0203,
+          "BBA07-Gen-p5": 1.1093,
+          "BBA07-Gen-p6": 1.5429,
+          "BBA07-Gen-p7": 0.9706,
+          "BBA07-Gmn-p1": 1,
+          "BBA07-Gmn-p2": 0.9958,
+          "BBA07-Gmn-p3": 0.9877,
+          "BBA07-Gmn-p4": 1.0193,
+          "BBA07-Gmn-p5": 1.035,
+          "BBA07-Gmn-p6": 0.9164,
+          "BBA07-Gmn-p7": 0.73,
+          "AnomMagnMoment-P": 2.793,
+          "AnomMagnMoment-N": -1.913042,
+          "QEL-T0": -0.28,
+          "QEL-Tcut": 0.1764,
+          "QEL-FA0": -1.267,
+          "QEL-Z_A1": 2.3,
+          "QEL-Z_A2": -0.6,
+          "QEL-Z_A3": -3.8,
+          "QEL-Z_A4": 2.3,
+          "CabibboAngle": 0.227780466682,
+          "QEL-CC-XSecScale": 1,
+          "nuclear::LFG-MomentumMax": 1.0,
+          "nuclear::LFG-MomentumCutOff": 0.7,
+          "nuclear::SRC-Fraction": 0.12,
+          "nuclear::RFG-NucRemovalE@Pdg=1000260560": 0.01,
+          "nuclear::SRC-Ermv-C": 0.12,
+          "nuclear::SRC-Ermv-sigma": 0.1,
+          "NUCL-R0": 1.4,
+          "IntegralNuclearInfluenceCutoffEnergy": 10,
+          "CoulombScale": 1.0
+        },
+        "state": {
+          "isobar_mass": 52.0938325,
+          "kf_final": 0.0,
+          "kf_initial": 0.0,
+          "momentum": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "nucleus_mass": 52.0897769,
+          "pauli_kf": 0.0,
+          "radius": 0.0,
+          "remnant_mass": 51.1614086,
+          "removal": 0.025
+        },
+        "constants": {
+          "alpha": 0.007297352533285885,
+          "gf": 1.16639e-05,
+          "pion_mass": 0.13957018,
+          "q2_min": 0.0001,
+          "hbarc": 0.19732698040000002,
+          "initial_mass": 0.939565413,
+          "final_mass": 0.938272081,
+          "lepton_mass": 0.1056583745
+        },
+        "rules": {
+          "coarse": {
+            "radius": 2,
+            "momentum": 2,
+            "orientation": 2,
+            "cosine": 8,
+            "azimuth": 8,
+            "cosine_scan": 4,
+            "rpa_scan": 4,
+            "literal_coulomb": true
+          },
+          "fine": {
+            "radius": 3,
+            "momentum": 3,
+            "orientation": 3,
+            "cosine": 12,
+            "azimuth": 12,
+            "cosine_scan": 6,
+            "rpa_scan": 6,
+            "literal_coulomb": true
+          }
+        }
+      },
+      "-14": {
+        "schema_version": 1,
+        "algorithm": "genie::NievesQELCCPXSec",
+        "configuration": "ZExp",
+        "reference_profile": "AR23_20i_00_000-1000260560--14",
+        "nuclear_inputs": {
+          "fermi_table_default": "SuSA",
+          "fermi_tables": {
+            "SuSA": {
+              "path": "FermiMomentumTables.xml",
+              "sha256": "d50cc42cb1c4aa68d2cde6de5526f871f713a1fb545bbf0666ea8b7a48b34381"
+            }
+          },
+          "global": {
+            "algorithm": {
+              "config": "SpectralFunctionLikeWithCorrelation",
+              "name": "genie::LocalFGM"
+            },
+            "bindings": {},
+            "children": [],
+            "registry": {
+              "CommonParam": "FermiGas",
+              "DIS-XSecScale": 1.062213,
+              "FermiMomentumTable": "SuSA",
+              "LFG-ForcePositiveErmv": true,
+              "LFG-MomentumCutOff": 0.7,
+              "LFG-MomentumDependentErmv": true,
+              "RES-CC-XSecScale": 0.83873,
+              "RES-Ma": 1.088962,
+              "RFG-MomentumCutOff": 0.0001,
+              "RFG-NucRemovalE@Pdg=1000020040": 0.01,
+              "RFG-NucRemovalE@Pdg=1000030060": 0.01,
+              "RFG-NucRemovalE@Pdg=1000060120": 0.01,
+              "RFG-NucRemovalE@Pdg=1000080160": 0.01,
+              "RFG-NucRemovalE@Pdg=1000120240": 0.01,
+              "RFG-NucRemovalE@Pdg=1000180400": 0.01,
+              "RFG-NucRemovalE@Pdg=1000200400": 0.01,
+              "RFG-NucRemovalE@Pdg=1000260560": 0.01,
+              "RFG-NucRemovalE@Pdg=1000280580": 0.01,
+              "RFG-NucRemovalE@Pdg=1000501190": 0.01,
+              "RFG-NucRemovalE@Pdg=1000791970": 0.01,
+              "RFG-NucRemovalE@Pdg=1000822080": 0.01,
+              "RFG-UseParametrization": false,
+              "SRC-Fraction": 0.12
+            }
+          },
+          "integral": {
+            "algorithm": {
+              "config": "Default",
+              "name": "genie::NuclearModelMap"
+            },
+            "bindings": {
+              "LFG-MomentumCutOff": "nuclear::LFG-MomentumCutOff",
+              "LFG-MomentumMax": "nuclear::LFG-MomentumMax",
+              "RFG-NucRemovalE@Pdg=1000260560": "nuclear::RFG-NucRemovalE@Pdg=1000260560",
+              "SRC-Ermv-C": "nuclear::SRC-Ermv-C",
+              "SRC-Ermv-sigma": "nuclear::SRC-Ermv-sigma",
+              "SRC-Fraction": "nuclear::SRC-Fraction"
+            },
+            "children": [
+              {
+                "algorithm": {
+                  "config": "SpectralFunctionLikeWithCorrelation",
+                  "name": "genie::LocalFGM"
+                },
+                "registry": {
+                  "CommonParam": "FermiGas",
+                  "DIS-XSecScale": 1.06221,
+                  "FermiMomentumTable": "SuSA",
+                  "LFG-ForcePositiveErmv": true,
+                  "LFG-MomentumCutOff": 0.7,
+                  "LFG-MomentumDependentErmv": true,
+                  "RES-CC-XSecScale": 0.83873,
+                  "RES-Ma": 1.08896,
+                  "RFG-MomentumCutOff": 0.0001,
+                  "RFG-NucRemovalE@Pdg=1000020040": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000030060": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000060120": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000080160": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000120240": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000180400": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000200400": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000260560": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000280580": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000501190": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000791970": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000822080": 0.01,
+                  "RFG-UseParametrization": false,
+                  "SRC-Fraction": 0.12
+                }
+              }
+            ],
+            "registry": {
+              "DIS-XSecScale": 1.06221,
+              "NuclearModel": {
+                "config": "SpectralFunctionLikeWithCorrelation",
+                "name": "genie::LocalFGM"
+              },
+              "RES-CC-XSecScale": 0.83873,
+              "RES-Ma": 1.08896
+            }
+          },
+          "pauli_fermi_table": "SuSA",
+          "schema_version": 1,
+          "spectral_assets": {}
+        },
+        "assets": [],
+        "selectors": {
+          "axial_model": "ZExp",
+          "IntegralNucleonBindingMode": "UseNuclearModel",
+          "DoPauliBlocking": true,
+          "AverageOverNucleons": true,
+          "RPA": true,
+          "Coulomb": true,
+          "PrintDebugData": false,
+          "LindhardLocal": true,
+          "PauliLocal": true,
+          "VertexMethod": "density",
+          "RmaxMode": "VertexGenerator",
+          "XSec-Integrator": "genie::NewQELXSec/Default",
+          "QEL-Kmax": 4,
+          "QEL-Q4limit": true
+        },
+        "control_keys": {
+          "vertex_r0": "NUCL-R0",
+          "coulomb_r0": "NUCL-R0",
+          "coulomb_scale": "CoulombScale",
+          "influence_cutoff": "IntegralNuclearInfluenceCutoffEnergy",
+          "qvalue_shift": null
+        },
+        "parameters": {
+          "BBA07-Gep-a1": -0.24,
+          "BBA07-Gep-b1": 10.98,
+          "BBA07-Gep-b2": 12.82,
+          "BBA07-Gep-b3": 21.97,
+          "BBA07-Gmp-a1": 0.1717,
+          "BBA07-Gmp-b1": 11.26,
+          "BBA07-Gmp-b2": 19.32,
+          "BBA07-Gmp-b3": 8.33,
+          "BBA07-Gep-p1": 1,
+          "BBA07-Gep-p2": 0.9927,
+          "BBA07-Gep-p3": 0.9898,
+          "BBA07-Gep-p4": 0.9975,
+          "BBA07-Gep-p5": 0.9812,
+          "BBA07-Gep-p6": 0.934,
+          "BBA07-Gep-p7": 1,
+          "BBA07-Gmp-p1": 1,
+          "BBA07-Gmp-p2": 1.0011,
+          "BBA07-Gmp-p3": 0.9992,
+          "BBA07-Gmp-p4": 0.9974,
+          "BBA07-Gmp-p5": 1.001,
+          "BBA07-Gmp-p6": 1.0003,
+          "BBA07-Gmp-p7": 1,
+          "BBA07-Gen-p1": 1,
+          "BBA07-Gen-p2": 1.1011,
+          "BBA07-Gen-p3": 1.1392,
+          "BBA07-Gen-p4": 1.0203,
+          "BBA07-Gen-p5": 1.1093,
+          "BBA07-Gen-p6": 1.5429,
+          "BBA07-Gen-p7": 0.9706,
+          "BBA07-Gmn-p1": 1,
+          "BBA07-Gmn-p2": 0.9958,
+          "BBA07-Gmn-p3": 0.9877,
+          "BBA07-Gmn-p4": 1.0193,
+          "BBA07-Gmn-p5": 1.035,
+          "BBA07-Gmn-p6": 0.9164,
+          "BBA07-Gmn-p7": 0.73,
+          "AnomMagnMoment-P": 2.793,
+          "AnomMagnMoment-N": -1.913042,
+          "QEL-T0": -0.28,
+          "QEL-Tcut": 0.1764,
+          "QEL-FA0": -1.267,
+          "QEL-Z_A1": 2.3,
+          "QEL-Z_A2": -0.6,
+          "QEL-Z_A3": -3.8,
+          "QEL-Z_A4": 2.3,
+          "CabibboAngle": 0.227780466682,
+          "QEL-CC-XSecScale": 1,
+          "nuclear::LFG-MomentumMax": 1.0,
+          "nuclear::LFG-MomentumCutOff": 0.7,
+          "nuclear::SRC-Fraction": 0.12,
+          "nuclear::RFG-NucRemovalE@Pdg=1000260560": 0.01,
+          "nuclear::SRC-Ermv-C": 0.12,
+          "nuclear::SRC-Ermv-sigma": 0.1,
+          "NUCL-R0": 1.4,
+          "IntegralNuclearInfluenceCutoffEnergy": 10,
+          "CoulombScale": 1.0
+        },
+        "state": {
+          "isobar_mass": 52.0939835,
+          "kf_final": 0.0,
+          "kf_initial": 0.0,
+          "momentum": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "nucleus_mass": 52.0897769,
+          "pauli_kf": 0.0,
+          "radius": 0.0,
+          "remnant_mass": 51.1616885,
+          "removal": 0.025
+        },
+        "constants": {
+          "alpha": 0.007297352533285885,
+          "gf": 1.16639e-05,
+          "pion_mass": 0.13957018,
+          "q2_min": 0.0001,
+          "hbarc": 0.19732698040000002,
+          "initial_mass": 0.938272081,
+          "final_mass": 0.939565413,
+          "lepton_mass": 0.1056583745
+        },
+        "rules": {
+          "coarse": {
+            "radius": 2,
+            "momentum": 2,
+            "orientation": 2,
+            "cosine": 8,
+            "azimuth": 8,
+            "cosine_scan": 4,
+            "rpa_scan": 4,
+            "literal_coulomb": true
+          },
+          "fine": {
+            "radius": 3,
+            "momentum": 3,
+            "orientation": 3,
+            "cosine": 12,
+            "azimuth": 12,
+            "cosine_scan": 6,
+            "rpa_scan": 6,
+            "literal_coulomb": true
+          }
+        }
+      }
+    }
+  },
+  "G24_20i_00_000": {
+    "1000060120": {
+      "-14": {
+        "schema_version": 1,
+        "algorithm": "genie::NievesQELCCPXSec",
+        "configuration": "ZExp",
+        "reference_profile": "G24_20i_00_000-1000060120--14",
+        "nuclear_inputs": {
+          "fermi_table_default": "SuSA",
+          "fermi_tables": {
+            "SuSA": {
+              "path": "FermiMomentumTables.xml",
+              "sha256": "d50cc42cb1c4aa68d2cde6de5526f871f713a1fb545bbf0666ea8b7a48b34381"
+            }
+          },
+          "global": {
+            "algorithm": {
+              "config": "SpectralFunctionLikeWithCorrelation",
+              "name": "genie::LocalFGM"
+            },
+            "bindings": {},
+            "children": [],
+            "registry": {
+              "CommonParam": "FermiGas",
+              "DIS-XSecScale": 1.062213,
+              "FermiMomentumTable": "SuSA",
+              "LFG-ForcePositiveErmv": true,
+              "LFG-MomentumCutOff": 0.7,
+              "LFG-MomentumDependentErmv": true,
+              "RES-CC-XSecScale": 0.83873,
+              "RES-Ma": 1.088962,
+              "RFG-MomentumCutOff": 0.0001,
+              "RFG-NucRemovalE@Pdg=1000020040": 0.01,
+              "RFG-NucRemovalE@Pdg=1000030060": 0.01,
+              "RFG-NucRemovalE@Pdg=1000060120": 0.01,
+              "RFG-NucRemovalE@Pdg=1000080160": 0.01,
+              "RFG-NucRemovalE@Pdg=1000120240": 0.01,
+              "RFG-NucRemovalE@Pdg=1000180400": 0.01,
+              "RFG-NucRemovalE@Pdg=1000200400": 0.01,
+              "RFG-NucRemovalE@Pdg=1000260560": 0.01,
+              "RFG-NucRemovalE@Pdg=1000280580": 0.01,
+              "RFG-NucRemovalE@Pdg=1000501190": 0.01,
+              "RFG-NucRemovalE@Pdg=1000791970": 0.01,
+              "RFG-NucRemovalE@Pdg=1000822080": 0.01,
+              "RFG-UseParametrization": false,
+              "SRC-Fraction": 0.12
+            }
+          },
+          "integral": {
+            "algorithm": {
+              "config": "Default",
+              "name": "genie::NuclearModelMap"
+            },
+            "bindings": {
+              "LFG-MomentumCutOff": "nuclear::LFG-MomentumCutOff",
+              "LFG-MomentumMax": "nuclear::LFG-MomentumMax",
+              "RFG-NucRemovalE@Pdg=1000060120": "nuclear::RFG-NucRemovalE@Pdg=1000060120",
+              "SRC-Ermv-C": "nuclear::SRC-Ermv-C",
+              "SRC-Ermv-sigma": "nuclear::SRC-Ermv-sigma",
+              "SRC-Fraction": "nuclear::SRC-Fraction"
+            },
+            "children": [
+              {
+                "algorithm": {
+                  "config": "SpectralFunctionLikeWithCorrelation",
+                  "name": "genie::LocalFGM"
+                },
+                "registry": {
+                  "CommonParam": "FermiGas",
+                  "DIS-XSecScale": 1.06221,
+                  "FermiMomentumTable": "SuSA",
+                  "LFG-ForcePositiveErmv": true,
+                  "LFG-MomentumCutOff": 0.7,
+                  "LFG-MomentumDependentErmv": true,
+                  "RES-CC-XSecScale": 0.83873,
+                  "RES-Ma": 1.08896,
+                  "RFG-MomentumCutOff": 0.0001,
+                  "RFG-NucRemovalE@Pdg=1000020040": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000030060": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000060120": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000080160": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000120240": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000180400": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000200400": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000260560": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000280580": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000501190": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000791970": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000822080": 0.01,
+                  "RFG-UseParametrization": false,
+                  "SRC-Fraction": 0.12
+                }
+              }
+            ],
+            "registry": {
+              "DIS-XSecScale": 1.06221,
+              "NuclearModel": {
+                "config": "SpectralFunctionLikeWithCorrelation",
+                "name": "genie::LocalFGM"
+              },
+              "RES-CC-XSecScale": 0.83873,
+              "RES-Ma": 1.08896
+            }
+          },
+          "pauli_fermi_table": "SuSA",
+          "schema_version": 1,
+          "spectral_assets": {}
+        },
+        "assets": [],
+        "selectors": {
+          "axial_model": "ZExp",
+          "IntegralNucleonBindingMode": "UseNuclearModel",
+          "DoPauliBlocking": true,
+          "AverageOverNucleons": true,
+          "RPA": true,
+          "Coulomb": true,
+          "PrintDebugData": false,
+          "LindhardLocal": true,
+          "PauliLocal": true,
+          "VertexMethod": "density",
+          "RmaxMode": "VertexGenerator",
+          "XSec-Integrator": "genie::NewQELXSec/Default",
+          "QEL-Kmax": 4,
+          "QEL-Q4limit": true
+        },
+        "control_keys": {
+          "vertex_r0": "NUCL-R0",
+          "coulomb_r0": "NUCL-R0",
+          "coulomb_scale": "CoulombScale",
+          "influence_cutoff": "IntegralNuclearInfluenceCutoffEnergy",
+          "qvalue_shift": null
+        },
+        "parameters": {
+          "BBA07-Gep-a1": -0.24,
+          "BBA07-Gep-b1": 10.98,
+          "BBA07-Gep-b2": 12.82,
+          "BBA07-Gep-b3": 21.97,
+          "BBA07-Gmp-a1": 0.1717,
+          "BBA07-Gmp-b1": 11.26,
+          "BBA07-Gmp-b2": 19.32,
+          "BBA07-Gmp-b3": 8.33,
+          "BBA07-Gep-p1": 1,
+          "BBA07-Gep-p2": 0.9927,
+          "BBA07-Gep-p3": 0.9898,
+          "BBA07-Gep-p4": 0.9975,
+          "BBA07-Gep-p5": 0.9812,
+          "BBA07-Gep-p6": 0.934,
+          "BBA07-Gep-p7": 1,
+          "BBA07-Gmp-p1": 1,
+          "BBA07-Gmp-p2": 1.0011,
+          "BBA07-Gmp-p3": 0.9992,
+          "BBA07-Gmp-p4": 0.9974,
+          "BBA07-Gmp-p5": 1.001,
+          "BBA07-Gmp-p6": 1.0003,
+          "BBA07-Gmp-p7": 1,
+          "BBA07-Gen-p1": 1,
+          "BBA07-Gen-p2": 1.1011,
+          "BBA07-Gen-p3": 1.1392,
+          "BBA07-Gen-p4": 1.0203,
+          "BBA07-Gen-p5": 1.1093,
+          "BBA07-Gen-p6": 1.5429,
+          "BBA07-Gen-p7": 0.9706,
+          "BBA07-Gmn-p1": 1,
+          "BBA07-Gmn-p2": 0.9958,
+          "BBA07-Gmn-p3": 0.9877,
+          "BBA07-Gmn-p4": 1.0193,
+          "BBA07-Gmn-p5": 1.035,
+          "BBA07-Gmn-p6": 0.9164,
+          "BBA07-Gmn-p7": 0.73,
+          "AnomMagnMoment-P": 2.793,
+          "AnomMagnMoment-N": -1.913042,
+          "QEL-T0": -0.28,
+          "QEL-Tcut": 0.1764,
+          "QEL-FA0": -1.267,
+          "QEL-Z_A1": 2.3,
+          "QEL-Z_A2": -0.6,
+          "QEL-Z_A3": -3.8,
+          "QEL-Z_A4": 2.3,
+          "CabibboAngle": 0.227780466682,
+          "QEL-CC-XSecScale": 1,
+          "nuclear::LFG-MomentumMax": 1.0,
+          "nuclear::LFG-MomentumCutOff": 0.7,
+          "nuclear::SRC-Fraction": 0.12,
+          "nuclear::RFG-NucRemovalE@Pdg=1000060120": 0.01,
+          "nuclear::SRC-Ermv-C": 0.12,
+          "nuclear::SRC-Ermv-sigma": 0.1,
+          "NUCL-R0": 1.4,
+          "IntegralNuclearInfluenceCutoffEnergy": 10,
+          "CoulombScale": 1.0
+        },
+        "state": {
+          "isobar_mass": 11.1887436,
+          "kf_final": 0.0,
+          "kf_initial": 0.0,
+          "momentum": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "nucleus_mass": 11.1748631,
+          "pauli_kf": 0.0,
+          "radius": 0.0,
+          "remnant_mass": 10.2525479,
+          "removal": 0.025
+        },
+        "constants": {
+          "alpha": 0.007297352533285885,
+          "gf": 1.16639e-05,
+          "pion_mass": 0.13957018,
+          "q2_min": 0.0001,
+          "hbarc": 0.19732698040000002,
+          "initial_mass": 0.938272081,
+          "final_mass": 0.939565413,
+          "lepton_mass": 0.1056583745
+        },
+        "rules": {
+          "coarse": {
+            "radius": 2,
+            "momentum": 2,
+            "orientation": 2,
+            "cosine": 8,
+            "azimuth": 8,
+            "cosine_scan": 4,
+            "rpa_scan": 4,
+            "literal_coulomb": true
+          },
+          "fine": {
+            "radius": 3,
+            "momentum": 3,
+            "orientation": 3,
+            "cosine": 12,
+            "azimuth": 12,
+            "cosine_scan": 6,
+            "rpa_scan": 6,
+            "literal_coulomb": true
+          }
+        }
+      },
+      "14": {
+        "schema_version": 1,
+        "algorithm": "genie::NievesQELCCPXSec",
+        "configuration": "ZExp",
+        "reference_profile": "G24_20i_00_000/C12/numu-CC/1GeV/ZExp/ForcePositive/RPA+Coulomb",
+        "generated_g24_source_rule": true,
+        "generated_g24_literal_coulomb_scale": true,
+        "generated_g24_literal_coulomb_source_mix": true,
+        "parameters": {
+          "nuclear::SRC-Fraction": 0.12,
+          "nuclear::LFG-MomentumCutOff": 0.7,
+          "CoulombScale": 1.0
+        }
+      }
+    },
+    "1000180400": {
+      "14": {
+        "schema_version": 1,
+        "algorithm": "genie::NievesQELCCPXSec",
+        "configuration": "ZExp",
+        "reference_profile": "G24_20i_00_000-1000180400-14",
+        "nuclear_inputs": {
+          "fermi_table_default": "SuSA",
+          "fermi_tables": {
+            "SuSA": {
+              "path": "FermiMomentumTables.xml",
+              "sha256": "d50cc42cb1c4aa68d2cde6de5526f871f713a1fb545bbf0666ea8b7a48b34381"
+            }
+          },
+          "global": {
+            "algorithm": {
+              "config": "SpectralFunctionLikeWithCorrelation",
+              "name": "genie::LocalFGM"
+            },
+            "bindings": {},
+            "children": [],
+            "registry": {
+              "CommonParam": "FermiGas",
+              "DIS-XSecScale": 1.062213,
+              "FermiMomentumTable": "SuSA",
+              "LFG-ForcePositiveErmv": true,
+              "LFG-MomentumCutOff": 0.7,
+              "LFG-MomentumDependentErmv": true,
+              "RES-CC-XSecScale": 0.83873,
+              "RES-Ma": 1.088962,
+              "RFG-MomentumCutOff": 0.0001,
+              "RFG-NucRemovalE@Pdg=1000020040": 0.01,
+              "RFG-NucRemovalE@Pdg=1000030060": 0.01,
+              "RFG-NucRemovalE@Pdg=1000060120": 0.01,
+              "RFG-NucRemovalE@Pdg=1000080160": 0.01,
+              "RFG-NucRemovalE@Pdg=1000120240": 0.01,
+              "RFG-NucRemovalE@Pdg=1000180400": 0.01,
+              "RFG-NucRemovalE@Pdg=1000200400": 0.01,
+              "RFG-NucRemovalE@Pdg=1000260560": 0.01,
+              "RFG-NucRemovalE@Pdg=1000280580": 0.01,
+              "RFG-NucRemovalE@Pdg=1000501190": 0.01,
+              "RFG-NucRemovalE@Pdg=1000791970": 0.01,
+              "RFG-NucRemovalE@Pdg=1000822080": 0.01,
+              "RFG-UseParametrization": false,
+              "SRC-Fraction": 0.12
+            }
+          },
+          "integral": {
+            "algorithm": {
+              "config": "Default",
+              "name": "genie::NuclearModelMap"
+            },
+            "bindings": {
+              "LFG-MomentumCutOff": "nuclear::LFG-MomentumCutOff",
+              "LFG-MomentumMax": "nuclear::LFG-MomentumMax",
+              "RFG-NucRemovalE@Pdg=1000180400": "nuclear::RFG-NucRemovalE@Pdg=1000180400",
+              "SRC-Ermv-C": "nuclear::SRC-Ermv-C",
+              "SRC-Ermv-sigma": "nuclear::SRC-Ermv-sigma",
+              "SRC-Fraction": "nuclear::SRC-Fraction"
+            },
+            "children": [
+              {
+                "algorithm": {
+                  "config": "SpectralFunctionLikeWithCorrelation",
+                  "name": "genie::LocalFGM"
+                },
+                "registry": {
+                  "CommonParam": "FermiGas",
+                  "DIS-XSecScale": 1.06221,
+                  "FermiMomentumTable": "SuSA",
+                  "LFG-ForcePositiveErmv": true,
+                  "LFG-MomentumCutOff": 0.7,
+                  "LFG-MomentumDependentErmv": true,
+                  "RES-CC-XSecScale": 0.83873,
+                  "RES-Ma": 1.08896,
+                  "RFG-MomentumCutOff": 0.0001,
+                  "RFG-NucRemovalE@Pdg=1000020040": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000030060": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000060120": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000080160": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000120240": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000180400": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000200400": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000260560": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000280580": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000501190": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000791970": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000822080": 0.01,
+                  "RFG-UseParametrization": false,
+                  "SRC-Fraction": 0.12
+                }
+              }
+            ],
+            "registry": {
+              "DIS-XSecScale": 1.06221,
+              "NuclearModel": {
+                "config": "SpectralFunctionLikeWithCorrelation",
+                "name": "genie::LocalFGM"
+              },
+              "RES-CC-XSecScale": 0.83873,
+              "RES-Ma": 1.08896
+            }
+          },
+          "pauli_fermi_table": "SuSA",
+          "schema_version": 1,
+          "spectral_assets": {}
+        },
+        "assets": [],
+        "selectors": {
+          "axial_model": "ZExp",
+          "IntegralNucleonBindingMode": "UseNuclearModel",
+          "DoPauliBlocking": true,
+          "AverageOverNucleons": true,
+          "RPA": true,
+          "Coulomb": true,
+          "PrintDebugData": false,
+          "LindhardLocal": true,
+          "PauliLocal": true,
+          "VertexMethod": "density",
+          "RmaxMode": "VertexGenerator",
+          "XSec-Integrator": "genie::NewQELXSec/Default",
+          "QEL-Kmax": 4,
+          "QEL-Q4limit": true
+        },
+        "control_keys": {
+          "vertex_r0": "NUCL-R0",
+          "coulomb_r0": "NUCL-R0",
+          "coulomb_scale": "CoulombScale",
+          "influence_cutoff": "IntegralNuclearInfluenceCutoffEnergy",
+          "qvalue_shift": null
+        },
+        "parameters": {
+          "BBA07-Gep-a1": -0.24,
+          "BBA07-Gep-b1": 10.98,
+          "BBA07-Gep-b2": 12.82,
+          "BBA07-Gep-b3": 21.97,
+          "BBA07-Gmp-a1": 0.1717,
+          "BBA07-Gmp-b1": 11.26,
+          "BBA07-Gmp-b2": 19.32,
+          "BBA07-Gmp-b3": 8.33,
+          "BBA07-Gep-p1": 1,
+          "BBA07-Gep-p2": 0.9927,
+          "BBA07-Gep-p3": 0.9898,
+          "BBA07-Gep-p4": 0.9975,
+          "BBA07-Gep-p5": 0.9812,
+          "BBA07-Gep-p6": 0.934,
+          "BBA07-Gep-p7": 1,
+          "BBA07-Gmp-p1": 1,
+          "BBA07-Gmp-p2": 1.0011,
+          "BBA07-Gmp-p3": 0.9992,
+          "BBA07-Gmp-p4": 0.9974,
+          "BBA07-Gmp-p5": 1.001,
+          "BBA07-Gmp-p6": 1.0003,
+          "BBA07-Gmp-p7": 1,
+          "BBA07-Gen-p1": 1,
+          "BBA07-Gen-p2": 1.1011,
+          "BBA07-Gen-p3": 1.1392,
+          "BBA07-Gen-p4": 1.0203,
+          "BBA07-Gen-p5": 1.1093,
+          "BBA07-Gen-p6": 1.5429,
+          "BBA07-Gen-p7": 0.9706,
+          "BBA07-Gmn-p1": 1,
+          "BBA07-Gmn-p2": 0.9958,
+          "BBA07-Gmn-p3": 0.9877,
+          "BBA07-Gmn-p4": 1.0193,
+          "BBA07-Gmn-p5": 1.035,
+          "BBA07-Gmn-p6": 0.9164,
+          "BBA07-Gmn-p7": 0.73,
+          "AnomMagnMoment-P": 2.793,
+          "AnomMagnMoment-N": -1.913042,
+          "QEL-T0": -0.28,
+          "QEL-Tcut": 0.1764,
+          "QEL-FA0": -1.267,
+          "QEL-Z_A1": 2.3,
+          "QEL-Z_A2": -0.6,
+          "QEL-Z_A3": -3.8,
+          "QEL-Z_A4": 2.3,
+          "CabibboAngle": 0.227780466682,
+          "QEL-CC-XSecScale": 1,
+          "nuclear::LFG-MomentumMax": 1.0,
+          "nuclear::LFG-MomentumCutOff": 0.7,
+          "nuclear::SRC-Fraction": 0.12,
+          "nuclear::RFG-NucRemovalE@Pdg=1000180400": 0.01,
+          "nuclear::SRC-Ermv-C": 0.12,
+          "nuclear::SRC-Ermv-sigma": 0.1,
+          "NUCL-R0": 1.4,
+          "IntegralNuclearInfluenceCutoffEnergy": 10,
+          "CoulombScale": 1.0
+        },
+        "state": {
+          "isobar_mass": 37.2165193,
+          "kf_final": 0.0,
+          "kf_initial": 0.0,
+          "momentum": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "nucleus_mass": 37.2155259,
+          "pauli_kf": 0.0,
+          "radius": 0.0,
+          "remnant_mass": 36.2858295,
+          "removal": 0.025
+        },
+        "constants": {
+          "alpha": 0.007297352533285885,
+          "gf": 1.16639e-05,
+          "pion_mass": 0.13957018,
+          "q2_min": 0.0001,
+          "hbarc": 0.19732698040000002,
+          "initial_mass": 0.939565413,
+          "final_mass": 0.938272081,
+          "lepton_mass": 0.1056583745
+        },
+        "rules": {
+          "coarse": {
+            "radius": 2,
+            "momentum": 2,
+            "orientation": 2,
+            "cosine": 8,
+            "azimuth": 8,
+            "cosine_scan": 4,
+            "rpa_scan": 4,
+            "literal_coulomb": true
+          },
+          "fine": {
+            "radius": 3,
+            "momentum": 3,
+            "orientation": 3,
+            "cosine": 12,
+            "azimuth": 12,
+            "cosine_scan": 6,
+            "rpa_scan": 6,
+            "literal_coulomb": true
+          }
+        }
+      },
+      "-14": {
+        "schema_version": 1,
+        "algorithm": "genie::NievesQELCCPXSec",
+        "configuration": "ZExp",
+        "reference_profile": "G24_20i_00_000-1000180400--14",
+        "nuclear_inputs": {
+          "fermi_table_default": "SuSA",
+          "fermi_tables": {
+            "SuSA": {
+              "path": "FermiMomentumTables.xml",
+              "sha256": "d50cc42cb1c4aa68d2cde6de5526f871f713a1fb545bbf0666ea8b7a48b34381"
+            }
+          },
+          "global": {
+            "algorithm": {
+              "config": "SpectralFunctionLikeWithCorrelation",
+              "name": "genie::LocalFGM"
+            },
+            "bindings": {},
+            "children": [],
+            "registry": {
+              "CommonParam": "FermiGas",
+              "DIS-XSecScale": 1.062213,
+              "FermiMomentumTable": "SuSA",
+              "LFG-ForcePositiveErmv": true,
+              "LFG-MomentumCutOff": 0.7,
+              "LFG-MomentumDependentErmv": true,
+              "RES-CC-XSecScale": 0.83873,
+              "RES-Ma": 1.088962,
+              "RFG-MomentumCutOff": 0.0001,
+              "RFG-NucRemovalE@Pdg=1000020040": 0.01,
+              "RFG-NucRemovalE@Pdg=1000030060": 0.01,
+              "RFG-NucRemovalE@Pdg=1000060120": 0.01,
+              "RFG-NucRemovalE@Pdg=1000080160": 0.01,
+              "RFG-NucRemovalE@Pdg=1000120240": 0.01,
+              "RFG-NucRemovalE@Pdg=1000180400": 0.01,
+              "RFG-NucRemovalE@Pdg=1000200400": 0.01,
+              "RFG-NucRemovalE@Pdg=1000260560": 0.01,
+              "RFG-NucRemovalE@Pdg=1000280580": 0.01,
+              "RFG-NucRemovalE@Pdg=1000501190": 0.01,
+              "RFG-NucRemovalE@Pdg=1000791970": 0.01,
+              "RFG-NucRemovalE@Pdg=1000822080": 0.01,
+              "RFG-UseParametrization": false,
+              "SRC-Fraction": 0.12
+            }
+          },
+          "integral": {
+            "algorithm": {
+              "config": "Default",
+              "name": "genie::NuclearModelMap"
+            },
+            "bindings": {
+              "LFG-MomentumCutOff": "nuclear::LFG-MomentumCutOff",
+              "LFG-MomentumMax": "nuclear::LFG-MomentumMax",
+              "RFG-NucRemovalE@Pdg=1000180400": "nuclear::RFG-NucRemovalE@Pdg=1000180400",
+              "SRC-Ermv-C": "nuclear::SRC-Ermv-C",
+              "SRC-Ermv-sigma": "nuclear::SRC-Ermv-sigma",
+              "SRC-Fraction": "nuclear::SRC-Fraction"
+            },
+            "children": [
+              {
+                "algorithm": {
+                  "config": "SpectralFunctionLikeWithCorrelation",
+                  "name": "genie::LocalFGM"
+                },
+                "registry": {
+                  "CommonParam": "FermiGas",
+                  "DIS-XSecScale": 1.06221,
+                  "FermiMomentumTable": "SuSA",
+                  "LFG-ForcePositiveErmv": true,
+                  "LFG-MomentumCutOff": 0.7,
+                  "LFG-MomentumDependentErmv": true,
+                  "RES-CC-XSecScale": 0.83873,
+                  "RES-Ma": 1.08896,
+                  "RFG-MomentumCutOff": 0.0001,
+                  "RFG-NucRemovalE@Pdg=1000020040": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000030060": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000060120": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000080160": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000120240": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000180400": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000200400": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000260560": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000280580": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000501190": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000791970": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000822080": 0.01,
+                  "RFG-UseParametrization": false,
+                  "SRC-Fraction": 0.12
+                }
+              }
+            ],
+            "registry": {
+              "DIS-XSecScale": 1.06221,
+              "NuclearModel": {
+                "config": "SpectralFunctionLikeWithCorrelation",
+                "name": "genie::LocalFGM"
+              },
+              "RES-CC-XSecScale": 0.83873,
+              "RES-Ma": 1.08896
+            }
+          },
+          "pauli_fermi_table": "SuSA",
+          "schema_version": 1,
+          "spectral_assets": {}
+        },
+        "assets": [],
+        "selectors": {
+          "axial_model": "ZExp",
+          "IntegralNucleonBindingMode": "UseNuclearModel",
+          "DoPauliBlocking": true,
+          "AverageOverNucleons": true,
+          "RPA": true,
+          "Coulomb": true,
+          "PrintDebugData": false,
+          "LindhardLocal": true,
+          "PauliLocal": true,
+          "VertexMethod": "density",
+          "RmaxMode": "VertexGenerator",
+          "XSec-Integrator": "genie::NewQELXSec/Default",
+          "QEL-Kmax": 4,
+          "QEL-Q4limit": true
+        },
+        "control_keys": {
+          "vertex_r0": "NUCL-R0",
+          "coulomb_r0": "NUCL-R0",
+          "coulomb_scale": "CoulombScale",
+          "influence_cutoff": "IntegralNuclearInfluenceCutoffEnergy",
+          "qvalue_shift": null
+        },
+        "parameters": {
+          "BBA07-Gep-a1": -0.24,
+          "BBA07-Gep-b1": 10.98,
+          "BBA07-Gep-b2": 12.82,
+          "BBA07-Gep-b3": 21.97,
+          "BBA07-Gmp-a1": 0.1717,
+          "BBA07-Gmp-b1": 11.26,
+          "BBA07-Gmp-b2": 19.32,
+          "BBA07-Gmp-b3": 8.33,
+          "BBA07-Gep-p1": 1,
+          "BBA07-Gep-p2": 0.9927,
+          "BBA07-Gep-p3": 0.9898,
+          "BBA07-Gep-p4": 0.9975,
+          "BBA07-Gep-p5": 0.9812,
+          "BBA07-Gep-p6": 0.934,
+          "BBA07-Gep-p7": 1,
+          "BBA07-Gmp-p1": 1,
+          "BBA07-Gmp-p2": 1.0011,
+          "BBA07-Gmp-p3": 0.9992,
+          "BBA07-Gmp-p4": 0.9974,
+          "BBA07-Gmp-p5": 1.001,
+          "BBA07-Gmp-p6": 1.0003,
+          "BBA07-Gmp-p7": 1,
+          "BBA07-Gen-p1": 1,
+          "BBA07-Gen-p2": 1.1011,
+          "BBA07-Gen-p3": 1.1392,
+          "BBA07-Gen-p4": 1.0203,
+          "BBA07-Gen-p5": 1.1093,
+          "BBA07-Gen-p6": 1.5429,
+          "BBA07-Gen-p7": 0.9706,
+          "BBA07-Gmn-p1": 1,
+          "BBA07-Gmn-p2": 0.9958,
+          "BBA07-Gmn-p3": 0.9877,
+          "BBA07-Gmn-p4": 1.0193,
+          "BBA07-Gmn-p5": 1.035,
+          "BBA07-Gmn-p6": 0.9164,
+          "BBA07-Gmn-p7": 0.73,
+          "AnomMagnMoment-P": 2.793,
+          "AnomMagnMoment-N": -1.913042,
+          "QEL-T0": -0.28,
+          "QEL-Tcut": 0.1764,
+          "QEL-FA0": -1.267,
+          "QEL-Z_A1": 2.3,
+          "QEL-Z_A2": -0.6,
+          "QEL-Z_A3": -3.8,
+          "QEL-Z_A4": 2.3,
+          "CabibboAngle": 0.227780466682,
+          "QEL-CC-XSecScale": 1,
+          "nuclear::LFG-MomentumMax": 1.0,
+          "nuclear::LFG-MomentumCutOff": 0.7,
+          "nuclear::SRC-Fraction": 0.12,
+          "nuclear::RFG-NucRemovalE@Pdg=1000180400": 0.01,
+          "nuclear::SRC-Ermv-C": 0.12,
+          "nuclear::SRC-Ermv-sigma": 0.1,
+          "NUCL-R0": 1.4,
+          "IntegralNuclearInfluenceCutoffEnergy": 10,
+          "CoulombScale": 1.0
+        },
+        "state": {
+          "isobar_mass": 37.223519,
+          "kf_final": 0.0,
+          "kf_initial": 0.0,
+          "momentum": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "nucleus_mass": 37.2155259,
+          "pauli_kf": 0.0,
+          "radius": 0.0,
+          "remnant_mass": 36.2897825,
+          "removal": 0.025
+        },
+        "constants": {
+          "alpha": 0.007297352533285885,
+          "gf": 1.16639e-05,
+          "pion_mass": 0.13957018,
+          "q2_min": 0.0001,
+          "hbarc": 0.19732698040000002,
+          "initial_mass": 0.938272081,
+          "final_mass": 0.939565413,
+          "lepton_mass": 0.1056583745
+        },
+        "rules": {
+          "coarse": {
+            "radius": 2,
+            "momentum": 2,
+            "orientation": 2,
+            "cosine": 8,
+            "azimuth": 8,
+            "cosine_scan": 4,
+            "rpa_scan": 4,
+            "literal_coulomb": true
+          },
+          "fine": {
+            "radius": 3,
+            "momentum": 3,
+            "orientation": 3,
+            "cosine": 12,
+            "azimuth": 12,
+            "cosine_scan": 6,
+            "rpa_scan": 6,
+            "literal_coulomb": true
+          }
+        }
+      }
+    },
+    "1000260560": {
+      "14": {
+        "schema_version": 1,
+        "algorithm": "genie::NievesQELCCPXSec",
+        "configuration": "ZExp",
+        "reference_profile": "G24_20i_00_000-1000260560-14",
+        "nuclear_inputs": {
+          "fermi_table_default": "SuSA",
+          "fermi_tables": {
+            "SuSA": {
+              "path": "FermiMomentumTables.xml",
+              "sha256": "d50cc42cb1c4aa68d2cde6de5526f871f713a1fb545bbf0666ea8b7a48b34381"
+            }
+          },
+          "global": {
+            "algorithm": {
+              "config": "SpectralFunctionLikeWithCorrelation",
+              "name": "genie::LocalFGM"
+            },
+            "bindings": {},
+            "children": [],
+            "registry": {
+              "CommonParam": "FermiGas",
+              "DIS-XSecScale": 1.062213,
+              "FermiMomentumTable": "SuSA",
+              "LFG-ForcePositiveErmv": true,
+              "LFG-MomentumCutOff": 0.7,
+              "LFG-MomentumDependentErmv": true,
+              "RES-CC-XSecScale": 0.83873,
+              "RES-Ma": 1.088962,
+              "RFG-MomentumCutOff": 0.0001,
+              "RFG-NucRemovalE@Pdg=1000020040": 0.01,
+              "RFG-NucRemovalE@Pdg=1000030060": 0.01,
+              "RFG-NucRemovalE@Pdg=1000060120": 0.01,
+              "RFG-NucRemovalE@Pdg=1000080160": 0.01,
+              "RFG-NucRemovalE@Pdg=1000120240": 0.01,
+              "RFG-NucRemovalE@Pdg=1000180400": 0.01,
+              "RFG-NucRemovalE@Pdg=1000200400": 0.01,
+              "RFG-NucRemovalE@Pdg=1000260560": 0.01,
+              "RFG-NucRemovalE@Pdg=1000280580": 0.01,
+              "RFG-NucRemovalE@Pdg=1000501190": 0.01,
+              "RFG-NucRemovalE@Pdg=1000791970": 0.01,
+              "RFG-NucRemovalE@Pdg=1000822080": 0.01,
+              "RFG-UseParametrization": false,
+              "SRC-Fraction": 0.12
+            }
+          },
+          "integral": {
+            "algorithm": {
+              "config": "Default",
+              "name": "genie::NuclearModelMap"
+            },
+            "bindings": {
+              "LFG-MomentumCutOff": "nuclear::LFG-MomentumCutOff",
+              "LFG-MomentumMax": "nuclear::LFG-MomentumMax",
+              "RFG-NucRemovalE@Pdg=1000260560": "nuclear::RFG-NucRemovalE@Pdg=1000260560",
+              "SRC-Ermv-C": "nuclear::SRC-Ermv-C",
+              "SRC-Ermv-sigma": "nuclear::SRC-Ermv-sigma",
+              "SRC-Fraction": "nuclear::SRC-Fraction"
+            },
+            "children": [
+              {
+                "algorithm": {
+                  "config": "SpectralFunctionLikeWithCorrelation",
+                  "name": "genie::LocalFGM"
+                },
+                "registry": {
+                  "CommonParam": "FermiGas",
+                  "DIS-XSecScale": 1.06221,
+                  "FermiMomentumTable": "SuSA",
+                  "LFG-ForcePositiveErmv": true,
+                  "LFG-MomentumCutOff": 0.7,
+                  "LFG-MomentumDependentErmv": true,
+                  "RES-CC-XSecScale": 0.83873,
+                  "RES-Ma": 1.08896,
+                  "RFG-MomentumCutOff": 0.0001,
+                  "RFG-NucRemovalE@Pdg=1000020040": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000030060": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000060120": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000080160": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000120240": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000180400": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000200400": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000260560": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000280580": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000501190": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000791970": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000822080": 0.01,
+                  "RFG-UseParametrization": false,
+                  "SRC-Fraction": 0.12
+                }
+              }
+            ],
+            "registry": {
+              "DIS-XSecScale": 1.06221,
+              "NuclearModel": {
+                "config": "SpectralFunctionLikeWithCorrelation",
+                "name": "genie::LocalFGM"
+              },
+              "RES-CC-XSecScale": 0.83873,
+              "RES-Ma": 1.08896
+            }
+          },
+          "pauli_fermi_table": "SuSA",
+          "schema_version": 1,
+          "spectral_assets": {}
+        },
+        "assets": [],
+        "selectors": {
+          "axial_model": "ZExp",
+          "IntegralNucleonBindingMode": "UseNuclearModel",
+          "DoPauliBlocking": true,
+          "AverageOverNucleons": true,
+          "RPA": true,
+          "Coulomb": true,
+          "PrintDebugData": false,
+          "LindhardLocal": true,
+          "PauliLocal": true,
+          "VertexMethod": "density",
+          "RmaxMode": "VertexGenerator",
+          "XSec-Integrator": "genie::NewQELXSec/Default",
+          "QEL-Kmax": 4,
+          "QEL-Q4limit": true
+        },
+        "control_keys": {
+          "vertex_r0": "NUCL-R0",
+          "coulomb_r0": "NUCL-R0",
+          "coulomb_scale": "CoulombScale",
+          "influence_cutoff": "IntegralNuclearInfluenceCutoffEnergy",
+          "qvalue_shift": null
+        },
+        "parameters": {
+          "BBA07-Gep-a1": -0.24,
+          "BBA07-Gep-b1": 10.98,
+          "BBA07-Gep-b2": 12.82,
+          "BBA07-Gep-b3": 21.97,
+          "BBA07-Gmp-a1": 0.1717,
+          "BBA07-Gmp-b1": 11.26,
+          "BBA07-Gmp-b2": 19.32,
+          "BBA07-Gmp-b3": 8.33,
+          "BBA07-Gep-p1": 1,
+          "BBA07-Gep-p2": 0.9927,
+          "BBA07-Gep-p3": 0.9898,
+          "BBA07-Gep-p4": 0.9975,
+          "BBA07-Gep-p5": 0.9812,
+          "BBA07-Gep-p6": 0.934,
+          "BBA07-Gep-p7": 1,
+          "BBA07-Gmp-p1": 1,
+          "BBA07-Gmp-p2": 1.0011,
+          "BBA07-Gmp-p3": 0.9992,
+          "BBA07-Gmp-p4": 0.9974,
+          "BBA07-Gmp-p5": 1.001,
+          "BBA07-Gmp-p6": 1.0003,
+          "BBA07-Gmp-p7": 1,
+          "BBA07-Gen-p1": 1,
+          "BBA07-Gen-p2": 1.1011,
+          "BBA07-Gen-p3": 1.1392,
+          "BBA07-Gen-p4": 1.0203,
+          "BBA07-Gen-p5": 1.1093,
+          "BBA07-Gen-p6": 1.5429,
+          "BBA07-Gen-p7": 0.9706,
+          "BBA07-Gmn-p1": 1,
+          "BBA07-Gmn-p2": 0.9958,
+          "BBA07-Gmn-p3": 0.9877,
+          "BBA07-Gmn-p4": 1.0193,
+          "BBA07-Gmn-p5": 1.035,
+          "BBA07-Gmn-p6": 0.9164,
+          "BBA07-Gmn-p7": 0.73,
+          "AnomMagnMoment-P": 2.793,
+          "AnomMagnMoment-N": -1.913042,
+          "QEL-T0": -0.28,
+          "QEL-Tcut": 0.1764,
+          "QEL-FA0": -1.267,
+          "QEL-Z_A1": 2.3,
+          "QEL-Z_A2": -0.6,
+          "QEL-Z_A3": -3.8,
+          "QEL-Z_A4": 2.3,
+          "CabibboAngle": 0.227780466682,
+          "QEL-CC-XSecScale": 1,
+          "nuclear::LFG-MomentumMax": 1.0,
+          "nuclear::LFG-MomentumCutOff": 0.7,
+          "nuclear::SRC-Fraction": 0.12,
+          "nuclear::RFG-NucRemovalE@Pdg=1000260560": 0.01,
+          "nuclear::SRC-Ermv-C": 0.12,
+          "nuclear::SRC-Ermv-sigma": 0.1,
+          "NUCL-R0": 1.4,
+          "IntegralNuclearInfluenceCutoffEnergy": 10,
+          "CoulombScale": 1.0
+        },
+        "state": {
+          "isobar_mass": 52.0938325,
+          "kf_final": 0.0,
+          "kf_initial": 0.0,
+          "momentum": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "nucleus_mass": 52.0897769,
+          "pauli_kf": 0.0,
+          "radius": 0.0,
+          "remnant_mass": 51.1614086,
+          "removal": 0.025
+        },
+        "constants": {
+          "alpha": 0.007297352533285885,
+          "gf": 1.16639e-05,
+          "pion_mass": 0.13957018,
+          "q2_min": 0.0001,
+          "hbarc": 0.19732698040000002,
+          "initial_mass": 0.939565413,
+          "final_mass": 0.938272081,
+          "lepton_mass": 0.1056583745
+        },
+        "rules": {
+          "coarse": {
+            "radius": 2,
+            "momentum": 2,
+            "orientation": 2,
+            "cosine": 8,
+            "azimuth": 8,
+            "cosine_scan": 4,
+            "rpa_scan": 4,
+            "literal_coulomb": true
+          },
+          "fine": {
+            "radius": 3,
+            "momentum": 3,
+            "orientation": 3,
+            "cosine": 12,
+            "azimuth": 12,
+            "cosine_scan": 6,
+            "rpa_scan": 6,
+            "literal_coulomb": true
+          }
+        }
+      },
+      "-14": {
+        "schema_version": 1,
+        "algorithm": "genie::NievesQELCCPXSec",
+        "configuration": "ZExp",
+        "reference_profile": "G24_20i_00_000-1000260560--14",
+        "nuclear_inputs": {
+          "fermi_table_default": "SuSA",
+          "fermi_tables": {
+            "SuSA": {
+              "path": "FermiMomentumTables.xml",
+              "sha256": "d50cc42cb1c4aa68d2cde6de5526f871f713a1fb545bbf0666ea8b7a48b34381"
+            }
+          },
+          "global": {
+            "algorithm": {
+              "config": "SpectralFunctionLikeWithCorrelation",
+              "name": "genie::LocalFGM"
+            },
+            "bindings": {},
+            "children": [],
+            "registry": {
+              "CommonParam": "FermiGas",
+              "DIS-XSecScale": 1.062213,
+              "FermiMomentumTable": "SuSA",
+              "LFG-ForcePositiveErmv": true,
+              "LFG-MomentumCutOff": 0.7,
+              "LFG-MomentumDependentErmv": true,
+              "RES-CC-XSecScale": 0.83873,
+              "RES-Ma": 1.088962,
+              "RFG-MomentumCutOff": 0.0001,
+              "RFG-NucRemovalE@Pdg=1000020040": 0.01,
+              "RFG-NucRemovalE@Pdg=1000030060": 0.01,
+              "RFG-NucRemovalE@Pdg=1000060120": 0.01,
+              "RFG-NucRemovalE@Pdg=1000080160": 0.01,
+              "RFG-NucRemovalE@Pdg=1000120240": 0.01,
+              "RFG-NucRemovalE@Pdg=1000180400": 0.01,
+              "RFG-NucRemovalE@Pdg=1000200400": 0.01,
+              "RFG-NucRemovalE@Pdg=1000260560": 0.01,
+              "RFG-NucRemovalE@Pdg=1000280580": 0.01,
+              "RFG-NucRemovalE@Pdg=1000501190": 0.01,
+              "RFG-NucRemovalE@Pdg=1000791970": 0.01,
+              "RFG-NucRemovalE@Pdg=1000822080": 0.01,
+              "RFG-UseParametrization": false,
+              "SRC-Fraction": 0.12
+            }
+          },
+          "integral": {
+            "algorithm": {
+              "config": "Default",
+              "name": "genie::NuclearModelMap"
+            },
+            "bindings": {
+              "LFG-MomentumCutOff": "nuclear::LFG-MomentumCutOff",
+              "LFG-MomentumMax": "nuclear::LFG-MomentumMax",
+              "RFG-NucRemovalE@Pdg=1000260560": "nuclear::RFG-NucRemovalE@Pdg=1000260560",
+              "SRC-Ermv-C": "nuclear::SRC-Ermv-C",
+              "SRC-Ermv-sigma": "nuclear::SRC-Ermv-sigma",
+              "SRC-Fraction": "nuclear::SRC-Fraction"
+            },
+            "children": [
+              {
+                "algorithm": {
+                  "config": "SpectralFunctionLikeWithCorrelation",
+                  "name": "genie::LocalFGM"
+                },
+                "registry": {
+                  "CommonParam": "FermiGas",
+                  "DIS-XSecScale": 1.06221,
+                  "FermiMomentumTable": "SuSA",
+                  "LFG-ForcePositiveErmv": true,
+                  "LFG-MomentumCutOff": 0.7,
+                  "LFG-MomentumDependentErmv": true,
+                  "RES-CC-XSecScale": 0.83873,
+                  "RES-Ma": 1.08896,
+                  "RFG-MomentumCutOff": 0.0001,
+                  "RFG-NucRemovalE@Pdg=1000020040": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000030060": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000060120": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000080160": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000120240": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000180400": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000200400": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000260560": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000280580": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000501190": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000791970": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000822080": 0.01,
+                  "RFG-UseParametrization": false,
+                  "SRC-Fraction": 0.12
+                }
+              }
+            ],
+            "registry": {
+              "DIS-XSecScale": 1.06221,
+              "NuclearModel": {
+                "config": "SpectralFunctionLikeWithCorrelation",
+                "name": "genie::LocalFGM"
+              },
+              "RES-CC-XSecScale": 0.83873,
+              "RES-Ma": 1.08896
+            }
+          },
+          "pauli_fermi_table": "SuSA",
+          "schema_version": 1,
+          "spectral_assets": {}
+        },
+        "assets": [],
+        "selectors": {
+          "axial_model": "ZExp",
+          "IntegralNucleonBindingMode": "UseNuclearModel",
+          "DoPauliBlocking": true,
+          "AverageOverNucleons": true,
+          "RPA": true,
+          "Coulomb": true,
+          "PrintDebugData": false,
+          "LindhardLocal": true,
+          "PauliLocal": true,
+          "VertexMethod": "density",
+          "RmaxMode": "VertexGenerator",
+          "XSec-Integrator": "genie::NewQELXSec/Default",
+          "QEL-Kmax": 4,
+          "QEL-Q4limit": true
+        },
+        "control_keys": {
+          "vertex_r0": "NUCL-R0",
+          "coulomb_r0": "NUCL-R0",
+          "coulomb_scale": "CoulombScale",
+          "influence_cutoff": "IntegralNuclearInfluenceCutoffEnergy",
+          "qvalue_shift": null
+        },
+        "parameters": {
+          "BBA07-Gep-a1": -0.24,
+          "BBA07-Gep-b1": 10.98,
+          "BBA07-Gep-b2": 12.82,
+          "BBA07-Gep-b3": 21.97,
+          "BBA07-Gmp-a1": 0.1717,
+          "BBA07-Gmp-b1": 11.26,
+          "BBA07-Gmp-b2": 19.32,
+          "BBA07-Gmp-b3": 8.33,
+          "BBA07-Gep-p1": 1,
+          "BBA07-Gep-p2": 0.9927,
+          "BBA07-Gep-p3": 0.9898,
+          "BBA07-Gep-p4": 0.9975,
+          "BBA07-Gep-p5": 0.9812,
+          "BBA07-Gep-p6": 0.934,
+          "BBA07-Gep-p7": 1,
+          "BBA07-Gmp-p1": 1,
+          "BBA07-Gmp-p2": 1.0011,
+          "BBA07-Gmp-p3": 0.9992,
+          "BBA07-Gmp-p4": 0.9974,
+          "BBA07-Gmp-p5": 1.001,
+          "BBA07-Gmp-p6": 1.0003,
+          "BBA07-Gmp-p7": 1,
+          "BBA07-Gen-p1": 1,
+          "BBA07-Gen-p2": 1.1011,
+          "BBA07-Gen-p3": 1.1392,
+          "BBA07-Gen-p4": 1.0203,
+          "BBA07-Gen-p5": 1.1093,
+          "BBA07-Gen-p6": 1.5429,
+          "BBA07-Gen-p7": 0.9706,
+          "BBA07-Gmn-p1": 1,
+          "BBA07-Gmn-p2": 0.9958,
+          "BBA07-Gmn-p3": 0.9877,
+          "BBA07-Gmn-p4": 1.0193,
+          "BBA07-Gmn-p5": 1.035,
+          "BBA07-Gmn-p6": 0.9164,
+          "BBA07-Gmn-p7": 0.73,
+          "AnomMagnMoment-P": 2.793,
+          "AnomMagnMoment-N": -1.913042,
+          "QEL-T0": -0.28,
+          "QEL-Tcut": 0.1764,
+          "QEL-FA0": -1.267,
+          "QEL-Z_A1": 2.3,
+          "QEL-Z_A2": -0.6,
+          "QEL-Z_A3": -3.8,
+          "QEL-Z_A4": 2.3,
+          "CabibboAngle": 0.227780466682,
+          "QEL-CC-XSecScale": 1,
+          "nuclear::LFG-MomentumMax": 1.0,
+          "nuclear::LFG-MomentumCutOff": 0.7,
+          "nuclear::SRC-Fraction": 0.12,
+          "nuclear::RFG-NucRemovalE@Pdg=1000260560": 0.01,
+          "nuclear::SRC-Ermv-C": 0.12,
+          "nuclear::SRC-Ermv-sigma": 0.1,
+          "NUCL-R0": 1.4,
+          "IntegralNuclearInfluenceCutoffEnergy": 10,
+          "CoulombScale": 1.0
+        },
+        "state": {
+          "isobar_mass": 52.0939835,
+          "kf_final": 0.0,
+          "kf_initial": 0.0,
+          "momentum": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "nucleus_mass": 52.0897769,
+          "pauli_kf": 0.0,
+          "radius": 0.0,
+          "remnant_mass": 51.1616885,
+          "removal": 0.025
+        },
+        "constants": {
+          "alpha": 0.007297352533285885,
+          "gf": 1.16639e-05,
+          "pion_mass": 0.13957018,
+          "q2_min": 0.0001,
+          "hbarc": 0.19732698040000002,
+          "initial_mass": 0.938272081,
+          "final_mass": 0.939565413,
+          "lepton_mass": 0.1056583745
+        },
+        "rules": {
+          "coarse": {
+            "radius": 2,
+            "momentum": 2,
+            "orientation": 2,
+            "cosine": 8,
+            "azimuth": 8,
+            "cosine_scan": 4,
+            "rpa_scan": 4,
+            "literal_coulomb": true
+          },
+          "fine": {
+            "radius": 3,
+            "momentum": 3,
+            "orientation": 3,
+            "cosine": 12,
+            "azimuth": 12,
+            "cosine_scan": 6,
+            "rpa_scan": 6,
+            "literal_coulomb": true
+          }
+        }
+      }
+    }
+  },
+  "G24_20i_06_22c": {
+    "1000060120": {
+      "-14": {
+        "schema_version": 1,
+        "algorithm": "genie::NievesQELCCPXSec",
+        "configuration": "ZExp",
+        "reference_profile": "G24_20i_06_22c-1000060120--14",
+        "nuclear_inputs": {
+          "fermi_table_default": "SuSA",
+          "fermi_tables": {
+            "SuSA": {
+              "path": "FermiMomentumTables.xml",
+              "sha256": "d50cc42cb1c4aa68d2cde6de5526f871f713a1fb545bbf0666ea8b7a48b34381"
+            }
+          },
+          "global": {
+            "algorithm": {
+              "config": "SpectralFunctionLikeWithCorrelation",
+              "name": "genie::LocalFGM"
+            },
+            "bindings": {},
+            "children": [],
+            "registry": {
+              "CommonParam": "FermiGas",
+              "DIS-XSecScale": 1.062213,
+              "FSI-NeutralPion-MFPScale": 0.221485,
+              "FSI-Nucleon-FracAbsScale": 0.249645,
+              "FSI-Nucleon-FracCExScale": 1.425668,
+              "FSI-Nucleon-FracPiProdScale": 2.045539,
+              "FSI-Pion-FracCExScale": 0.257319,
+              "FermiMomentumTable": "SuSA",
+              "LFG-ForcePositiveErmv": true,
+              "LFG-MomentumCutOff": 0.7,
+              "LFG-MomentumDependentErmv": true,
+              "RES-CC-XSecScale": 0.83873,
+              "RES-Ma": 1.088962,
+              "RFG-MomentumCutOff": 0.0001,
+              "RFG-NucRemovalE@Pdg=1000020040": 0.01,
+              "RFG-NucRemovalE@Pdg=1000030060": 0.01,
+              "RFG-NucRemovalE@Pdg=1000060120": 0.01,
+              "RFG-NucRemovalE@Pdg=1000080160": 0.01,
+              "RFG-NucRemovalE@Pdg=1000120240": 0.01,
+              "RFG-NucRemovalE@Pdg=1000180400": 0.01,
+              "RFG-NucRemovalE@Pdg=1000200400": 0.01,
+              "RFG-NucRemovalE@Pdg=1000260560": 0.01,
+              "RFG-NucRemovalE@Pdg=1000280580": 0.01,
+              "RFG-NucRemovalE@Pdg=1000501190": 0.01,
+              "RFG-NucRemovalE@Pdg=1000791970": 0.01,
+              "RFG-NucRemovalE@Pdg=1000822080": 0.01,
+              "RFG-UseParametrization": false,
+              "SRC-Fraction": 0.151364
+            }
+          },
+          "integral": {
+            "algorithm": {
+              "config": "Default",
+              "name": "genie::NuclearModelMap"
+            },
+            "bindings": {
+              "LFG-MomentumCutOff": "nuclear::LFG-MomentumCutOff",
+              "LFG-MomentumMax": "nuclear::LFG-MomentumMax",
+              "RFG-NucRemovalE@Pdg=1000060120": "nuclear::RFG-NucRemovalE@Pdg=1000060120",
+              "SRC-Ermv-C": "nuclear::SRC-Ermv-C",
+              "SRC-Ermv-sigma": "nuclear::SRC-Ermv-sigma",
+              "SRC-Fraction": "nuclear::SRC-Fraction"
+            },
+            "children": [
+              {
+                "algorithm": {
+                  "config": "SpectralFunctionLikeWithCorrelation",
+                  "name": "genie::LocalFGM"
+                },
+                "registry": {
+                  "CommonParam": "FermiGas",
+                  "DIS-XSecScale": 1.06221,
+                  "FSI-NeutralPion-MFPScale": 0.221485,
+                  "FSI-Nucleon-FracAbsScale": 0.249645,
+                  "FSI-Nucleon-FracCExScale": 1.42567,
+                  "FSI-Nucleon-FracPiProdScale": 2.04554,
+                  "FSI-Pion-FracCExScale": 0.257319,
+                  "FermiMomentumTable": "SuSA",
+                  "LFG-ForcePositiveErmv": true,
+                  "LFG-MomentumCutOff": 0.7,
+                  "LFG-MomentumDependentErmv": true,
+                  "RES-CC-XSecScale": 0.83873,
+                  "RES-Ma": 1.08896,
+                  "RFG-MomentumCutOff": 0.0001,
+                  "RFG-NucRemovalE@Pdg=1000020040": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000030060": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000060120": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000080160": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000120240": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000180400": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000200400": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000260560": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000280580": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000501190": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000791970": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000822080": 0.01,
+                  "RFG-UseParametrization": false,
+                  "SRC-Fraction": 0.151364
+                }
+              }
+            ],
+            "registry": {
+              "DIS-XSecScale": 1.06221,
+              "FSI-NeutralPion-MFPScale": 0.221485,
+              "FSI-Nucleon-FracAbsScale": 0.249645,
+              "FSI-Nucleon-FracCExScale": 1.42567,
+              "FSI-Nucleon-FracPiProdScale": 2.04554,
+              "FSI-Pion-FracCExScale": 0.257319,
+              "NuclearModel": {
+                "config": "SpectralFunctionLikeWithCorrelation",
+                "name": "genie::LocalFGM"
+              },
+              "RES-CC-XSecScale": 0.83873,
+              "RES-Ma": 1.08896,
+              "SRC-Fraction": 0.151364
+            }
+          },
+          "pauli_fermi_table": "SuSA",
+          "schema_version": 1,
+          "spectral_assets": {}
+        },
+        "assets": [],
+        "selectors": {
+          "axial_model": "ZExp",
+          "IntegralNucleonBindingMode": "UseNuclearModel",
+          "DoPauliBlocking": true,
+          "AverageOverNucleons": true,
+          "RPA": true,
+          "Coulomb": true,
+          "PrintDebugData": false,
+          "LindhardLocal": true,
+          "PauliLocal": true,
+          "VertexMethod": "density",
+          "RmaxMode": "VertexGenerator",
+          "XSec-Integrator": "genie::NewQELXSec/Default",
+          "QEL-Kmax": 4,
+          "QEL-Q4limit": true
+        },
+        "control_keys": {
+          "vertex_r0": "NUCL-R0",
+          "coulomb_r0": "NUCL-R0",
+          "coulomb_scale": "CoulombScale",
+          "influence_cutoff": "IntegralNuclearInfluenceCutoffEnergy",
+          "qvalue_shift": null
+        },
+        "parameters": {
+          "BBA07-Gep-a1": -0.24,
+          "BBA07-Gep-b1": 10.98,
+          "BBA07-Gep-b2": 12.82,
+          "BBA07-Gep-b3": 21.97,
+          "BBA07-Gmp-a1": 0.1717,
+          "BBA07-Gmp-b1": 11.26,
+          "BBA07-Gmp-b2": 19.32,
+          "BBA07-Gmp-b3": 8.33,
+          "BBA07-Gep-p1": 1,
+          "BBA07-Gep-p2": 0.9927,
+          "BBA07-Gep-p3": 0.9898,
+          "BBA07-Gep-p4": 0.9975,
+          "BBA07-Gep-p5": 0.9812,
+          "BBA07-Gep-p6": 0.934,
+          "BBA07-Gep-p7": 1,
+          "BBA07-Gmp-p1": 1,
+          "BBA07-Gmp-p2": 1.0011,
+          "BBA07-Gmp-p3": 0.9992,
+          "BBA07-Gmp-p4": 0.9974,
+          "BBA07-Gmp-p5": 1.001,
+          "BBA07-Gmp-p6": 1.0003,
+          "BBA07-Gmp-p7": 1,
+          "BBA07-Gen-p1": 1,
+          "BBA07-Gen-p2": 1.1011,
+          "BBA07-Gen-p3": 1.1392,
+          "BBA07-Gen-p4": 1.0203,
+          "BBA07-Gen-p5": 1.1093,
+          "BBA07-Gen-p6": 1.5429,
+          "BBA07-Gen-p7": 0.9706,
+          "BBA07-Gmn-p1": 1,
+          "BBA07-Gmn-p2": 0.9958,
+          "BBA07-Gmn-p3": 0.9877,
+          "BBA07-Gmn-p4": 1.0193,
+          "BBA07-Gmn-p5": 1.035,
+          "BBA07-Gmn-p6": 0.9164,
+          "BBA07-Gmn-p7": 0.73,
+          "AnomMagnMoment-P": 2.793,
+          "AnomMagnMoment-N": -1.913042,
+          "QEL-T0": -0.28,
+          "QEL-Tcut": 0.1764,
+          "QEL-FA0": -1.267,
+          "QEL-Z_A1": 2.3,
+          "QEL-Z_A2": -0.6,
+          "QEL-Z_A3": -3.8,
+          "QEL-Z_A4": 2.3,
+          "CabibboAngle": 0.227780466682,
+          "QEL-CC-XSecScale": 1,
+          "nuclear::LFG-MomentumMax": 1.0,
+          "nuclear::LFG-MomentumCutOff": 0.7,
+          "nuclear::SRC-Fraction": 0.151364,
+          "nuclear::RFG-NucRemovalE@Pdg=1000060120": 0.01,
+          "nuclear::SRC-Ermv-C": 0.12,
+          "nuclear::SRC-Ermv-sigma": 0.1,
+          "NUCL-R0": 1.4,
+          "IntegralNuclearInfluenceCutoffEnergy": 10,
+          "CoulombScale": 1.0
+        },
+        "state": {
+          "isobar_mass": 11.1887436,
+          "kf_final": 0.0,
+          "kf_initial": 0.0,
+          "momentum": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "nucleus_mass": 11.1748631,
+          "pauli_kf": 0.0,
+          "radius": 0.0,
+          "remnant_mass": 10.2525479,
+          "removal": 0.025
+        },
+        "constants": {
+          "alpha": 0.007297352533285885,
+          "gf": 1.16639e-05,
+          "pion_mass": 0.13957018,
+          "q2_min": 0.0001,
+          "hbarc": 0.19732698040000002,
+          "initial_mass": 0.938272081,
+          "final_mass": 0.939565413,
+          "lepton_mass": 0.1056583745
+        },
+        "rules": {
+          "coarse": {
+            "radius": 2,
+            "momentum": 2,
+            "orientation": 2,
+            "cosine": 8,
+            "azimuth": 8,
+            "cosine_scan": 4,
+            "rpa_scan": 4,
+            "literal_coulomb": true
+          },
+          "fine": {
+            "radius": 3,
+            "momentum": 3,
+            "orientation": 3,
+            "cosine": 12,
+            "azimuth": 12,
+            "cosine_scan": 6,
+            "rpa_scan": 6,
+            "literal_coulomb": true
+          }
+        }
+      },
+      "14": {
+        "schema_version": 1,
+        "algorithm": "genie::NievesQELCCPXSec",
+        "configuration": "ZExp",
+        "reference_profile": "G24_20i_06_22c/C12/numu-CC/1GeV/ZExp/ForcePositive/RPA+Coulomb",
+        "generated_g24_source_rule": true,
+        "generated_g24_literal_coulomb_scale": true,
+        "generated_g24_literal_coulomb_source_mix": true,
+        "parameters": {
+          "nuclear::SRC-Fraction": 0.151364,
+          "nuclear::LFG-MomentumCutOff": 0.7,
+          "CoulombScale": 1.0
+        }
+      }
+    },
+    "1000180400": {
+      "14": {
+        "schema_version": 1,
+        "algorithm": "genie::NievesQELCCPXSec",
+        "configuration": "ZExp",
+        "reference_profile": "G24_20i_06_22c-1000180400-14",
+        "nuclear_inputs": {
+          "fermi_table_default": "SuSA",
+          "fermi_tables": {
+            "SuSA": {
+              "path": "FermiMomentumTables.xml",
+              "sha256": "d50cc42cb1c4aa68d2cde6de5526f871f713a1fb545bbf0666ea8b7a48b34381"
+            }
+          },
+          "global": {
+            "algorithm": {
+              "config": "SpectralFunctionLikeWithCorrelation",
+              "name": "genie::LocalFGM"
+            },
+            "bindings": {},
+            "children": [],
+            "registry": {
+              "CommonParam": "FermiGas",
+              "DIS-XSecScale": 1.062213,
+              "FSI-NeutralPion-MFPScale": 0.221485,
+              "FSI-Nucleon-FracAbsScale": 0.249645,
+              "FSI-Nucleon-FracCExScale": 1.425668,
+              "FSI-Nucleon-FracPiProdScale": 2.045539,
+              "FSI-Pion-FracCExScale": 0.257319,
+              "FermiMomentumTable": "SuSA",
+              "LFG-ForcePositiveErmv": true,
+              "LFG-MomentumCutOff": 0.7,
+              "LFG-MomentumDependentErmv": true,
+              "RES-CC-XSecScale": 0.83873,
+              "RES-Ma": 1.088962,
+              "RFG-MomentumCutOff": 0.0001,
+              "RFG-NucRemovalE@Pdg=1000020040": 0.01,
+              "RFG-NucRemovalE@Pdg=1000030060": 0.01,
+              "RFG-NucRemovalE@Pdg=1000060120": 0.01,
+              "RFG-NucRemovalE@Pdg=1000080160": 0.01,
+              "RFG-NucRemovalE@Pdg=1000120240": 0.01,
+              "RFG-NucRemovalE@Pdg=1000180400": 0.01,
+              "RFG-NucRemovalE@Pdg=1000200400": 0.01,
+              "RFG-NucRemovalE@Pdg=1000260560": 0.01,
+              "RFG-NucRemovalE@Pdg=1000280580": 0.01,
+              "RFG-NucRemovalE@Pdg=1000501190": 0.01,
+              "RFG-NucRemovalE@Pdg=1000791970": 0.01,
+              "RFG-NucRemovalE@Pdg=1000822080": 0.01,
+              "RFG-UseParametrization": false,
+              "SRC-Fraction": 0.151364
+            }
+          },
+          "integral": {
+            "algorithm": {
+              "config": "Default",
+              "name": "genie::NuclearModelMap"
+            },
+            "bindings": {
+              "LFG-MomentumCutOff": "nuclear::LFG-MomentumCutOff",
+              "LFG-MomentumMax": "nuclear::LFG-MomentumMax",
+              "RFG-NucRemovalE@Pdg=1000180400": "nuclear::RFG-NucRemovalE@Pdg=1000180400",
+              "SRC-Ermv-C": "nuclear::SRC-Ermv-C",
+              "SRC-Ermv-sigma": "nuclear::SRC-Ermv-sigma",
+              "SRC-Fraction": "nuclear::SRC-Fraction"
+            },
+            "children": [
+              {
+                "algorithm": {
+                  "config": "SpectralFunctionLikeWithCorrelation",
+                  "name": "genie::LocalFGM"
+                },
+                "registry": {
+                  "CommonParam": "FermiGas",
+                  "DIS-XSecScale": 1.06221,
+                  "FSI-NeutralPion-MFPScale": 0.221485,
+                  "FSI-Nucleon-FracAbsScale": 0.249645,
+                  "FSI-Nucleon-FracCExScale": 1.42567,
+                  "FSI-Nucleon-FracPiProdScale": 2.04554,
+                  "FSI-Pion-FracCExScale": 0.257319,
+                  "FermiMomentumTable": "SuSA",
+                  "LFG-ForcePositiveErmv": true,
+                  "LFG-MomentumCutOff": 0.7,
+                  "LFG-MomentumDependentErmv": true,
+                  "RES-CC-XSecScale": 0.83873,
+                  "RES-Ma": 1.08896,
+                  "RFG-MomentumCutOff": 0.0001,
+                  "RFG-NucRemovalE@Pdg=1000020040": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000030060": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000060120": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000080160": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000120240": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000180400": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000200400": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000260560": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000280580": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000501190": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000791970": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000822080": 0.01,
+                  "RFG-UseParametrization": false,
+                  "SRC-Fraction": 0.151364
+                }
+              }
+            ],
+            "registry": {
+              "DIS-XSecScale": 1.06221,
+              "FSI-NeutralPion-MFPScale": 0.221485,
+              "FSI-Nucleon-FracAbsScale": 0.249645,
+              "FSI-Nucleon-FracCExScale": 1.42567,
+              "FSI-Nucleon-FracPiProdScale": 2.04554,
+              "FSI-Pion-FracCExScale": 0.257319,
+              "NuclearModel": {
+                "config": "SpectralFunctionLikeWithCorrelation",
+                "name": "genie::LocalFGM"
+              },
+              "RES-CC-XSecScale": 0.83873,
+              "RES-Ma": 1.08896,
+              "SRC-Fraction": 0.151364
+            }
+          },
+          "pauli_fermi_table": "SuSA",
+          "schema_version": 1,
+          "spectral_assets": {}
+        },
+        "assets": [],
+        "selectors": {
+          "axial_model": "ZExp",
+          "IntegralNucleonBindingMode": "UseNuclearModel",
+          "DoPauliBlocking": true,
+          "AverageOverNucleons": true,
+          "RPA": true,
+          "Coulomb": true,
+          "PrintDebugData": false,
+          "LindhardLocal": true,
+          "PauliLocal": true,
+          "VertexMethod": "density",
+          "RmaxMode": "VertexGenerator",
+          "XSec-Integrator": "genie::NewQELXSec/Default",
+          "QEL-Kmax": 4,
+          "QEL-Q4limit": true
+        },
+        "control_keys": {
+          "vertex_r0": "NUCL-R0",
+          "coulomb_r0": "NUCL-R0",
+          "coulomb_scale": "CoulombScale",
+          "influence_cutoff": "IntegralNuclearInfluenceCutoffEnergy",
+          "qvalue_shift": null
+        },
+        "parameters": {
+          "BBA07-Gep-a1": -0.24,
+          "BBA07-Gep-b1": 10.98,
+          "BBA07-Gep-b2": 12.82,
+          "BBA07-Gep-b3": 21.97,
+          "BBA07-Gmp-a1": 0.1717,
+          "BBA07-Gmp-b1": 11.26,
+          "BBA07-Gmp-b2": 19.32,
+          "BBA07-Gmp-b3": 8.33,
+          "BBA07-Gep-p1": 1,
+          "BBA07-Gep-p2": 0.9927,
+          "BBA07-Gep-p3": 0.9898,
+          "BBA07-Gep-p4": 0.9975,
+          "BBA07-Gep-p5": 0.9812,
+          "BBA07-Gep-p6": 0.934,
+          "BBA07-Gep-p7": 1,
+          "BBA07-Gmp-p1": 1,
+          "BBA07-Gmp-p2": 1.0011,
+          "BBA07-Gmp-p3": 0.9992,
+          "BBA07-Gmp-p4": 0.9974,
+          "BBA07-Gmp-p5": 1.001,
+          "BBA07-Gmp-p6": 1.0003,
+          "BBA07-Gmp-p7": 1,
+          "BBA07-Gen-p1": 1,
+          "BBA07-Gen-p2": 1.1011,
+          "BBA07-Gen-p3": 1.1392,
+          "BBA07-Gen-p4": 1.0203,
+          "BBA07-Gen-p5": 1.1093,
+          "BBA07-Gen-p6": 1.5429,
+          "BBA07-Gen-p7": 0.9706,
+          "BBA07-Gmn-p1": 1,
+          "BBA07-Gmn-p2": 0.9958,
+          "BBA07-Gmn-p3": 0.9877,
+          "BBA07-Gmn-p4": 1.0193,
+          "BBA07-Gmn-p5": 1.035,
+          "BBA07-Gmn-p6": 0.9164,
+          "BBA07-Gmn-p7": 0.73,
+          "AnomMagnMoment-P": 2.793,
+          "AnomMagnMoment-N": -1.913042,
+          "QEL-T0": -0.28,
+          "QEL-Tcut": 0.1764,
+          "QEL-FA0": -1.267,
+          "QEL-Z_A1": 2.3,
+          "QEL-Z_A2": -0.6,
+          "QEL-Z_A3": -3.8,
+          "QEL-Z_A4": 2.3,
+          "CabibboAngle": 0.227780466682,
+          "QEL-CC-XSecScale": 1,
+          "nuclear::LFG-MomentumMax": 1.0,
+          "nuclear::LFG-MomentumCutOff": 0.7,
+          "nuclear::SRC-Fraction": 0.151364,
+          "nuclear::RFG-NucRemovalE@Pdg=1000180400": 0.01,
+          "nuclear::SRC-Ermv-C": 0.12,
+          "nuclear::SRC-Ermv-sigma": 0.1,
+          "NUCL-R0": 1.4,
+          "IntegralNuclearInfluenceCutoffEnergy": 10,
+          "CoulombScale": 1.0
+        },
+        "state": {
+          "isobar_mass": 37.2165193,
+          "kf_final": 0.0,
+          "kf_initial": 0.0,
+          "momentum": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "nucleus_mass": 37.2155259,
+          "pauli_kf": 0.0,
+          "radius": 0.0,
+          "remnant_mass": 36.2858295,
+          "removal": 0.025
+        },
+        "constants": {
+          "alpha": 0.007297352533285885,
+          "gf": 1.16639e-05,
+          "pion_mass": 0.13957018,
+          "q2_min": 0.0001,
+          "hbarc": 0.19732698040000002,
+          "initial_mass": 0.939565413,
+          "final_mass": 0.938272081,
+          "lepton_mass": 0.1056583745
+        },
+        "rules": {
+          "coarse": {
+            "radius": 2,
+            "momentum": 2,
+            "orientation": 2,
+            "cosine": 8,
+            "azimuth": 8,
+            "cosine_scan": 4,
+            "rpa_scan": 4,
+            "literal_coulomb": true
+          },
+          "fine": {
+            "radius": 3,
+            "momentum": 3,
+            "orientation": 3,
+            "cosine": 12,
+            "azimuth": 12,
+            "cosine_scan": 6,
+            "rpa_scan": 6,
+            "literal_coulomb": true
+          }
+        }
+      },
+      "-14": {
+        "schema_version": 1,
+        "algorithm": "genie::NievesQELCCPXSec",
+        "configuration": "ZExp",
+        "reference_profile": "G24_20i_06_22c-1000180400--14",
+        "nuclear_inputs": {
+          "fermi_table_default": "SuSA",
+          "fermi_tables": {
+            "SuSA": {
+              "path": "FermiMomentumTables.xml",
+              "sha256": "d50cc42cb1c4aa68d2cde6de5526f871f713a1fb545bbf0666ea8b7a48b34381"
+            }
+          },
+          "global": {
+            "algorithm": {
+              "config": "SpectralFunctionLikeWithCorrelation",
+              "name": "genie::LocalFGM"
+            },
+            "bindings": {},
+            "children": [],
+            "registry": {
+              "CommonParam": "FermiGas",
+              "DIS-XSecScale": 1.062213,
+              "FSI-NeutralPion-MFPScale": 0.221485,
+              "FSI-Nucleon-FracAbsScale": 0.249645,
+              "FSI-Nucleon-FracCExScale": 1.425668,
+              "FSI-Nucleon-FracPiProdScale": 2.045539,
+              "FSI-Pion-FracCExScale": 0.257319,
+              "FermiMomentumTable": "SuSA",
+              "LFG-ForcePositiveErmv": true,
+              "LFG-MomentumCutOff": 0.7,
+              "LFG-MomentumDependentErmv": true,
+              "RES-CC-XSecScale": 0.83873,
+              "RES-Ma": 1.088962,
+              "RFG-MomentumCutOff": 0.0001,
+              "RFG-NucRemovalE@Pdg=1000020040": 0.01,
+              "RFG-NucRemovalE@Pdg=1000030060": 0.01,
+              "RFG-NucRemovalE@Pdg=1000060120": 0.01,
+              "RFG-NucRemovalE@Pdg=1000080160": 0.01,
+              "RFG-NucRemovalE@Pdg=1000120240": 0.01,
+              "RFG-NucRemovalE@Pdg=1000180400": 0.01,
+              "RFG-NucRemovalE@Pdg=1000200400": 0.01,
+              "RFG-NucRemovalE@Pdg=1000260560": 0.01,
+              "RFG-NucRemovalE@Pdg=1000280580": 0.01,
+              "RFG-NucRemovalE@Pdg=1000501190": 0.01,
+              "RFG-NucRemovalE@Pdg=1000791970": 0.01,
+              "RFG-NucRemovalE@Pdg=1000822080": 0.01,
+              "RFG-UseParametrization": false,
+              "SRC-Fraction": 0.151364
+            }
+          },
+          "integral": {
+            "algorithm": {
+              "config": "Default",
+              "name": "genie::NuclearModelMap"
+            },
+            "bindings": {
+              "LFG-MomentumCutOff": "nuclear::LFG-MomentumCutOff",
+              "LFG-MomentumMax": "nuclear::LFG-MomentumMax",
+              "RFG-NucRemovalE@Pdg=1000180400": "nuclear::RFG-NucRemovalE@Pdg=1000180400",
+              "SRC-Ermv-C": "nuclear::SRC-Ermv-C",
+              "SRC-Ermv-sigma": "nuclear::SRC-Ermv-sigma",
+              "SRC-Fraction": "nuclear::SRC-Fraction"
+            },
+            "children": [
+              {
+                "algorithm": {
+                  "config": "SpectralFunctionLikeWithCorrelation",
+                  "name": "genie::LocalFGM"
+                },
+                "registry": {
+                  "CommonParam": "FermiGas",
+                  "DIS-XSecScale": 1.06221,
+                  "FSI-NeutralPion-MFPScale": 0.221485,
+                  "FSI-Nucleon-FracAbsScale": 0.249645,
+                  "FSI-Nucleon-FracCExScale": 1.42567,
+                  "FSI-Nucleon-FracPiProdScale": 2.04554,
+                  "FSI-Pion-FracCExScale": 0.257319,
+                  "FermiMomentumTable": "SuSA",
+                  "LFG-ForcePositiveErmv": true,
+                  "LFG-MomentumCutOff": 0.7,
+                  "LFG-MomentumDependentErmv": true,
+                  "RES-CC-XSecScale": 0.83873,
+                  "RES-Ma": 1.08896,
+                  "RFG-MomentumCutOff": 0.0001,
+                  "RFG-NucRemovalE@Pdg=1000020040": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000030060": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000060120": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000080160": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000120240": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000180400": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000200400": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000260560": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000280580": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000501190": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000791970": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000822080": 0.01,
+                  "RFG-UseParametrization": false,
+                  "SRC-Fraction": 0.151364
+                }
+              }
+            ],
+            "registry": {
+              "DIS-XSecScale": 1.06221,
+              "FSI-NeutralPion-MFPScale": 0.221485,
+              "FSI-Nucleon-FracAbsScale": 0.249645,
+              "FSI-Nucleon-FracCExScale": 1.42567,
+              "FSI-Nucleon-FracPiProdScale": 2.04554,
+              "FSI-Pion-FracCExScale": 0.257319,
+              "NuclearModel": {
+                "config": "SpectralFunctionLikeWithCorrelation",
+                "name": "genie::LocalFGM"
+              },
+              "RES-CC-XSecScale": 0.83873,
+              "RES-Ma": 1.08896,
+              "SRC-Fraction": 0.151364
+            }
+          },
+          "pauli_fermi_table": "SuSA",
+          "schema_version": 1,
+          "spectral_assets": {}
+        },
+        "assets": [],
+        "selectors": {
+          "axial_model": "ZExp",
+          "IntegralNucleonBindingMode": "UseNuclearModel",
+          "DoPauliBlocking": true,
+          "AverageOverNucleons": true,
+          "RPA": true,
+          "Coulomb": true,
+          "PrintDebugData": false,
+          "LindhardLocal": true,
+          "PauliLocal": true,
+          "VertexMethod": "density",
+          "RmaxMode": "VertexGenerator",
+          "XSec-Integrator": "genie::NewQELXSec/Default",
+          "QEL-Kmax": 4,
+          "QEL-Q4limit": true
+        },
+        "control_keys": {
+          "vertex_r0": "NUCL-R0",
+          "coulomb_r0": "NUCL-R0",
+          "coulomb_scale": "CoulombScale",
+          "influence_cutoff": "IntegralNuclearInfluenceCutoffEnergy",
+          "qvalue_shift": null
+        },
+        "parameters": {
+          "BBA07-Gep-a1": -0.24,
+          "BBA07-Gep-b1": 10.98,
+          "BBA07-Gep-b2": 12.82,
+          "BBA07-Gep-b3": 21.97,
+          "BBA07-Gmp-a1": 0.1717,
+          "BBA07-Gmp-b1": 11.26,
+          "BBA07-Gmp-b2": 19.32,
+          "BBA07-Gmp-b3": 8.33,
+          "BBA07-Gep-p1": 1,
+          "BBA07-Gep-p2": 0.9927,
+          "BBA07-Gep-p3": 0.9898,
+          "BBA07-Gep-p4": 0.9975,
+          "BBA07-Gep-p5": 0.9812,
+          "BBA07-Gep-p6": 0.934,
+          "BBA07-Gep-p7": 1,
+          "BBA07-Gmp-p1": 1,
+          "BBA07-Gmp-p2": 1.0011,
+          "BBA07-Gmp-p3": 0.9992,
+          "BBA07-Gmp-p4": 0.9974,
+          "BBA07-Gmp-p5": 1.001,
+          "BBA07-Gmp-p6": 1.0003,
+          "BBA07-Gmp-p7": 1,
+          "BBA07-Gen-p1": 1,
+          "BBA07-Gen-p2": 1.1011,
+          "BBA07-Gen-p3": 1.1392,
+          "BBA07-Gen-p4": 1.0203,
+          "BBA07-Gen-p5": 1.1093,
+          "BBA07-Gen-p6": 1.5429,
+          "BBA07-Gen-p7": 0.9706,
+          "BBA07-Gmn-p1": 1,
+          "BBA07-Gmn-p2": 0.9958,
+          "BBA07-Gmn-p3": 0.9877,
+          "BBA07-Gmn-p4": 1.0193,
+          "BBA07-Gmn-p5": 1.035,
+          "BBA07-Gmn-p6": 0.9164,
+          "BBA07-Gmn-p7": 0.73,
+          "AnomMagnMoment-P": 2.793,
+          "AnomMagnMoment-N": -1.913042,
+          "QEL-T0": -0.28,
+          "QEL-Tcut": 0.1764,
+          "QEL-FA0": -1.267,
+          "QEL-Z_A1": 2.3,
+          "QEL-Z_A2": -0.6,
+          "QEL-Z_A3": -3.8,
+          "QEL-Z_A4": 2.3,
+          "CabibboAngle": 0.227780466682,
+          "QEL-CC-XSecScale": 1,
+          "nuclear::LFG-MomentumMax": 1.0,
+          "nuclear::LFG-MomentumCutOff": 0.7,
+          "nuclear::SRC-Fraction": 0.151364,
+          "nuclear::RFG-NucRemovalE@Pdg=1000180400": 0.01,
+          "nuclear::SRC-Ermv-C": 0.12,
+          "nuclear::SRC-Ermv-sigma": 0.1,
+          "NUCL-R0": 1.4,
+          "IntegralNuclearInfluenceCutoffEnergy": 10,
+          "CoulombScale": 1.0
+        },
+        "state": {
+          "isobar_mass": 37.223519,
+          "kf_final": 0.0,
+          "kf_initial": 0.0,
+          "momentum": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "nucleus_mass": 37.2155259,
+          "pauli_kf": 0.0,
+          "radius": 0.0,
+          "remnant_mass": 36.2897825,
+          "removal": 0.025
+        },
+        "constants": {
+          "alpha": 0.007297352533285885,
+          "gf": 1.16639e-05,
+          "pion_mass": 0.13957018,
+          "q2_min": 0.0001,
+          "hbarc": 0.19732698040000002,
+          "initial_mass": 0.938272081,
+          "final_mass": 0.939565413,
+          "lepton_mass": 0.1056583745
+        },
+        "rules": {
+          "coarse": {
+            "radius": 2,
+            "momentum": 2,
+            "orientation": 2,
+            "cosine": 8,
+            "azimuth": 8,
+            "cosine_scan": 4,
+            "rpa_scan": 4,
+            "literal_coulomb": true
+          },
+          "fine": {
+            "radius": 3,
+            "momentum": 3,
+            "orientation": 3,
+            "cosine": 12,
+            "azimuth": 12,
+            "cosine_scan": 6,
+            "rpa_scan": 6,
+            "literal_coulomb": true
+          }
+        }
+      }
+    },
+    "1000260560": {
+      "14": {
+        "schema_version": 1,
+        "algorithm": "genie::NievesQELCCPXSec",
+        "configuration": "ZExp",
+        "reference_profile": "G24_20i_06_22c-1000260560-14",
+        "nuclear_inputs": {
+          "fermi_table_default": "SuSA",
+          "fermi_tables": {
+            "SuSA": {
+              "path": "FermiMomentumTables.xml",
+              "sha256": "d50cc42cb1c4aa68d2cde6de5526f871f713a1fb545bbf0666ea8b7a48b34381"
+            }
+          },
+          "global": {
+            "algorithm": {
+              "config": "SpectralFunctionLikeWithCorrelation",
+              "name": "genie::LocalFGM"
+            },
+            "bindings": {},
+            "children": [],
+            "registry": {
+              "CommonParam": "FermiGas",
+              "DIS-XSecScale": 1.062213,
+              "FSI-NeutralPion-MFPScale": 0.221485,
+              "FSI-Nucleon-FracAbsScale": 0.249645,
+              "FSI-Nucleon-FracCExScale": 1.425668,
+              "FSI-Nucleon-FracPiProdScale": 2.045539,
+              "FSI-Pion-FracCExScale": 0.257319,
+              "FermiMomentumTable": "SuSA",
+              "LFG-ForcePositiveErmv": true,
+              "LFG-MomentumCutOff": 0.7,
+              "LFG-MomentumDependentErmv": true,
+              "RES-CC-XSecScale": 0.83873,
+              "RES-Ma": 1.088962,
+              "RFG-MomentumCutOff": 0.0001,
+              "RFG-NucRemovalE@Pdg=1000020040": 0.01,
+              "RFG-NucRemovalE@Pdg=1000030060": 0.01,
+              "RFG-NucRemovalE@Pdg=1000060120": 0.01,
+              "RFG-NucRemovalE@Pdg=1000080160": 0.01,
+              "RFG-NucRemovalE@Pdg=1000120240": 0.01,
+              "RFG-NucRemovalE@Pdg=1000180400": 0.01,
+              "RFG-NucRemovalE@Pdg=1000200400": 0.01,
+              "RFG-NucRemovalE@Pdg=1000260560": 0.01,
+              "RFG-NucRemovalE@Pdg=1000280580": 0.01,
+              "RFG-NucRemovalE@Pdg=1000501190": 0.01,
+              "RFG-NucRemovalE@Pdg=1000791970": 0.01,
+              "RFG-NucRemovalE@Pdg=1000822080": 0.01,
+              "RFG-UseParametrization": false,
+              "SRC-Fraction": 0.151364
+            }
+          },
+          "integral": {
+            "algorithm": {
+              "config": "Default",
+              "name": "genie::NuclearModelMap"
+            },
+            "bindings": {
+              "LFG-MomentumCutOff": "nuclear::LFG-MomentumCutOff",
+              "LFG-MomentumMax": "nuclear::LFG-MomentumMax",
+              "RFG-NucRemovalE@Pdg=1000260560": "nuclear::RFG-NucRemovalE@Pdg=1000260560",
+              "SRC-Ermv-C": "nuclear::SRC-Ermv-C",
+              "SRC-Ermv-sigma": "nuclear::SRC-Ermv-sigma",
+              "SRC-Fraction": "nuclear::SRC-Fraction"
+            },
+            "children": [
+              {
+                "algorithm": {
+                  "config": "SpectralFunctionLikeWithCorrelation",
+                  "name": "genie::LocalFGM"
+                },
+                "registry": {
+                  "CommonParam": "FermiGas",
+                  "DIS-XSecScale": 1.06221,
+                  "FSI-NeutralPion-MFPScale": 0.221485,
+                  "FSI-Nucleon-FracAbsScale": 0.249645,
+                  "FSI-Nucleon-FracCExScale": 1.42567,
+                  "FSI-Nucleon-FracPiProdScale": 2.04554,
+                  "FSI-Pion-FracCExScale": 0.257319,
+                  "FermiMomentumTable": "SuSA",
+                  "LFG-ForcePositiveErmv": true,
+                  "LFG-MomentumCutOff": 0.7,
+                  "LFG-MomentumDependentErmv": true,
+                  "RES-CC-XSecScale": 0.83873,
+                  "RES-Ma": 1.08896,
+                  "RFG-MomentumCutOff": 0.0001,
+                  "RFG-NucRemovalE@Pdg=1000020040": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000030060": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000060120": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000080160": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000120240": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000180400": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000200400": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000260560": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000280580": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000501190": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000791970": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000822080": 0.01,
+                  "RFG-UseParametrization": false,
+                  "SRC-Fraction": 0.151364
+                }
+              }
+            ],
+            "registry": {
+              "DIS-XSecScale": 1.06221,
+              "FSI-NeutralPion-MFPScale": 0.221485,
+              "FSI-Nucleon-FracAbsScale": 0.249645,
+              "FSI-Nucleon-FracCExScale": 1.42567,
+              "FSI-Nucleon-FracPiProdScale": 2.04554,
+              "FSI-Pion-FracCExScale": 0.257319,
+              "NuclearModel": {
+                "config": "SpectralFunctionLikeWithCorrelation",
+                "name": "genie::LocalFGM"
+              },
+              "RES-CC-XSecScale": 0.83873,
+              "RES-Ma": 1.08896,
+              "SRC-Fraction": 0.151364
+            }
+          },
+          "pauli_fermi_table": "SuSA",
+          "schema_version": 1,
+          "spectral_assets": {}
+        },
+        "assets": [],
+        "selectors": {
+          "axial_model": "ZExp",
+          "IntegralNucleonBindingMode": "UseNuclearModel",
+          "DoPauliBlocking": true,
+          "AverageOverNucleons": true,
+          "RPA": true,
+          "Coulomb": true,
+          "PrintDebugData": false,
+          "LindhardLocal": true,
+          "PauliLocal": true,
+          "VertexMethod": "density",
+          "RmaxMode": "VertexGenerator",
+          "XSec-Integrator": "genie::NewQELXSec/Default",
+          "QEL-Kmax": 4,
+          "QEL-Q4limit": true
+        },
+        "control_keys": {
+          "vertex_r0": "NUCL-R0",
+          "coulomb_r0": "NUCL-R0",
+          "coulomb_scale": "CoulombScale",
+          "influence_cutoff": "IntegralNuclearInfluenceCutoffEnergy",
+          "qvalue_shift": null
+        },
+        "parameters": {
+          "BBA07-Gep-a1": -0.24,
+          "BBA07-Gep-b1": 10.98,
+          "BBA07-Gep-b2": 12.82,
+          "BBA07-Gep-b3": 21.97,
+          "BBA07-Gmp-a1": 0.1717,
+          "BBA07-Gmp-b1": 11.26,
+          "BBA07-Gmp-b2": 19.32,
+          "BBA07-Gmp-b3": 8.33,
+          "BBA07-Gep-p1": 1,
+          "BBA07-Gep-p2": 0.9927,
+          "BBA07-Gep-p3": 0.9898,
+          "BBA07-Gep-p4": 0.9975,
+          "BBA07-Gep-p5": 0.9812,
+          "BBA07-Gep-p6": 0.934,
+          "BBA07-Gep-p7": 1,
+          "BBA07-Gmp-p1": 1,
+          "BBA07-Gmp-p2": 1.0011,
+          "BBA07-Gmp-p3": 0.9992,
+          "BBA07-Gmp-p4": 0.9974,
+          "BBA07-Gmp-p5": 1.001,
+          "BBA07-Gmp-p6": 1.0003,
+          "BBA07-Gmp-p7": 1,
+          "BBA07-Gen-p1": 1,
+          "BBA07-Gen-p2": 1.1011,
+          "BBA07-Gen-p3": 1.1392,
+          "BBA07-Gen-p4": 1.0203,
+          "BBA07-Gen-p5": 1.1093,
+          "BBA07-Gen-p6": 1.5429,
+          "BBA07-Gen-p7": 0.9706,
+          "BBA07-Gmn-p1": 1,
+          "BBA07-Gmn-p2": 0.9958,
+          "BBA07-Gmn-p3": 0.9877,
+          "BBA07-Gmn-p4": 1.0193,
+          "BBA07-Gmn-p5": 1.035,
+          "BBA07-Gmn-p6": 0.9164,
+          "BBA07-Gmn-p7": 0.73,
+          "AnomMagnMoment-P": 2.793,
+          "AnomMagnMoment-N": -1.913042,
+          "QEL-T0": -0.28,
+          "QEL-Tcut": 0.1764,
+          "QEL-FA0": -1.267,
+          "QEL-Z_A1": 2.3,
+          "QEL-Z_A2": -0.6,
+          "QEL-Z_A3": -3.8,
+          "QEL-Z_A4": 2.3,
+          "CabibboAngle": 0.227780466682,
+          "QEL-CC-XSecScale": 1,
+          "nuclear::LFG-MomentumMax": 1.0,
+          "nuclear::LFG-MomentumCutOff": 0.7,
+          "nuclear::SRC-Fraction": 0.151364,
+          "nuclear::RFG-NucRemovalE@Pdg=1000260560": 0.01,
+          "nuclear::SRC-Ermv-C": 0.12,
+          "nuclear::SRC-Ermv-sigma": 0.1,
+          "NUCL-R0": 1.4,
+          "IntegralNuclearInfluenceCutoffEnergy": 10,
+          "CoulombScale": 1.0
+        },
+        "state": {
+          "isobar_mass": 52.0938325,
+          "kf_final": 0.0,
+          "kf_initial": 0.0,
+          "momentum": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "nucleus_mass": 52.0897769,
+          "pauli_kf": 0.0,
+          "radius": 0.0,
+          "remnant_mass": 51.1614086,
+          "removal": 0.025
+        },
+        "constants": {
+          "alpha": 0.007297352533285885,
+          "gf": 1.16639e-05,
+          "pion_mass": 0.13957018,
+          "q2_min": 0.0001,
+          "hbarc": 0.19732698040000002,
+          "initial_mass": 0.939565413,
+          "final_mass": 0.938272081,
+          "lepton_mass": 0.1056583745
+        },
+        "rules": {
+          "coarse": {
+            "radius": 2,
+            "momentum": 2,
+            "orientation": 2,
+            "cosine": 8,
+            "azimuth": 8,
+            "cosine_scan": 4,
+            "rpa_scan": 4,
+            "literal_coulomb": true
+          },
+          "fine": {
+            "radius": 3,
+            "momentum": 3,
+            "orientation": 3,
+            "cosine": 12,
+            "azimuth": 12,
+            "cosine_scan": 6,
+            "rpa_scan": 6,
+            "literal_coulomb": true
+          }
+        }
+      },
+      "-14": {
+        "schema_version": 1,
+        "algorithm": "genie::NievesQELCCPXSec",
+        "configuration": "ZExp",
+        "reference_profile": "G24_20i_06_22c-1000260560--14",
+        "nuclear_inputs": {
+          "fermi_table_default": "SuSA",
+          "fermi_tables": {
+            "SuSA": {
+              "path": "FermiMomentumTables.xml",
+              "sha256": "d50cc42cb1c4aa68d2cde6de5526f871f713a1fb545bbf0666ea8b7a48b34381"
+            }
+          },
+          "global": {
+            "algorithm": {
+              "config": "SpectralFunctionLikeWithCorrelation",
+              "name": "genie::LocalFGM"
+            },
+            "bindings": {},
+            "children": [],
+            "registry": {
+              "CommonParam": "FermiGas",
+              "DIS-XSecScale": 1.062213,
+              "FSI-NeutralPion-MFPScale": 0.221485,
+              "FSI-Nucleon-FracAbsScale": 0.249645,
+              "FSI-Nucleon-FracCExScale": 1.425668,
+              "FSI-Nucleon-FracPiProdScale": 2.045539,
+              "FSI-Pion-FracCExScale": 0.257319,
+              "FermiMomentumTable": "SuSA",
+              "LFG-ForcePositiveErmv": true,
+              "LFG-MomentumCutOff": 0.7,
+              "LFG-MomentumDependentErmv": true,
+              "RES-CC-XSecScale": 0.83873,
+              "RES-Ma": 1.088962,
+              "RFG-MomentumCutOff": 0.0001,
+              "RFG-NucRemovalE@Pdg=1000020040": 0.01,
+              "RFG-NucRemovalE@Pdg=1000030060": 0.01,
+              "RFG-NucRemovalE@Pdg=1000060120": 0.01,
+              "RFG-NucRemovalE@Pdg=1000080160": 0.01,
+              "RFG-NucRemovalE@Pdg=1000120240": 0.01,
+              "RFG-NucRemovalE@Pdg=1000180400": 0.01,
+              "RFG-NucRemovalE@Pdg=1000200400": 0.01,
+              "RFG-NucRemovalE@Pdg=1000260560": 0.01,
+              "RFG-NucRemovalE@Pdg=1000280580": 0.01,
+              "RFG-NucRemovalE@Pdg=1000501190": 0.01,
+              "RFG-NucRemovalE@Pdg=1000791970": 0.01,
+              "RFG-NucRemovalE@Pdg=1000822080": 0.01,
+              "RFG-UseParametrization": false,
+              "SRC-Fraction": 0.151364
+            }
+          },
+          "integral": {
+            "algorithm": {
+              "config": "Default",
+              "name": "genie::NuclearModelMap"
+            },
+            "bindings": {
+              "LFG-MomentumCutOff": "nuclear::LFG-MomentumCutOff",
+              "LFG-MomentumMax": "nuclear::LFG-MomentumMax",
+              "RFG-NucRemovalE@Pdg=1000260560": "nuclear::RFG-NucRemovalE@Pdg=1000260560",
+              "SRC-Ermv-C": "nuclear::SRC-Ermv-C",
+              "SRC-Ermv-sigma": "nuclear::SRC-Ermv-sigma",
+              "SRC-Fraction": "nuclear::SRC-Fraction"
+            },
+            "children": [
+              {
+                "algorithm": {
+                  "config": "SpectralFunctionLikeWithCorrelation",
+                  "name": "genie::LocalFGM"
+                },
+                "registry": {
+                  "CommonParam": "FermiGas",
+                  "DIS-XSecScale": 1.06221,
+                  "FSI-NeutralPion-MFPScale": 0.221485,
+                  "FSI-Nucleon-FracAbsScale": 0.249645,
+                  "FSI-Nucleon-FracCExScale": 1.42567,
+                  "FSI-Nucleon-FracPiProdScale": 2.04554,
+                  "FSI-Pion-FracCExScale": 0.257319,
+                  "FermiMomentumTable": "SuSA",
+                  "LFG-ForcePositiveErmv": true,
+                  "LFG-MomentumCutOff": 0.7,
+                  "LFG-MomentumDependentErmv": true,
+                  "RES-CC-XSecScale": 0.83873,
+                  "RES-Ma": 1.08896,
+                  "RFG-MomentumCutOff": 0.0001,
+                  "RFG-NucRemovalE@Pdg=1000020040": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000030060": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000060120": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000080160": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000120240": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000180400": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000200400": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000260560": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000280580": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000501190": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000791970": 0.01,
+                  "RFG-NucRemovalE@Pdg=1000822080": 0.01,
+                  "RFG-UseParametrization": false,
+                  "SRC-Fraction": 0.151364
+                }
+              }
+            ],
+            "registry": {
+              "DIS-XSecScale": 1.06221,
+              "FSI-NeutralPion-MFPScale": 0.221485,
+              "FSI-Nucleon-FracAbsScale": 0.249645,
+              "FSI-Nucleon-FracCExScale": 1.42567,
+              "FSI-Nucleon-FracPiProdScale": 2.04554,
+              "FSI-Pion-FracCExScale": 0.257319,
+              "NuclearModel": {
+                "config": "SpectralFunctionLikeWithCorrelation",
+                "name": "genie::LocalFGM"
+              },
+              "RES-CC-XSecScale": 0.83873,
+              "RES-Ma": 1.08896,
+              "SRC-Fraction": 0.151364
+            }
+          },
+          "pauli_fermi_table": "SuSA",
+          "schema_version": 1,
+          "spectral_assets": {}
+        },
+        "assets": [],
+        "selectors": {
+          "axial_model": "ZExp",
+          "IntegralNucleonBindingMode": "UseNuclearModel",
+          "DoPauliBlocking": true,
+          "AverageOverNucleons": true,
+          "RPA": true,
+          "Coulomb": true,
+          "PrintDebugData": false,
+          "LindhardLocal": true,
+          "PauliLocal": true,
+          "VertexMethod": "density",
+          "RmaxMode": "VertexGenerator",
+          "XSec-Integrator": "genie::NewQELXSec/Default",
+          "QEL-Kmax": 4,
+          "QEL-Q4limit": true
+        },
+        "control_keys": {
+          "vertex_r0": "NUCL-R0",
+          "coulomb_r0": "NUCL-R0",
+          "coulomb_scale": "CoulombScale",
+          "influence_cutoff": "IntegralNuclearInfluenceCutoffEnergy",
+          "qvalue_shift": null
+        },
+        "parameters": {
+          "BBA07-Gep-a1": -0.24,
+          "BBA07-Gep-b1": 10.98,
+          "BBA07-Gep-b2": 12.82,
+          "BBA07-Gep-b3": 21.97,
+          "BBA07-Gmp-a1": 0.1717,
+          "BBA07-Gmp-b1": 11.26,
+          "BBA07-Gmp-b2": 19.32,
+          "BBA07-Gmp-b3": 8.33,
+          "BBA07-Gep-p1": 1,
+          "BBA07-Gep-p2": 0.9927,
+          "BBA07-Gep-p3": 0.9898,
+          "BBA07-Gep-p4": 0.9975,
+          "BBA07-Gep-p5": 0.9812,
+          "BBA07-Gep-p6": 0.934,
+          "BBA07-Gep-p7": 1,
+          "BBA07-Gmp-p1": 1,
+          "BBA07-Gmp-p2": 1.0011,
+          "BBA07-Gmp-p3": 0.9992,
+          "BBA07-Gmp-p4": 0.9974,
+          "BBA07-Gmp-p5": 1.001,
+          "BBA07-Gmp-p6": 1.0003,
+          "BBA07-Gmp-p7": 1,
+          "BBA07-Gen-p1": 1,
+          "BBA07-Gen-p2": 1.1011,
+          "BBA07-Gen-p3": 1.1392,
+          "BBA07-Gen-p4": 1.0203,
+          "BBA07-Gen-p5": 1.1093,
+          "BBA07-Gen-p6": 1.5429,
+          "BBA07-Gen-p7": 0.9706,
+          "BBA07-Gmn-p1": 1,
+          "BBA07-Gmn-p2": 0.9958,
+          "BBA07-Gmn-p3": 0.9877,
+          "BBA07-Gmn-p4": 1.0193,
+          "BBA07-Gmn-p5": 1.035,
+          "BBA07-Gmn-p6": 0.9164,
+          "BBA07-Gmn-p7": 0.73,
+          "AnomMagnMoment-P": 2.793,
+          "AnomMagnMoment-N": -1.913042,
+          "QEL-T0": -0.28,
+          "QEL-Tcut": 0.1764,
+          "QEL-FA0": -1.267,
+          "QEL-Z_A1": 2.3,
+          "QEL-Z_A2": -0.6,
+          "QEL-Z_A3": -3.8,
+          "QEL-Z_A4": 2.3,
+          "CabibboAngle": 0.227780466682,
+          "QEL-CC-XSecScale": 1,
+          "nuclear::LFG-MomentumMax": 1.0,
+          "nuclear::LFG-MomentumCutOff": 0.7,
+          "nuclear::SRC-Fraction": 0.151364,
+          "nuclear::RFG-NucRemovalE@Pdg=1000260560": 0.01,
+          "nuclear::SRC-Ermv-C": 0.12,
+          "nuclear::SRC-Ermv-sigma": 0.1,
+          "NUCL-R0": 1.4,
+          "IntegralNuclearInfluenceCutoffEnergy": 10,
+          "CoulombScale": 1.0
+        },
+        "state": {
+          "isobar_mass": 52.0939835,
+          "kf_final": 0.0,
+          "kf_initial": 0.0,
+          "momentum": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "nucleus_mass": 52.0897769,
+          "pauli_kf": 0.0,
+          "radius": 0.0,
+          "remnant_mass": 51.1616885,
+          "removal": 0.025
+        },
+        "constants": {
+          "alpha": 0.007297352533285885,
+          "gf": 1.16639e-05,
+          "pion_mass": 0.13957018,
+          "q2_min": 0.0001,
+          "hbarc": 0.19732698040000002,
+          "initial_mass": 0.938272081,
+          "final_mass": 0.939565413,
+          "lepton_mass": 0.1056583745
+        },
+        "rules": {
+          "coarse": {
+            "radius": 2,
+            "momentum": 2,
+            "orientation": 2,
+            "cosine": 8,
+            "azimuth": 8,
+            "cosine_scan": 4,
+            "rpa_scan": 4,
+            "literal_coulomb": true
+          },
+          "fine": {
+            "radius": 3,
+            "momentum": 3,
+            "orientation": 3,
+            "cosine": 12,
+            "azimuth": 12,
+            "cosine_scan": 6,
+            "rpa_scan": 6,
+            "literal_coulomb": true
+          }
+        }
+      }
+    }
+  }
+}

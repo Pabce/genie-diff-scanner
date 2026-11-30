@@ -146,8 +146,14 @@ def compile_microscopic_qe(spec, *, interaction, observable, numerics=None, free
             tie |= ('q0-Blend-End' in selected) & (k.q0 == p['q0-Blend-End'])
         return tie
 
-    registry = tuple(tensor_parameter(spec['algorithm'], model, key, inactive=not shifted and
-                     key == susa.removal_key(profile.reference.a) == susa.removal_key(target.A)) for key in p0)
+    inactive = set()
+    if not shifted and susa.removal_key(profile.reference.a) == susa.removal_key(target.A):
+        inactive.add(susa.removal_key(target.A))
+    if profile.kf_target_pdg == profile.kf_reference_pdg:
+        # The source reads the same named table cell twice. Its ratio
+        # remains exactly one as the shared XML value changes.
+        inactive.add(susa.kf_key(profile.table_name, profile.kf_reference_pdg))
+    registry = tuple(tensor_parameter(spec['algorithm'], model, key, inactive=key in inactive) for key in p0)
     return compile_prediction(spec, interaction=interaction, observable=observable, coordinates=coordinates,
                               measure=measure, fine=fine, coarse=coarse, numerics=numerics, registry=registry,
                               boundary=boundary, free_parameters=free_parameters, sequential_rows=integrated)

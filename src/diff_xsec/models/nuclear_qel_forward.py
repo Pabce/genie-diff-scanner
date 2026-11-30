@@ -23,8 +23,9 @@ def forward_recoil(initial, spec, radial_spec, energy, removal_offset, pmax,
     """Find a root of the same continuous recoil-ceiling equation on both sides.
 
     The monotonicity certificate covers the regular positive mass-gap branch
-    for nuclear-model or ground-state remnant binding. No split is needed
-    if both certified endpoint residuals have the same strict sign.
+    for nuclear-model, ground-state remnant, or regular Valencia binding.
+    No split is needed if both certified endpoint residuals have the same
+    strict sign. Valencia's native remnant clamp must stay inactive here.
     """
     mi = initial_mass
     if mi is None:
@@ -36,7 +37,7 @@ def forward_recoil(initial, spec, radial_spec, energy, removal_offset, pmax,
     if spec.binding_mode == 'OnShell':
         return ForwardBoundary(jnp.asarray(0.), jnp.asarray(0.), jnp.asarray(pmax),
                                jnp.asarray(False), jnp.asarray(True), jnp.asarray(False))
-    if spec.binding_mode not in ('UseNuclearModel', 'UseGroundStateRemnant'):
+    if spec.binding_mode not in ('UseNuclearModel', 'UseGroundStateRemnant', 'ValenciaStyleQValue'):
         return ForwardBoundary(jnp.asarray(0.), jnp.asarray(0.), jnp.asarray(pmax),
                                jnp.asarray(False), jnp.asarray(False), jnp.asarray(False))
 
@@ -62,8 +63,17 @@ def forward_recoil(initial, spec, radial_spec, energy, removal_offset, pmax,
         lepton_energy = jnp.sqrt(ml * ml + (energy + momentum - recoil_p)**2)
         return energy + bound(momentum).energy - recoil_energy - lepton_energy
 
-    # For UseNuclearModel, dEb/dp is less than p/sqrt(mi²+p²) for any
+    # For UseNuclearModel, dEb/dp is at most p/sqrt(mi²+p²) for any
     # positive remnant mass. The ground-state remnant makes it nonpositive.
+    # On regular Valencia support Eb=Eon-Q+Q_LFG, attaining this upper
+    # bound exactly. Require Ef=C-Eon>p throughout [0,cap], so the native
+    # max(0,Ef²-p²) remnant clamp cannot introduce another binding branch.
+    regular_binding=jnp.asarray(True)
+    if spec.binding_mode=='ValenciaStyleQValue':
+        average=(weak.PROTON_MASS+weak.NEUTRON_MASS)/2
+        q_lfg=jnp.hypot(average,initial.kf_final)-jnp.hypot(average,initial.kf_initial)
+        c=initial.isobar_mass-q_lfg
+        regular_binding=c-jnp.hypot(mi,cap)>cap
     # Subtracting the q0 recoil and lepton slopes is then strictly decreasing
     # when mi>mf and E>sqrt(mi²-mf²). The Pauli part has constant recoil and
     # the lepton slope is minimized at p=0.
@@ -71,10 +81,19 @@ def forward_recoil(initial, spec, radial_spec, energy, removal_offset, pmax,
     pauli_slope = pauli_lepton_min / jnp.sqrt(ml * ml + pauli_lepton_min**2)
     pauli_ok = (end_of_pauli <= 0) | ((pauli_lepton_min > 0) &
         (end_of_pauli / jnp.sqrt(mi * mi + end_of_pauli**2) < pauli_slope))
-    q0_ok = (join >= cap) | ((mass_gap > 0) & (energy > com._positive_sqrt(mass_gap)))
     zero = jnp.zeros_like(cap)
     endpoint_residuals = jnp.array([residual(zero), residual(cap)])
-    certified = ((cap > 0) & (ml > 0) & pauli_ok & q0_ok &
+    # On regular Valencia support the difference between bound and on-shell
+    # hit energies is constant in p. For a negative mass gap, the forward
+    # lepton momentum decreases throughout the non-Pauli interval, so its
+    # residual increases. A negative cap residual proves that this interval
+    # contains no zero. The existing decreasing Pauli interval then owns
+    # the only possible contact.
+    negative_valencia = (spec.binding_mode == 'ValenciaStyleQValue' and radial_spec.force_positive)
+    absent_q0_root = negative_valencia & (mass_gap < 0) & (energy > 0) & (endpoint_residuals[1] < 0)
+    q0_ok = ((join >= cap) | ((mass_gap > 0) & (energy > com._positive_sqrt(mass_gap)))
+             | absent_q0_root)
+    certified = ((cap > 0) & (ml > 0) & pauli_ok & q0_ok & regular_binding &
         bound(zero).valid & bound(cap).valid & jnp.all(jnp.isfinite(endpoint_residuals)))
     has_root = certified & (endpoint_residuals[0] > 0) & (endpoint_residuals[1] < 0)
 

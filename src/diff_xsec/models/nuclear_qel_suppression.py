@@ -38,14 +38,18 @@ def _fmi1(alpha, beta, a, b, kfi, kff, q):
     return _fmi2(alpha,beta,a,b,kfi)+f
 
 
-def rqefg(q2, mass, initial_fermi_momentum, final_fermi_momentum, *, pmax=.5):
+def rqefg(q2, mass, initial_fermi_momentum, final_fermi_momentum, *,
+          pmax=.5, qualify_tail_upper_roundoff=False):
     """Native suppression for positive physical Q², with explicit domain status.
 
     GENIE's helper receives negative invariant q²; this API takes Q² >= 0.
     The supported Fermi-gas domain is 0 < kFi <= pmax, 0 <= kFf <= pmax,
     with kFi < 4 avoiding the native coefficient pole. Q²=0 is an unqualified
     native singular endpoint, not an invented physical zero or finite limit.
-    Finite signed/out-of-[0,1] native results are retained and unqualified.
+    The strict profile retains finite signed/out-of-[0,1] native results with
+    unqualified status. The optional equal-species tail check retains the same
+    arithmetic and qualifies only an upper endpoint excess of a few binary64
+    rounding units in an analytically bounded positive-probability region.
     """
     q2,mass,kfi,kff,pmax = map(jnp.asarray,(q2,mass,initial_fermi_momentum,final_fermi_momentum,pmax))
     valid = jnp.isfinite(q2)&jnp.isfinite(mass)&jnp.isfinite(kfi)&jnp.isfinite(kff)&jnp.isfinite(pmax)
@@ -71,7 +75,22 @@ def rqefg(q2, mass, initial_fermi_momentum, final_fermi_momentum, *, pmax=.5):
     c = 2*_fmi2(alpha,beta,0.,q-sf,si)+_fmi1(alpha,beta,q-sf,sp,si,sf,q)
     norm = 2*jnp.pi/jnp.where(area != 0, area, 1.)
     value = jnp.where(saturated,1.,jnp.where(q <= sf,norm*a,jnp.where(q <= sp-sf,norm*b,norm*c)))
-    qualified = active&(area > 0)&jnp.isfinite(value)&(value >= 0)&(value <= 1)
+    upper_ok = value <= 1.
+    if qualify_tail_upper_roundoff and value.dtype == jnp.float64:
+        # For equal species, 2*kF <= pmax orders every native integration
+        # interval. Here q-kF > kF, so the partially blocked interval lies
+        # entirely in the nonnegative beta/p^2 radial density. Its angular
+        # acceptance is between zero and one and splits the full normalized
+        # integral only once. The exact ratio cannot exceed one.
+        # In the final native branch, q-kF is the lower edge of
+        # partial angular acceptance and pmax is its upper edge.
+        # If both are in the nonnegative radial tail, the same bound
+        # holds with kF above pmax/2. The source C-branch condition
+        # also ensures pmax does not extend past q+kF.
+        terminal_tail = (q > sp-sf) & (q <= sp+sf)
+        ordered_tail = (si == sf) & ((2*sf <= sp) | terminal_tail) & (alpha >= 0.) & (q > 2*sf) & ~saturated
+        upper_ok |= ordered_tail & (value <= 1. + 4*jnp.finfo(value.dtype).eps)
+    qualified = active&(area > 0)&jnp.isfinite(value)&(value >= 0)&upper_ok
     status = jnp.where(~valid,Status.INVALID_INPUT,jnp.where(~qualified,Status.UNQUALIFIED,
                        jnp.where(value == 0,Status.PHYSICAL_ZERO,Status.OK)))
     # Native branch joins may change differentiability as kF controls move.

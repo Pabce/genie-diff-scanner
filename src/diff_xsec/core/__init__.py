@@ -6,3 +6,4 @@ from .contracts import (
 )
 from .compiled import CompiledModel, Numerics, compile_model
 from .composition import CompiledSum, compile_sum
+from .nieves_dispatch import compile_nieves_dispatch, nieves_route_manifest

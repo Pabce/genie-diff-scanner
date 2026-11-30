@@ -584,11 +584,24 @@ def _split_orientation_rule(state, momentum, spec, energy, *, order, **masses):
     return directions._replace(weights=directions.weights*factor)
 
 
-def generated_vertex_rule(child, controls, config, rule, mass):
-    """Full vertex law on native LocalFGM fill and Coulomb-clamp shells."""
+def generated_vertex_rule(child, controls, config, rule, mass, *, radial_panels=None):
+    """Full vertex law on native LocalFGM fill and Coulomb-clamp shells.
+
+    By default a LocalFGM vertex law is split at every radius where the local
+    Fermi momentum crosses a native momentum-histogram bin (about 270 panels).
+    A positive integer ``radial_panels`` replaces those shells by that many
+    uniform panels over the same normalized law, each of order ``rule.radius``.
+    The total cross section is smooth in radius at the 1e-4 level, so 16 to 32
+    radii reproduce the full partition.
+    """
     target=child.target
     edges=[]
-    if child.model_type==1:
+    if radial_panels is not None:
+        if type(radial_panels) is not int or radial_panels<1:
+            raise ValueError('radial_panels must be a positive static integer')
+        end=controls.vertex_r0*target.a**(1/3)*(3 if config.vertex_method=='density' else 1)
+        edges.append(end*jnp.arange(1,radial_panels)/radial_panels)
+    elif child.model_type==1:
         spec=radial.RadialSpec(child.spec,config.vertex_method,
             child.flags['momentum_dependent'],child.flags['force_positive'])
         parameters=radial.RadialParameters(controls.vertex_r0,child.parameters.removal)
@@ -674,7 +687,7 @@ def integral(parameters, template, spec, energy, *, config=NativeConfig(),
              lindhard_table=None, pauli_table=None, qvalue_parameters=None,
              fixed_radius=0., energy_bin=None, cosine_bin=None, _radial_part=None,
              endpoint_vertex_derivative=False, _ordinary_binding_invalid=False,
-             _exact_histogram_momentum_endpoint=False, **options):
+             _exact_histogram_momentum_endpoint=False, radial_panels=None, **options):
     """Owning deterministic integral over a free, fixed or generated state.
 
     At E > cutoff only the initial momentum is replaced by zero; a nuclear
@@ -683,6 +696,8 @@ def integral(parameters, template, spec, energy, *, config=NativeConfig(),
     The private radial part is a checkpoint slice of already normalized weights.
     The endpoint option differentiates the unclipped continuous vertex law
     while preserving the independent medium and Coulomb tangents.
+    ``radial_panels`` selects the reduced vertex rule of generated_vertex_rule;
+    None keeps the native shell partition.
     """
     if type(endpoint_vertex_derivative) is not bool:
         raise TypeError('The native vertex derivative profile must be a static bool')
@@ -977,7 +992,8 @@ def integral(parameters, template, spec, energy, *, config=NativeConfig(),
             vertex_controls = controls._replace(vertex_r0=vertex_r0)
         else:
             vertex_controls = controls
-        vertex = generated_vertex_rule(child,vertex_controls,config,rule,mi)
+        vertex = (generated_vertex_rule(child,vertex_controls,config,rule,mi) if radial_panels is None else
+                  generated_vertex_rule(child,vertex_controls,config,rule,mi,radial_panels=radial_panels))
         r,w = vertex.radius,vertex.weights
         include_endpoint = jnp.asarray(True)
         if _radial_part is not None:

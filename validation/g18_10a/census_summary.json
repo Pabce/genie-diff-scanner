@@ -1,0 +1,314 @@
+{
+ "tune": "G18_10a_02_11a",
+ "units": "GeV^-2 per target",
+ "worst_deviation": {
+  "COH-CC|-14": {
+   "deviation": 0.00021410756618789328,
+   "at": {
+    "target": 1000060120,
+    "energy_GeV": 30.0
+   }
+  },
+  "COH-CC|14": {
+   "deviation": 0.00021410756618789328,
+   "at": {
+    "target": 1000060120,
+    "energy_GeV": 30.0
+   }
+  },
+  "COH-NC|-14": {
+   "deviation": 0.00019962183057442573,
+   "at": {
+    "target": 1000060120,
+    "energy_GeV": 30.0
+   }
+  },
+  "COH-NC|14": {
+   "deviation": 0.00019962183057442573,
+   "at": {
+    "target": 1000060120,
+    "energy_GeV": 30.0
+   }
+  },
+  "DFR-CC|-14": {
+   "deviation": 0.00043243626914879485,
+   "at": {
+    "target": 1000010010,
+    "energy_GeV": 30.0
+   }
+  },
+  "DFR-CC|14": {
+   "deviation": 0.00043243626914879485,
+   "at": {
+    "target": 1000010010,
+    "energy_GeV": 30.0
+   }
+  },
+  "DFR-NC|-14": {
+   "deviation": 0.0006100493980680799,
+   "at": {
+    "target": 1000010010,
+    "energy_GeV": 2.0
+   }
+  },
+  "DFR-NC|14": {
+   "deviation": 0.0006100493980680799,
+   "at": {
+    "target": 1000010010,
+    "energy_GeV": 2.0
+   }
+  },
+  "DIS-CC|-14": {
+   "deviation": 0.0028956709928253943,
+   "at": {
+    "target": 1000010010,
+    "energy_GeV": 1.0
+   }
+  },
+  "DIS-CC|14": {
+   "deviation": -0.00048663724124220487,
+   "at": {
+    "target": 1000010010,
+    "energy_GeV": 1.0
+   }
+  },
+  "DIS-CC-CHARM|-14": {
+   "deviation": 0.00538382365849821,
+   "at": {
+    "target": 1000010010,
+    "energy_GeV": 5.0
+   }
+  },
+  "DIS-CC-CHARM|14": {
+   "deviation": 0.0056225473912518975,
+   "at": {
+    "target": 1000010010,
+    "energy_GeV": 5.0
+   }
+  },
+  "DIS-NC|-14": {
+   "deviation": 0.0027005927451770884,
+   "at": {
+    "target": 1000010010,
+    "energy_GeV": 1.0
+   }
+  },
+  "DIS-NC|14": {
+   "deviation": 0.0018415347782565483,
+   "at": {
+    "target": 1000000010,
+    "energy_GeV": 1.0
+   }
+  },
+  "IMD|14": {
+   "deviation": 0.0028067721965794323,
+   "at": {
+    "target": 1000060120,
+    "energy_GeV": 30.0
+   }
+  },
+  "MEC-CC|-14": {
+   "deviation": -0.0005826348805367809,
+   "at": {
+    "target": 1000060120,
+    "energy_GeV": 0.5
+   }
+  },
+  "MEC-CC|14": {
+   "deviation": -0.000689833600725609,
+   "at": {
+    "target": 1000060120,
+    "energy_GeV": 0.5
+   }
+  },
+  "MEC-NC|-14": {
+   "deviation": 6.889465499293479e-05,
+   "at": {
+    "target": 1000060120,
+    "energy_GeV": 2.0
+   }
+  },
+  "MEC-NC|14": {
+   "deviation": 0.00035962413718904074,
+   "at": {
+    "target": 1000060120,
+    "energy_GeV": 0.5
+   }
+  },
+  "NUE-EL|-14": {
+   "deviation": -0.00026170534312308646,
+   "at": {
+    "target": 1000060120,
+    "energy_GeV": 2.0
+   }
+  },
+  "NUE-EL|14": {
+   "deviation": -0.0002617110567041392,
+   "at": {
+    "target": 1000060120,
+    "energy_GeV": 2.0
+   }
+  },
+  "QEL-CC|-14": {
+   "deviation": -0.013361060935858204,
+   "at": {
+    "target": 1000060120,
+    "energy_GeV": 10.001
+   }
+  },
+  "QEL-CC|14": {
+   "deviation": -0.011270692768972301,
+   "at": {
+    "target": 1000060120,
+    "energy_GeV": 10.0
+   }
+  },
+  "QEL-CC-CHARM|14": {
+   "deviation": 0.0004180721208328908,
+   "at": {
+    "target": 1000010010,
+    "energy_GeV": 5.0
+   }
+  },
+  "QEL-CC-LAMBDA|-14": {
+   "deviation": 0.00014492155810064133,
+   "at": {
+    "target": 1000000010,
+    "energy_GeV": 2.0
+   }
+  },
+  "QEL-NC|-14": {
+   "deviation": 6.88946478888397e-05,
+   "at": {
+    "target": 1000060120,
+    "energy_GeV": 2.0
+   }
+  },
+  "QEL-NC|14": {
+   "deviation": 0.0003596241266783373,
+   "at": {
+    "target": 1000060120,
+    "energy_GeV": 0.5
+   }
+  },
+  "RES-CC|-14": {
+   "deviation": -0.002759069437140327,
+   "at": {
+    "target": 1000000010,
+    "energy_GeV": 0.5
+   }
+  },
+  "RES-CC|14": {
+   "deviation": 0.002996109512007461,
+   "at": {
+    "target": 1000010010,
+    "energy_GeV": 0.5
+   }
+  },
+  "RES-NC|-14": {
+   "deviation": -0.0008414049250362599,
+   "at": {
+    "target": 1000010010,
+    "energy_GeV": 0.5
+   }
+  },
+  "RES-NC|14": {
+   "deviation": -0.0012303750158697557,
+   "at": {
+    "target": 1000010010,
+    "energy_GeV": 0.5
+   }
+  }
+ },
+ "carbon_totals": [
+  {
+   "probe": 14,
+   "target": 1000060120,
+   "energy_GeV": 1.0,
+   "port_sum": 3.692502385348528e-10,
+   "spline_sum_of_computed": 3.691280695091231e-10,
+   "spline_total": 3.6912806950912314e-10,
+   "ratio_on_computed": 1.0003309665013884,
+   "spline_fraction_computed": 0.9999999999999999,
+   "not_computed": []
+  },
+  {
+   "probe": 14,
+   "target": 1000060120,
+   "energy_GeV": 2.0,
+   "port_sum": 6.940738144312071e-10,
+   "spline_sum_of_computed": 6.934769313617544e-10,
+   "spline_total": 6.934769313617543e-10,
+   "ratio_on_computed": 1.0008607107784835,
+   "spline_fraction_computed": 1.0000000000000002,
+   "not_computed": []
+  },
+  {
+   "probe": 14,
+   "target": 1000060120,
+   "energy_GeV": 5.0,
+   "port_sum": 1.5699374918882718e-09,
+   "spline_sum_of_computed": 1.5703392646140383e-09,
+   "spline_total": 1.5703392646140387e-09,
+   "ratio_on_computed": 0.9997441490926069,
+   "spline_fraction_computed": 0.9999999999999998,
+   "not_computed": []
+  },
+  {
+   "probe": 14,
+   "target": 1000060120,
+   "energy_GeV": 10.0,
+   "port_sum": 2.935535074097758e-09,
+   "spline_sum_of_computed": 2.9370820994245625e-09,
+   "spline_total": 2.9370820994245625e-09,
+   "ratio_on_computed": 0.9994732781466655,
+   "spline_fraction_computed": 1.0,
+   "not_computed": []
+  },
+  {
+   "probe": -14,
+   "target": 1000060120,
+   "energy_GeV": 1.0,
+   "port_sum": 1.1304070414026892e-10,
+   "spline_sum_of_computed": 1.1303261975239951e-10,
+   "spline_total": 1.130326197523995e-10,
+   "ratio_on_computed": 1.000071522609023,
+   "spline_fraction_computed": 1.0000000000000002,
+   "not_computed": []
+  },
+  {
+   "probe": -14,
+   "target": 1000060120,
+   "energy_GeV": 2.0,
+   "port_sum": 2.815142389725881e-10,
+   "spline_sum_of_computed": 2.814455534617203e-10,
+   "spline_total": 2.8144555346172023e-10,
+   "ratio_on_computed": 1.0002440454646484,
+   "spline_fraction_computed": 1.0000000000000002,
+   "not_computed": []
+  },
+  {
+   "probe": -14,
+   "target": 1000060120,
+   "energy_GeV": 5.0,
+   "port_sum": 7.275110479374189e-10,
+   "spline_sum_of_computed": 7.277076198667052e-10,
+   "spline_total": 7.277076198667052e-10,
+   "ratio_on_computed": 0.9997298751257787,
+   "spline_fraction_computed": 1.0,
+   "not_computed": []
+  },
+  {
+   "probe": -14,
+   "target": 1000060120,
+   "energy_GeV": 10.0,
+   "port_sum": 1.410158626905528e-09,
+   "spline_sum_of_computed": 1.4095579622041756e-09,
+   "spline_total": 1.4095579622041754e-09,
+   "ratio_on_computed": 1.0004261369290648,
+   "spline_fraction_computed": 1.0000000000000002,
+   "not_computed": []
+  }
+ ],
+ "points": 353
+}

@@ -1,5 +1,60 @@
 # Validation contract
 
+## Tune-first contract (2026-11-30)
+
+This replaces per-family heading closure as the acceptance rule. A channel of a
+tune passes when the four checks below pass. A tune passes when every channel
+in its generator list passes or carries an explicit `unsupported` reason. The
+tune-by-channel grid is in [TUNE_STATUS.md](TUNE_STATUS.md).
+
+| Check | What is compared | Default tolerance | Expected cost |
+| --- | --- | --- | --- |
+| 1. Kernel | Ported kernel against the native GENIE kernel at 200 or more random in-support points, at nominal parameters and at three or more vectors with every active continuous parameter jittered | 1e-6 relative, with an absolute floor of 1e-9 of the kernel's peak | One native process, seconds to minutes |
+| 2. Integral | This library's production quadrature against the same rule with twice the nodes per dimension | 1e-3 relative | Seconds |
+| 3. Derivative | Autodiff Jacobian against central finite differences of this library; JVP/VJP dot-product identity | 1e-4 of the largest entry in each column; 1e-8 for the identity | Seconds |
+| 4. End to end | Total cross section against GENIE's own spline for the tune, or the scanner's double-differential spectrum for electrons, over an energy grid and the standard targets | 1% | Minutes; one `gmkspl` run per tune if no spline exists |
+
+Rules for applying them:
+
+- Check 1 at jittered parameters validates the parameter wiring. Together with
+  check 3 it replaces native finite differences. If a jittered comparison
+  fails, perturb one parameter at a time to find the miswired one.
+- Check 2 selects the cheapest rule that meets the tolerance, and that rule is
+  the production rule. The 1e-3 default matches GENIE's own setting
+  (`QELXSec` uses `gsl-relative-tolerance` 0.001; `NewQELXSec` uses 1e-4 with a
+  500-throw nucleon average).
+- If check 4 fails with checks 1 and 2 passing, the cause is composition,
+  routing, units, support, or a limitation of the native integrator. Find out
+  which, once. A native limitation gets one line in the status grid.
+- The tolerances are defaults. A channel may use a different one with a
+  one-line reason in the status grid. Near zeros and thresholds the absolute
+  floor governs.
+- Make native references with `validation/native_spline.py`, which runs
+  `gmkspl` with `GXMLPATH` cleared. The usual environment script sets
+  `GXMLPATH=$GENIE/config`, which GENIE searches before the tune directories:
+  the root `CommonParam.xml` then shadows the tune's own and tuned values are
+  silently ignored (5% on a test of 2026-11-30). Any earlier native comparison
+  of a tuned or non-default configuration made with that variable set used
+  root parameter values.
+- `native_spline.py --set KEY=VALUE` regenerates GENIE's spline at perturbed
+  parameters. Comparing it with this library's total at the same values is
+  check 1 in integrated form (`validation/g18_10a/jittered_check.py`): it
+  catches a parameter that is ignored, mis-scaled or routed to the wrong
+  consumer, at the 1e-3 level rather than 1e-6.
+- The standard matrix is muon neutrino and antineutrino (plus electron flavours
+  and electrons where the tune supports them) on free nucleons, C12, O16, Ar40
+  and Fe56, at 10 to 20 log-spaced energies across the tune's stated range.
+- The C12 electron-scattering gates below are unchanged for that benchmark.
+
+Retired as acceptance requirements: node-by-node native replays of integrals,
+native finite differences of integrated rates, ppm-level agreement, closure
+contracts, installed-wheel replays and signoff reviews. Results already
+obtained that way remain valid evidence. No new channel needs them.
+
+## Status notes from earlier work (historical)
+
+These record what earlier campaigns measured. They are not acceptance criteria.
+
 At 1 GeV the opt-in G18 direct-transfer whole rate is qualified for muon neutrinos on carbon-12, argon-40 and iron-56 and for muon antineutrinos on argon-40 and iron-56 at stock XML coordinates, including derivatives with respect to the total normalization and Cabibbo angle. For iron-56 neutrinos the installed rate differs from fine native GENIE by 0.15374 ppm, with 0.04793 ppm native refinement. For argon-40 antineutrinos the installed rate differs from the fine native total by 0.1342 ppm, with native refinement of 0.30094 ppm. For iron-56 antineutrinos the corresponding differences are 0.1522 ppm and 0.08237 ppm. To select both, pass `free_parameters=("CabibboAngle", "QEL-CC-XSecScale")` to `compile_nieves_dispatch` with `direct_transfer=True`. The Cabibbo-angle derivative is per radian. For carbon-12 the installed and fine GENIE rates differ by 0.709 ppm and the native radial and momentum refinement changes the result by 2.656 ppm. [Scoped #6 and #7 route results](../out/h67-installed-route-closeout-v6/review.json)
 
 The stock carbon-12 muon-antineutrino rate at 1 GeV also passes for `AR23_20i_00_000`, `G24_20i_00_000` and `G24_20i_06_22c` through the installed direct-transfer API. The installed rate differs from fine native GENIE by 0.24551 ppm for AR23 and its `G24_20i_00_000` alias and by 0.24644 ppm for `G24_20i_06_22c`. Native refinement changes the respective rates by 1.05331 ppm and 1.04407 ppm. Each tune passed the normalization and Cabibbo-angle operator checks and propagated nonconvergence at a relative tolerance of 10⁻⁸. [Qualification and evidence for the three tune rows](../out/h67-installed-route-closeout-v7/review.json)
@@ -75,12 +130,12 @@ not define G21 tensor physics or justify copying that bias.
 
 ## Configuration and provenance
 
-Every accepted comparison records: model/tune identifier; scanner and GENIE
-commits plus relevant dirty-file hashes; executable/library hashes; active XML
-and data hashes; parameter vector and overrides; target/probe/kinematics; units;
-cuts; folding and shape-normalization settings; quadrature controls; software
-versions; command; timing; component/status results. Reference adapter code is
-versioned in this repository. The static audit manifest is not this receipt.
+Every comparison records, in its summary file: tune identifier; GENIE and
+scanner commits; parameter vector and overrides; target, probe and kinematics;
+units; cuts; quadrature controls; command; component and status results.
+Executable, library, XML and data hashes are required only for comparisons
+that are published or shared outside the project. Reference adapter code is
+versioned in this repository.
 
 ## Values and physics invariants
 
@@ -116,21 +171,26 @@ Record units explicitly rather than inferring them from filenames.
 5. For moving boundaries, include analytic integrals with known endpoint terms,
    root motion, Wcut crossings and threshold/topology changes. A derivative of
    a discretized step function is not proof of the physical integral derivative.
-6. Compare a derivative on the same implementation with at least one independent
-   reference route. Finite differences of the JAX forward pass alone can share
-   a modeling error.
+6. Finite differences of the JAX forward pass alone can share a modeling error.
+   The independent route is check 1 at jittered parameter vectors: if the
+   ported kernel matches native GENIE pointwise at nominal and at perturbed
+   parameters, its parameter dependence is right, and autodiff differentiates
+   that code exactly. Native finite differences of integrated rates are not
+   required.
 7. Check shared parameters across all dependent components and optional branches.
    Unsupported parameters must fail explicitly rather than return zero.
 
 ## Accuracy budgets
 
-Choose tolerances in M1 from the observable's scale and the experiment's
-sensitivity. Use combined absolute/relative tolerances, since relative error
-alone is meaningless at zeros. Report pointwise worst cases and distribution
-of errors, not only a mean. Assess the aggregate prediction discrepancy using
-the data covariance where available, e.g. delta_mu^T C^-1 delta_mu, and test
-whether numerical changes shift fitted parameters or the objective materially.
-Do not declare a universal percentage threshold before this study.
+The defaults are in the tune-first contract at the top of this document. They
+are set by what a fit can see: model and data uncertainties are at the percent
+level or above, and GENIE's own integrals carry 1e-3 to 1e-4 tolerance.
+Agreement tighter than that is not a goal. Use combined absolute/relative
+tolerances, since relative error alone is meaningless at zeros. Report
+pointwise worst cases, not only a mean. For a data comparison, assess the
+aggregate discrepancy using the data covariance where available, e.g.
+delta_mu^T C^-1 delta_mu, and test whether numerical changes shift fitted
+parameters or the objective materially.
 
 Numerical quadrature error, reference approximation error, response-table
 discretization and physical model uncertainty are different quantities. Embedded

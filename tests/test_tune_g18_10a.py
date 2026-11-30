@@ -1,0 +1,76 @@
+"""Whole-tune checks for G18_10a_02_11a: the sum of all channels against the
+official GENIE spline, and derivatives of the sum.
+
+The reference is the reduced official spline written by
+validation/extract_spline_reference.py; the tests skip when it is absent.
+"""
+import json
+import pathlib
+
+import jax
+import numpy as np
+import pytest
+
+jax.config.update("jax_enable_x64", True)
+
+from diff_xsec.tunes import build_tune  # noqa: E402
+from diff_xsec.tunes.resolve import DEFAULT_CONFIG_ROOT  # noqa: E402
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+REFERENCE = ROOT / "out/tune-census/g18_10a/spline_nuclei.json"
+TUNE, CARBON = "G18_10a_02_11a", 1000060120
+ENERGIES = (1.0, 2.0, 5.0, 8.0)      # 10 GeV is the Nieves nuclear-influence cutoff step
+
+pytestmark = [
+    pytest.mark.skipif(not DEFAULT_CONFIG_ROOT.is_dir(), reason="GENIE config tree not available"),
+    pytest.mark.skipif(not REFERENCE.is_file(), reason="reduced official spline not available"),
+]
+
+
+@pytest.fixture(scope="module")
+def spline_total():
+    doc = json.loads(REFERENCE.read_text())
+    grid = np.asarray(doc["energy_GeV"])
+
+    def total(probe, energy):
+        value = 0.0
+        for c in doc["channels"]:
+            if c["probe"] == probe and c["target"] == CARBON:
+                x = np.asarray(c["xsec"])
+                if np.interp(np.log(energy), np.log(grid), x) > 0:
+                    value += float(np.exp(np.interp(np.log(energy), np.log(grid), np.log(np.maximum(x, 1e-300)))))
+        return value
+    return total
+
+
+@pytest.fixture(scope="module", params=(14, -14))
+def model(request):
+    yield build_tune(TUNE, request.param, CARBON)
+    jax.clear_caches()      # keep the two probes' compiled programs from piling up
+
+
+def test_every_generator_is_built_or_absent(model):
+    assert not model.unsupported
+    assert set(model.channels) | set(model.absent) == set(model.tune.generators())
+    assert {"QEL-CC", "QEL-NC", "RES-CC", "RES-NC", "DIS-CC", "DIS-NC", "MEC-CC", "MEC-NC"} <= set(model.channels)
+
+
+def test_total_matches_official_spline(model, spline_total):
+    port = np.asarray(model.total(energies=ENERGIES))
+    for energy, value in zip(ENERGIES, port):
+        assert value == pytest.approx(spline_total(model.probe, energy), rel=5e-3), energy
+
+
+def test_shared_parameter_derivatives_match_finite_differences(model):
+    wrt = [k for k in ("QEL-Ma", "RES-Ma", "Wcut", "CKM-Vud", "DIS-CC-XSecScale") if k in model.differentiable]
+    assert {"QEL-Ma", "RES-Ma"} <= set(wrt)
+    energies = (1.0, 5.0)
+    jacobian = np.asarray(model.jacobian(wrt, energies=energies))
+    assert jacobian.shape == (len(energies), len(wrt))
+    for j, key in enumerate(wrt):
+        step = 1e-4 * abs(model.parameters[key])
+        up = np.asarray(model.total({key: model.parameters[key] + step}, energies))
+        down = np.asarray(model.total({key: model.parameters[key] - step}, energies))
+        finite = (up - down) / (2 * step)
+        scale = np.maximum(np.abs(finite), np.abs(jacobian[:, j])).max()
+        assert np.allclose(jacobian[:, j], finite, atol=1e-4 * scale), key

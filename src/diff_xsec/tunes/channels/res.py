@@ -1,0 +1,263 @@
+"""Resonance production (RES-CC, RES-NC) with genie::BergerSehgalRESPXSec2014.
+
+GENIE's total is a sum over the tune's resonance list and over struck protons
+and neutrons of the integral of d2sigma/dW dQ2 for a nucleon at rest
+(ReinSehgalRESXSecFast). A nucleus is Z*sigma_p + N*sigma_n; the nuclear model
+is not folded in. The WithPauliBlock configurations multiply the density by the
+analytic Pauli factor at the nucleus' Fermi momentum before integrating.
+
+The density, its W and Q2 limits and the quadrature are the existing kernels
+``models.res_bskln.integral`` and ``models.res_nuclear_integrals.integral``.
+This module resolves the tune's XML, sums the pieces and compiles them.
+"""
+from __future__ import annotations
+
+import xml.etree.ElementTree as ET
+from functools import lru_cache
+
+import jax
+import jax.numpy as jnp
+
+from ..api import Channel, Unsupported
+from ..resolve import split_algorithm
+from ...models import nuclear_general, res_bskln as bs, res_em, res_nuclear, res_nuclear_integrals
+from ...models import res_weak as rs
+
+ALGORITHM = "genie::BergerSehgalRESPXSec2014"
+INTEGRATORS = ("genie::ReinSehgalRESXSecFast", "genie::ReinSehgalRESXSec")
+LIST_GENERATOR = "genie::RESInteractionListGenerator"
+PROTON, NEUTRON = 2212, 2112
+CHUNK = 8  # energies per compiled call, so one compilation serves any number of energies
+
+# Values GENIE uses when the XML omits the key (GetParamDef in
+# BSKLNBaseRESPXSec2014::LoadConfig).
+SOURCE_DEFAULTS = {"MaxNWidthForN0Res": 6.0, "MaxNWidthForGNRes": 4.0, "MaxNWidthForN2Res": 2.0,
+                   "GAcII": 0.0, "RES-Mb": 1.0, "BreitWignerWeight": True, "BreitWignerNorm": True}
+NO_JOIN_WCUT = 999999.0  # GENIE's Wcut when UseDRJoinScheme is false
+
+
+def _orders(accuracy):
+    """Gauss-Legendre nodes (per W panel, in log Q2) for a relative accuracy.
+
+    For G18_10a_02_11a on carbon an 8x8 rule is 0.3% low at 1 and 5 GeV and a
+    12x12 rule is within 2e-4 of the official spline, so 12x12 is the default.
+    """
+    for limit, orders in ((1e-3, (12, 12)), (1e-4, (20, 20)), (1e-5, (32, 32))):
+        if accuracy >= limit:
+            return orders
+    return (48, 48)
+
+
+def _nucleons(target):
+    """(Z, N) of an ion code 10LZZZAAAI, or None for anything else."""
+    if target // 100000000 != 10 or (target // 10000000) % 10:
+        return None
+    z, a = (target // 10000) % 1000, (target // 10) % 1000
+    return (z, a - z) if a >= 1 and 0 <= z <= a else None
+
+
+def _resonances(tune, generator, current):
+    """GENIE resonance ids of the generator's interaction list, in list order."""
+    lister = tune.sets("EventGenerator.xml")[generator]["ILstGen"]
+    if split_algorithm(lister)[0] != LIST_GENERATOR:
+        raise Unsupported(f"{generator} builds its interaction list with {lister}")
+    listing = tune.algorithm(lister)
+    if not listing.get(f"is-{current}", False):
+        raise Unsupported(f"{lister} is not a {current} resonance list")
+    names = [name.strip() for name in listing["ResonanceNameList"].split(",") if name.strip()]
+    unknown = [name for name in names if name not in res_em.NAMES]
+    if unknown:
+        raise Unsupported(f"Resonances without Rein-Sehgal amplitudes in this library: {unknown}")
+    return tuple(dict.fromkeys(res_em.NAMES.index(name) for name in names))
+
+
+def _contributes(current, probe, hit, resonance):
+    """Charge conservation: CC on nu+p or nubar+n reaches only Delta resonances."""
+    doubly_charged = (probe > 0 and hit == PROTON) or (probe < 0 and hit == NEUTRON)
+    return current == "NC" or rs.DELTA[resonance] or not doubly_charged
+
+
+def _fermi_table(tune, name):
+    """One table of FermiMomentumTables.xml as {ion code: (kF proton, kF neutron)} in GeV."""
+    root = ET.parse(tune.file("FermiMomentumTables.xml")).getroot()
+    for table in root.iter("kf_table"):
+        if table.get("name") == name:
+            return {int(row.get("nucleus_pdgc")): (float(row.find("p").text), float(row.find("n").text))
+                    for row in table.iter("kf")}
+    raise Unsupported(f"Fermi momentum table {name!r} not found")
+
+
+def _concrete(value):
+    """float(value) if it is known now, else None.
+
+    A forward-mode tracer (jax.jvp, jax.jacfwd) carries the point of
+    differentiation as ``primal``; a jit tracer has no value.
+    """
+    while hasattr(value, "primal"):
+        value = value.primal
+    try:
+        return float(value)
+    except TypeError:
+        return None
+
+
+@lru_cache(maxsize=None)
+def _free_total(current, probe, hit, resonances, profile, counts, constants, orders):
+    """Compiled (parameters, energies[CHUNK]) -> cross section of one free nucleon."""
+    def one(p, energy):
+        total = jnp.zeros(())
+        for resonance in resonances:
+            total = total + bs.integral(p, energy, current=current, probe=probe, hit=hit, resonance=resonance,
+                                        counts=counts, constants=constants, profile=profile,
+                                        w_order=orders[0], q_order=orders[1])
+        return total
+    return jax.jit(jax.vmap(one, in_axes=(None, 0)))
+
+
+@lru_cache(maxsize=None)
+def _blocked_total(current, probe, hit, a, z, ion, parametrized, resonances, profile, counts, constants, orders):
+    """Compiled (parameters, (kF_p, kF_n), energies[CHUNK]) -> Pauli-blocked cross section
+    of all nucleons of one species in the nucleus."""
+    spec = res_nuclear.NuclearSpec("BSKLN", a, z, hit, "WQ2", use_pauli=True, use_parametrization=parametrized)
+
+    def one(p, fermi, energy):
+        table = None if ion is None else {ion: fermi}
+        total = jnp.zeros(())
+        for resonance in resonances:
+            total = total + res_nuclear_integrals.integral(
+                p, energy, spec=spec, current=current, probe=probe, hit=hit, resonance=resonance, counts=counts,
+                constants=constants, profile=profile, table=table, w_order=orders[0], q_order=orders[1]).value
+        return total
+    return jax.jit(jax.vmap(one, in_axes=(None, None, 0)))
+
+
+def build(tune, generator, probe, target, *, accuracy=1e-3):
+    if generator not in ("RES-CC", "RES-NC"):
+        raise Unsupported(f"{generator} is not a resonance generator of this module")
+    current = generator[-2:]
+    algorithm, config = tune.model(generator)
+    if algorithm != ALGORITHM:
+        raise Unsupported(f"{generator} uses {algorithm}/{config}; only {ALGORITHM} is implemented")
+    owner = f"{algorithm}/{config}"
+    try:
+        xml = tune.algorithm(algorithm, config)
+    except KeyError as error:
+        raise Unsupported(str(error)) from None
+    xml = {**SOURCE_DEFAULTS, **xml}
+
+    # Neutrinos of any flavour on a nucleon or nucleus; GENIE has nothing else here.
+    nucleons = _nucleons(target)
+    if abs(probe) not in (12, 14, 16) or nucleons is None:
+        return None
+    z, n = nucleons
+    a = z + n
+
+    # Switches. GENIE tests the MiniBooNE flag first, then Sarita-Schwinger, else dipole.
+    vector = "MiniBooNE" if xml["minibooneGV"] else "SaritaSchwinger" if xml["GVSaritaSchwinger"] else "Dipole"
+    axial = "MiniBooNE" if xml["minibooneGA"] else "SaritaSchwinger" if xml["GASaritaSchwinger"] else "Dipole"
+    profile = bs.Profile("BRS", vector, axial)
+    if not (xml["BreitWignerWeight"] and xml["BreitWignerNorm"]):
+        raise Unsupported(f"{owner}: the kernel always applies the normalised Breit-Wigner weight")
+    integrator = xml.get("XSec-Integrator")
+    if integrator is None or split_algorithm(integrator)[0] not in INTEGRATORS:
+        raise Unsupported(f"{owner}: integrator {integrator} is not the W,Q2 resonance integral")
+    # The cross-section algorithm reads this switch through its integrator's configuration.
+    pauli = bool(xml.get("UsePauliBlockingForRES", tune.algorithm(integrator)["UsePauliBlockingForRES"])) and a > 1
+
+    resonances = _resonances(tune, generator, current)
+    species = []
+    for hit, count in ((PROTON, z), (NEUTRON, n)):
+        active = tuple(r for r in resonances if _contributes(current, probe, hit, r))
+        if count and active:
+            species.append((hit, count, active))
+    if not species:
+        return None
+
+    # Nominal values, each from the algorithm that reads it in GENIE. A key keeps its XML
+    # name unless this configuration overrides the value the algorithm's Default set sees.
+    reference = {**SOURCE_DEFAULTS, **tune.algorithm(algorithm, "Default")}
+    values = {key: xml[key] for key in bs.parameter_keys(current, profile) if key not in ("Wcut", "WeinbergAngle")}
+    fixed = {}
+    if xml["UseDRJoinScheme"]:
+        values["Wcut"] = xml["Wcut"]
+    else:
+        fixed["Wcut"] = NO_JOIN_WCUT
+    names = {key: key if value == reference.get(key) else f"{owner}:{key}" for key, value in values.items()}
+    if current == "NC":
+        # The mixing angle belongs to the helicity-amplitude models, which GENIE always
+        # takes in their Default configuration.
+        angles = {tune.algorithm(f"genie::RSHelicityAmplModelNC{s}", "Default")["WeinbergAngle"] for s in "pn"}
+        if len(angles) != 1:
+            raise Unsupported("Proton and neutron NC helicity models resolve different WeinbergAngle values")
+        values["WeinbergAngle"] = angles.pop()
+        names["WeinbergAngle"] = ("WeinbergAngle" if values["WeinbergAngle"] == xml.get("WeinbergAngle")
+                                  else "genie::RSHelicityAmplModelNCp/Default:WeinbergAngle")
+
+    fermi_names, ion, parametrized = {}, None, False
+    if pauli:
+        parametrized = bool(xml["RFG-UseParametrization"]) and a >= 6
+        if not parametrized:
+            table_name = xml["FermiMomentumTable"]
+            table = _fermi_table(tune, table_name)
+            _, ion = nuclear_general.table_fermi_momentum(table, nuclear_general.Target(a, z))
+            for index, (hit, label) in enumerate(((PROTON, "p"), (NEUTRON, "n"))):
+                if any(hit == used for used, _, _ in species):
+                    fermi_names[index] = f"FermiMomentumTable/{table_name}:{label}@Pdg={ion}"
+                    values[fermi_names[index]] = table[ion][index]
+                    names[fermi_names[index]] = fermi_names[index]
+            fermi_fixed = table[ion]
+
+    constants = rs.Constants(fermi_constant=float(xml["FermiConstant"]))
+    kernel_keys = tuple(key for key in values if key not in fermi_names.values())
+    nominal = {names[key]: float(value) for key, value in values.items()}
+    nominal_counts = rs.normalization_counts({**{k: values[k] for k in rs.WIDTH_KEYS}}, constants)
+    orders = _orders(accuracy)
+
+    def sigma(parameters, energies):
+        energies = jnp.atleast_1d(jnp.asarray(energies, dtype=jnp.float64))
+        size = energies.shape[0]
+        if size == 0:
+            return jnp.zeros((0,))
+        p = {key: jnp.asarray(parameters[names[key]], dtype=jnp.float64) for key in kernel_keys}
+        p.update({key: jnp.asarray(value) for key, value in fixed.items()})
+        # GENIE normalises each Breit-Wigner with a Simpson rule whose node count is a step
+        # function of MaxNWidth*. The count is static in the compiled kernel: follow the
+        # values while they are known, otherwise keep the nominal count.
+        widths = {key: _concrete(p[key]) for key in rs.WIDTH_KEYS}
+        counts = (nominal_counts if None in widths.values() or min(widths.values()) <= 0
+                  else rs.normalization_counts(widths, constants))
+        if pauli and not parametrized:
+            fermi = tuple(jnp.asarray(parameters[fermi_names[i]], dtype=jnp.float64) if i in fermi_names
+                          else fermi_fixed[i] for i in (0, 1))
+        padded = jnp.concatenate([energies, jnp.broadcast_to(energies[-1], ((-size) % CHUNK,))])
+        chunks = []
+        for start in range(0, padded.shape[0], CHUNK):
+            chunk = padded[start:start + CHUNK]
+            total = jnp.zeros(CHUNK)
+            for hit, count, active in species:
+                if pauli:
+                    total = total + _blocked_total(current, probe, hit, a, z, ion, parametrized, active, profile,
+                                                   counts, constants, orders)(p, None if parametrized else fermi, chunk)
+                else:
+                    total = total + count * _free_total(current, probe, hit, active, profile, counts, constants,
+                                                        orders)(p, chunk)
+            chunks.append(total)
+        return jnp.concatenate(chunks)[:size]
+
+    notes = [
+        "Sum over the tune's resonance list and struck nucleons of the W,Q2 integral for a nucleon at rest; "
+        "a nucleus is Z*sigma_p + N*sigma_n as in GENIE, with no nuclear-model fold.",
+        "Below about 0.45 GeV the official G18_10a_02_11a spline lies about 2% above this direct integral "
+        "(more at its first knots), probably from GENIE's internal energy-cache spline, which is not emulated.",
+        "MaxNWidth* set GENIE's Simpson node count for the Breit-Wigner normalisation: derivatives are taken "
+        "inside the current count cell, and under jax.jit values outside the nominal cell return NaN.",
+        "Derivatives with respect to Wcut and MaxNWidth* are undefined where two upper W limits coincide.",
+    ]
+    if pauli:
+        notes.append("Pauli blocking uses the analytic factor at the " +
+                     ("parametrized Fermi momentum (fixed)." if parametrized else "tabulated Fermi momentum.") +
+                     " This configuration has not been compared with a GENIE spline.")
+    if not xml["UseDRJoinScheme"]:
+        notes.append("UseDRJoinScheme is false: no Wcut, as in GENIE.")
+    return Channel(name=generator, probe=probe, target=target, algorithm=owner, parameters=nominal,
+                   sigma=sigma, differentiable=tuple(nominal), notes=tuple(notes))

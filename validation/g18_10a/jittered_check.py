@@ -5,12 +5,19 @@ splines are regenerated at those values, and this library's totals at the same
 values are compared with them, channel by channel. A parameter that the port
 ignores, mis-scales or routes to the wrong consumer shows up as a mismatch.
 
-    python validation/g18_10a/jittered_check.py native    # runs gmkspl, one process per list
+    python validation/g18_10a/jittered_check.py native    # gmkspl at the perturbed values
+    python validation/g18_10a/jittered_check.py nominal   # gmkspl at the tune's values, same knots
     python validation/g18_10a/jittered_check.py compare   # needs diff_xsec.tunes channel modules
 
-The native stage is independent of this library. Outputs go to
-out/native/g18_10a/jitter-<seed>/, and compare writes
-validation/g18_10a/jittered_summary.json.
+What is compared is the response to the perturbation, sigma(perturbed) /
+sigma(nominal), from GENIE and from this library. Both native splines have the
+same 30 knots, so the interpolation error of a sparse spline cancels in GENIE's
+ratio; comparing absolute values against a 30-knot spline is wrong by several
+percent where a channel turns on. Absolute agreement at nominal values is
+checked separately against the official 250-knot spline.
+
+The native stages are independent of this library. Outputs go to
+out/native/g18_10a/, and compare writes validation/g18_10a/jittered_summary.json.
 """
 from __future__ import annotations
 
@@ -68,14 +75,15 @@ def jitter(seed, amplitude=0.05):
 
 
 def directory(seed):
-    return REPO / f"out/native/g18_10a/jitter-{seed}"
+    return REPO / (f"out/native/g18_10a/jitter-{seed}" if seed is not None else "out/native/g18_10a/nominal")
 
 
 def run_native(seed, workers):
-    values = jitter(seed)
+    values = jitter(seed) if seed is not None else None
     base = directory(seed)
     base.mkdir(parents=True, exist_ok=True)
-    (base / "jitter.json").write_text(json.dumps(values, indent=1))
+    if values:
+        (base / "jitter.json").write_text(json.dumps(values, indent=1))
     started = time.time()
 
     def one(run):
@@ -96,62 +104,81 @@ def run_native(seed, workers):
             print(f"[{time.time() - started:6.0f} s] {run[1]:10s} probe {run[0]:4d}: {state}", flush=True)
 
 
+def _native(base, probe):
+    """{generator: (grid, xsec)} from the reduced references of one probe."""
+    found = {}
+    for run_probe, name, _ in RUNS:
+        reference = base / f"{name}_{probe}" / "reference.json"
+        if run_probe != probe or not reference.is_file():
+            continue
+        doc = json.loads(reference.read_text())
+        for c in doc["channels"]:
+            generator = next((g for (stem, chan), g in GENERATOR_OF.items()
+                              if stem in c["algorithm"] and chan == c["channel"]), None)
+            if generator:
+                found[generator] = (np.asarray(doc["energy_GeV"]), np.asarray(c["xsec"]))
+    return found
+
+
+def _at(grid, x, energy):
+    if not np.interp(np.log(energy), np.log(grid), x) > 0:
+        return 0.0
+    return float(np.exp(np.interp(np.log(energy), np.log(grid), np.log(np.maximum(x, 1e-300)))))
+
+
 def run_compare(seed, tolerance):
     import jax
     jax.config.update("jax_enable_x64", True)
     from diff_xsec.tunes import build_tune
 
-    base = directory(seed)
-    values = json.loads((base / "jitter.json").read_text())
+    values = json.loads((directory(seed) / "jitter.json").read_text())
     rows, summary = [], {}
     for probe in (14, -14):
         model = build_tune(TUNE, probe, TARGET, strict=False)
         ignored = sorted(set(values) - set(model.parameters))
         moved = {k: v for k, v in values.items() if k in model.parameters}
-        port = {name: np.asarray(v) for name, v in model.components(moved, ENERGIES).items()}
-        for run_probe, name, _ in RUNS:
-            reference = base / f"{name}_{probe}" / "reference.json"
-            if run_probe != probe or not reference.is_file():
-                continue
-            doc = json.loads(reference.read_text())
-            grid = np.asarray(doc["energy_GeV"])
-            for c in doc["channels"]:
-                generator = next((g for (stem, chan), g in GENERATOR_OF.items()
-                                  if stem in c["algorithm"] and chan == c["channel"]), None)
-                if generator is None or generator not in port:
+        port_moved = {name: np.asarray(v) for name, v in model.components(moved, ENERGIES).items()}
+        port_nominal = {name: np.asarray(v) for name, v in model.components({}, ENERGIES).items()}
+        native_moved, native_nominal = _native(directory(seed), probe), _native(directory(None), probe)
+        for generator in sorted(set(native_moved) & set(native_nominal) & set(port_moved)):
+            for i, energy in enumerate(ENERGIES):
+                a, b = _at(*native_moved[generator], energy), _at(*native_nominal[generator], energy)
+                if not (a > 0 and b > 0 and port_nominal[generator][i] > 0):
                     continue
-                x = np.asarray(c["xsec"])
-                for i, energy in enumerate(ENERGIES):
-                    native = np.interp(np.log(energy), np.log(grid), x)
-                    if not native > 0:
-                        continue
-                    native = float(np.exp(np.interp(np.log(energy), np.log(grid), np.log(np.maximum(x, 1e-300)))))
-                    ratio = float(port[generator][i] / native)
-                    rows.append(dict(generator=generator, probe=probe, energy_GeV=energy,
-                                     port=float(port[generator][i]), native=native, ratio=ratio))
-        for row in rows:
-            if row["probe"] == probe:
-                key = f"{row['generator']}|{probe}"
-                summary[key] = max(summary.get(key, 0.0), abs(row["ratio"] - 1))
+                native_response = a / b
+                port_response = float(port_moved[generator][i] / port_nominal[generator][i])
+                rows.append(dict(generator=generator, probe=probe, energy_GeV=energy,
+                                 native_response=native_response, port_response=port_response,
+                                 ratio=port_response / native_response))
+                key = f"{generator}|{probe}"
+                summary[key] = max(summary.get(key, 0.0), abs(port_response / native_response - 1))
         summary[f"ignored_by_port|{probe}"] = ignored
     out = dict(tune=TUNE, target=TARGET, seed=seed, jitter=values, tolerance=tolerance,
-               worst_deviation=summary, rows=rows)
+               compared="sigma(perturbed)/sigma(nominal), port over native", worst_deviation=summary, rows=rows)
     (REPO / "validation/g18_10a/jittered_summary.json").write_text(json.dumps(out, indent=1))
+    by = {}
+    for row in rows:
+        by.setdefault((row["generator"], row["probe"]), []).append(row)
+    for (generator, probe), items in sorted(by.items()):
+        worst = summary[f"{generator}|{probe}"]
+        size = max(abs(r["native_response"] - 1) for r in items)
+        print(f"{generator:14s} {probe:4d}  response up to {100 * size:5.1f}%   worst port/native of the response "
+              f"{worst:.2e}  {'pass' if worst <= tolerance else 'FAIL'}")
     for key, value in summary.items():
         if key.startswith("ignored"):
             print(f"{key}: {value}")
-        else:
-            print(f"{key:22s} worst |port/native - 1| = {value:.2e}  {'pass' if value <= tolerance else 'FAIL'}")
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("stage", choices=("native", "compare"))
+    ap.add_argument("stage", choices=("native", "nominal", "compare"))
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--tolerance", type=float, default=0.01)
     args = ap.parse_args()
     if args.stage == "native":
         run_native(args.seed, args.workers)
+    elif args.stage == "nominal":
+        run_native(None, args.workers)
     else:
         run_compare(args.seed, args.tolerance)

@@ -1,0 +1,544 @@
+{
+ "RES-CC|14|1000010010": {
+  "energy_GeV": [
+   0.50921,
+   0.97323,
+   1.86008,
+   5.47513,
+   10.46435,
+   20.0
+  ],
+  "xsec": [
+   1.3736951587325206e-12,
+   1.152430543164497e-11,
+   1.9796590571163002e-11,
+   2.2078490904245997e-11,
+   2.2050491346112004e-11,
+   2.1996541068051e-11
+  ],
+  "how": "gmkspl G18_01a_00_000 --event-generator-list RES -n 30 -e 20, default seed, deterministic, no overrides, sum of 8 splines; GXMLPATH not cleared (no effect for this tune: config/G18_01a has no CommonParam.xml of its own)"
+ },
+ "RES-NC|14|1000010010": {
+  "energy_GeV": [
+   0.50983,
+   1.11922,
+   1.89048,
+   5.3937,
+   9.11054,
+   20.0
+  ],
+  "xsec": [
+   5.884012386183982e-13,
+   3.8130147075981e-12,
+   6.398510632854001e-12,
+   8.088792103158e-12,
+   8.310190305044002e-12,
+   8.477503349550999e-12
+  ],
+  "how": "gmkspl G18_01a_00_000 --event-generator-list RES -n 30 -e 20, default seed, deterministic, no overrides, sum of 17 splines; GXMLPATH not cleared (no effect for this tune: config/G18_01a has no CommonParam.xml of its own)"
+ },
+ "RES-CC|-14|1000010010": {
+  "energy_GeV": [
+   0.50921,
+   0.97323,
+   1.86008,
+   5.47513,
+   10.46435,
+   20.0
+  ],
+  "xsec": [
+   9.031416251768095e-14,
+   1.127324962296713e-12,
+   5.391437156121501e-12,
+   1.4054654963648e-11,
+   1.7640610175982995e-11,
+   1.9856401137020998e-11
+  ],
+  "how": "gmkspl G18_01a_00_000 --event-generator-list RES -n 30 -e 20, default seed, deterministic, no overrides, sum of 17 splines; GXMLPATH cleared"
+ },
+ "RES-NC|-14|1000010010": {
+  "energy_GeV": [
+   0.50983,
+   1.11922,
+   1.89048,
+   5.3937,
+   9.11054,
+   20.0
+  ],
+  "xsec": [
+   2.2588353442850738e-13,
+   1.5658540456954197e-12,
+   3.2869800830151005e-12,
+   6.138559868404001e-12,
+   7.039783488867e-12,
+   7.857577848753e-12
+  ],
+  "how": "gmkspl G18_01a_00_000 --event-generator-list RES -n 30 -e 20, default seed, deterministic, no overrides, sum of 17 splines; GXMLPATH cleared"
+ },
+ "RES-CC|14|1000000010": {
+  "energy_GeV": [
+   0.50455,
+   0.96589,
+   1.84906,
+   5.45741,
+   10.44741,
+   20.0
+  ],
+  "xsec": [
+   4.5448975642604667e-13,
+   4.814910694431539e-12,
+   1.5997178953850298e-11,
+   2.1861516494662e-11,
+   2.2294466340689e-11,
+   2.2449263419352002e-11
+  ],
+  "how": "gmkspl G18_01a_00_000 --event-generator-list RES -n 30 -e 20, default seed, deterministic, no overrides, sum of 17 splines; GXMLPATH not cleared (no effect for this tune: config/G18_01a has no CommonParam.xml of its own)"
+ },
+ "RES-NC|14|1000000010": {
+  "energy_GeV": [
+   0.50983,
+   1.11922,
+   1.89048,
+   5.3937,
+   9.11054,
+   20.0
+  ],
+  "xsec": [
+   5.989878305644982e-13,
+   3.942738502527299e-12,
+   6.7437528141782e-12,
+   8.484771031692e-12,
+   8.674270588903001e-12,
+   8.806979462408e-12
+  ],
+  "how": "gmkspl G18_01a_00_000 --event-generator-list RES -n 30 -e 20, default seed, deterministic, no overrides, sum of 17 splines; GXMLPATH not cleared (no effect for this tune: config/G18_01a has no CommonParam.xml of its own)"
+ },
+ "RES-CC|-14|1000000010": {
+  "energy_GeV": [
+   0.50455,
+   0.96589,
+   1.84906,
+   5.45741,
+   10.44741,
+   20.0
+  ],
+  "xsec": [
+   2.4328071272811586e-13,
+   2.4673593407151405e-12,
+   7.131186244246399e-12,
+   1.5043355564697e-11,
+   1.8017719885665e-11,
+   1.9791167937814002e-11
+  ],
+  "how": "gmkspl G18_01a_00_000 --event-generator-list RES -n 30 -e 20, default seed, deterministic, no overrides, sum of 17 splines; GXMLPATH cleared"
+ },
+ "RES-NC|-14|1000000010": {
+  "energy_GeV": [
+   0.50983,
+   1.11922,
+   1.89048,
+   5.3937,
+   9.11054,
+   20.0
+  ],
+  "xsec": [
+   2.2979365297265105e-13,
+   1.5340033196223302e-12,
+   3.2076293979216003e-12,
+   6.192758217062e-12,
+   7.1744437193570005e-12,
+   8.072903227918998e-12
+  ],
+  "how": "gmkspl G18_01a_00_000 --event-generator-list RES -n 30 -e 20, default seed, deterministic, no overrides, sum of 17 splines; GXMLPATH cleared"
+ },
+ "RES-NC|-14|1000060120": {
+  "energy_GeV": [
+   0.50983,
+   1.11922,
+   1.89048,
+   5.3937,
+   9.11054,
+   20.0
+  ],
+  "xsec": [
+   2.7340631243870506e-12,
+   1.8599144191491697e-11,
+   3.8967656885698005e-11,
+   7.3987908512647e-11,
+   8.528536324890901e-11,
+   9.5582886459993e-11
+  ],
+  "how": "gmkspl G18_01a_00_000 --event-generator-list NCRES -n 30 -e 20, default seed, deterministic, no overrides, sum of 34 splines; GXMLPATH cleared"
+ },
+ "RES-CC|12|1000010010": {
+  "energy_GeV": [
+   0.50983,
+   1.11922,
+   1.89048,
+   5.3937,
+   9.11054,
+   20.0
+  ],
+  "xsec": [
+   2.350504930061464e-12,
+   1.4227204672348e-11,
+   2.0027226004682e-11,
+   2.2102350530340002e-11,
+   2.2076911842527996e-11,
+   2.2001080913018002e-11
+  ],
+  "how": "gmkspl G18_01a_00_000 --event-generator-list RES -n 30 -e 20, default seed, deterministic, no overrides, sum of 8 splines; GXMLPATH cleared"
+ },
+ "RES-NC|12|1000010010": {
+  "energy_GeV": [
+   0.50983,
+   1.11922,
+   1.89048,
+   5.3937,
+   9.11054,
+   20.0
+  ],
+  "xsec": [
+   5.884012386183982e-13,
+   3.8130147075981e-12,
+   6.398510632854001e-12,
+   8.088792103158e-12,
+   8.310190305044002e-12,
+   8.477503349550999e-12
+  ],
+  "how": "gmkspl G18_01a_00_000 --event-generator-list RES -n 30 -e 20, default seed, deterministic, no overrides, sum of 17 splines; GXMLPATH cleared"
+ },
+ "RES-CC|16|1000000010": {
+  "energy_GeV": [
+   6.20375,
+   7.72636,
+   10.35306,
+   13.87275,
+   20.0
+  ],
+  "xsec": [
+   7.4449466197698e-12,
+   1.1329094706915902e-11,
+   1.48594914001988e-11,
+   1.7274687100068e-11,
+   1.9264140517084998e-11
+  ],
+  "how": "gmkspl G18_01a_00_000 --event-generator-list CCRES -n 30 -e 20, default seed, deterministic, no overrides, sum of 17 splines; GXMLPATH cleared"
+ },
+ "RES-CC|-16|1000010010": {
+  "energy_GeV": [
+   6.211,
+   7.73369,
+   10.35986,
+   13.87782,
+   20.0
+  ],
+  "xsec": [
+   3.639627125631999e-12,
+   6.905670849360699e-12,
+   1.0789805927889598e-11,
+   1.3903444951353998e-11,
+   1.6765104301329998e-11
+  ],
+  "how": "gmkspl G18_01a_00_000 --event-generator-list CCRES -n 30 -e 20, default seed, deterministic, no overrides, sum of 17 splines; GXMLPATH cleared"
+ },
+ "COH-CC-PION|14|1000060120": {
+  "energy_GeV": [
+   0.51534,
+   1.07123,
+   1.85449,
+   4.62868,
+   9.62151,
+   20.0
+  ],
+  "xsec": [
+   6.6933933991e-13,
+   2.6602444416e-12,
+   5.0507109129e-12,
+   1.0530582921e-11,
+   1.609704774e-11,
+   2.263484691e-11
+  ],
+  "how": "gmkspl G18_01a_00_000 --event-generator-list COHPION -n 30 -e 20, default seed, deterministic, no overrides, sum of 1 splines; GXMLPATH not cleared (no effect for this tune: config/G18_01a has no CommonParam.xml of its own)"
+ },
+ "COH-NC-PION|14|1000060120": {
+  "energy_GeV": [
+   0.47306,
+   1.08711,
+   2.02904,
+   4.66285,
+   10.71545,
+   20.0
+  ],
+  "xsec": [
+   4.8371025808e-13,
+   1.6746036554e-12,
+   3.1046907137e-12,
+   5.6212865994e-12,
+   8.7950612013e-12,
+   1.1592672466e-11
+  ],
+  "how": "gmkspl G18_01a_00_000 --event-generator-list COHPION -n 30 -e 20, default seed, deterministic, no overrides, sum of 1 splines; GXMLPATH not cleared (no effect for this tune: config/G18_01a has no CommonParam.xml of its own)"
+ },
+ "COH-CC-PION|-14|1000060120": {
+  "energy_GeV": [
+   0.51534,
+   1.07123,
+   1.85449,
+   4.62868,
+   9.62151,
+   20.0
+  ],
+  "xsec": [
+   6.6933933991e-13,
+   2.6602444416e-12,
+   5.0507109129e-12,
+   1.0530582921e-11,
+   1.609704774e-11,
+   2.263484691e-11
+  ],
+  "how": "gmkspl G18_01a_00_000 --event-generator-list COHPION -n 30 -e 20, default seed, deterministic, no overrides, sum of 1 splines; GXMLPATH not cleared (no effect for this tune: config/G18_01a has no CommonParam.xml of its own)"
+ },
+ "COH-NC-PION|-14|1000060120": {
+  "energy_GeV": [
+   0.47306,
+   1.08711,
+   2.02904,
+   4.66285,
+   10.71545,
+   20.0
+  ],
+  "xsec": [
+   4.8371025808e-13,
+   1.6746036554e-12,
+   3.1046907137e-12,
+   5.6212865994e-12,
+   8.7950612013e-12,
+   1.1592672466e-11
+  ],
+  "how": "gmkspl G18_01a_00_000 --event-generator-list COHPION -n 30 -e 20, default seed, deterministic, no overrides, sum of 1 splines; GXMLPATH not cleared (no effect for this tune: config/G18_01a has no CommonParam.xml of its own)"
+ },
+ "COH-CC-PION|12|1000060120": {
+  "energy_GeV": [
+   0.48649,
+   0.90379,
+   2.06408,
+   4.71392,
+   10.76559,
+   20.0
+  ],
+  "xsec": [
+   1.0345020202e-12,
+   2.6976229804e-12,
+   6.2992184777e-12,
+   1.1317434041e-11,
+   1.7629253186e-11,
+   2.3185333811e-11
+  ],
+  "how": "gmkspl G18_01a_00_000 --event-generator-list COHPION -n 30 -e 20, default seed, deterministic, no overrides, sum of 1 splines; GXMLPATH cleared"
+ },
+ "COH-NC-PION|12|1000060120": {
+  "energy_GeV": [
+   0.47306,
+   1.08711,
+   2.02904,
+   4.66285,
+   10.71545,
+   20.0
+  ],
+  "xsec": [
+   4.8371025808e-13,
+   1.6746036554e-12,
+   3.1046907137e-12,
+   5.6212865994e-12,
+   8.7950612013e-12,
+   1.1592672466e-11
+  ],
+  "how": "gmkspl G18_01a_00_000 --event-generator-list COHPION -n 30 -e 20, default seed, deterministic, no overrides, sum of 1 splines; GXMLPATH cleared"
+ },
+ "COH-CC-PION|14|1000180400": {
+  "energy_GeV": [
+   0.51208,
+   1.0658,
+   1.84684,
+   4.61693,
+   9.6093,
+   20.0
+  ],
+  "xsec": [
+   7.7629627151e-13,
+   4.4313764954e-12,
+   9.3577294282e-12,
+   2.1529693366e-11,
+   3.5117120688e-11,
+   5.2583126828e-11
+  ],
+  "how": "gmkspl G18_01a_00_000 --event-generator-list COHPION -n 30 -e 20, default seed, deterministic, no overrides, sum of 1 splines; GXMLPATH cleared"
+ },
+ "COH-NC-PION|14|1000180400": {
+  "energy_GeV": [
+   0.47156,
+   1.08444,
+   2.02513,
+   4.65712,
+   10.70981,
+   20.0
+  ],
+  "xsec": [
+   7.5332501172e-13,
+   3.1074906302e-12,
+   6.1385581397e-12,
+   1.1768303166e-11,
+   1.9602671494e-11,
+   2.7136016747e-11
+  ],
+  "how": "gmkspl G18_01a_00_000 --event-generator-list COHPION -n 30 -e 20, default seed, deterministic, no overrides, sum of 1 splines; GXMLPATH cleared"
+ },
+ "COH-CC-PION|-14|1000180400": {
+  "energy_GeV": [
+   0.51208,
+   1.0658,
+   1.84684,
+   4.61693,
+   9.6093,
+   20.0
+  ],
+  "xsec": [
+   7.7629627151e-13,
+   4.4313764954e-12,
+   9.3577294282e-12,
+   2.1529693366e-11,
+   3.5117120688e-11,
+   5.2583126828e-11
+  ],
+  "how": "gmkspl G18_01a_00_000 --event-generator-list COHPION -n 30 -e 20, default seed, deterministic, no overrides, sum of 1 splines; GXMLPATH cleared"
+ },
+ "COH-NC-PION|-14|1000180400": {
+  "energy_GeV": [
+   0.47156,
+   1.08444,
+   2.02513,
+   4.65712,
+   10.70981,
+   20.0
+  ],
+  "xsec": [
+   7.5332501172e-13,
+   3.1074906302e-12,
+   6.1385581397e-12,
+   1.1768303166e-11,
+   1.9602671494e-11,
+   2.7136016747e-11
+  ],
+  "how": "gmkspl G18_01a_00_000 --event-generator-list COHPION -n 30 -e 20, default seed, deterministic, no overrides, sum of 1 splines; GXMLPATH cleared"
+ },
+ "COH-CC-PION|16|1000060120": {
+  "energy_GeV": [
+   4.86155,
+   7.08886,
+   10.3366,
+   13.71604,
+   20.0
+  ],
+  "xsec": [
+   1.3508954989e-14,
+   1.1337716463e-13,
+   5.2048563058e-13,
+   1.2192357624e-12,
+   2.8592746387e-12
+  ],
+  "how": "gmkspl G18_01a_00_000 --event-generator-list COHPION -n 30 -e 20, default seed, deterministic, no overrides, sum of 1 splines; GXMLPATH cleared"
+ },
+ "COH-NC-PION|16|1000060120": {
+  "energy_GeV": [
+   4.66285,
+   7.06856,
+   10.71545,
+   13.1932,
+   20.0
+  ],
+  "xsec": [
+   5.6212865994e-12,
+   7.129838097e-12,
+   8.7950612013e-12,
+   9.6874671305e-12,
+   1.1592672466e-11
+  ],
+  "how": "gmkspl G18_01a_00_000 --event-generator-list COHPION -n 30 -e 20, default seed, deterministic, no overrides, sum of 1 splines; GXMLPATH cleared"
+ },
+ "RES-CC|14|1000000010|perturbed": {
+  "energy_GeV": [
+   0.50455,
+   0.96589,
+   1.84906,
+   5.45741,
+   10.44741,
+   20.0
+  ],
+  "xsec": [
+   4.974518586828008e-13,
+   4.843346345283329e-12,
+   1.7704727915151e-11,
+   2.5738712989148e-11,
+   2.647265870776e-11,
+   2.678378868241e-11
+  ],
+  "overrides": {
+   "RES-Ma": 1.0,
+   "RES-Mv": 0.8,
+   "RES-Zeta": 0.8,
+   "RES-Omega": 1.0,
+   "RES-CC-XSecScale": 1.1,
+   "Wcut": 1.9
+  },
+  "how": "gmkspl G18_01a_00_000 --event-generator-list CCRES -n 30 -e 20, default seed, deterministic, sum of 17 splines; XML overrides {'RES-Ma': 1.0, 'RES-Mv': 0.8, 'RES-Zeta': 0.8, 'RES-Omega': 1.0, 'RES-CC-XSecScale': 1.1, 'Wcut': 1.9} through --xml-path; GXMLPATH cleared"
+ },
+ "COH-CC-PION|14|1000060120|perturbed": {
+  "energy_GeV": [
+   0.51534,
+   1.07123,
+   1.85449,
+   4.62868,
+   9.62151,
+   20.0
+  ],
+  "xsec": [
+   9.2258948479e-13,
+   3.6777620258e-12,
+   6.954504416e-12,
+   1.4475819438e-11,
+   2.238616188e-11,
+   3.2097780945e-11
+  ],
+  "overrides": {
+   "COH-Ma": 1.2,
+   "COH-Ro": 0.9,
+   "COH-ReImAmpl": 0.5
+  },
+  "how": "gmkspl G18_01a_00_000 --event-generator-list COHPION -n 30 -e 20, default seed, deterministic, sum of 1 splines; XML overrides {'COH-Ma': 1.2, 'COH-Ro': 0.9, 'COH-ReImAmpl': 0.5} through --xml-path; GXMLPATH cleared"
+ },
+ "COH-NC-PION|14|1000060120|perturbed": {
+  "energy_GeV": [
+   0.47306,
+   1.08711,
+   2.02904,
+   4.66285,
+   10.71545,
+   20.0
+  ],
+  "xsec": [
+   6.3165611784e-13,
+   2.2662407005e-12,
+   4.2159115198e-12,
+   7.6723109916e-12,
+   1.2211324578e-11,
+   1.6389044559e-11
+  ],
+  "overrides": {
+   "COH-Ma": 1.2,
+   "COH-Ro": 0.9,
+   "COH-ReImAmpl": 0.5
+  },
+  "how": "gmkspl G18_01a_00_000 --event-generator-list COHPION -n 30 -e 20, default seed, deterministic, sum of 1 splines; XML overrides {'COH-Ma': 1.2, 'COH-Ro': 0.9, 'COH-ReImAmpl': 0.5} through --xml-path; GXMLPATH cleared"
+ }
+}

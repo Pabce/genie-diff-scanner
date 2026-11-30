@@ -6,10 +6,13 @@ differences, and GENIE's probe/target vetoes. The spline tests skip when the
 reduced reference is absent.
 
 Run through the memory guard:
-    scripts/memguard.py --limit-gb 8 -- .venv/bin/python -m pytest tests/test_tune_channels.py -q
+    scripts/memguard.py --limit-gb 6 -- .venv/bin/python -m pytest tests/test_tune_channels.py -q
 """
+import gc
 import json
+import os
 import pathlib
+import subprocess
 
 import jax
 import numpy as np
@@ -36,8 +39,8 @@ CASES = {
     "RES-CC": ("BergerSehgalRES", "Weak[CC],RES", [(14, C12), (-14, C12)], (1.0, 3.0, 8.0), 3e-3, ("RES-Ma", "Wcut")),
     "RES-NC": ("BergerSehgalRES", "Weak[NC],RES", [(14, C12), (-14, C12)], (1.0, 3.0, 8.0), 3e-3, ("RES-Ma",)),
     "DIS-CC": ("KNOTunedQPMDIS", "Weak[CC],DIS", [(14, C12), (-14, C12)], (2.0, 8.0, 30.0), 3e-3,
-               ("DIS-CC-XSecScale", "BY-A", "DIS-HMultWgt-vp-CC-m2")),
-    "DIS-NC": ("KNOTunedQPMDIS", "Weak[NC],DIS", [(14, C12), (-14, C12)], (2.0, 8.0, 30.0), 3e-3, ("BY-B",)),
+               ("DIS-CC-XSecScale", "BY-A", "DIS-HMultWgt-vp-CC-m2", "Wcut")),
+    "DIS-NC": ("KNOTunedQPMDIS", "Weak[NC],DIS", [(14, C12), (-14, C12)], (2.0, 8.0, 30.0), 3e-3, ("BY-B", "Wcut")),
     "DIS-CC-CHARM": ("AivazisCharm", "Weak[CC],DIS,charm", [(14, C12), (-14, C12)], (8.0, 30.0), 1e-2, ()),
     "COH-CC-PION": ("BergerSehgalCOHPi", "Weak[CC],COH", [(14, C12), (-14, C12)], (1.0, 5.0, 30.0), 2e-3, ("COH-Ro",)),
     "COH-NC-PION": ("BergerSehgalCOHPi", "Weak[NC],COH", [(14, C12), (-14, C12)], (1.0, 5.0, 30.0), 2e-3, ("COH-Ro",)),
@@ -77,17 +80,37 @@ def spline():
     return value
 
 
+_BUILT = {}
+MEMORY_CEILING_GB = 3.0
+
+
+def _resident_gb():
+    out = subprocess.run(["ps", "-o", "rss=", "-p", str(os.getpid())], capture_output=True, text=True).stdout
+    return int(out.strip() or 0) / 1048576.0
+
+
 @pytest.fixture(scope="module")
 def channels(tune):
-    cache = {}
-
     def get(generator, probe, target, accuracy=1e-3):
         key = (generator, probe, target, accuracy)
-        if key not in cache:
-            cache[key] = build_channel(tune, generator, probe, target, accuracy=accuracy)
-        return cache[key]
+        if key not in _BUILT:
+            _BUILT[key] = build_channel(tune, generator, probe, target, accuracy=accuracy)
+        return _BUILT[key]
     yield get
+    _BUILT.clear()
     jax.clear_caches()
+
+
+@pytest.fixture(autouse=True)
+def bounded_memory():
+    """Compiled programs pile up over a hundred tests. Drop them, and the built
+    channels that hold them, whenever the process passes the ceiling; the next
+    test rebuilds what it needs."""
+    yield
+    if _resident_gb() > MEMORY_CEILING_GB:
+        _BUILT.clear()
+        jax.clear_caches()
+        gc.collect()
 
 
 def _cases():
@@ -128,6 +151,26 @@ def test_autodiff_matches_finite_differences(generator, key, channels):
               np.asarray(channel.sigma({**base, key: base[key] - step}, energies))) / (2 * step)
     scale = max(np.abs(finite).max(), np.abs(np.asarray(tangent)).max())
     assert np.allclose(np.asarray(tangent), finite, atol=1e-4 * scale), key
+
+
+@pytest.mark.parametrize("generator", ["DIS-CC", "DIS-NC", "RES-CC", "RES-NC"])
+def test_wcut_derivative_is_not_a_staircase(generator, channels):
+    """Wcut is a moving integration limit. If quadrature nodes slide across a
+    jump in the integrand as Wcut moves, the total becomes a staircase with
+    steps every few 1e-4 GeV: autodiff and a tiny finite difference agree with
+    each other but both miss the slope over a slightly larger step. So compare
+    autodiff with three small steps. Larger steps are not used because the true
+    slope changes quickly with Wcut for resonances (1% over 3 MeV)."""
+    energies = np.asarray([2.0, 15.0])
+    channel = channels(generator, 14, C12)
+    base = dict(channel.parameters)
+    wcut = float(base["Wcut"])
+    _, tangent = jax.jvp(lambda x: channel.sigma({**base, "Wcut": x}, energies), (wcut,), (1.0,))
+    tangent = np.asarray(tangent)
+    for step in (1e-4, 3e-4, 1e-3):
+        finite = (np.asarray(channel.sigma({**base, "Wcut": wcut + step}, energies)) -
+                  np.asarray(channel.sigma({**base, "Wcut": wcut - step}, energies))) / (2 * step)
+        assert np.allclose(tangent, finite, rtol=5e-3, atol=1e-3 * np.abs(tangent).max()), (step, tangent, finite)
 
 
 @pytest.mark.parametrize("generator, probe, target", ABSENT)

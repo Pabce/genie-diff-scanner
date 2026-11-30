@@ -1,0 +1,256 @@
+{
+ "QEL-CC|14|1000060120": {
+  "energy_GeV": [
+   0.50223,
+   1.84355,
+   5.44854,
+   10.4389
+  ],
+  "xsec": [
+   7.9799493593e-11,
+   1.3143562684e-10,
+   1.1965268814e-10,
+   1.1758020302e-10
+  ],
+  "how": "local gmkspl (GENIE b230cbdd6) -n 30 -e 20 --tune G24_20i_00_000 --event-generator-list CCQE, default seed, one run. NOT nominal: NewQELXSec gsl-max-eval capped at 9600 (GXMLPATH = a directory holding only that NewQELXSec.xml; tune files still from config/G24_20i). At the nominal 100000 the adaptive angular integral never converges for this nuclear model (minutes per knot). GENIE value depends on the cap (150 and 9600 agree, 600 and 2400 are 3-25% low); 500 thrown nucleons per knot, 0.4-0.8% noise. The knot above 10 GeV uses the removal energy of one thrown nucleon."
+ },
+ "QEL-CC|14|1000180400": {
+  "energy_GeV": [
+   0.50223,
+   1.84355,
+   5.44854,
+   10.4389
+  ],
+  "xsec": [
+   2.8124608942e-10,
+   4.9118228773e-10,
+   4.4796387958e-10,
+   4.4196288014e-10
+  ],
+  "how": "local gmkspl (GENIE b230cbdd6) -n 30 -e 20 --tune G24_20i_00_000 --event-generator-list CCQE, default seed, one run. NOT nominal: NewQELXSec gsl-max-eval capped at 9600 (GXMLPATH = a directory holding only that NewQELXSec.xml; tune files still from config/G24_20i). At the nominal 100000 the adaptive angular integral never converges for this nuclear model (minutes per knot). GENIE value depends on the cap (150 and 9600 agree, 600 and 2400 are 3-25% low); 500 thrown nucleons per knot, 0.4-0.8% noise. The knot above 10 GeV uses the removal energy of one thrown nucleon."
+ },
+ "QEL-CC|-14|1000060120": {
+  "energy_GeV": [
+   1.86553,
+   5.48388
+  ],
+  "xsec": [
+   6.0418048957e-11,
+   8.9556292048e-11
+  ],
+  "how": "local gmkspl (GENIE b230cbdd6) -n 30 -e 20 --tune G24_20i_00_000 --event-generator-list CCQE, default seed, one run. QUALITATIVE ONLY: NewQELXSec gsl-max-eval capped at 150 (GXMLPATH = a directory holding only that NewQELXSec.xml). No higher-cap antineutrino run exists; for neutrinos cap 150 agrees with cap 9600 within 1-2% from 1 GeV up but not below, and not above 10 GeV."
+ },
+ "QEL-CC|-14|1000180400": {
+  "energy_GeV": [
+   1.86553,
+   5.48388
+  ],
+  "xsec": [
+   1.744922119e-10,
+   2.6732605256e-10
+  ],
+  "how": "local gmkspl (GENIE b230cbdd6) -n 30 -e 20 --tune G24_20i_00_000 --event-generator-list CCQE, default seed, one run. QUALITATIVE ONLY: NewQELXSec gsl-max-eval capped at 150 (GXMLPATH = a directory holding only that NewQELXSec.xml). No higher-cap antineutrino run exists; for neutrinos cap 150 agrees with cap 9600 within 1-2% from 1 GeV up but not below, and not above 10 GeV."
+ },
+ "QEL-CC|14|1000000010": {
+  "energy_GeV": [
+   0.50223,
+   1.84355,
+   5.44854,
+   16.10293
+  ],
+  "xsec": [
+   2.0144757513e-11,
+   2.5388867572e-11,
+   2.3363000455e-11,
+   2.2543698443e-11
+  ],
+  "how": "local gmkspl (GENIE b230cbdd6) -n 30 -e 20 --tune G24_20i_00_000 --event-generator-list CCQE, default seed, GXMLPATH cleared, one run"
+ },
+ "QEL-CC|-14|1000010010": {
+  "energy_GeV": [
+   0.51152,
+   1.86553,
+   5.48388,
+   16.12029
+  ],
+  "xsec": [
+   5.6131666474e-12,
+   1.3791779106e-11,
+   1.8735175674e-11,
+   2.0915633921e-11
+  ],
+  "how": "local gmkspl (GENIE b230cbdd6) -n 30 -e 20 --tune G24_20i_00_000 --event-generator-list CCQE, default seed, GXMLPATH cleared, one run"
+ },
+ "MEC-CC|14|1000060120": {
+  "energy_GeV": [
+   0.4876,
+   0.93909,
+   1.80862,
+   5.39198,
+   10.38459
+  ],
+  "xsec": [
+   1.3321093471e-11,
+   3.9627542807e-11,
+   5.06970138e-11,
+   5.2096709902e-11,
+   5.2396195432e-11
+  ],
+  "how": "local gmkspl (GENIE b230cbdd6) -n 30 -e 20 --tune G24_20i_00_000 --event-generator-list CCMEC, default seed, one run, VEGAS 5e-4. GXMLPATH = a directory holding only SuSAv2MECHadronTensorModel.xml, pointing at a copy of SuSAv2_1000060120_MEC_FullAll.dat with its single subnormal entry replaced by 0.0 (the macOS stream reader fails on the original and GENIE returns zero)"
+ },
+ "MEC-CC|-14|1000060120": {
+  "energy_GeV": [
+   0.4876,
+   0.93909,
+   1.80862,
+   5.39198,
+   10.38459
+  ],
+  "xsec": [
+   3.1538756564e-12,
+   1.1583781593e-11,
+   2.5203966815e-11,
+   4.2079605669e-11,
+   4.7019388117e-11
+  ],
+  "how": "local gmkspl (GENIE b230cbdd6) -n 30 -e 20 --tune G24_20i_00_000 --event-generator-list CCMEC, default seed, one run, VEGAS 5e-4. GXMLPATH = a directory holding only SuSAv2MECHadronTensorModel.xml, pointing at a copy of SuSAv2_1000060120_MEC_FullAll.dat with its single subnormal entry replaced by 0.0 (the macOS stream reader fails on the original and GENIE returns zero)"
+ },
+ "MEC-CC|14|1000180400": {
+  "energy_GeV": [
+   0.4876,
+   0.93909,
+   1.80862,
+   5.39198,
+   10.38459
+  ],
+  "xsec": [
+   4.0550089715e-11,
+   1.3490633462e-10,
+   1.753550434e-10,
+   1.8058918041e-10,
+   1.8172299925e-10
+  ],
+  "how": "local gmkspl (GENIE b230cbdd6) -n 30 -e 20 --tune G24_20i_00_000 --event-generator-list CCMEC, default seed, one run, VEGAS 5e-4. GXMLPATH = a directory holding only SuSAv2MECHadronTensorModel.xml, pointing at a copy of SuSAv2_1000060120_MEC_FullAll.dat with its single subnormal entry replaced by 0.0 (the macOS stream reader fails on the original and GENIE returns zero)"
+ },
+ "MEC-CC|-14|1000180400": {
+  "energy_GeV": [
+   0.4876,
+   0.93909,
+   1.80862,
+   5.39198,
+   10.38459
+  ],
+  "xsec": [
+   9.7283240309e-12,
+   3.8781182868e-11,
+   8.6381308308e-11,
+   1.455343251e-10,
+   1.6289386927e-10
+  ],
+  "how": "local gmkspl (GENIE b230cbdd6) -n 30 -e 20 --tune G24_20i_00_000 --event-generator-list CCMEC, default seed, one run, VEGAS 5e-4. GXMLPATH = a directory holding only SuSAv2MECHadronTensorModel.xml, pointing at a copy of SuSAv2_1000060120_MEC_FullAll.dat with its single subnormal entry replaced by 0.0 (the macOS stream reader fails on the original and GENIE returns zero)"
+ },
+ "QEL-NC|14|1000060120": {
+  "energy_GeV": [
+   0.50983,
+   1.89048,
+   9.11054
+  ],
+  "xsec": [
+   3.8916699053e-11,
+   4.8532301697000003e-11,
+   4.4947435997e-11
+  ],
+  "how": "local gmkspl (GENIE b230cbdd6) -n 30 -e 20 --tune G24_20i_00_000 --event-generator-list NCEL, default seed, GXMLPATH cleared, one run"
+ },
+ "QEL-NC|-14|1000060120": {
+  "energy_GeV": [
+   0.50983,
+   1.89048,
+   9.11054
+  ],
+  "xsec": [
+   1.42076030868e-11,
+   2.8910701142e-11,
+   3.9825789057e-11
+  ],
+  "how": "local gmkspl (GENIE b230cbdd6) -n 30 -e 20 --tune G24_20i_00_000 --event-generator-list NCEL, default seed, GXMLPATH cleared, one run"
+ },
+ "QEL-NC|14|1000180400": {
+  "energy_GeV": [
+   0.50983,
+   1.89048,
+   9.11054
+  ],
+  "xsec": [
+   1.29024808785e-10,
+   1.61604219076e-10,
+   1.49691909948e-10
+  ],
+  "how": "local gmkspl (GENIE b230cbdd6) -n 30 -e 20 --tune G24_20i_00_000 --event-generator-list NCEL, default seed, GXMLPATH cleared, one run"
+ },
+ "QEL-NC|-14|1000180400": {
+  "energy_GeV": [
+   0.50983,
+   1.89048,
+   9.11054
+  ],
+  "xsec": [
+   4.6592229172999996e-11,
+   9.6007573099e-11,
+   1.3256613304000002e-10
+  ],
+  "how": "local gmkspl (GENIE b230cbdd6) -n 30 -e 20 --tune G24_20i_00_000 --event-generator-list NCEL, default seed, GXMLPATH cleared, one run"
+ },
+ "MEC-NC|14|1000060120": {
+  "energy_GeV": [
+   0.50983,
+   1.89048,
+   9.11054
+  ],
+  "xsec": [
+   5.83750485788e-12,
+   7.27984525462e-12,
+   6.74211539962e-12
+  ],
+  "how": "local gmkspl (GENIE b230cbdd6) -n 30 -e 20 --tune G24_20i_00_000 --event-generator-list NCMEC, default seed, GXMLPATH cleared, one run"
+ },
+ "MEC-NC|-14|1000060120": {
+  "energy_GeV": [
+   0.50983,
+   1.89048,
+   9.11054
+  ],
+  "xsec": [
+   2.131140463e-12,
+   4.33660517136e-12,
+   5.973868358619999e-12
+  ],
+  "how": "local gmkspl (GENIE b230cbdd6) -n 30 -e 20 --tune G24_20i_00_000 --event-generator-list NCMEC, default seed, GXMLPATH cleared, one run"
+ },
+ "MEC-NC|14|1000180400": {
+  "energy_GeV": [
+   0.50983,
+   1.89048,
+   9.11054
+  ],
+  "xsec": [
+   1.72917798762e-11,
+   2.17327722874e-11,
+   2.01358570338e-11
+  ],
+  "how": "local gmkspl (GENIE b230cbdd6) -n 30 -e 20 --tune G24_20i_00_000 --event-generator-list NCMEC, default seed, GXMLPATH cleared, one run"
+ },
+ "MEC-NC|-14|1000180400": {
+  "energy_GeV": [
+   0.50983,
+   1.89048,
+   9.11054
+  ],
+  "xsec": [
+   6.1827371904999995e-12,
+   1.28889012462e-11,
+   1.78268469962e-11
+  ],
+  "how": "local gmkspl (GENIE b230cbdd6) -n 30 -e 20 --tune G24_20i_00_000 --event-generator-list NCMEC, default seed, GXMLPATH cleared, one run"
+ }
+}

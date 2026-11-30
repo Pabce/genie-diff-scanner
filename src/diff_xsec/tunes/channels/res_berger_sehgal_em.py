@@ -1,0 +1,164 @@
+"""RES-EM: electroproduction of resonances with genie::BergerSehgalRESPXSec2014 (GEM21_11a).
+
+For a charged lepton the Berger-Sehgal algorithm is the Rein-Sehgal model with
+the photon in place of the W: transverse and longitudinal helicity amplitudes
+of each resonance on the proton or the neutron, a dipole vector form factor
+with RES-Mv, the oscillator parameter RES-Omega, and a Breit-Wigner in W
+normalised up to MaxNWidth* widths above the pole and cut at Wcut. The
+coupling is GENIE's compiled fine-structure constant, and Q2 starts at the
+tune's EM-Q2-min. The axial inputs (RES-Ma, RES-Zeta, RES-CA50) and the GVCAL
+coefficients do not enter.
+
+GENIE's total (ReinSehgalRESXSecFast) is, as for neutrinos, a sum over the
+tune's resonance list and over struck protons and neutrons of the integral of
+d2sigma/dW dQ2 for a nucleon at rest; a nucleus is Z*sigma_p + N*sigma_n.
+
+The density is the existing kernel ``models.res_em.raw_channels``. This module
+resolves the tune's XML, integrates in (W, log Q2) and sums.
+"""
+from __future__ import annotations
+
+from functools import lru_cache
+
+import jax
+import jax.numpy as jnp
+
+from ..api import Channel, Unsupported
+from ..resolve import split_algorithm
+from ...models import res_em
+from ...models.inelastic_common import Common, mass, supported
+from ...models.tensor_em import GEV2_TO_NB
+from ...numerics.moving_boundary import gauss_legendre
+from . import res
+
+ELECTRON = 11
+WIDTH_KEYS = ("MaxNWidthForN0Res", "MaxNWidthForGNRes", "MaxNWidthForN2Res")   # oscillator level 0, 1, 2
+
+
+def _normalisation_order(accuracy):
+    """Nodes per panel of the Breit-Wigner normalisation integral (models.res_em.normalizations)."""
+    return 64 if accuracy >= 1e-3 else 128
+
+
+@lru_cache(maxsize=None)
+def _total(included, orders, normalisation_order):
+    """Compiled (resonance parameters, common inputs, energy, neutron) -> cross section of one free nucleon."""
+    w_rule, q_rule, norm_rule = gauss_legendre(orders[0]), gauss_legendre(orders[1]), gauss_legendre(normalisation_order)
+    weights = jnp.asarray(included, dtype=jnp.float64)
+    level = jnp.asarray(res_em.INDEX)
+
+    def one(p, c, energy, neutron):
+        m, ml = mass(c, neutron), c.electron_mass
+        s = m * m + 2 * m * energy + ml * ml
+        root = jnp.sqrt(s)
+        # W from GENIE's lower limit to the smaller of Wcut and the kinematic end. Panels end at
+        # the pion threshold of the line shape, at every pole and at every normalisation cap.
+        w_low = c.neutron_mass + 2e-6
+        w_high = jnp.maximum(w_low, jnp.minimum(c.wcut, root - ml - 1e-6))
+        masses, widths = jnp.asarray(p.masses), jnp.asarray(p.widths)
+        caps = masses + jnp.minimum(jnp.asarray(p.nwidths)[level], p.nwidths[1]) * widths
+        threshold = (c.proton_mass + c.neutron_mass) / 2 + c.neutral_pion_mass
+        edges = jnp.sort(jnp.clip(jnp.concatenate((jnp.stack([w_low, w_high, threshold]), masses, caps)), w_low, w_high))
+        panel = jnp.diff(edges)
+        w = (edges[:-1, None] + panel[:, None] * w_rule.nodes).ravel()
+        w_weight = (panel[:, None] * w_rule.weights).ravel()
+
+        # Q2 limits at each W (centre-of-mass momenta, as in inelastic_common.kinematic_edges).
+        incoming = (s - m * m - ml * ml) / (2 * root)
+        outgoing = (s + ml * ml - w * w) / (2 * root)
+        momentum = jnp.sqrt(jnp.maximum(outgoing * outgoing - ml * ml, 0.0))
+        q_low = jnp.maximum(c.q2_min, 2 * incoming * (outgoing - momentum) - ml * ml)
+        q_high = 2 * incoming * (outgoing + momentum) - ml * ml
+        is_open = q_high > q_low
+        a, b = jnp.log(jnp.where(is_open, q_low, 1.0)), jnp.log(jnp.where(is_open, q_high, 2.0))
+        q2 = jnp.exp(a[:, None] + (b - a)[:, None] * q_rule.nodes)
+        q_weight = (b - a)[:, None] * q_rule.weights * q2
+
+        norms = res_em.normalizations(p, c, norm_rule)
+
+        def density(w_value, q2_value):
+            return jax.lax.cond(supported(c, energy, w_value, q2_value, neutron),
+                                lambda: jnp.dot(weights, res_em.raw_channels(p, c, energy, w_value, q2_value, neutron, norms)),
+                                lambda: jnp.zeros(()))
+
+        values = jax.vmap(jax.vmap(density, in_axes=(None, 0)))(w, q2)
+        inner = jnp.where(is_open, jnp.sum(q_weight * values, axis=1), 0.0)
+        return jnp.dot(w_weight, inner) / GEV2_TO_NB
+
+    return jax.jit(one)
+
+
+def build(tune, generator, probe, target, *, accuracy=1e-3):
+    if generator != "RES-EM":
+        raise Unsupported(f"{generator} is not built by tunes.channels.res_berger_sehgal_em")
+    nucleons = res._nucleons(target)
+    # The electromagnetic list is for charged leptons on a nucleon or nucleus.
+    if abs(probe) in (12, 14, 16) or nucleons is None:
+        return None
+    if probe != ELECTRON:
+        raise Unsupported(f"RES-EM for probe {probe}: only electrons are built")
+    algorithm, config = tune.model(generator)
+    owner = f"{algorithm}/{config}"
+    if algorithm != res.ALGORITHM:
+        raise Unsupported(f"RES-EM uses {owner}; only {res.ALGORITHM} is built for electrons")
+    try:
+        xml = {**res.SOURCE_DEFAULTS, **tune.algorithm(algorithm, config)}
+    except KeyError as error:
+        raise Unsupported(str(error)) from None
+    z, n = nucleons
+
+    if xml["minibooneGV"] or xml["GVSaritaSchwinger"]:
+        raise Unsupported(f"{owner}: only the dipole vector form factor is built for electrons")
+    if not (xml["BreitWignerWeight"] and xml["BreitWignerNorm"]):
+        raise Unsupported(f"{owner}: the kernel always applies the normalised Breit-Wigner weight")
+    integrator = xml.get("XSec-Integrator")
+    if integrator is None or split_algorithm(integrator)[0] not in res.INTEGRATORS:
+        raise Unsupported(f"{owner}: integrator {integrator} is not the W,Q2 resonance integral")
+    if bool(xml.get("UsePauliBlockingForRES", tune.algorithm(integrator)["UsePauliBlockingForRES"])) and z + n > 1:
+        raise Unsupported(f"{owner}: Pauli blocking is not built for electrons")
+    resonances = res._resonances(tune, generator, "EM")
+    included = tuple(1.0 if index in resonances else 0.0 for index in range(len(res_em.NAMES)))
+
+    # Nominal values, each from where GENIE reads it. A key keeps its XML name unless this
+    # configuration overrides the value the algorithm's Default set sees.
+    reference = {**res.SOURCE_DEFAULTS, **tune.algorithm(algorithm, "Default")}
+    values = {key: float(xml[key]) for key in ("RES-EM-XSecScale", "RES-Mv", "RES-Omega") + WIDTH_KEYS}
+    join = bool(xml["UseDRJoinScheme"])
+    if join:
+        values["Wcut"] = float(xml["Wcut"])
+    names = {key: key if value == reference.get(key) else f"{owner}:{key}" for key, value in values.items()}
+    # KPhaseSpace::GetQ2MinEM: the floor comes from the Kinematics list of CommonParam.xml.
+    values["EM-Q2-min"] = float(tune.common("Kinematics")["EM-Q2-min"])
+    names["EM-Q2-min"] = "EM-Q2-min"
+    nominal = {names[key]: value for key, value in values.items()}
+
+    constants = res_em.Parameters()          # pole masses and widths of GENIE's resonance table
+    kernel = _total(included, res._orders(accuracy), _normalisation_order(accuracy))
+    species = tuple((neutron, count) for neutron, count in ((False, z), (True, n)) if count)
+
+    def sigma(parameters, energies):
+        get = lambda key: jnp.asarray(parameters[names[key]], dtype=jnp.float64)
+        p = res_em.Parameters(scale=get("RES-EM-XSecScale"), mv=get("RES-Mv"), omega=get("RES-Omega"),
+                              masses=constants.masses, widths=constants.widths,
+                              nwidths=tuple(get(key) for key in WIDTH_KEYS))
+        c = Common(wcut=get("Wcut") if join else res.NO_JOIN_WCUT, q2_min=get("EM-Q2-min"))
+        energies = jnp.atleast_1d(jnp.asarray(energies, dtype=jnp.float64))
+        if energies.shape[0] == 0:
+            return jnp.zeros((0,))
+        return jnp.stack([sum(count * kernel(p, c, energy, neutron) for neutron, count in species)
+                          for energy in energies])
+
+    notes = [
+        "Sum over the tune's resonance list and struck nucleons of the W,Q2 integral for a nucleon at rest; "
+        "a nucleus is Z*sigma_p + N*sigma_n as in GENIE, with no nuclear-model fold.",
+        "GENIE interpolates a cache of free-nucleon totals in energy; its spline knots differ from this direct "
+        "integral by up to 1.4e-3 below 1.5 GeV and by 1e-5 above (at the cache's own knots they agree to 1e-5).",
+        "The Breit-Wigner normalisation is integrated to the cap set by MaxNWidth*, with the cap inside the "
+        "derivative. Derivatives with respect to Wcut and MaxNWidth* are undefined where two upper W limits coincide.",
+        "RES-Ma, RES-Zeta, RES-CA50, the GVCAL coefficients and FineStructureConstant are read by GENIE but do "
+        "not enter the electromagnetic cross section (the coupling is the compiled constant).",
+    ]
+    if not join:
+        notes.append("UseDRJoinScheme is false: no Wcut, as in GENIE.")
+    return Channel(name=generator, probe=probe, target=target, algorithm=owner, parameters=nominal,
+                   sigma=sigma, differentiable=tuple(nominal), notes=tuple(notes))

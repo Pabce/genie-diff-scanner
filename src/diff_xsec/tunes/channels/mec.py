@@ -70,6 +70,12 @@ def build(tune, generator, probe, target, *, accuracy=1e-3):
     if abs(probe) not in (12, 14, 16) or target < 1000000000 or a < 4:
         return None
     algorithm, config = tune.model(generator)
+    if algorithm == EMPIRICAL and (generator == "MEC-CC" or tune.nuclear_model()[0] != "genie::LocalFGM"):
+        from . import mec_empirical as empirical_channel       # scales the tune's own QE totals
+        return empirical_channel.build(tune, generator, probe, target, accuracy=accuracy)
+    if generator == "MEC-CC" and algorithm == "genie::SuSAv2MECPXSec":
+        from . import mec_susav2
+        return mec_susav2.build(tune, generator, probe, target, accuracy=accuracy)
     if generator == "MEC-CC" and algorithm == NIEVES:
         return _nieves_cc(tune, config, probe, target, a, z, accuracy)
     if generator == "MEC-NC" and algorithm == EMPIRICAL:

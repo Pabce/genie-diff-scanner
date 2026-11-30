@@ -244,7 +244,10 @@ def integral_q0_q3(tensor, profile, parameters, energy, bounds, rule, *,
                 q3 = inner[:-1, None]+widths[:, None]*rule.nodes
                 q3 = jnp.where(widths[:, None]>0, q3, (lo+hi)/2)
                 def point(q):
-                    cosine = (energy*energy+kf*kf-q*q)/(2*energy*kf)
+                    # At the ends of the kinematic q3 range rounding can leave the cosine one
+                    # ulp outside [-1, 1], which differential() rejects as invalid input. It
+                    # happened whenever the energy was a multiple of the tensor grid step.
+                    cosine = jnp.clip((energy*energy+kf*kf-q*q)/(2*energy*kf), -1., 1.)
                     density = differential(tensor, profile, parameters, energy, kinetic, cosine,
                                            incident_mass=mi, final_mass=mf, alpha=alpha, fermi_constant=fermi_constant).total
                     return density*q/(energy*kf)

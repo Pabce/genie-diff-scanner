@@ -38,6 +38,7 @@ CHARM_TEMPLATE = REPO / "config/dis-integral-charm-bin.json"
 KNO, QPM, CHARM = "genie::KNOTunedQPMDISPXSec", "genie::QPMDISPXSec", "genie::AivazisCharmPXSecLO"
 MP, MN, MPI = 0.938272081, 0.939565413, 0.13957018
 LEPTON_MASS = {12: 0.00051099895, 14: 0.1056583745, 16: 1.77686}
+HIGH_W_ANCHOR = 2.5   # GeV; above every Wcut in the GENIE tunes (1.7 to 2.0), below the charm region
 # (quark PDG, is sea quark) channels of GENIE's DIS interaction list
 CC_QUARKS = {+1: ((1, False), (1, True), (3, True), (-2, True)),
              -1: ((2, False), (2, True), (-1, True), (-3, True))}
@@ -103,13 +104,20 @@ def _nodes(energy, mass, lepton_mass, current, wcut, orders, high_panels=5):
     W panels break at Wcut and at the multi-pion thresholds, where the low-W
     multiplicity factors change; log Q2 panels break at 0.8 and 4 GeV^2, the
     PDF floor and the charm region. Wcut is a moving edge and stays traced.
+
+    Only the two panels that touch Wcut move with it. Above HIGH_W_ANCHOR the
+    panels are fixed: the integrand has small jumps there (charm production
+    opening along a curve in W and Q2), and nodes sliding across them made the
+    total a staircase in Wcut whose local slope was 10 to 40% off its true
+    derivative.
     """
     nw, nwh, nq = orders
     w_low, w_high, _, _, _ = phase.dis_limits(energy, mass, lepton_mass, mass, current=current, charm=False)
     top = jnp.minimum(wcut, w_high)
     thresholds = MN + jnp.arange(1, 18) * MPI
     low = jnp.sort(jnp.clip(jnp.concatenate((jnp.stack((w_low, top, (MP + MN) / 2 + MPI)), thresholds)), w_low, top))
-    high = jnp.sort(jnp.clip(jnp.concatenate((jnp.geomspace(top, w_high, high_panels + 1),
+    anchor = jnp.clip(jnp.maximum(HIGH_W_ANCHOR, top), top, w_high)
+    high = jnp.sort(jnp.clip(jnp.concatenate((jnp.stack((top, anchor)), jnp.geomspace(anchor, w_high, high_panels + 1),
                                               jnp.asarray([mass + 1.87, MN + 1.87]))), top, w_high))
     w1, ww1 = _panels(low, nw)
     w2, ww2 = _panels(high, nwh)
@@ -291,4 +299,7 @@ def build(tune, generator, probe, target, *, accuracy=1e-3):
         return _build_kno(tune, generator, probe, target, accuracy)
     if generator == "DIS-CC-CHARM":
         return _build_charm(tune, generator, probe, target, accuracy)
+    if generator == "DIS-EM":
+        from . import dis_kno_em
+        return dis_kno_em.build(tune, generator, probe, target, accuracy=accuracy)
     raise Unsupported(f"{generator} is not a DIS generator of this module")

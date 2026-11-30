@@ -4,8 +4,11 @@ official GENIE spline, and derivatives of the sum.
 The reference is the reduced official spline written by
 validation/extract_spline_reference.py; the tests skip when it is absent.
 """
+import gc
 import json
+import os
 import pathlib
+import subprocess
 
 import jax
 import numpy as np
@@ -47,6 +50,15 @@ def spline_total():
 def model(request):
     yield build_tune(TUNE, request.param, CARBON)
     jax.clear_caches()      # keep the two probes' compiled programs from piling up
+
+
+@pytest.fixture(autouse=True)
+def bounded_memory():
+    yield
+    out = subprocess.run(["ps", "-o", "rss=", "-p", str(os.getpid())], capture_output=True, text=True).stdout
+    if int(out.strip() or 0) / 1048576.0 > 3.0:
+        jax.clear_caches()
+        gc.collect()
 
 
 def test_every_generator_is_built_or_absent(model):

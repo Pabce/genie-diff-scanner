@@ -69,6 +69,9 @@ def build(tune, generator, probe, target, *, accuracy=1e-3):
         raise Unsupported(f'{generator} is not a coherent or small channel')
     if not jax.config.x64_enabled:
         raise RuntimeError("diff_xsec.tunes needs JAX x64: jax.config.update('jax_enable_x64', True)")
+    if generator in ('COH-CC-PION', 'COH-NC-PION') and tune.model(generator)[0] == 'genie::ReinSehgalCOHPiPXSec':
+        from . import coherent_rein_sehgal
+        return coherent_rein_sehgal.build(tune, generator, probe, target, accuracy=accuracy)
     if abs(probe) not in LEPTON_MASS:
         return None
     return builders[generator](tune, generator, probe, target, _level(accuracy))

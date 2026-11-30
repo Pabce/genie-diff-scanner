@@ -1,4 +1,5 @@
-"""Resonance production (RES-CC, RES-NC) with genie::BergerSehgalRESPXSec2014.
+"""Resonance production (RES-CC, RES-NC) with genie::BergerSehgalRESPXSec2014
+or genie::ReinSehgalRESPXSec, the massless-lepton model it extends.
 
 GENIE's total is a sum over the tune's resonance list and over struck protons
 and neutrons of the integral of d2sigma/dW dQ2 for a nucleon at rest
@@ -12,8 +13,10 @@ This module resolves the tune's XML, sums the pieces and compiles them.
 """
 from __future__ import annotations
 
+import os
 import xml.etree.ElementTree as ET
 from functools import lru_cache
+from pathlib import Path
 
 import jax
 import jax.numpy as jnp
@@ -24,6 +27,8 @@ from ...models import nuclear_general, res_bskln as bs, res_em, res_nuclear, res
 from ...models import res_weak as rs
 
 ALGORITHM = "genie::BergerSehgalRESPXSec2014"
+REIN_SEHGAL = "genie::ReinSehgalRESPXSec"
+GENIE_DATA = Path(os.environ.get("DIFF_XSEC_GENIE_DATA", "/Users/pbarham/opt/genie-dev/data"))
 INTEGRATORS = ("genie::ReinSehgalRESXSecFast", "genie::ReinSehgalRESXSec")
 LIST_GENERATOR = "genie::RESInteractionListGenerator"
 PROTON, NEUTRON = 2212, 2112
@@ -33,19 +38,25 @@ CHUNK = 8  # energies per compiled call, so one compilation serves any number of
 # BSKLNBaseRESPXSec2014::LoadConfig).
 SOURCE_DEFAULTS = {"MaxNWidthForN0Res": 6.0, "MaxNWidthForGNRes": 4.0, "MaxNWidthForN2Res": 2.0,
                    "GAcII": 0.0, "RES-Mb": 1.0, "BreitWignerWeight": True, "BreitWignerNorm": True}
+# Rein-Sehgal has dipole form factors only and reads none of the Berger-Sehgal switches.
+REIN_SEHGAL_DEFAULTS = {"minibooneGV": False, "GVSaritaSchwinger": False, "minibooneGA": False,
+                        "GASaritaSchwinger": False, "UseNuTauScalingFactors": True}
 NO_JOIN_WCUT = 999999.0  # GENIE's Wcut when UseDRJoinScheme is false
 
 
 def _orders(accuracy):
     """Gauss-Legendre nodes (per W panel, in log Q2) for a relative accuracy.
 
-    For G18_10a_02_11a on carbon an 8x8 rule is 0.3% low at 1 and 5 GeV and a
-    12x12 rule is within 2e-4 of the official spline, so 12x12 is the default.
+    Measured for G18_10a_02_11a against the official spline. In log Q2, 12
+    nodes are within 2e-4 up to 15 GeV but 0.4% low at 60 GeV, and 20 nodes are
+    within 2e-5 from 5 to 100 GeV. In W, 16 nodes per panel keep
+    d sigma/d Wcut right where Wcut equals a resonance mass (G18_01a); 12 are
+    0.2% low there.
     """
-    for limit, orders in ((1e-3, (12, 12)), (1e-4, (20, 20)), (1e-5, (32, 32))):
+    for limit, orders in ((1e-3, (16, 20)), (1e-4, (24, 32)), (1e-5, (32, 48))):
         if accuracy >= limit:
             return orders
-    return (48, 48)
+    return (48, 64)
 
 
 def _nucleons(target):
@@ -102,6 +113,14 @@ def _concrete(value):
 
 
 @lru_cache(maxsize=None)
+def _tau_reduction(probe):
+    """NEUGEN's reduction factor for Rein-Sehgal CC nu_tau as (energies, factors)."""
+    name = "nutau" if probe > 0 else "nutaubar"
+    rows = (GENIE_DATA / f"evgen/rein_sehgal/res/{name}_xsec_scaling_factors.dat").read_text().split()
+    return tuple(float(x) for x in rows[0::2]), tuple(float(x) for x in rows[1::2])
+
+
+@lru_cache(maxsize=None)
 def _free_total(current, probe, hit, resonances, profile, counts, constants, orders):
     """Compiled (parameters, energies[CHUNK]) -> cross section of one free nucleon."""
     def one(p, energy):
@@ -115,10 +134,11 @@ def _free_total(current, probe, hit, resonances, profile, counts, constants, ord
 
 
 @lru_cache(maxsize=None)
-def _blocked_total(current, probe, hit, a, z, ion, parametrized, resonances, profile, counts, constants, orders):
+def _blocked_total(current, probe, hit, a, z, ion, parametrized, resonances, profile, counts, constants, orders,
+                   family="BSKLN", blocked=True, tau=None):
     """Compiled (parameters, (kF_p, kF_n), energies[CHUNK]) -> Pauli-blocked cross section
-    of all nucleons of one species in the nucleus."""
-    spec = res_nuclear.NuclearSpec("BSKLN", a, z, hit, "WQ2", use_pauli=True, use_parametrization=parametrized)
+    of all nucleons of one species in the nucleus (not blocked if `blocked` is false)."""
+    spec = res_nuclear.NuclearSpec(family, a, z, hit, "WQ2", use_pauli=blocked, use_parametrization=parametrized)
 
     def one(p, fermi, energy):
         table = None if ion is None else {ion: fermi}
@@ -126,24 +146,29 @@ def _blocked_total(current, probe, hit, a, z, ion, parametrized, resonances, pro
         for resonance in resonances:
             total = total + res_nuclear_integrals.integral(
                 p, energy, spec=spec, current=current, probe=probe, hit=hit, resonance=resonance, counts=counts,
-                constants=constants, profile=profile, table=table, w_order=orders[0], q_order=orders[1]).value
+                constants=constants, profile=profile, table=table, tau_table=tau,
+                w_order=orders[0], q_order=orders[1]).value
         return total
     return jax.jit(jax.vmap(one, in_axes=(None, None, 0)))
 
 
 def build(tune, generator, probe, target, *, accuracy=1e-3):
+    if generator == "RES-EM":
+        from . import res_berger_sehgal_em
+        return res_berger_sehgal_em.build(tune, generator, probe, target, accuracy=accuracy)
     if generator not in ("RES-CC", "RES-NC"):
         raise Unsupported(f"{generator} is not a resonance generator of this module")
     current = generator[-2:]
     algorithm, config = tune.model(generator)
-    if algorithm != ALGORITHM:
-        raise Unsupported(f"{generator} uses {algorithm}/{config}; only {ALGORITHM} is implemented")
+    rein_sehgal = algorithm == REIN_SEHGAL
+    if algorithm != ALGORITHM and not rein_sehgal:
+        raise Unsupported(f"{generator} uses {algorithm}/{config}; only {ALGORITHM} and {REIN_SEHGAL} are implemented")
     owner = f"{algorithm}/{config}"
     try:
         xml = tune.algorithm(algorithm, config)
     except KeyError as error:
         raise Unsupported(str(error)) from None
-    xml = {**SOURCE_DEFAULTS, **xml}
+    xml = {**SOURCE_DEFAULTS, **(REIN_SEHGAL_DEFAULTS if rein_sehgal else {}), **xml}
 
     # Neutrinos of any flavour on a nucleon or nucleus; GENIE has nothing else here.
     nucleons = _nucleons(target)
@@ -207,7 +232,16 @@ def build(tune, generator, probe, target, *, accuracy=1e-3):
                     names[fermi_names[index]] = fermi_names[index]
             fermi_fixed = table[ion]
 
-    constants = rs.Constants(fermi_constant=float(xml["FermiConstant"]))
+    # Rein-Sehgal uses GENIE's compiled Fermi constant, Berger-Sehgal the XML one.
+    constants = rs.Constants() if rein_sehgal else rs.Constants(fermi_constant=float(xml["FermiConstant"]))
+    nuclear = {}
+    if rein_sehgal:
+        tau = None
+        if current == "CC" and abs(probe) == 16:
+            if not xml["UseNuTauScalingFactors"]:
+                raise Unsupported(f"{owner}: nu_tau without the NEUGEN reduction factors is not implemented")
+            tau = _tau_reduction(probe)
+        nuclear = dict(family="RS", blocked=pauli, tau=tau)
     kernel_keys = tuple(key for key in values if key not in fermi_names.values())
     nominal = {names[key]: float(value) for key, value in values.items()}
     nominal_counts = rs.normalization_counts({**{k: values[k] for k in rs.WIDTH_KEYS}}, constants)
@@ -226,6 +260,7 @@ def build(tune, generator, probe, target, *, accuracy=1e-3):
         widths = {key: _concrete(p[key]) for key in rs.WIDTH_KEYS}
         counts = (nominal_counts if None in widths.values() or min(widths.values()) <= 0
                   else rs.normalization_counts(widths, constants))
+        fermi = None
         if pauli and not parametrized:
             fermi = tuple(jnp.asarray(parameters[fermi_names[i]], dtype=jnp.float64) if i in fermi_names
                           else fermi_fixed[i] for i in (0, 1))
@@ -235,9 +270,10 @@ def build(tune, generator, probe, target, *, accuracy=1e-3):
             chunk = padded[start:start + CHUNK]
             total = jnp.zeros(CHUNK)
             for hit, count, active in species:
-                if pauli:
+                if pauli or rein_sehgal:
                     total = total + _blocked_total(current, probe, hit, a, z, ion, parametrized, active, profile,
-                                                   counts, constants, orders)(p, None if parametrized else fermi, chunk)
+                                                   counts, constants, orders, **nuclear)(
+                                                       p, None if parametrized else fermi, chunk)
                 else:
                     total = total + count * _free_total(current, probe, hit, active, profile, counts, constants,
                                                         orders)(p, chunk)
@@ -253,6 +289,14 @@ def build(tune, generator, probe, target, *, accuracy=1e-3):
         "inside the current count cell, and under jax.jit values outside the nominal cell return NaN.",
         "Derivatives with respect to Wcut and MaxNWidth* are undefined where two upper W limits coincide.",
     ]
+    if rein_sehgal:
+        notes[1] = ("Every target, free nucleons included (A=1), goes through models.res_nuclear_integrals: the "
+                    "free-nucleon kernel models.res_weak.integral loses half of the Wcut boundary term of a resonance "
+                    "whose mass equals Wcut (D13(1700) and D33(1700) at Wcut = 1.7 GeV), a 6% error in d sigma/d Wcut. "
+                    "Below about 0.4 GeV GENIE's splines differ from this direct integral through its energy cache.")
+        if abs(probe) == 16 and current == "CC":
+            notes.append("CC nu_tau is multiplied by NEUGEN's energy-dependent reduction factor, read from GENIE's "
+                         "data directory; it is zero below 4 GeV and has no parameters.")
     if pauli:
         notes.append("Pauli blocking uses the analytic factor at the " +
                      ("parametrized Fermi momentum (fixed)." if parametrized else "tabulated Fermi momentum.") +

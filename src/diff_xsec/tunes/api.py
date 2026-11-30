@@ -31,6 +31,7 @@ REGISTRY = {
     "COH-CC-PION": "small", "COH-NC-PION": "small", "QEL-CC-CHARM": "small",
     "QEL-CC-LAMBDA": "small", "NUE-EL": "small", "IMD": "small", "IMD-ANH": "small",
     "DFR-CC": "small", "DFR-NC": "small",
+    "QEL-EM": "qe_susav2", "MEC-EM": "mec_susav2", "RES-EM": "res", "DIS-EM": "dis",
 }
 
 
@@ -107,19 +108,28 @@ class TuneModel:
         return sum(parts.values())
 
     def _channel_tangent(self, channel, full, energies, tangent):
-        """Directional derivative of one channel along {parameter: rate}."""
+        """Directional derivative of one channel along {parameter: rate}.
+
+        Every differentiable parameter of the channel is passed as a traced
+        input, with a zero rate for those that are not moving. The compiled
+        program is then the same whichever parameter moves, so a Jacobian
+        compiles each channel once. Tracing only the moving parameters instead
+        compiles and keeps a separate program per parameter (about 1 GB each
+        for Nieves QE).
+        """
         moving = tuple(k for k in tangent if k in channel.parameters)
         if not moving:
             return None
         undefined = [k for k in moving if k not in channel.differentiable]
         if undefined:
             raise ValueError(f"{channel.name} depends on {undefined} but defines no derivative for them")
-        fixed = {k: full[k] for k in channel.parameters if k not in moving}
-        point = tuple(jnp.asarray(full[k], jnp.float64) for k in moving)
-        rates = tuple(jnp.asarray(tangent[k], jnp.float64) for k in moving)
+        keys = tuple(channel.differentiable)
+        fixed = {k: full[k] for k in channel.parameters if k not in keys}
+        point = tuple(jnp.asarray(full[k], jnp.float64) for k in keys)
+        rates = tuple(jnp.asarray(tangent.get(k, 0.0), jnp.float64) for k in keys)
 
         def function(*values):
-            return channel.sigma({**fixed, **dict(zip(moving, values))}, energies)
+            return channel.sigma({**fixed, **dict(zip(keys, values))}, energies)
         return jax.jvp(function, point, rates)[1]
 
     def jvp(self, tangent, parameters=None, energies=(1.0,)):

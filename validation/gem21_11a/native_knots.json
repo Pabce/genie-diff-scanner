@@ -1,0 +1,246 @@
+{
+ "QEL-EM|11|1000060120": {
+  "energy_GeV": [
+   0.28072,
+   0.45204,
+   0.92367,
+   1.88739,
+   4.8939,
+   7.88046
+  ],
+  "xsec": [
+   0.0717882822888,
+   0.0870568824567,
+   0.0970527450596,
+   0.1010307963648,
+   0.1032010601514,
+   0.1037037662832
+  ],
+  "how": "gmkspl -p 11 -n 30 -e 10 --tune GEM21_11a_00_000, GXMLPATH cleared, no overrides; list EMQE; sum of 2 spline(s); VEGAS at 5e-4"
+ },
+ "QEL-EM|11|1000180400": {
+  "energy_GeV": [
+   0.28072,
+   0.45204,
+   0.92367,
+   1.88739,
+   4.8939,
+   7.88046
+  ],
+  "xsec": [
+   0.194872402733,
+   0.240682476924,
+   0.271277075948,
+   0.28376195685300004,
+   0.290695851207,
+   0.29232778810099996
+  ],
+  "how": "gmkspl -p 11 -n 30 -e 10 --tune GEM21_11a_00_000, GXMLPATH cleared, no overrides; list EMQE; sum of 2 spline(s); VEGAS at 5e-4"
+ },
+ "MEC-EM|11|1000060120": {
+  "energy_GeV": [
+   0.28072,
+   0.45204,
+   0.92367,
+   1.88739,
+   4.8939,
+   7.88046
+  ],
+  "xsec": [
+   0.0050166204045,
+   0.0087411678115,
+   0.0115257466,
+   0.013297127671,
+   0.014554695778,
+   0.014902980488
+  ],
+  "how": "gmkspl -p 11 -n 30 -e 10 --tune GEM21_11a_00_000, GXMLPATH cleared, no overrides; list EMMEC; sum of 1 spline(s); VEGAS at 5e-4"
+ },
+ "MEC-EM|11|1000180400": {
+  "energy_GeV": [
+   0.28072,
+   0.45204,
+   0.92367,
+   1.88739,
+   4.8939,
+   7.88046
+  ],
+  "xsec": [
+   0.015120314163,
+   0.030133178802,
+   0.04205504958,
+   0.049750305909,
+   0.05516335943,
+   0.056678536755
+  ],
+  "how": "gmkspl -p 11 -n 30 -e 10 --tune GEM21_11a_00_000, GXMLPATH cleared, no overrides; list EMMEC; sum of 1 spline(s); VEGAS at 5e-4"
+ },
+ "RES-EM|11|1000010010": {
+  "energy_GeV": [
+   0.57362,
+   0.92367,
+   1.88739,
+   3.0392,
+   4.8939,
+   7.88046
+  ],
+  "xsec": [
+   0.0007813800089986378,
+   0.0014926132810069099,
+   0.00231991511005108,
+   0.00261779892007446,
+   0.00283395143178849,
+   0.00298097152074663
+  ],
+  "how": "gmkspl -p 11 -n 30 -e 10 --tune GEM21_11a_00_000, GXMLPATH cleared, no overrides; list EMRES; sum of 18 resonance splines; GENIE interpolates its own free-nucleon energy cache (up to 1.4e-3 below 1.5 GeV)"
+ },
+ "RES-EM|11|1000000010": {
+  "energy_GeV": [
+   0.57362,
+   0.92367,
+   1.88739,
+   3.0392,
+   4.8939,
+   7.88046
+  ],
+  "xsec": [
+   0.0007757138178356415,
+   0.0013606780532147368,
+   0.0020314359578865347,
+   0.002278905481433347,
+   0.00245713976146327,
+   0.00257774315926727
+  ],
+  "how": "gmkspl -p 11 -n 30 -e 10 --tune GEM21_11a_00_000, GXMLPATH cleared, no overrides; list EMRES; sum of 18 resonance splines; GENIE interpolates its own free-nucleon energy cache (up to 1.4e-3 below 1.5 GeV)"
+ },
+ "RES-EM|11|1000060120": {
+  "energy_GeV": [
+   0.57362,
+   0.92367,
+   1.88739,
+   3.0392,
+   4.8939,
+   7.88046
+  ],
+  "xsec": [
+   0.009342562961005677,
+   0.01711974800532988,
+   0.02610810640762569,
+   0.02938022640904684,
+   0.03174654715951056,
+   0.0333522880800834
+  ],
+  "how": "gmkspl -p 11 -n 30 -e 10 --tune GEM21_11a_00_000, GXMLPATH cleared, no overrides; 6 x the free-proton plus 6 x the free-neutron EMRES knots above: GENIE multiplies its free-nucleon cache by Z or N (ReinSehgalRESXSecFast.cxx); a C12 EMRES spline takes 26 min"
+ },
+ "QEL-EM|11|1000010010": {
+  "energy_GeV": [
+   0.28072,
+   0.45204,
+   0.92367,
+   1.88739,
+   4.8939,
+   7.88046
+  ],
+  "xsec": [
+   0.019496424129,
+   0.022340330504,
+   0.024044424669,
+   0.024647780818,
+   0.024941927778,
+   0.02500566168
+  ],
+  "how": "gmkspl -p 11 -n 30 -e 10 --tune GEM21_11a_00_000, GXMLPATH cleared, no overrides; list EMQE (hybrid route to RosenbluthPXSec, QELXSec integral)"
+ },
+ "QEL-EM|11|1000000010": {
+  "energy_GeV": [
+   0.28072,
+   0.45204,
+   0.92367,
+   1.88739,
+   4.8939,
+   7.88046
+  ],
+  "xsec": [
+   0.001126440636,
+   0.0011701459144,
+   0.0011759839198,
+   0.0011861487211,
+   0.0012010688388,
+   0.0012058122092
+  ],
+  "how": "gmkspl -p 11 -n 30 -e 10 --tune GEM21_11a_00_000, GXMLPATH cleared, no overrides; list EMQE (hybrid route to RosenbluthPXSec, QELXSec integral)"
+ },
+ "DIS-EM|11|1000010010": {
+  "energy_GeV": [
+   0.3042,
+   0.36224,
+   0.43136,
+   0.51367,
+   0.61168,
+   0.86738,
+   1.46465,
+   2.94513,
+   5.92207,
+   8.39765
+  ],
+  "xsec": [
+   1.5988832289862666e-05,
+   3.254126667405666e-05,
+   5.696559480698333e-05,
+   9.294173927941999e-05,
+   0.00014573326023539998,
+   0.00032607897057153334,
+   0.0008746546299356334,
+   0.0021235710612763333,
+   0.0036425482559433336,
+   0.004452265189305666
+  ],
+  "how": "gmkspl -p 11 -n 30 -e 10 --tune GEM21_11a_00_000, GXMLPATH cleared, no overrides; list EMDIS on C12, unmodified (no evaluation cap; 18 minutes): the eight struck-proton splines at their own knots, divided by 6 (DISXSec multiplies its free-nucleon cache by Z or N)"
+ },
+ "DIS-EM|11|1000000010": {
+  "energy_GeV": [
+   0.30168,
+   0.35939,
+   0.42815,
+   0.51005,
+   0.60763,
+   0.86235,
+   1.45798,
+   2.93658,
+   5.91469,
+   8.39416
+  ],
+  "xsec": [
+   3.969501062258334e-05,
+   8.081603119694e-05,
+   0.00013582780632955666,
+   0.00020379935306686668,
+   0.0002826001199107667,
+   0.0004703469190474,
+   0.0009272211758642,
+   0.0020204149380586667,
+   0.003364074617573667,
+   0.004076662655014
+  ],
+  "how": "gmkspl -p 11 -n 30 -e 10 --tune GEM21_11a_00_000, GXMLPATH cleared, no overrides; list EMDIS on C12, unmodified (no evaluation cap; 18 minutes): the eight struck-neutron splines at their own knots, divided by 6 (DISXSec multiplies its free-nucleon cache by Z or N)"
+ },
+ "DIS-EM|11|1000060120": {
+  "energy_GeV": [
+   0.61168,
+   0.86738,
+   1.46465,
+   2.94513,
+   5.92207,
+   8.39765
+  ],
+  "xsec": [
+   0.0025875376027436497,
+   0.004799040985849021,
+   0.010843975457209864,
+   0.024893504177315763,
+   0.04205409912725992,
+   0.05117847051084343
+  ],
+  "how": "gmkspl -p 11 -n 30 -e 10 --tune GEM21_11a_00_000, GXMLPATH cleared, no overrides; list EMDIS on C12, unmodified (no evaluation cap; 18 minutes): all 16 splines at the proton knots, the neutron ones by log-log interpolation over < 1% in energy"
+ }
+}

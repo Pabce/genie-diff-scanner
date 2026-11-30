@@ -37,8 +37,23 @@ ALPHA = nuclear_coulomb.Parameters().alpha
 
 def build(tune, generator, probe, target, *, accuracy=1e-3):
     if generator == "QEL-CC":
+        if tune.model("QEL-CC")[0] == "genie::LwlynSmithQELCCPXSec":
+            from . import qe_llewellyn_smith
+            return qe_llewellyn_smith.build(tune, generator, probe, target, accuracy=accuracy)
+        if tune.model("QEL-CC")[0] == "genie::HybridXSecAlgorithm":
+            from . import qe_susav2
+            return qe_susav2.build(tune, generator, probe, target, accuracy=accuracy)
+        if tune.model("QEL-CC")[0] == "genie::NievesQELCCPXSec" and _ion(target)[0] > 1:
+            from . import qe_nieves_correlated
+            if qe_nieves_correlated.selected(tune, target):
+                return qe_nieves_correlated.build(tune, generator, probe, target, accuracy=accuracy)
         return _build_cc(tune, probe, target, accuracy)
     if generator == "QEL-NC":
+        # In a nucleus the suppression uses the local Fermi momentum only if the
+        # tune's default nuclear model is LocalFGM, otherwise the tabulated one.
+        if _ion(target)[0] > 2 and tune.nuclear_model(None)[0] != "genie::LocalFGM":
+            from . import qe_ahrens_fermi_gas
+            return qe_ahrens_fermi_gas.build(tune, generator, probe, target, accuracy=accuracy)
         return _build_nc(tune, probe, target, accuracy)
     raise Unsupported(f"{generator} is not a quasi-elastic generator of this module")
 

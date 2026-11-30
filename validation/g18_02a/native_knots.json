@@ -1,0 +1,391 @@
+{
+ "QEL-CC|14|1000060120": {
+  "energy_GeV": [
+   0.40437,
+   0.77474,
+   1.48433,
+   2.84384,
+   5.44854,
+   8.40485,
+   12.96522,
+   20.0
+  ],
+  "xsec": [
+   6.937695559316667e-11,
+   1.20728096775e-10,
+   1.3350790988333332e-10,
+   1.28916667465e-10,
+   1.2397424753166666e-10,
+   1.2162485898e-10,
+   1.2219560805e-10,
+   1.2112487141999997e-10
+  ],
+  "rel_stderr": [
+   0.0061240718338417596,
+   0.0014130267620342735,
+   0.0025536412322072614,
+   0.0012081873366195696,
+   0.002344460757661701,
+   0.0012442058498082296,
+   0.0,
+   0.0
+  ],
+  "how": "gmkspl G18_02a_00_000 --event-generator-list CCQE, 30 knots to 20 GeV; mean over 6 seed(s) ['default', 's102', 's103', 's104', 's105', 's106'] (NewQELXSec throws 500 nucleons per knot below 10 GeV, about 0.7% noise per seed; knots above 10 GeV are deterministic); default-seed file made before GXMLPATH was cleared (knots verified identical for this tune with it cleared); seeded files with GXMLPATH cleared"
+ },
+ "QEL-CC|-14|1000060120": {
+  "energy_GeV": [
+   0.41229,
+   0.78736,
+   1.50364,
+   2.87155,
+   5.48388,
+   8.44115,
+   12.99319,
+   20.0
+  ],
+  "xsec": [
+   1.4361495266000001e-11,
+   3.34830808334e-11,
+   5.8107964654e-11,
+   8.03299579462e-11,
+   9.63736238528e-11,
+   1.03007075724e-10,
+   1.0927153835000002e-10,
+   1.1264647573000002e-10
+  ],
+  "rel_stderr": [
+   0.0038344290516143823,
+   0.0016603948547154147,
+   0.0027773662074724375,
+   0.001408729207154782,
+   0.0031077490701615926,
+   0.0015068864559535237,
+   0.0,
+   0.0
+  ],
+  "how": "gmkspl G18_02a_00_000 --event-generator-list CCQE, 30 knots to 20 GeV; mean over 5 seed(s) ['default', 's102', 's103', 's104', 's105'] (NewQELXSec throws 500 nucleons per knot below 10 GeV, about 0.7% noise per seed; knots above 10 GeV are deterministic); default-seed file made before GXMLPATH was cleared (knots verified identical for this tune with it cleared); seeded files with GXMLPATH cleared"
+ },
+ "QEL-CC|14|1000180400": {
+  "energy_GeV": [
+   0.40437,
+   0.77474,
+   1.48433,
+   2.84384,
+   5.44854,
+   8.40485,
+   12.96522,
+   20.0
+  ],
+  "xsec": [
+   2.28064069465e-10,
+   4.197186655175e-10,
+   4.690365842375e-10,
+   4.558351856925e-10,
+   4.37135282115e-10,
+   4.30163852625e-10,
+   4.3627038966e-10,
+   4.3240293123e-10
+  ],
+  "rel_stderr": [
+   0.004678723649308284,
+   0.006789993034893982,
+   0.0018948855799791951,
+   0.001551983203724592,
+   0.0019007281270316933,
+   0.002903508152043476,
+   0.0,
+   0.0
+  ],
+  "how": "gmkspl G18_02a_00_000 --event-generator-list CCQE, 30 knots to 20 GeV; mean over 4 seed(s) ['default', 's102', 's103', 's104'] (NewQELXSec throws 500 nucleons per knot below 10 GeV, about 0.7% noise per seed; knots above 10 GeV are deterministic); default-seed file made before GXMLPATH was cleared (knots verified identical for this tune with it cleared); seeded files with GXMLPATH cleared"
+ },
+ "QEL-CC|-14|1000180400": {
+  "energy_GeV": [
+   0.41229,
+   0.78736,
+   1.50364,
+   2.87155,
+   5.48388,
+   8.44115,
+   12.99319,
+   20.0
+  ],
+  "xsec": [
+   3.5228506524e-11,
+   8.994939216675e-11,
+   1.6216432021e-10,
+   2.28107688075e-10,
+   2.73481750025e-10,
+   2.9453007105250003e-10,
+   3.1239724965e-10,
+   3.2240251507e-10
+  ],
+  "rel_stderr": [
+   0.0019432791220365074,
+   0.006350644350732774,
+   0.0016758112431467115,
+   0.002304565147977651,
+   0.0024520916351483137,
+   0.0029465321993062117,
+   0.0,
+   0.0
+  ],
+  "how": "gmkspl G18_02a_00_000 --event-generator-list CCQE, 30 knots to 20 GeV; mean over 4 seed(s) ['default', 's102', 's103', 's104'] (NewQELXSec throws 500 nucleons per knot below 10 GeV, about 0.7% noise per seed; knots above 10 GeV are deterministic); default-seed file made before GXMLPATH was cleared (knots verified identical for this tune with it cleared); seeded files with GXMLPATH cleared"
+ },
+ "QEL-CC|14|1000080160": {
+  "energy_GeV": [
+   0.40437,
+   0.77474,
+   1.48433,
+   2.84384,
+   5.44854,
+   8.40485,
+   12.96522,
+   20.0
+  ],
+  "xsec": [
+   9.0779896735e-11,
+   1.5903417535500002e-10,
+   1.76381066685e-10,
+   1.70701302035e-10,
+   1.6400884045e-10,
+   1.6132407157e-10,
+   1.6186805676e-10,
+   1.604595906e-10
+  ],
+  "rel_stderr": [
+   0.011088375827628975,
+   0.004205991976599808,
+   0.004002203822595088,
+   0.0025121656867245074,
+   0.0012371694855167808,
+   0.0026549280810910353,
+   0.0,
+   0.0
+  ],
+  "how": "gmkspl G18_02a_00_000 --event-generator-list CCQE, 30 knots to 20 GeV; mean over 4 seed(s) ['default', 's102', 's103', 's104'] (NewQELXSec throws 500 nucleons per knot below 10 GeV, about 0.7% noise per seed; knots above 10 GeV are deterministic); default-seed file made before GXMLPATH was cleared (knots verified identical for this tune with it cleared); seeded files with GXMLPATH cleared"
+ },
+ "QEL-CC|14|1000260560": {
+  "energy_GeV": [
+   0.40437,
+   0.77474,
+   1.48433,
+   2.84384,
+   5.44854,
+   8.40485,
+   12.96522,
+   20.0
+  ],
+  "xsec": [
+   2.9369147459e-10,
+   5.506024103674999e-10,
+   6.253962661975e-10,
+   6.08099051575e-10,
+   5.857454373525e-10,
+   5.761861384775001e-10,
+   5.8414396223e-10,
+   5.7903016087e-10
+  ],
+  "rel_stderr": [
+   0.003314417617104523,
+   0.007555960681828656,
+   0.0006932629315675942,
+   0.0020539986142945194,
+   0.0009126855034842872,
+   0.001998547248659484,
+   0.0,
+   0.0
+  ],
+  "how": "gmkspl G18_02a_00_000 --event-generator-list CCQE, 30 knots to 20 GeV; mean over 4 seed(s) ['default', 's102', 's103', 's104'] (NewQELXSec throws 500 nucleons per knot below 10 GeV, about 0.7% noise per seed; knots above 10 GeV are deterministic); default-seed file made before GXMLPATH was cleared (knots verified identical for this tune with it cleared); seeded files with GXMLPATH cleared"
+ },
+ "QEL-CC|-14|1000260560": {
+  "energy_GeV": [
+   12.99319,
+   20.0
+  ],
+  "xsec": [
+   4.4505616845e-10,
+   4.5949438875e-10
+  ],
+  "rel_stderr": [
+   0.0,
+   0.0
+  ],
+  "how": "gmkspl G18_02a_00_000 --event-generator-list CCQE, 30 knots to 20 GeV; mean over 1 seed(s) ['default'] (NewQELXSec throws 500 nucleons per knot below 10 GeV, about 0.7% noise per seed; knots above 10 GeV are deterministic); default-seed file made before GXMLPATH was cleared (knots verified identical for this tune with it cleared); seeded files with GXMLPATH cleared"
+ },
+ "QEL-CC|14|1000000010": {
+  "energy_GeV": [
+   0.40437,
+   0.96223,
+   2.28971,
+   5.44854,
+   12.96522
+  ],
+  "xsec": [
+   1.7079231497e-11,
+   2.6209144568e-11,
+   2.5794001171e-11,
+   2.4195263007e-11,
+   2.3406549437e-11
+  ],
+  "how": "gmkspl G18_02a_00_000 --event-generator-list CCQE, default seed, deterministic; GXMLPATH not cleared (no effect for this tune)"
+ },
+ "QEL-CC|-14|1000010010": {
+  "energy_GeV": [
+   0.41229,
+   0.97686,
+   2.31451,
+   5.48388,
+   12.99319
+  ],
+  "xsec": [
+   4.6412126538e-12,
+   9.5793008577e-12,
+   1.5223309524e-11,
+   1.9114278802e-11,
+   2.1163271145e-11
+  ],
+  "how": "gmkspl G18_02a_00_000 --event-generator-list CCQE, default seed, deterministic; GXMLPATH not cleared (no effect for this tune)"
+ },
+ "QEL-NC|14|1000060120": {
+  "energy_GeV": [
+   0.39228,
+   0.86117,
+   1.89048,
+   4.1501,
+   9.11054,
+   15.38868
+  ],
+  "xsec": [
+   3.3293796104e-11,
+   4.9232152575e-11,
+   4.9885106753e-11,
+   4.7611001129999996e-11,
+   4.6252497374e-11,
+   4.5774875727e-11
+  ],
+  "how": "gmkspl G18_02a_00_000 --event-generator-list NCEL, default seed, deterministic, summed over 2 hit nucleons; GXMLPATH not cleared (no effect for this tune)"
+ },
+ "QEL-NC|-14|1000060120": {
+  "energy_GeV": [
+   0.39228,
+   0.86117,
+   1.89048,
+   4.1501,
+   9.11054,
+   15.38868
+  ],
+  "xsec": [
+   1.25051452283e-11,
+   2.1216182419e-11,
+   3.0196769112e-11,
+   3.7072751853e-11,
+   4.1130898924e-11,
+   4.267843087e-11
+  ],
+  "how": "gmkspl G18_02a_00_000 --event-generator-list NCEL, default seed, deterministic, summed over 2 hit nucleons; GXMLPATH not cleared (no effect for this tune)"
+ },
+ "MEC-NC|14|1000060120": {
+  "energy_GeV": [
+   0.39228,
+   0.86117,
+   1.89048,
+   4.1501,
+   9.11054,
+   15.38868
+  ],
+  "xsec": [
+   4.9940694156399994e-12,
+   7.38482288626e-12,
+   7.48276601312e-12,
+   7.1416501694999994e-12,
+   6.937874606120001e-12,
+   6.866231359119999e-12
+  ],
+  "how": "gmkspl G18_02a_00_000 --event-generator-list NCMEC, default seed, deterministic, summed over 3 hit clusters; GXMLPATH not cleared (no effect for this tune)"
+ },
+ "MEC-NC|-14|1000060120": {
+  "energy_GeV": [
+   0.39228,
+   0.86117,
+   1.89048,
+   4.1501,
+   9.11054,
+   15.38868
+  ],
+  "xsec": [
+   1.8757717842599998e-12,
+   3.18242736288e-12,
+   4.529515366860001e-12,
+   5.5609127778800005e-12,
+   6.1696348387400005e-12,
+   6.401764630379999e-12
+  ],
+  "how": "gmkspl G18_02a_00_000 --event-generator-list NCMEC, default seed, deterministic, summed over 3 hit clusters; GXMLPATH not cleared (no effect for this tune)"
+ },
+ "MEC-CC|14|1000060120": {
+  "energy_GeV": [
+   0.39664,
+   0.76238,
+   1.46536,
+   2.81654,
+   5.41361,
+   8.36889,
+   12.93746,
+   20.0
+  ],
+  "xsec": [
+   2.0148472920937496e-11,
+   3.58782416825e-11,
+   4.0263905380312504e-11,
+   3.86140349934375e-11,
+   3.7244210170625e-11,
+   3.66413054690625e-11,
+   3.6660204902499996e-11,
+   3.633746142625e-11
+  ],
+  "rel_stderr": [
+   0.001949305765995696,
+   0.0015667280481613441,
+   0.0009516598227559856,
+   0.003953903474457845,
+   0.001252938355155239,
+   0.0038700949526122284,
+   0.0,
+   0.0
+  ],
+  "how": "gmkspl G18_02a_00_000 --event-generator-list CCMEC, pn-cluster spline divided by EmpiricalMEC-FracPN_CC = 0.8 (the nn/pp spline has other knots); mean over 4 seeds ['default', 's102', 's103', 's104']; inherits the QEL-CC nucleon-throw noise below 10 GeV; default-seed file made before GXMLPATH was cleared (knots verified identical for this tune with it cleared); seeded files with GXMLPATH cleared"
+ },
+ "MEC-CC|-14|1000060120": {
+  "energy_GeV": [
+   0.40394,
+   0.77405,
+   1.48327,
+   2.84232,
+   5.4466,
+   8.40285,
+   12.96368,
+   20.0
+  ],
+  "xsec": [
+   4.17128204165625e-12,
+   9.856179479656249e-12,
+   1.72622769815625e-11,
+   2.40201365390625e-11,
+   2.8796551144375e-11,
+   3.088627730468749e-11,
+   3.2776023104999994e-11,
+   3.379394271875e-11
+  ],
+  "rel_stderr": [
+   0.004869123745703546,
+   0.00205905493248363,
+   0.003641126208020722,
+   0.0016356069342639893,
+   0.002204341574722831,
+   0.0019607771520027462,
+   0.0,
+   0.0
+  ],
+  "how": "gmkspl G18_02a_00_000 --event-generator-list CCMEC, pn-cluster spline divided by EmpiricalMEC-FracPN_CC = 0.8 (the nn/pp spline has other knots); mean over 4 seeds ['default', 's102', 's103', 's104']; inherits the QEL-CC nucleon-throw noise below 10 GeV; default-seed file made before GXMLPATH was cleared (knots verified identical for this tune with it cleared); seeded files with GXMLPATH cleared"
+ }
+}

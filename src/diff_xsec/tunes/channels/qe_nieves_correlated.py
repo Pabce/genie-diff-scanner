@@ -59,10 +59,12 @@ def _rule(accuracy):
     """
     if accuracy >= 1e-3:
         average = dict(radius=4, momentum=3, orientation=4, cosine=12, azimuth=12,
-                       cosine_scan=6, rpa_scan=6, literal_coulomb=True)
+                       cosine_scan=6, rpa_scan=6, literal_coulomb=True,
+                       forward_q2_cuts=qe.FORWARD_Q2_CUTS)
         return 4, average, dict(average, momentum=4, cosine=16, azimuth=16, cosine_scan=8, rpa_scan=8)
     average = dict(radius=8, momentum=4, orientation=4, cosine=16, azimuth=16,
-                   cosine_scan=8, rpa_scan=8, literal_coulomb=True)
+                   cosine_scan=8, rpa_scan=8, literal_coulomb=True,
+                   forward_q2_cuts=qe.FORWARD_Q2_CUTS)
     return 4, average, dict(average, momentum=6, cosine=24, azimuth=24, cosine_scan=12, rpa_scan=12)
 
 
@@ -186,7 +188,7 @@ def build(tune, generator, probe, target, *, accuracy=1e-3):
     one_state = nieves.NativeConfig(average_over_nucleons=False, **switches)
     parts = jnp.asarray([0., 1.])            # SRC-Fraction of the sphere alone and of the tail alone
 
-    def point(values, energy):
+    def point(values, energy, **bins):
         ff, options = _solved_z_expansion({key: values[names[key]] for key in ff_keys}, ff_options)
         r0 = values[names["NUCL-R0"]]
         scale = values[names["CoulombScale"]] if "CoulombScale" in names else 1.
@@ -212,7 +214,7 @@ def build(tune, generator, probe, target, *, accuracy=1e-3):
                 index, which = item
                 return nieves.integral(ff, state, spec, energy, config=averaged, controls=controls, rule=orders,
                                        child=part_of(which), radial_panels=panels, _radial_part=(index, 1),
-                                       **options, **physics).values[0]
+                                       **bins, **options, **physics).values[0]
 
             index = jnp.tile(jnp.arange(count), 2)
             values_ = jax.lax.map(piece, (index, jnp.repeat(parts, count)))
@@ -230,7 +232,7 @@ def build(tune, generator, probe, target, *, accuracy=1e-3):
                 def node(item):
                     state = com.State(jnp.zeros(3), item[0], nucleus_mass, 0., 0., 0., 0., 0.)
                     value = nieves.integral(ff, state, spec, energy, config=one_state, controls=controls, rule=centre,
-                                            child=live, fixed_radius=0., **options, **physics).values[0]
+                                            child=live, fixed_radius=0., **bins, **options, **physics).values[0]
                     return jnp.where(item[1] > 0., item[1] * value, 0.)
 
                 return jnp.sum(jax.lax.map(node, (rule.removal, rule.weights)))
@@ -245,6 +247,18 @@ def build(tune, generator, probe, target, *, accuracy=1e-3):
 
     def sigma(parameters, energies):
         return run({name: jnp.asarray(parameters[name], dtype=jnp.float64) for name in nominal}, energies)
+
+    # Lepton spectrum (docs/SPECTRA.md): GENIE averages the struck nucleon (NewQELXSec), so only
+    # integrals over lab-lepton regions are defined; the same integral with the bin as limits.
+    in_bin = jax.jit(lambda values, energy, bounds: point(values, energy, energy_bin=(bounds[0], bounds[1]),
+                                                           cosine_bin=(bounds[2], bounds[3])))
+
+    def spectrum_bins(parameters, energy, eprime_edges, cosine_edges):
+        values = {name: jnp.asarray(parameters[name], dtype=jnp.float64) for name in nominal}
+        energy = jnp.asarray(energy, dtype=jnp.float64)
+        e_edges, c_edges = jnp.asarray(eprime_edges, jnp.float64), jnp.asarray(cosine_edges, jnp.float64)
+        return jnp.stack([jnp.stack([in_bin(values, energy, jnp.stack([e_edges[i], e_edges[i + 1], c_edges[j], c_edges[j + 1]]))
+                                     for j in range(c_edges.shape[0] - 1)]) for i in range(e_edges.shape[0] - 1)])
 
     notes = (
         f"Fixed quadrature replaces GENIE's Monte Carlo nucleon average ({panels}x{orders.radius} radii, "
@@ -269,6 +283,8 @@ def build(tune, generator, probe, target, *, accuracy=1e-3):
         "without LFG-ForcePositiveErmv.",
         "GENIE's own spline is not available at nominal settings for this nuclear model: its adaptive angular "
         "integral does not converge within gsl-max-eval for the thrown nucleons.",
+        "Spectrum: bin integrals only (spectrum_bins). The nucleon average of the total, sphere and tail, with the "
+        "bin in lepton energy and cosine as integration limits.",
     )
     return Channel(name="QEL-CC", probe=probe, target=target, algorithm=owner, parameters=nominal,
-                   sigma=sigma, differentiable=tuple(differentiable), notes=notes)
+                   sigma=sigma, differentiable=tuple(differentiable), notes=notes, spectrum_bins=spectrum_bins)

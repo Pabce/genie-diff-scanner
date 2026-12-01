@@ -12,7 +12,9 @@ The point density is the existing kernel behind
 tune's XML, integrates in (W, log Q2) on fixed Gauss-Legendre panels and sums.
 
 DIS-CC-CHARM uses genie::AivazisCharmPXSecLO through the existing integral in
-``core.dis_integrals``.
+``core.dis_integrals``; its lepton spectrum is the point density
+``models.charm_dis.aivazis_dxy`` folded over the nuclear state
+(``dis_fold.charm_spectrum``).
 """
 from __future__ import annotations
 
@@ -30,7 +32,7 @@ from ..api import Channel, Unsupported
 from ..resolve import split_algorithm
 from ...core import Current, Interaction, Target, compile_model
 from ...core.dis_integrals import DISIntegralNumerics, compile_dis_integral
-from ...models import inelastic_phase_space as phase
+from ...models import dis_structure, inelastic_phase_space as phase
 
 REPO = Path(__file__).resolve().parents[4]
 KNO_TEMPLATE = REPO / "config/heading04-kno-cached-bin.json"
@@ -91,6 +93,60 @@ def _orders(accuracy):
     return (24, 48, 64)
 
 
+STRUCTURE = dis_structure.Constants()
+CHARM_BRACKETS = 16   # log-Q2 sub-intervals scanned per W node for the charm support edge
+
+
+def _charm_edge(q2, w, by_a, by_b, mass, delta):
+    """Zero on the curve where the slow-rescaled charm term of the Bodek-Yang
+    structure functions switches on: xi_w(x, Q2) = Q2 / (Q2 + delta), with
+    delta = max((M + m_charm_hadron)^2 - M^2, Charm-Mass^2) (as in
+    models.dis_native_total_integrals). The CC density jumps across it."""
+    x = q2 / (w * w - mass * mass + q2)
+    mp = STRUCTURE.proton_mass
+    xi = 2 * x * (q2 + by_b) / (q2 * (1 + jnp.sqrt(1 + (2 * mp * x) ** 2 / q2)) + 2 * by_a * x)
+    return xi - q2 / (q2 + delta)
+
+
+@jax.custom_jvp
+def _charm_root(lo, hi, args):
+    """Root of _charm_edge in [lo, hi] by bisection; derivative by the implicit
+    function theorem, so it follows the curve rather than the bisection."""
+    f = lambda q: _charm_edge(q, *args)
+    flo, fhi = f(lo), f(hi)
+    sign = flo >= 0
+
+    def step(_, interval):
+        left, right = interval
+        mid = (left + right) / 2
+        same = (f(mid) >= 0) == sign
+        return jnp.where(same, mid, left), jnp.where(same, right, mid)
+
+    left, right = jax.lax.fori_loop(0, 60, step, (lo, hi))
+    return jnp.where(flo == 0, lo, jnp.where(fhi == 0, hi, (left + right) / 2))
+
+
+@_charm_root.defjvp
+def _charm_root_jvp(primals, tangents):
+    lo, hi, args = primals
+    _, _, dargs = tangents
+    root = _charm_root(lo, hi, args)
+    slope = jax.grad(lambda q: _charm_edge(q, *args))(root)
+    _, moved = jax.jvp(lambda *a: _charm_edge(root, *a), args, dargs)
+    return root, -moved / jnp.where(slope != 0, slope, jnp.nan)
+
+
+def _charm_edges(w, q_low, q_high, by_a, by_b, mass, delta):
+    """The two largest crossings of the charm support curve in [q_low, q_high]
+    at one W (q_low where there are fewer)."""
+    bracket = jnp.geomspace(q_low, q_high, CHARM_BRACKETS + 1)
+    args = (w, by_a, by_b, mass, delta)
+    f = jax.vmap(lambda q: _charm_edge(q, *args))(bracket)
+    crossing = (f[:-1] * f[1:] <= 0) & ~((f[:-1] == 0) & (f[1:] == 0))
+    roots = jax.vmap(lambda a, b: _charm_root(a, b, args))(bracket[:-1], bracket[1:])
+    return jnp.sort(jnp.where(crossing, roots, q_low))[-2:]
+
+
 def _panels(edges, order):
     x, w = np.polynomial.legendre.leggauss(order)
     width = edges[1:] - edges[:-1]
@@ -98,7 +154,7 @@ def _panels(edges, order):
             (width[:, None] * jnp.asarray(w / 2)).ravel())
 
 
-def _nodes(energy, mass, lepton_mass, current, wcut, orders, high_panels=5):
+def _nodes(energy, mass, lepton_mass, current, wcut, orders, high_panels=5, charm=None):
     """Points (E, x, y) and weights for the integral over the DIS phase space.
 
     W panels break at Wcut and at the multi-pion thresholds, where the low-W
@@ -110,6 +166,10 @@ def _nodes(energy, mass, lepton_mass, current, wcut, orders, high_panels=5):
     opening along a curve in W and Q2), and nodes sliding across them made the
     total a staircase in Wcut whose local slope was 10 to 40% off its true
     derivative.
+
+    For CC, ``charm = (BY-A, BY-B, delta)`` also cuts each log-Q2 row where the
+    slow-rescaled charm term switches on. That edge moves with BY-A and BY-B;
+    without it their derivatives were 1 to 4% off (the density jumps there).
     """
     nw, nwh, nq = orders
     w_low, w_high, _, _, _ = phase.dis_limits(energy, mass, lepton_mass, mass, current=current, charm=False)
@@ -126,11 +186,17 @@ def _nodes(energy, mass, lepton_mass, current, wcut, orders, high_panels=5):
     open_ = (q_high > q_low) & (q_low > 0)
     q_low, q_high = jnp.where(open_, q_low, 1.0), jnp.where(open_, q_high, 2.0)
 
-    def row(a, b):
-        edges = jnp.log(jnp.sort(jnp.clip(jnp.stack((a, jnp.asarray(0.8), jnp.asarray(4.0), b)), a, b)))
+    def row(a, b, extra):
+        edges = jnp.log(jnp.sort(jnp.clip(jnp.concatenate((jnp.stack((a, jnp.asarray(0.8), jnp.asarray(4.0), b)), extra)),
+                                          a, b)))
         return _panels(edges, nq)
 
-    log_q2, weight_q = jax.vmap(row)(q_low, q_high)
+    if charm is None:
+        extra = jnp.broadcast_to(q_low[:, None], (q_low.shape[0], 0))
+    else:
+        by_a, by_b, delta = charm
+        extra = jax.vmap(lambda wv, a, b: _charm_edges(wv, a, b, by_a, by_b, mass, delta))(w, q_low, q_high)
+    log_q2, weight_q = jax.vmap(row)(q_low, q_high, extra)
     q2 = jnp.exp(log_q2)
     d = w[:, None] ** 2 - mass * mass + q2
     x, y = q2 / d, d / (2 * mass * energy)
@@ -175,7 +241,7 @@ def _kno_spec(flat, hit, lepton_mass, quark):
     return spec
 
 
-def _build_kno(tune, generator, probe, target, accuracy):
+def _build_kno(tune, generator, probe, target, accuracy, charm_threshold=True, scanner=None):
     algorithm, config = tune.model(generator)
     if algorithm != KNO or config != "Default":
         raise Unsupported(f"{generator} uses {algorithm}/{config}; only {KNO}/Default is implemented")
@@ -210,7 +276,12 @@ def _build_kno(tune, generator, probe, target, accuracy):
             internal = spec["parameters"]
 
         def one(p, wcut, energy, kernels=tuple(kernels), mass=mass):
-            points, weights = _nodes(energy, mass, lepton_mass, current, wcut, orders)
+            charm = None
+            if cc:
+                delta = jnp.maximum((mass + STRUCTURE.lightest_charm_hadron_mass) ** 2 - mass * mass,
+                                    p["dis:structure:Charm-Mass"] ** 2)
+                charm = (p["dis:structure:BY-A"], p["dis:structure:BY-B"], delta)
+            points, weights = _nodes(energy, mass, lepton_mass, current, wcut, orders, charm=charm)
             density = sum(kernel(p, points) for kernel in kernels)
             return jnp.sum(jnp.where(weights != 0, density * weights, 0.0))
 
@@ -247,14 +318,30 @@ def _build_kno(tune, generator, probe, target, accuracy):
     notes = (
         "Nuclei are Z*sigma_p + N*sigma_n, as in GENIE's spline.",
         "GENIE applies DIS-EM-XSecScale to NC as well (QPMDISPXSec.cxx); DIS-NC-XSecScale is read but unused.",
-        "Fixed-node quadrature: values are converged to 1e-3. Derivatives are exact for this rule, but for "
-        "Bodek-Yang shape parameters and Wcut they can differ by 1-4% from a rule whose panels follow the PDF grid.",
+        "Fixed-node quadrature, values converged to 1e-3. For CC each log-Q2 row is also cut where the "
+        "slow-rescaled charm term switches on, an edge that moves with BY-A and BY-B. Kinks of the PDF grid "
+        "are not followed: shape-parameter derivatives are within about 1e-3 of the converged slope.",
         "PDF-Q2min, Charm-Mass and the KNO shape parameters are parameters but have no checked derivative yet.",
     )
-    return Channel(generator, probe, target, f"{algorithm}/{config}", parameters, sigma, smooth, notes)
+    # Lepton spectrum (docs/SPECTRA.md): the event-chain density folded over the nuclear state.
+    from . import dis_fold
+
+    def inputs(values):
+        p = {key: jnp.asarray(value, jnp.float64) for key, value in fixed.items()}
+        for xml in parameters:
+            for key in carriers[xml]:
+                p[key] = jnp.asarray(values[xml], jnp.float64)
+        return p
+
+    spectrum, spectrum_notes = dis_fold.spectrum(
+        tune, generator, probe, target, current=current, lepton_mass=lepton_mass, quarks=quarks, nucleons=nucleons,
+        flat=flat, selections=selections, inputs=inputs, pdf_root=_pdf_root(), accuracy=accuracy,
+        charm_threshold=charm_threshold, scanner=scanner)
+    return Channel(generator, probe, target, f"{algorithm}/{config}", parameters, sigma, smooth, notes + tuple(spectrum_notes),
+                   spectrum=spectrum)
 
 
-def _build_charm(tune, generator, probe, target, accuracy):
+def _build_charm(tune, generator, probe, target, accuracy, scanner=None):
     algorithm, config = tune.model(generator)
     if algorithm != CHARM or config != "CC-Default":
         raise Unsupported(f"{generator} uses {algorithm}/{config}; only {CHARM}/CC-Default is implemented")
@@ -291,15 +378,42 @@ def _build_charm(tune, generator, probe, target, accuracy):
 
     notes = ("Nuclei are Z*sigma_p + N*sigma_n.",
              "Derivatives with respect to the CKM elements and the charm mass are not exposed yet.")
-    return Channel(generator, probe, target, f"{algorithm}/{config}", parameters, sigma, (), notes)
+    # Lepton spectrum (docs/SPECTRA.md): the event-chain density folded over the nuclear state.
+    from . import dis_fold
+    spectrum, spectrum_notes = dis_fold.charm_spectrum(
+        tune, generator, probe, target, lepton_mass=LEPTON_MASS[abs(probe)], nucleons=nucleons,
+        inputs=lambda values: {key: jnp.asarray(values[key], jnp.float64) for key in parameters},
+        pdf_root=_pdf_root(), accuracy=accuracy, scanner=scanner)
+    return Channel(generator, probe, target, f"{algorithm}/{config}", parameters, sigma, (), notes + tuple(spectrum_notes),
+                   spectrum=spectrum)
 
 
 def build(tune, generator, probe, target, *, accuracy=1e-3):
     if generator in ("DIS-CC", "DIS-NC"):
         return _build_kno(tune, generator, probe, target, accuracy)
     if generator == "DIS-CC-CHARM":
-        return _build_charm(tune, generator, probe, target, accuracy)
+        from . import spectra_unbuilt
+        return spectra_unbuilt.mark(_build_charm(tune, generator, probe, target, accuracy))     # marks only if the fold is unavailable
     if generator == "DIS-EM":
         from . import dis_kno_em
         return dis_kno_em.build(tune, generator, probe, target, accuracy=accuracy)
     raise Unsupported(f"{generator} is not a DIS generator of this module")
+
+
+def build_scanner_fold(tune, generator, probe, target, *, accuracy=1e-3, binding="shell"):
+    """DIS-CC or DIS-NC with the spectrum of the scanner's nuclear fold, for comparisons with the scanner only.
+
+    The scanner evaluates the model for a nuclear state with the kinematic
+    check switched off, which removes the hadronic threshold from the charm
+    cross section that QPMDISPXSec subtracts from CC DIS. GENIE's DIS
+    kinematics generator keeps the check, and so does ``build``. On a correlated
+    local Fermi gas the scanner also keeps the whole SRC tail and binds the
+    nucleon with ``binding`` (fold_local_fgm.species). The total and the
+    free-nucleon spectrum are the same in both.
+    """
+    if generator == "DIS-CC-CHARM":
+        # the charm-hadron threshold is an event limit, which the scanner tests itself: only the nuclear state differs
+        return _build_charm(tune, generator, probe, target, accuracy, scanner=binding)
+    if generator not in ("DIS-CC", "DIS-NC"):
+        raise Unsupported(f"{generator} has no scanner-fold variant")
+    return _build_kno(tune, generator, probe, target, accuracy, charm_threshold=False, scanner=binding)

@@ -22,6 +22,11 @@ fall to SuSAv2QELPXSec with two electromagnetic carbon tensors, one per struck
 nucleon species, each weighted by Z/2 or N/2; the Q2 floor is the tune's
 EM-Q2-min. A free proton or neutron is listed for genie::RosenbluthPXSec,
 whose total is the integral of d sigma/d Q2 over GENIE's Q2 range.
+
+Lepton spectra (docs/SPECTRA.md) for electrons: on a nucleus GENIE samples the
+lepton from the tensor contraction, so the spectrum is that point density,
+inside the lepton rectangle of the total. On a free nucleon elastic scattering
+is a line in (E', cos): only bin integrals are defined.
 """
 from __future__ import annotations
 
@@ -223,6 +228,36 @@ def _susav2(tune, config, probe, target, a, z, accuracy, generator="QEL-CC"):
         values.update({key: jnp.asarray(value, dtype=jnp.float64) for key, value in fixed.items()})
         return run(values, energies)
 
+    # Lepton spectrum (docs/SPECTRA.md): GENIE samples the lepton of a SuSAv2 event from the tensor
+    # contraction, for neutrinos as for electrons.
+    @jax.jit
+    def points(values, energy, eprime, cosine):
+        limit = values["NSV-Q3Max"]
+        point_values = {key: value for key, value in values.items() if key != "NSV-Q3Max"}
+
+        def one(x):
+            total = jnp.zeros(())
+            for tensor, profile, masses in pieces:
+                # GENIE's events lie in the lepton rectangle the total is integrated over.
+                box = qel_tensor_totals.domain(energy, masses["final_mass"], limit, hit_mass=masses["hit_mass"],
+                                               recoil_mass=masses["recoil_mass"])
+                inside = ((x[0] > masses["final_mass"]) & (x[0] < energy) & (jnp.abs(x[1]) <= 1) & box.supported
+                          & (energy - x[0] <= box.q0_upper) & (x[1] >= box.cosine_lower))
+                kinetic = jnp.where(inside, x[0] - masses["final_mass"], 0.5 * (energy - masses["final_mass"]))
+                value = qel_susav2_general.differential(
+                    tensor, profile, point_values, energy, kinetic, jnp.where(inside, x[1], 1.0),
+                    incident_mass=masses["incident_mass"], final_mass=masses["final_mass"]).values[0]
+                total = total + jnp.where(inside, value, 0.0)
+            return total
+
+        return jax.lax.map(one, (eprime, cosine), batch_size=8)
+
+    def spectrum(parameters, energy, eprime, cosine):
+        values = {key: jnp.asarray(parameters[name], dtype=jnp.float64) for key, name in internal.items()}
+        values.update({key: jnp.asarray(value, dtype=jnp.float64) for key, value in fixed.items()})
+        eprime, cosine = jnp.broadcast_arrays(jnp.asarray(eprime, jnp.float64), jnp.asarray(cosine, jnp.float64))
+        return points(values, jnp.asarray(energy, jnp.float64), eprime.ravel(), cosine.ravel()).reshape(eprime.shape)
+
     edge = float(pieces[0][0].q3[-1])
     q3max_name = internal["NSV-Q3Max"]
     weights = "Z/2 protons and N/2 neutrons" if em else "the number of struck nucleons"
@@ -243,8 +278,11 @@ def _susav2(tune, config, probe, target, a, z, accuracy, generator="QEL-CC"):
     if em:
         notes.append("The electromagnetic tensor files announce 401 rows in q0 and hold 400; the last row is zero, "
                      "as GENIE's reader leaves it.")
+    notes.append("Spectrum: the tensor contraction itself, d2sigma/dT dcos at T = E' - m, zero outside the lepton "
+                 "rectangle; GENIE samples the lepton from it before anything else.")
     differentiable = tuple(name for name in nominal if name != q3max_name)
-    return Channel(generator, probe, target, owner, nominal, sigma, differentiable=differentiable, notes=tuple(notes))
+    return Channel(generator, probe, target, owner, nominal, sigma, differentiable=differentiable, notes=tuple(notes),
+                   spectrum=spectrum)
 
 
 def _rosenbluth(tune, config, probe, target, hit, accuracy):
@@ -273,10 +311,9 @@ def _rosenbluth(tune, config, probe, target, hit, accuracy):
     rule = gauss_legendre(16 if accuracy >= 1e-3 else 32)
     breaks = jnp.log(jnp.asarray([0.1, 0.5, 2.0]))
 
-    @jax.jit
-    def total(values, energy):
+    def between(values, energy, low, high):
+        """Integral of d sigma/d Q2 from low to high (inside GENIE's range), zero if the interval is empty."""
         floor = values["EM-Q2-min"]
-        low, high = free_elastic.native_em_q2_limits(energy, mass, ELECTRON_MASS, floor)
         is_open = high > low
         a, b = jnp.log(jnp.where(is_open, low, 1.0)), jnp.log(jnp.where(is_open, high, 2.0))
         edges = jnp.sort(jnp.concatenate((jnp.stack([a, b]), jnp.clip(breaks, a, b))))
@@ -289,13 +326,37 @@ def _rosenbluth(tune, config, probe, target, hit, accuracy):
                                               scale=values[scale_name], lepton_mass=ELECTRON_MASS, q2_min=floor)
         return jnp.where(is_open, jnp.sum(weights * density), 0.0)
 
+    @jax.jit
+    def total(values, energy):
+        return between(values, energy, *free_elastic.native_em_q2_limits(energy, mass, ELECTRON_MASS, values["EM-Q2-min"]))
+
     run = qe._energy_loop(total)
 
     def sigma(parameters, energies):
         return run({name: jnp.asarray(parameters[name], dtype=jnp.float64) for name in nominal}, energies)
 
+    @jax.jit
+    def line(values, energy, e_edges, c_edges):
+        # On the elastic line Q2 = 2 M (E - E') and Q2 falls as cos rises: a bin holds the Q2
+        # interval common to its E' range, its cos range and GENIE's Q2 range.
+        low, high = free_elastic.native_em_q2_limits(energy, mass, ELECTRON_MASS, values["EM-Q2-min"])
+        by_energy = 2 * mass * (energy - e_edges)
+        by_cosine = free_elastic.q2_from_cosine(energy, jnp.clip(c_edges, -1.0, 1.0), mass, ELECTRON_MASS)
+        lower = jnp.maximum(low, jnp.maximum(by_energy[1:, None], by_cosine[None, 1:]))
+        upper = jnp.minimum(high, jnp.minimum(by_energy[:-1, None], by_cosine[None, :-1]))
+        flat = jax.lax.map(lambda x: between(values, energy, x[0], x[1]), (lower.ravel(), upper.ravel()), batch_size=16)
+        return jnp.where(high > low, flat.reshape(lower.shape), 0.0)
+
+    def spectrum_bins(parameters, energy, eprime_edges, cosine_edges):
+        values = {name: jnp.asarray(parameters[name], dtype=jnp.float64) for name in nominal}
+        return line(values, jnp.asarray(energy, jnp.float64), jnp.asarray(eprime_edges, jnp.float64),
+                    jnp.asarray(cosine_edges, jnp.float64))
+
     notes = (
         f"Rosenbluth cross section with the {elastic} form factors, integrated over GENIE's electromagnetic Q2 "
         "range from EM-Q2-min; GENIE's formula treats the electron as massless.",
+        "Spectrum: elastic scattering on a nucleon at rest is a line E'(cos), so there is no point density; "
+        "spectrum_bins gives the line's integral across each (E', cos) bin.",
     )
-    return Channel("QEL-EM", probe, target, owner, nominal, sigma, differentiable=tuple(nominal), notes=notes)
+    return Channel("QEL-EM", probe, target, owner, nominal, sigma, differentiable=tuple(nominal), notes=notes,
+                   spectrum_bins=spectrum_bins)

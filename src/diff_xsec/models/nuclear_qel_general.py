@@ -17,6 +17,7 @@ from . import nuclear_map as mapping
 from . import nuclear_measure as measure
 from . import nuclear_qel_com as com
 from . import nuclear_qel_invariants as invariants
+from . import nuclear_qel_lepton_bins as lepton_bins
 from . import nuclear_qel_transfer_integral as transfer_integral
 from . import nuclear_qel_local as local
 from . import nuclear_qel_forward as forward_geometry
@@ -152,7 +153,7 @@ def _average(weights, entries, response, *, valid=True, boundary=False):
 
 def fold_states(parameters, child, states, medium, spec, energy, radius, *,
                 config=NativeConfig(), rule=Rule(), table=None, pauli_table=None,
-                zero_momentum=False, _state_slice=None, **options):
+                zero_momentum=False, lepton_bin=None, _state_slice=None, **options):
     """Fold a supplied joint state rule, preserving correlated removal energy.
 
     zero_momentum implements NewQEL's above-cutoff assignment *after* the state
@@ -160,7 +161,13 @@ def fold_states(parameters, child, states, medium, spec, energy, radius, *,
     This entry point also permits independently checkpointed spectral chunks.
     A private state slice retains the original weights and validity: all
     slices must succeed and be summed before accepting the complete fold.
+
+    ``lepton_bin`` = (E' low, E' high, cos low, cos high) keeps, for every state,
+    only the outgoing angles whose lab lepton falls in that bin
+    (nuclear_qel_lepton_bins); the state rule is the one of the total.
     """
+    if lepton_bin is not None and (config.angular_quadrature != 'invariants' or options.get('azimuth_measure') is not None):
+        raise NotImplementedError('A lepton bin needs the plain centre-of-mass angular integral')
     if _state_slice is not None:
         start,stop = _state_slice
         name=child.selection.algorithm.name
@@ -188,14 +195,20 @@ def fold_states(parameters, child, states, medium, spec, energy, radius, *,
               if k in ('initial_mass', 'final_mass', 'lepton_mass', 'q2_min',
                        'gf', 'pion_mass', 'form_factors')}
 
+    def angles(fixed, **collinear):
+        """One state's integral over the outgoing angles, or over those inside lepton_bin."""
+        if lepton_bin is None:
+            return invariants.integral(parameters, fixed, spec, energy, order=rule.angular, **collinear, **options)
+        return lepton_bins.integral(parameters, fixed, spec, energy, lepton_bin,
+                                    orders=(rule.angular, rule.azimuth), **inputs)
+
     def one_state(entry):
         sampled_p, removal = entry
         p = 0.*sampled_p if zero_momentum else sampled_p
         initial = state(child, p, removal, jnp.asarray(0.), radius, medium, spec,
                         table=table, pauli_table=pauli_table, pauli_local=config.pauli_local)
         if zero_momentum:
-            return invariants.integral(parameters, initial, spec, energy, order=rule.angular,
-                                       fixed_collinear=True, **options)
+            return angles(initial, fixed_collinear=True)
         if config.angular_quadrature == 'lab_transfer':
             return jax.lax.cond(p>0,
                 lambda:transfer_integral.integral(parameters,initial,spec,energy,
@@ -216,7 +229,7 @@ def fold_states(parameters, child, states, medium, spec, energy, radius, *,
             def one_direction(cosine):
                 oriented = initial._replace(momentum=jnp.stack(
                     (p*com._positive_sqrt(1-cosine*cosine), 0.*p, p*cosine)))
-                return invariants.integral(parameters, oriented, spec, energy, order=rule.angular, **options)
+                return angles(oriented)
 
             return _average(directions.weights, directions.cosine, one_direction,
                 valid=directions.valid & (preflight.value_status[0] != Status.INVALID_INPUT),
@@ -228,8 +241,7 @@ def fold_states(parameters, child, states, medium, spec, energy, radius, *,
             # This generated atom is identically at rest throughout its open
             # radial/configuration cell; it has no angular degree of freedom.
             return jax.lax.cond(atom & (sampled_p == 0),
-                lambda: invariants.integral(parameters, initial, spec, energy,
-                    order=rule.angular, fixed_collinear=True, **options), directional)
+                lambda: angles(initial, fixed_collinear=True), directional)
         return directional()
 
     return _average(states.weights, (states.momentum, states.removal), one_state,

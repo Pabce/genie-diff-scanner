@@ -5,7 +5,9 @@
 This replaces per-family heading closure as the acceptance rule. A channel of a
 tune passes when the four checks below pass. A tune passes when every channel
 in its generator list passes or carries an explicit `unsupported` reason. The
-tune-by-channel grid is in [TUNE_STATUS.md](TUNE_STATUS.md).
+tune-by-channel grid is in [TUNE_STATUS.md](TUNE_STATUS.md). The same checks
+applied to lepton spectra, with the scanner's fold as the kernel reference, are
+in [SPECTRA.md](SPECTRA.md).
 
 | Check | What is compared | Default tolerance | Expected cost |
 | --- | --- | --- | --- |
@@ -45,6 +47,36 @@ Rules for applying them:
   and electrons where the tune supports them) on free nucleons, C12, O16, Ar40
   and Fe56, at 10 to 20 log-spaced energies across the tune's stated range.
 - The C12 electron-scattering gates below are unchanged for that benchmark.
+
+Lessons from closing the first seven tunes (2026-11-30), now built into the
+scripts:
+
+- Compare with GENIE at its own knots, never by interpolating a spline. A
+  response that turns on between knots (a q3 cut, a threshold) interpolates
+  wrongly by several 1e-3 even in a ratio of two splines with the same knots.
+  `validation/spline_knots.py` reads a spline at its knots.
+- Move a parameter in the file GENIE actually reads for that channel:
+  `CommonParam.xml` or the XML of the channel's own algorithm chain. A copy of
+  the same key in another algorithm's file (MAID's `MaxNWidthFor*Res`) moves
+  nothing; a key GENIE reads with `GetParamDef` and finds nowhere must be
+  inserted into the reading algorithm's parameter set. Otherwise the native
+  side does not move and the check reports a wiring error that is not there.
+- Where GENIE averages over thrown nucleons (nuclear QE through NewQELXSec, and
+  the empirical MEC built on it) single knots scatter by 0.5 to 2% even in a
+  ratio, and by 5 to 10% just above threshold. Judge those by the
+  cross-section-weighted mean deviation, sum(port)/sum(GENIE) - 1 over the knots
+  below `IntegralNuclearInfluenceCutoffEnergy` (all knots with a
+  momentum-dependent removal energy, where GENIE throws above it too), within
+  1%, with a 10% guard on every knot carrying at least 10% of the peak. A
+  plain mean of relative deviations is decided by the threshold knots.
+- An official spline from an older GENIE can differ by a known change: before
+  commit 18473c80c NC DIS was scaled by the single DIS scale (1.032). Record
+  such a factor with its commit and compare after it.
+- Scripts: `check4_matrix.py` and `run_check4.sh` (standard matrix against an
+  official spline), `local_matrix.py` (against local `gmkspl` runs),
+  `jittered_check.py` (check 1), `derivative_sweep.py` (check 3),
+  `refresh_channel.py` (rerun one generator of a matrix after a change),
+  `status_grid.py` (writes the grids in TUNE_STATUS.md).
 
 Retired as acceptance requirements: node-by-node native replays of integrals,
 native finite differences of integrated rates, ppm-level agreement, closure

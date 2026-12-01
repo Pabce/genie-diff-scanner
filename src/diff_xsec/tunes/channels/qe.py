@@ -28,6 +28,7 @@ from ...models import nuclear_nieves_total as nieves
 from ...models import nuclear_qel_com as com
 from ...numerics.moving_boundary import gauss_legendre
 from ..api import Channel, Unsupported
+from . import qe_lines
 
 NEUTRINOS = (12, 14, 16)
 NUCLEON_MASS = {2212: free_weak.PROTON_MASS, 2112: free_weak.NEUTRON_MASS}
@@ -128,18 +129,28 @@ def _local_fermi_gas(tune, target, what):
 
 # ---------------------------------------------------------------- QEL-CC
 
+FORWARD_Q2_CUTS = (0.25, 1.0, 4.0, 16.0, 64.0)     # GeV^2
+
+
 def _nieves_rule(accuracy):
     """(radial panels, quadrature orders) meeting a relative accuracy of the total.
 
     Orders are per panel: vertex radius, nucleon momentum, nucleon direction,
     outgoing cosine and azimuth in the centre of mass; the two scans bracket
     the Pauli and RPA kinks in the cosine before the panels are placed.
+
+    For a nucleon at rest (free, or at the centre above
+    IntegralNuclearInfluenceCutoffEnergy) the cosine is also cut where Q2 is
+    0.25, 1, 4, 16 and 64 GeV^2. Without these the forward peak is missed at
+    high energy: free-nucleon QE was 2% low at 63 GeV and 6% at 100 GeV, and
+    nuclear QE above the cutoff +0.55% (neutrino) and -0.47% (antineutrino) off
+    the official G18_10a spline; with them both agree to 3e-4.
     """
     if accuracy >= 1e-3:
         return 4, dict(radius=4, momentum=3, orientation=3, cosine=12, azimuth=12,
-                       cosine_scan=6, rpa_scan=6, literal_coulomb=True)
+                       cosine_scan=6, rpa_scan=6, literal_coulomb=True, forward_q2_cuts=FORWARD_Q2_CUTS)
     return 4, dict(radius=8, momentum=4, orientation=4, cosine=16, azimuth=16,
-                   cosine_scan=8, rpa_scan=8, literal_coulomb=True)
+                   cosine_scan=8, rpa_scan=8, literal_coulomb=True, forward_q2_cuts=FORWARD_Q2_CUTS)
 
 
 def _form_factors(tune, settings):
@@ -218,10 +229,10 @@ def _build_cc(tune, probe, target, accuracy, *, rule=None):
         state = com.State(jnp.zeros(3), 0., NUCLEON_MASS[hit], 0., 0., 0., 0., 0.)
         config_flags = nieves.NativeConfig(do_rpa=False, do_coulomb=False)
 
-        def point(values, energy):
+        def point(values, energy, **bins):
             ff = {key: values[names[key]] for key in ff_keys}
             return nieves.integral(ff, state, spec, energy, config=config_flags,
-                                   rule=orders, **physics).values[0]
+                                   rule=orders, **bins, **physics).values[0]
     else:
         model = _local_fermi_gas(tune, target, owner)
         registry = tune.algorithm(*model)
@@ -264,14 +275,14 @@ def _build_cc(tune, probe, target, accuracy, *, rule=None):
             do_rpa=bool(settings.get("RPA", True)), do_coulomb=bool(settings.get("Coulomb", True)),
             coulomb_rmax_mode=settings.get("RmaxMode", "VertexGenerator"))
 
-        def point(values, energy):
+        def point(values, energy, **bins):
             ff = {key: values[names[key]] for key in ff_keys}
             r0 = values[names["NUCL-R0"]]
             scale = values[names["CoulombScale"]] if "CoulombScale" in names else 1.
             controls = nieves.Controls(r0, values[cutoff_name], nuclear_coulomb.Parameters(r0, scale, ALPHA, HBARC))
             live = nuclear_map.with_xml(child, {key: values[names[key]] for key in nuclear_keys})
             return nieves.integral(ff, state, spec, energy, config=config_flags, controls=controls,
-                                   rule=orders, child=live, radial_panels=panels, **physics).values[0]
+                                   rule=orders, child=live, radial_panels=panels, **bins, **physics).values[0]
 
     kernel = jax.jit(point)
     run = _energy_loop(kernel)
@@ -279,8 +290,26 @@ def _build_cc(tune, probe, target, accuracy, *, rule=None):
     def sigma(parameters, energies):
         return run({name: jnp.asarray(parameters[name], dtype=jnp.float64) for name in nominal}, energies)
 
+    # Lepton spectrum (docs/SPECTRA.md): GENIE averages the struck nucleon (NewQELXSec), so only
+    # integrals over lab-lepton regions are defined; the same integral with the bin as limits.
+    in_bin = jax.jit(lambda values, energy, bounds: point(values, energy, energy_bin=(bounds[0], bounds[1]),
+                                                           cosine_bin=(bounds[2], bounds[3])))
+
+    def spectrum_bins(parameters, energy, eprime_edges, cosine_edges):
+        values = {name: jnp.asarray(parameters[name], dtype=jnp.float64) for name in nominal}
+        energy = jnp.asarray(energy, dtype=jnp.float64)
+        e_edges, c_edges = jnp.asarray(eprime_edges, jnp.float64), jnp.asarray(cosine_edges, jnp.float64)
+        return jnp.stack([jnp.stack([in_bin(values, energy, jnp.stack([e_edges[i], e_edges[i + 1], c_edges[j], c_edges[j + 1]]))
+                                     for j in range(c_edges.shape[0] - 1)]) for i in range(e_edges.shape[0] - 1)])
+
+    notes.append("Spectrum: bin integrals only (spectrum_bins). The nucleon average of the total, with the bin in "
+                 "lepton energy and cosine as integration limits; a free nucleon or a nucleon at rest above the "
+                 "cutoff gives the elastic line's share of each bin.")
+    if a == 1 and neutrino:
+        notes.append("Spectrum on a free neutron: the lepton takes up to M_n - M_p (1.3 MeV) more than the beam energy. "
+                     "Bins that stop at E' = E leave out the most forward part, 0.5% of the muon-neutrino total at 1 GeV.")
     return Channel(name="QEL-CC", probe=probe, target=target, algorithm=owner, parameters=nominal,
-                   sigma=sigma, differentiable=tuple(differentiable), notes=tuple(notes))
+                   sigma=sigma, differentiable=tuple(differentiable), notes=tuple(notes), spectrum_bins=spectrum_bins)
 
 
 # ---------------------------------------------------------------- QEL-NC
@@ -309,6 +338,12 @@ def _build_nc(tune, probe, target, accuracy):
             return free_weak.q2_integral("AhrensNC", p, energy, probe_pdg=probe, hit_pdg=hits[0],
                                          order=2 * order, mass=NUCLEON_MASS[hits[0]],
                                          gf=free_weak.FERMI_CONSTANT)
+
+        def window(values, energy, hit, lower, upper):
+            p = {key: values[names[key]] for key in free_weak.AHRENS_KEYS}
+            return free_weak.q2_integral("AhrensNC", p, energy, probe_pdg=probe, hit_pdg=hit, order=2 * order,
+                                         mass=NUCLEON_MASS[hit], gf=free_weak.FERMI_CONSTANT,
+                                         q2_lower=lower, q2_upper=upper)
     else:
         _local_fermi_gas(tune, target, owner + " nuclear suppression")
         ion, rule = IonTarget(target, a, z), gauss_legendre(order)
@@ -321,10 +356,35 @@ def _build_nc(tune, probe, target, accuracy):
                 p, energy, rule, target=ion, probe_pdg=probe, hit_pdg=hit, radius=0.,
                 mass=NUCLEON_MASS[hit], hbarc=HBARC, gf=free_weak.FERMI_CONSTANT).value for hit in hits)
 
+        def window(values, energy, hit, lower, upper):
+            p = {key: values[names[key]] for key in free_weak.AHRENS_KEYS}
+            return qe_lines.ahrens_local_between(p, energy, rule, lower, upper, target=ion, probe_pdg=probe, hit_pdg=hit,
+                                                 radius=0., mass=NUCLEON_MASS[hit], hbarc=HBARC, gf=free_weak.FERMI_CONSTANT)
+
     run = _energy_loop(jax.jit(point))
 
     def sigma(parameters, energies):
         return run({name: jnp.asarray(parameters[name], dtype=jnp.float64) for name in nominal}, energies)
 
+    # Lepton spectrum (docs/SPECTRA.md): the outgoing neutrino of a nucleon at rest lies on a line
+    # E'(cos); a bin holds the part of the Q2 integral inside both its E' and its cos range.
+    @jax.jit
+    def line(values, energy, e_edges, c_edges):
+        total = jnp.zeros((e_edges.shape[0] - 1, c_edges.shape[0] - 1))
+        for hit in hits:
+            lower, upper = qe_lines.massless_window(energy, NUCLEON_MASS[hit], e_edges, c_edges)
+            is_open = upper > lower
+            flat = jax.lax.map(lambda x: window(values, energy, hit, x[0], x[1]),
+                               (jnp.where(is_open, lower, 0.1).ravel(), jnp.where(is_open, upper, 0.2).ravel()), batch_size=16)
+            total = total + jnp.where(is_open, flat.reshape(lower.shape), 0.0)
+        return total
+
+    def spectrum_bins(parameters, energy, eprime_edges, cosine_edges):
+        values = {name: jnp.asarray(parameters[name], dtype=jnp.float64) for name in nominal}
+        return line(values, jnp.asarray(energy, jnp.float64), jnp.asarray(eprime_edges, jnp.float64),
+                    jnp.asarray(cosine_edges, jnp.float64))
+
+    notes.append("Spectrum: bin integrals only (spectrum_bins). The outgoing neutrino of a nucleon at rest, the "
+                 "state of the total, lies on the elastic line E'(cos).")
     return Channel(name="QEL-NC", probe=probe, target=target, algorithm=owner, parameters=nominal,
-                   sigma=sigma, differentiable=tuple(nominal), notes=tuple(notes))
+                   sigma=sigma, differentiable=tuple(nominal), notes=tuple(notes), spectrum_bins=spectrum_bins)

@@ -77,12 +77,17 @@ def test_shared_parameter_derivatives_match_finite_differences(model):
     wrt = [k for k in ("QEL-Ma", "RES-Ma", "Wcut", "CKM-Vud", "DIS-CC-XSecScale") if k in model.differentiable]
     assert {"QEL-Ma", "RES-Ma"} <= set(wrt)
     energies = (1.0, 5.0)
-    jacobian = np.asarray(model.jacobian(wrt, energies=energies))
-    assert jacobian.shape == (len(energies), len(wrt))
-    for j, key in enumerate(wrt):
+    # One column at a time, dropping compiled programs in between: the gradient
+    # programs of every channel together peaked at 5.9 GB, one column at a time
+    # needs only those of the channels that column reaches.
+    for key in wrt:
+        column = np.asarray(model.jacobian([key], energies=energies))
+        assert column.shape == (len(energies), 1)
         step = 1e-4 * abs(model.parameters[key])
         up = np.asarray(model.total({key: model.parameters[key] + step}, energies))
         down = np.asarray(model.total({key: model.parameters[key] - step}, energies))
         finite = (up - down) / (2 * step)
-        scale = np.maximum(np.abs(finite), np.abs(jacobian[:, j])).max()
-        assert np.allclose(jacobian[:, j], finite, atol=1e-4 * scale), key
+        scale = np.maximum(np.abs(finite), np.abs(column[:, 0])).max()
+        assert np.allclose(column[:, 0], finite, atol=1e-4 * scale), key
+        jax.clear_caches()
+        gc.collect()

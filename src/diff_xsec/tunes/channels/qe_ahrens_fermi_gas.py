@@ -23,7 +23,7 @@ import jax.numpy as jnp
 from ...models import free_weak, nuclear_elastic, nuclear_general
 from ...numerics.moving_boundary import gauss_legendre
 from ..api import Channel, Unsupported
-from . import qe
+from . import qe, qe_lines
 
 AHRENS = "genie::AhrensNCELPXSec"
 SUPPRESSION_TABLE = "Default"          # literal in AhrensNCELPXSec::XSec
@@ -85,14 +85,16 @@ def hit_totals(tune, probe, target, accuracy=1e-3):
                                               free_weak.NATIVE_Q2_MIN, free_weak.FERMI_CONSTANT)
             hits.append((hit, name, mass, profile))
 
-    def kernel(values, energy):
+    def kernel(values, energy, window=None):
+        """{hit: GeV^-2 per nucleus}. ``window(mass)`` -> (lower, upper) restricts the Q2 integral of each hit."""
         p = {key: values[names[key]] for key in free_weak.AHRENS_KEYS}
         out = {2212: jnp.zeros(()), 2112: jnp.zeros(())}
         for hit, name, mass, profile in hits:
             # gmkspl leaves the struck nucleon on shell and at rest.
             state = nuclear_elastic.from_lab(energy, jnp.array([0., 0., 0., mass]), 0., lepton_mass=0.)
+            bounds = {} if window is None else dict(zip(("lower", "upper"), window(mass)))
             out[hit] = nuclear_elastic.integral(p, state, profile, rule, hbarc=qe.HBARC,
-                                                fermi_momentum=values[name]).value
+                                                fermi_momentum=values[name], **bounds).value
         return out
 
     notes = (f"Q2 integral for a nucleon at rest, Gauss-Legendre order {len(rule.nodes)} per panel, times the "
@@ -115,5 +117,28 @@ def build(tune, generator, probe, target, *, accuracy=1e-3):
     def sigma(parameters, energies):
         return run({name: jnp.asarray(parameters[name], dtype=jnp.float64) for name in nominal}, energies)
 
+    # Lepton spectrum (docs/SPECTRA.md): the outgoing neutrino of a nucleon at rest lies on a line
+    # E'(cos); a bin holds the part of the Q2 integral inside both its E' and its cos range.
+    def one_bin(values, energy, edges):
+        def window(mass):
+            lower, upper = qe_lines.massless_window(energy, mass, edges[:2], edges[2:])
+            is_open = upper[0, 0] > lower[0, 0]
+            return jnp.where(is_open, lower[0, 0], 0.1), jnp.where(is_open, upper[0, 0], 0.1)
+        return sum(kernel(values, energy, window).values())
+
+    @jax.jit
+    def line(values, energy, e_edges, c_edges):
+        low_e, low_c = jnp.meshgrid(e_edges[:-1], c_edges[:-1], indexing="ij")
+        high_e, high_c = jnp.meshgrid(e_edges[1:], c_edges[1:], indexing="ij")
+        edges = jnp.stack([low_e.ravel(), high_e.ravel(), low_c.ravel(), high_c.ravel()], axis=1)
+        return jax.lax.map(lambda one: one_bin(values, energy, one), edges, batch_size=16).reshape(low_e.shape)
+
+    def spectrum_bins(parameters, energy, eprime_edges, cosine_edges):
+        values = {name: jnp.asarray(parameters[name], dtype=jnp.float64) for name in nominal}
+        return line(values, jnp.asarray(energy, jnp.float64), jnp.asarray(eprime_edges, jnp.float64),
+                    jnp.asarray(cosine_edges, jnp.float64))
+
+    notes = tuple(notes) + ("Spectrum: bin integrals only (spectrum_bins). The outgoing neutrino of a nucleon at rest, "
+                            "the state of the total, lies on the elastic line E'(cos).",)
     return Channel(name="QEL-NC", probe=probe, target=target, algorithm=owner, parameters=nominal,
-                   sigma=sigma, differentiable=tuple(nominal), notes=notes)
+                   sigma=sigma, differentiable=tuple(nominal), notes=notes, spectrum_bins=spectrum_bins)

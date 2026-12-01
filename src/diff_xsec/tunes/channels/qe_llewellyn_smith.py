@@ -12,6 +12,11 @@ each knot; here it is a fixed quadrature.
 Above IntegralNuclearInfluenceCutoffEnergy GENIE keeps a single nucleon at rest
 (still bound, still Pauli blocked), which makes a step in the cross section at
 that energy; the step is reproduced. A free nucleon is on shell and at rest.
+
+The lepton spectrum is given as bin integrals (``spectrum_bins``): the same
+nucleon average with the bin in lab lepton energy and cosine as limits of the
+outgoing angles (models.nuclear_qel_lepton_bins), an elastic line for a
+nucleon at rest.
 """
 from __future__ import annotations
 
@@ -24,7 +29,7 @@ from ...models import nuclear_qel_general as general
 from ...models import nuclear_qel_local as local
 from ...models import qel_form_factors
 from ..api import Channel, Unsupported
-from . import qe
+from . import qe, qe_lines
 from .qe_ahrens_fermi_gas import fermi_momentum, fermi_table
 
 ALGORITHM = "genie::LwlynSmithQELCCPXSec"
@@ -90,9 +95,32 @@ def build(tune, generator, probe, target, *, accuracy=1e-3):
         notes = [f"Free nucleon on shell and at rest; Q2 integral of the centre-of-mass cross section, "
                  f"Gauss-Legendre order {order} per panel."]
 
-        def point(values, energy):
+        def point(values, energy, **window):
             return free_weak_com.com_total(tree(values), energy, probe_pdg=probe, hit_pdg=hit, order=order,
-                                           coordinate="log_q2", **physics)
+                                           coordinate="log_q2", **window, **physics)
+
+        # Lepton spectrum (docs/SPECTRA.md): an elastic line E'(cos); a bin holds the part of the Q2
+        # integral inside both its E' and its cos range.
+        @jax.jit
+        def line(values, energy, e_edges, c_edges):
+            lower, upper, defined = qe_lines.massive_window(energy, physics["initial_mass"], physics["final_mass"],
+                                                            physics["lepton_mass"], e_edges, c_edges)
+            is_open = upper > lower
+            flat = jax.lax.map(lambda x: point(values, energy, q2_lower=x[0], q2_upper=x[1]),
+                               (jnp.where(is_open, lower, 0.1).ravel(), jnp.where(is_open, upper, 0.2).ravel()), batch_size=16)
+            return jnp.where(defined, jnp.where(is_open, flat.reshape(lower.shape), 0.0), jnp.nan)
+
+        def spectrum_bins(parameters, energy, eprime_edges, cosine_edges):
+            values = {name: jnp.asarray(parameters[name], dtype=jnp.float64) for name in nominal}
+            return line(values, jnp.asarray(energy, jnp.float64), jnp.asarray(eprime_edges, jnp.float64),
+                        jnp.asarray(cosine_edges, jnp.float64))
+
+        notes.append("Spectrum: bin integrals only (spectrum_bins): the lepton of a nucleon at rest lies on the line "
+                     "E'(cos). Within about 1 MeV of threshold the lab angle is not monotonic along the line and the "
+                     "bins are undefined (NaN).")
+        if neutrino:
+            notes.append("Spectrum on a free neutron: the lepton takes up to M_n - M_p (1.3 MeV) more than the beam "
+                         "energy; bins that stop at E' = E leave out the most forward part.")
     else:
         if a == 2:
             # Checked against gmkspl: helium-3 and heavier agree, deuterium comes out
@@ -156,7 +184,7 @@ def build(tune, generator, probe, target, *, accuracy=1e-3):
         rule = _rule(accuracy)
         r0 = float(vertex["NUCL-R0"])      # the vertex is drawn but nothing here depends on it
 
-        def point(values, energy):
+        def point(values, energy, **lepton_bin):
             live = nuclear_map.with_xml(child, {key: values[names[key]] for key in nuclear_keys})
             hit_table, pauli_table = (dict(table) for table in tables)
             row = list(hit_table[hit_row])
@@ -168,7 +196,18 @@ def build(tune, generator, probe, target, *, accuracy=1e-3):
                 pauli_table[pauli_row] = tuple(row)
             controls = general.Controls(r0, values[cutoff_name])
             return general.integral(tree(values), live, medium, spec, energy, controls=controls, config=flags,
-                                    rule=rule, table=hit_table, pauli_table=pauli_table, **physics).values[0]
+                                    rule=rule, table=hit_table, pauli_table=pauli_table, **lepton_bin, **physics).values[0]
+
+        # Lepton spectrum (docs/SPECTRA.md): GENIE averages the struck nucleon, so only integrals over
+        # lab-lepton regions are defined: the nucleon average of the total with the bin as limits.
+        in_bin = jax.jit(lambda values, energy, bounds: point(values, energy, lepton_bin=bounds))
+
+        def spectrum_bins(parameters, energy, eprime_edges, cosine_edges):
+            values = {name: jnp.asarray(parameters[name], dtype=jnp.float64) for name in nominal}
+            energy = jnp.asarray(energy, dtype=jnp.float64)
+            e_edges, c_edges = jnp.asarray(eprime_edges, jnp.float64), jnp.asarray(cosine_edges, jnp.float64)
+            return jnp.stack([jnp.stack([in_bin(values, energy, jnp.stack([e_edges[i], e_edges[i + 1], c_edges[j], c_edges[j + 1]]))
+                                         for j in range(c_edges.shape[0] - 1)]) for i in range(e_edges.shape[0] - 1)])
 
         notes = [
             f"Fixed quadrature replaces GENIE's Monte Carlo nucleon average ({rule.momentum} momenta per panel, "
@@ -180,6 +219,9 @@ def build(tune, generator, probe, target, *, accuracy=1e-3):
             "distribution on a fixed 1 MeV grid and compares each grid point with them, so the cross section "
             "is a staircase in both.",
             "MomentumMax (default 4 GeV, not in the XML) only sets the range of that grid.",
+            "Spectrum: bin integrals only (spectrum_bins). The nucleon average of the total with the bin in lepton "
+            "energy and cosine as limits of the outgoing angles (models.nuclear_qel_lepton_bins); the bins of a "
+            "partition of the lepton plane add up to the total.",
         ]
 
     run = qe._energy_loop(jax.jit(point))
@@ -188,4 +230,4 @@ def build(tune, generator, probe, target, *, accuracy=1e-3):
         return run({name: jnp.asarray(parameters[name], dtype=jnp.float64) for name in nominal}, energies)
 
     return Channel(name="QEL-CC", probe=probe, target=target, algorithm=owner, parameters=nominal,
-                   sigma=sigma, differentiable=tuple(differentiable), notes=tuple(notes))
+                   sigma=sigma, differentiable=tuple(differentiable), notes=tuple(notes), spectrum_bins=spectrum_bins)

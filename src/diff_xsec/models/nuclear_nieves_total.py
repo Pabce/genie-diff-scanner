@@ -59,6 +59,11 @@ class Rule:
     transfer_scan: int = 0
     split_vertex_lower: bool = False
     literal_coulomb: bool = False
+    # Extra cosine panel edges where Q2 equals these values (GeV^2), for a nucleon
+    # at rest or moving along the beam, where Q2 is affine in the cosine. At high
+    # energy the cross section sits in a forward sliver of the cosine range that
+    # uniform bracket panels resolve with one or two nodes. Empty keeps the old rule.
+    forward_q2_cuts: tuple = ()
 
     @property
     def uses_transfer_ring(self):
@@ -84,6 +89,9 @@ class Rule:
             raise ValueError('The transfer chart requires two orders, a scan and split momentum')
         if type(self.split_vertex_lower) is not bool or (self.split_vertex_lower and not self.uses_transfer_ring):
             raise ValueError('The lower Fermi split requires a static transfer-rule selection')
+        if type(self.forward_q2_cuts) is not tuple or any(
+                type(q) is not float or not q > 0 for q in self.forward_q2_cuts):
+            raise ValueError('forward_q2_cuts must be a static tuple of positive floats')
 
 
 @dataclass(frozen=True)
@@ -521,6 +529,13 @@ def angular_integral(parameters, state, spec, energy, *, radius, potential,
             rpa_medium=rpa_medium,rpa_scan=rule.rpa_scan,cosine_bin=cosine_bin,
             transfer_cuts=transfer_cuts,q2_min=q2_min)
         edges=_cosine_panels(surface,cmin,cmax,rule.cosine_scan)
+    if rule.forward_q2_cuts:
+        # Fixed Q2 values, not parameter-dependent boundaries: the integrand is
+        # smooth across them. Off the beam axis they collapse onto cmin and the
+        # resulting empty panels are skipped.
+        cuts=(jnp.asarray(rule.forward_q2_cuts)-qcenter)/safe_slope
+        cuts=jnp.where(axial&(qslope!=0),jnp.clip(cuts,cmin,cmax),cmin)
+        edges=jnp.sort(jnp.concatenate((edges,cuts)))
     if integrated_local:
         # The angular Lindhard envelope uses min(kF_max,p_recoil). At
         # recoil = kF_max it switches branch at an exact boost-axis cosine.

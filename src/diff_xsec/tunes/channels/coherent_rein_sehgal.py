@@ -12,6 +12,7 @@ selection: it switches the lepton-mass correction of the charged current
 """
 from __future__ import annotations
 
+import dataclasses
 import json
 from functools import lru_cache
 
@@ -49,6 +50,29 @@ def _kernel(current, mass_number, target_mass, lepton_mass, modified_pcac, order
     return jax.jit(value)
 
 
+@lru_cache(maxsize=None)
+def _points(current, mass_number, target_mass, lepton_mass, modified_pcac):
+    """Compiled (theta, energy, E' array, cos array) -> d2sigma/dE' dcos, GeV^-3 per nucleus."""
+    options = dict(mass_number=mass_number, target_mass=target_mass, lepton_mass=lepton_mass, current=current,
+                   modified_pcac=modified_pcac, table=_assets()[0], constants=core.CONSTANTS)
+    nucleon = core.CONSTANTS.nucleon_mass
+
+    def one(theta, energy, eprime, cosine):
+        inside = (eprime > lepton_mass) & (eprime < energy) & (jnp.abs(cosine) <= 1)
+        safe = jnp.where(inside, eprime, 0.5 * (energy + lepton_mass))
+        momentum = jnp.sqrt(safe * safe - lepton_mass * lepton_mass)
+        q2 = 2 * energy * (safe - momentum * jnp.where(inside, cosine, 1.0)) - lepton_mass * lepton_mass
+        y = (energy - safe) / energy
+        x = q2 / (2 * nucleon * energy * y)                    # the model's x, with the nucleon mass
+        inside &= (x > 0) & (x < 1)
+        value = model.density({'COH-Ma': theta[0], 'COH-Ro': theta[1], 'COH-ReImAmpl': theta[2]}, energy,
+                              jnp.where(inside, x, 0.1), jnp.where(inside, y, 0.5), **options).value
+        return jnp.where(inside, value * momentum / (nucleon * energy * y), 0.0)     # dx dy = p' dE' dcos / (M E y)
+
+    return jax.jit(lambda theta, energy, eprime, cosine: jax.lax.map(
+        lambda item: one(theta, energy, item[0], item[1]), (eprime, cosine), batch_size=16))
+
+
 def build(tune, generator, probe, target, *, accuracy=1e-3):
     if generator not in ('COH-CC-PION', 'COH-NC-PION'):
         raise Unsupported(f'{generator} is not a coherent pion generator')
@@ -76,4 +100,20 @@ def build(tune, generator, probe, target, *, accuracy=1e-3):
              'identical for neutrinos and antineutrinos',
              f'COH-UseModifiedPCAC is {modified_pcac}' + ('' if modified_pcac or current == 'NC' else
                                                            '; this setting has not been compared with a GENIE spline')]
-    return small._channel(generator, probe, target, ALGORITHM, names, values, kernel, notes)
+    channel = small._channel(generator, probe, target, ALGORITHM, names, values, kernel, notes)
+
+    # Lepton spectrum (docs/SPECTRA.md): the nucleus is at rest, so (x, y) fix the lepton.
+    points = _points(current, mass_number, float(masses[str(target)]), lepton_mass, modified_pcac)
+
+    def spectrum(parameters, energy, eprime, cosine):
+        theta = jnp.stack([jnp.asarray(parameters[name], dtype=jnp.float64) for name in names])
+        eprime, cosine = jnp.broadcast_arrays(jnp.asarray(eprime, jnp.float64), jnp.asarray(cosine, jnp.float64))
+        return points(theta, jnp.asarray(energy, jnp.float64), eprime.ravel(), cosine.ravel()).reshape(eprime.shape)
+
+    return dataclasses.replace(channel, spectrum=spectrum, notes=channel.notes + (
+        "Spectrum: d2sigma/dx dy times p' / (M_N E y) at y = 1 - E'/E and x = Q2 / (2 M_N E y), "
+        "Q2 = 2 E (E' - p' cos) - m^2. The model's x, y rectangle, which the total integrates whole, holds points no "
+        "lepton (E', cos) reaches: Q2 above the largest the lepton has at that y, whatever its mass and in the neutral "
+        "current too (1.7% of the total at 0.5 GeV on carbon, 7e-5 at 3 GeV), and for a massive lepton Q2 below the "
+        "smallest (0.3% for a muon at 1 GeV). The integral of the spectrum over the lepton plane is the total less "
+        "that part.",))

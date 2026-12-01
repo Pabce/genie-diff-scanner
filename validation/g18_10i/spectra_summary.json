@@ -1,0 +1,568 @@
+{
+ "units": "relative numbers; point densities compared in nb per GeV per unit cosine",
+ "check1_scanner_folded_in_the_scanner_convention_65536": {
+  "digest": {
+   "DIS-CC": {
+    "cases": 9,
+    "points": 57,
+    "max_abs_over_peak": 0.000963518713510602,
+    "max_rel_above_5pc_of_peak": 0.001612853566603345,
+    "max_seconds_per_point": 1.026
+   },
+   "DIS-NC": {
+    "cases": 9,
+    "points": 57,
+    "max_abs_over_peak": 0.0010007398349962207,
+    "max_rel_above_5pc_of_peak": 0.0011315127352504728,
+    "max_seconds_per_point": 0.978
+   },
+   "RES-CC": {
+    "cases": 9,
+    "points": 57,
+    "max_abs_over_peak": 0.00023038041449206843,
+    "max_rel_above_5pc_of_peak": 0.0015750035918640215,
+    "max_seconds_per_point": 1.218
+   },
+   "RES-NC": {
+    "cases": 9,
+    "points": 57,
+    "max_abs_over_peak": 0.00026163343025337876,
+    "max_rel_above_5pc_of_peak": 0.0008833712546050254,
+    "max_seconds_per_point": 0.692
+   }
+  },
+  "cases": {
+   "DIS-CC|-14|E1_c050|C12": {
+    "points": 6,
+    "max_abs_over_peak": 0.0002573875731819953,
+    "max_rel_above_5pc_of_peak": 0.000906337573999938,
+    "seconds_per_point": 1.007
+   },
+   "DIS-CC|-14|E1_c090|C12": {
+    "points": 6,
+    "max_abs_over_peak": 0.000963518713510602,
+    "max_rel_above_5pc_of_peak": 0.0011529890592016923,
+    "seconds_per_point": 0.452
+   },
+   "DIS-CC|-14|E3_c095|C12": {
+    "points": 7,
+    "max_abs_over_peak": 0.00019830869644259192,
+    "max_rel_above_5pc_of_peak": 0.00027630339511608426,
+    "seconds_per_point": 0.907
+   },
+   "DIS-CC|14|E1_c050|Ar40": {
+    "points": 6,
+    "max_abs_over_peak": 0.0005256000638943772,
+    "max_rel_above_5pc_of_peak": 0.001324809893081036,
+    "seconds_per_point": 1.026
+   },
+   "DIS-CC|14|E1_c090|Ar40": {
+    "points": 6,
+    "max_abs_over_peak": 5.842947750374074e-05,
+    "max_rel_above_5pc_of_peak": 0.00015518070091369296,
+    "seconds_per_point": 0.466
+   },
+   "DIS-CC|14|E3_c095|Ar40": {
+    "points": 7,
+    "max_abs_over_peak": 0.00015073421337543274,
+    "max_rel_above_5pc_of_peak": 0.00017702224903148878,
+    "seconds_per_point": 0.951
+   },
+   "DIS-CC|14|E1_c050|C12": {
+    "points": 6,
+    "max_abs_over_peak": 0.0004866539554082858,
+    "max_rel_above_5pc_of_peak": 0.001612853566603345,
+    "seconds_per_point": 1.015
+   },
+   "DIS-CC|14|E1_c090|C12": {
+    "points": 6,
+    "max_abs_over_peak": 0.00024058499974264974,
+    "max_rel_above_5pc_of_peak": 0.0003338694113526053,
+    "seconds_per_point": 0.464
+   },
+   "DIS-CC|14|E3_c095|C12": {
+    "points": 7,
+    "max_abs_over_peak": 0.00010066697166640892,
+    "max_rel_above_5pc_of_peak": 0.00018536606562447044,
+    "seconds_per_point": 0.915
+   },
+   "RES-CC|-14|E1_c050|C12": {
+    "points": 6,
+    "max_abs_over_peak": 4.3023459829515656e-05,
+    "max_rel_above_5pc_of_peak": 6.164991941004505e-05,
+    "seconds_per_point": 1.182
+   },
+   "RES-CC|-14|E1_c090|C12": {
+    "points": 6,
+    "max_abs_over_peak": 1.8468352194915498e-05,
+    "max_rel_above_5pc_of_peak": 5.700517208861999e-05,
+    "seconds_per_point": 0.633
+   },
+   "RES-CC|-14|E3_c095|C12": {
+    "points": 7,
+    "max_abs_over_peak": 9.701290035021788e-05,
+    "max_rel_above_5pc_of_peak": 0.00040407626807126285,
+    "seconds_per_point": 1.125
+   },
+   "RES-CC|14|E1_c050|Ar40": {
+    "points": 6,
+    "max_abs_over_peak": 0.00011534877385035082,
+    "max_rel_above_5pc_of_peak": 0.0006209430620136569,
+    "seconds_per_point": 1.218
+   },
+   "RES-CC|14|E1_c090|Ar40": {
+    "points": 6,
+    "max_abs_over_peak": 3.345533889442163e-05,
+    "max_rel_above_5pc_of_peak": 0.00011514248125821247,
+    "seconds_per_point": 0.667
+   },
+   "RES-CC|14|E3_c095|Ar40": {
+    "points": 7,
+    "max_abs_over_peak": 0.00023038041449206843,
+    "max_rel_above_5pc_of_peak": 0.0015750035918640215,
+    "seconds_per_point": 1.177
+   },
+   "RES-CC|14|E1_c050|C12": {
+    "points": 6,
+    "max_abs_over_peak": 5.6557871995762646e-05,
+    "max_rel_above_5pc_of_peak": 5.655787199576601e-05,
+    "seconds_per_point": 1.189
+   },
+   "RES-CC|14|E1_c090|C12": {
+    "points": 6,
+    "max_abs_over_peak": 1.62941420809706e-05,
+    "max_rel_above_5pc_of_peak": 4.55134819885572e-05,
+    "seconds_per_point": 0.65
+   },
+   "RES-CC|14|E3_c095|C12": {
+    "points": 7,
+    "max_abs_over_peak": 0.00010724871865793604,
+    "max_rel_above_5pc_of_peak": 0.0005384320307044721,
+    "seconds_per_point": 1.147
+   },
+   "DIS-NC|-14|E1_c050|C12": {
+    "points": 6,
+    "max_abs_over_peak": 0.00032231728475184236,
+    "max_rel_above_5pc_of_peak": 0.0009394637440831577,
+    "seconds_per_point": 0.978
+   },
+   "DIS-NC|-14|E1_c090|C12": {
+    "points": 6,
+    "max_abs_over_peak": 0.0010007398349962207,
+    "max_rel_above_5pc_of_peak": 0.0011315127352504728,
+    "seconds_per_point": 0.412
+   },
+   "DIS-NC|-14|E3_c095|C12": {
+    "points": 7,
+    "max_abs_over_peak": 0.00016579716075035397,
+    "max_rel_above_5pc_of_peak": 0.00026573462237000633,
+    "seconds_per_point": 0.894
+   },
+   "DIS-NC|14|E1_c050|Ar40": {
+    "points": 6,
+    "max_abs_over_peak": 0.0003767814312041829,
+    "max_rel_above_5pc_of_peak": 0.0007180902700908431,
+    "seconds_per_point": 0.978
+   },
+   "DIS-NC|14|E1_c090|Ar40": {
+    "points": 6,
+    "max_abs_over_peak": 0.00011688903140607814,
+    "max_rel_above_5pc_of_peak": 0.00014816721655552811,
+    "seconds_per_point": 0.418
+   },
+   "DIS-NC|14|E3_c095|Ar40": {
+    "points": 7,
+    "max_abs_over_peak": 0.00010043845386285049,
+    "max_rel_above_5pc_of_peak": 0.00011639395155282894,
+    "seconds_per_point": 0.883
+   },
+   "DIS-NC|14|E1_c050|C12": {
+    "points": 6,
+    "max_abs_over_peak": 6.487473937122987e-05,
+    "max_rel_above_5pc_of_peak": 0.00023249974326722267,
+    "seconds_per_point": 0.978
+   },
+   "DIS-NC|14|E1_c090|C12": {
+    "points": 6,
+    "max_abs_over_peak": 0.00045033772882422654,
+    "max_rel_above_5pc_of_peak": 0.0006193619001444439,
+    "seconds_per_point": 0.41
+   },
+   "DIS-NC|14|E3_c095|C12": {
+    "points": 7,
+    "max_abs_over_peak": 0.00019225831699741495,
+    "max_rel_above_5pc_of_peak": 0.00020059814952200217,
+    "seconds_per_point": 0.882
+   },
+   "RES-NC|-14|E1_c050|C12": {
+    "points": 6,
+    "max_abs_over_peak": 5.5484312091301396e-05,
+    "max_rel_above_5pc_of_peak": 5.5484312091236276e-05,
+    "seconds_per_point": 0.686
+   },
+   "RES-NC|-14|E1_c090|C12": {
+    "points": 6,
+    "max_abs_over_peak": 2.151883892986254e-05,
+    "max_rel_above_5pc_of_peak": 4.156952898193289e-05,
+    "seconds_per_point": 0.285
+   },
+   "RES-NC|-14|E3_c095|C12": {
+    "points": 7,
+    "max_abs_over_peak": 0.00010481418804024824,
+    "max_rel_above_5pc_of_peak": 0.0008833712546050254,
+    "seconds_per_point": 0.615
+   },
+   "RES-NC|14|E1_c050|Ar40": {
+    "points": 6,
+    "max_abs_over_peak": 0.0001396560957274653,
+    "max_rel_above_5pc_of_peak": 0.0006623679547053118,
+    "seconds_per_point": 0.692
+   },
+   "RES-NC|14|E1_c090|Ar40": {
+    "points": 6,
+    "max_abs_over_peak": 3.961602414654215e-05,
+    "max_rel_above_5pc_of_peak": 0.0001415001957216777,
+    "seconds_per_point": 0.292
+   },
+   "RES-NC|14|E3_c095|Ar40": {
+    "points": 7,
+    "max_abs_over_peak": 0.00026163343025337876,
+    "max_rel_above_5pc_of_peak": 0.00026163343025342733,
+    "seconds_per_point": 0.623
+   },
+   "RES-NC|14|E1_c050|C12": {
+    "points": 6,
+    "max_abs_over_peak": 6.30210451084698e-05,
+    "max_rel_above_5pc_of_peak": 6.302104510846895e-05,
+    "seconds_per_point": 0.68
+   },
+   "RES-NC|14|E1_c090|C12": {
+    "points": 6,
+    "max_abs_over_peak": 1.9276585275051544e-05,
+    "max_rel_above_5pc_of_peak": 3.2141758469550474e-05,
+    "seconds_per_point": 0.28
+   },
+   "RES-NC|14|E3_c095|C12": {
+    "points": 7,
+    "max_abs_over_peak": 0.0001081277761440812,
+    "max_rel_above_5pc_of_peak": 0.0007570567659795913,
+    "seconds_per_point": 0.615
+   }
+  }
+ },
+ "check2_bins_tile_to_sigma": {
+  "QEL-CC|14|C12|E=1.0": {
+   "sigma": 1.2737743720401747e-10,
+   "whole_over_sigma": 1.0,
+   "tiling": [
+    3,
+    3
+   ],
+   "tiled_over_sigma": 0.9999998065873367,
+   "seconds_per_bin": 1.0492796632978652
+  },
+  "QEL-CC|-14|Ar40|E=3.0": {
+   "sigma": 2.188493023240319e-10,
+   "whole_over_sigma": 1.0,
+   "tiling": [
+    2,
+    2
+   ],
+   "tiled_over_sigma": 0.99998383407165,
+   "seconds_per_bin": 1.7183132767677307
+  }
+ },
+ "check3_jvp_against_finite_differences": {
+  "QEL-CC|14|C12|QEL-CC-XSecScale|E=1.0|bin E' (0.6, 0.8) cos (0.5, 0.9)": {
+   "mismatch": 8.400111437162386e-13,
+   "dlnS_dlnp": 1.00000000000084,
+   "jvp_seconds": 8.68
+  },
+  "QEL-CC|14|C12|QEL-Z_A1|E=1.0|bin E' (0.6, 0.8) cos (0.5, 0.9)": {
+   "mismatch": 2.2643915484965705e-13,
+   "dlnS_dlnp": 1.0011399434235049,
+   "jvp_seconds": 9.13
+  },
+  "QEL-CC|14|C12|QEL-Z_A2|E=1.0|bin E' (0.6, 0.8) cos (0.5, 0.9)": {
+   "mismatch": 1.540681495575634e-11,
+   "dlnS_dlnp": 0.0625957634471527,
+   "jvp_seconds": 8.72
+  },
+  "DIS-CC|14|C12|Wcut|E=3.0|cos=0.95": {
+   "mismatch": 0.00019719099141664206,
+   "dlnS_dlnp": 1.7198121798855914,
+   "jvp_seconds": 7.15
+  },
+  "DIS-CC|14|C12|BY-A|E=3.0|cos=0.95": {
+   "mismatch": 6.02440751210361e-06,
+   "dlnS_dlnp": 0.06922529112190677,
+   "jvp_seconds": 7.13
+  },
+  "DIS-NC|14|C12|Wcut|E=3.0|cos=0.95": {
+   "mismatch": 0.0001873934465632451,
+   "dlnS_dlnp": 1.592001422803205,
+   "jvp_seconds": 6.79
+  },
+  "RES-CC|14|C12|Wcut|E=3.0|cos=0.95": {
+   "mismatch": 1.8741627646067486e-06,
+   "dlnS_dlnp": 8.169725656663784,
+   "jvp_seconds": 9.08
+  },
+  "RES-CC|14|C12|RES-Ma|E=3.0|cos=0.95": {
+   "mismatch": 4.771219850403064e-09,
+   "dlnS_dlnp": 1.077767909004403,
+   "jvp_seconds": 6.27
+  },
+  "RES-CC|14|C12|MaxNWidthForGNRes|E=3.0|cos=0.95": {
+   "mismatch": 0.00016699860037475467,
+   "dlnS_dlnp": 0.05550140039115117,
+   "jvp_seconds": 9.31
+  }
+ },
+ "check3_digest": {
+  "mismatch": "max |jvp - central difference| over the larger of the two, step 1e-4 relative",
+  "cases": 9,
+  "cases_with_dlnS_dlnp_above_0p01": 9,
+  "worst_mismatch_of_those": 0.00019719099141664206,
+  "worst_case_of_those": "DIS-CC|14|C12|Wcut|E=3.0|cos=0.95",
+  "mismatch_above_1e_3": {}
+ },
+ "mec_nc_empirical_cluster_fold": {
+  "note": "MEC-NC is the empirical model folded over the two-nucleon cluster (tunes.channels.mec_empirical_fold): the spectrum is the rate of each cluster times the lepton density of one event, each cluster state normalising its own shape. The fold is checked with electrons against the scanner and against a GENIE event sample in validation/g18_02a (the scanner refuses neutrinos for this model). Here: the lepton-plane integral against sigma (4-point Gauss panels in E' and log Q2; 'Q2>0.01' starts at the model's Q2 floor instead of 1e-6) and jax.jvp against central differences (step 1e-4 relative)",
+  "nuclear_state": "the nucleon histograms are those of G18_10a_02_11a; the rate (a fraction of this tune's NC quasi-elastic total) is its own",
+  "plane_integral_over_sigma": {
+   "MEC-NC|14|C12|E=1.0|30x8|Q2>0.01": {
+    "plane_integral": 7.25086062107757e-12,
+    "sigma": 7.250860889096342e-12,
+    "ratio": 0.9999999630362827,
+    "points": 3840
+   }
+  },
+  "jvp_against_finite_differences": {
+   "MEC-NC|-14|Ar40|EmpiricalMEC-Mq2d|E=1.0|cos=0.9": {
+    "mismatch": 6.614541532381039e-09,
+    "dlnS_dlnp": 0.9260222755475809,
+    "jvp_seconds": 1.12
+   },
+   "MEC-NC|-14|Ar40|EmpiricalMEC-Mass|E=1.0|cos=0.9": {
+    "mismatch": 3.4839994643598587e-06,
+    "dlnS_dlnp": 26.48642495270979,
+    "jvp_seconds": 1.52
+   },
+   "MEC-NC|-14|Ar40|EmpiricalMEC-FracNCQE|E=1.0|cos=0.9": {
+    "mismatch": 1.091227518219102e-12,
+    "dlnS_dlnp": 0.9999999999999998,
+    "jvp_seconds": 0.67
+   },
+   "MEC-NC|-14|Ar40|QEL-Ma|E=1.0|cos=0.9": {
+    "mismatch": 5.329224261880137e-09,
+    "dlnS_dlnp": 1.2669700149216019,
+    "jvp_seconds": 0.78
+   }
+  },
+  "worst_jvp_mismatch": 3.4839994643598587e-06
+ },
+ "small_channels": {
+  "note": "NUE-EL, IMD, IMD-ANH (an atomic electron at rest), QEL-CC-CHARM and QEL-CC-LAMBDA (a nucleon at rest, as in their totals): the lepton lies on a two-body line and spectrum_bins holds the part of the total's own integral inside each bin; the line may pass a lab angle twice (a slow lepton in the centre of mass). DFR-CC, DFR-NC (free proton only, at rest): d3sigma/dx dy d|t| integrated over |t|, by the Jacobian. DIS-CC-CHARM: the Aivazis density folded over the nuclear state like DIS-CC, the charm-hadron threshold an event limit",
+  "this_row": "NUE-EL, IMD, IMD-ANH, QEL-CC-CHARM, DFR-CC, DFR-NC and DIS-CC-CHARM (function and nuclear state) are those of G18_10a_02_11a (asserted in the tests); QEL-CC-LAMBDA has the untuned QEL-Ma = 0.99 and is checked here",
+  "check2_line_bins_tile_the_total": {
+   "worst_sum_of_bins_over_sigma_minus_1": {
+    "QEL-CC-LAMBDA": 1.9137543228575637e-05
+   },
+   "cases": {
+    "QEL-CC-LAMBDA|-14|1000060120|E=0.4": {
+     "sigma": 2.805757820809843e-13,
+     "whole_bin_over_sigma_minus_1": 4.440892098500626e-16,
+     "bins": 72,
+     "sum_of_bins_over_sigma_minus_1": -7.949196856316121e-14,
+     "lit_bins": 10,
+     "by_cosine_over_sigma": [
+      0.0217477,
+      0.065027,
+      0.0921068,
+      0.186978,
+      0.23167,
+      0.172439,
+      0.106533,
+      0.0972925,
+      0.0262068
+     ],
+     "cosine_edges": [
+      -1.0,
+      -0.5,
+      0.0,
+      0.3,
+      0.6,
+      0.8,
+      0.9,
+      0.95,
+      0.99,
+      1.0
+     ]
+    },
+    "QEL-CC-LAMBDA|-14|1000060120|E=0.6": {
+     "sigma": 1.5533227251149907e-12,
+     "whole_bin_over_sigma_minus_1": -2.220446049250313e-16,
+     "bins": 72,
+     "sum_of_bins_over_sigma_minus_1": -1.5988787206877575e-05,
+     "lit_bins": 21,
+     "by_cosine_over_sigma": [
+      0.00421621,
+      0.0276013,
+      0.0551795,
+      0.145399,
+      0.230992,
+      0.207687,
+      0.144493,
+      0.143673,
+      0.0407427
+     ],
+     "cosine_edges": [
+      -1.0,
+      -0.5,
+      0.0,
+      0.3,
+      0.6,
+      0.8,
+      0.9,
+      0.95,
+      0.99,
+      1.0
+     ]
+    },
+    "QEL-CC-LAMBDA|-14|1000060120|E=1.0": {
+     "sigma": 3.628706595641141e-12,
+     "whole_bin_over_sigma_minus_1": -1.1102230246251565e-16,
+     "bins": 72,
+     "sum_of_bins_over_sigma_minus_1": 1.9137543228575637e-05,
+     "lit_bins": 19,
+     "by_cosine_over_sigma": [
+      0.000314387,
+      0.00537293,
+      0.0156339,
+      0.0621268,
+      0.159987,
+      0.218075,
+      0.202301,
+      0.252867,
+      0.0833413
+     ],
+     "cosine_edges": [
+      -1.0,
+      -0.5,
+      0.0,
+      0.3,
+      0.6,
+      0.8,
+      0.9,
+      0.95,
+      0.99,
+      1.0
+     ]
+    },
+    "QEL-CC-LAMBDA|-14|1000060120|E=5.0": {
+     "sigma": 7.956248746651728e-12,
+     "whole_bin_over_sigma_minus_1": -2.220446049250313e-16,
+     "bins": 72,
+     "sum_of_bins_over_sigma_minus_1": -6.245799730963952e-06,
+     "lit_bins": 18,
+     "by_cosine_over_sigma": [
+      4.39953e-06,
+      1.00284e-05,
+      1.62587e-05,
+      6.68125e-05,
+      0.000406351,
+      0.00256911,
+      0.0143971,
+      0.25556,
+      0.726964
+     ],
+     "cosine_edges": [
+      -1.0,
+      -0.5,
+      0.0,
+      0.3,
+      0.6,
+      0.8,
+      0.9,
+      0.95,
+      0.99,
+      1.0
+     ]
+    },
+    "QEL-CC-LAMBDA|-14|1000010010|E=2.0": {
+     "sigma": 6.301016750244867e-13,
+     "whole_bin_over_sigma_minus_1": -7.771561172376096e-16,
+     "bins": 72,
+     "sum_of_bins_over_sigma_minus_1": -2.3956156099957937e-06,
+     "lit_bins": 17,
+     "by_cosine_over_sigma": [
+      0.000154807,
+      0.000484149,
+      0.00112757,
+      0.00599895,
+      0.0305401,
+      0.0932129,
+      0.176765,
+      0.448991,
+      0.242723
+     ],
+     "cosine_edges": [
+      -1.0,
+      -0.5,
+      0.0,
+      0.3,
+      0.6,
+      0.8,
+      0.9,
+      0.95,
+      0.99,
+      1.0
+     ]
+    },
+    "QEL-CC-LAMBDA|-14|1000180400|E=1.0": {
+     "sigma": 1.1805002666092623e-11,
+     "whole_bin_over_sigma_minus_1": -2.220446049250313e-16,
+     "bins": 72,
+     "sum_of_bins_over_sigma_minus_1": 1.835311717557353e-05,
+     "lit_bins": 19,
+     "by_cosine_over_sigma": [
+      0.00033355,
+      0.00555491,
+      0.0159603,
+      0.0629126,
+      0.160909,
+      0.218226,
+      0.201759,
+      0.251565,
+      0.0827978
+     ],
+     "cosine_edges": [
+      -1.0,
+      -0.5,
+      0.0,
+      0.3,
+      0.6,
+      0.8,
+      0.9,
+      0.95,
+      0.99,
+      1.0
+     ]
+    }
+   }
+  },
+  "parameter_survey": {
+   "G18_10i_00_000": {
+    "differs_from_g18_10a": {
+     "QEL-Ma": [
+      0.99,
+      0.961242
+     ]
+    },
+    "same_as_g18_02a": true
+   },
+   "charm_state|G18_10i_00_000|as G18_10a_02_11a": true
+  }
+ }
+}

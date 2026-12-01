@@ -19,6 +19,7 @@ from typing import Callable, Mapping
 
 import jax
 import jax.numpy as jnp
+import numpy as np
 
 from .resolve import ResolvedTune, resolve_tune
 
@@ -44,6 +45,14 @@ class Channel:
     the total cross section in GeV^-2 per target at each energy. It must be a
     pure JAX function of the parameter values. ``differentiable`` names the
     parameters whose derivative is defined; the rest are held at nominal.
+
+    Lepton spectra (docs/SPECTRA.md), optional:
+    ``spectrum(parameters, energy, eprime, cosine)``: the point density
+    d2sigma/dE' dcos(theta_l) in GeV^-3 per target at a scalar beam energy and
+    arrays of outgoing-lepton total energy and cosine of one shape.
+    ``spectrum_bins(parameters, energy, eprime_edges, cosine_edges)``: integrals
+    over the (n_E', n_cos) grid of bins, GeV^-2 per target, for channels with no
+    point density (or to override the generic bin quadrature).
     """
     name: str
     probe: int
@@ -53,6 +62,8 @@ class Channel:
     sigma: Callable
     differentiable: tuple = ()
     notes: tuple = ()
+    spectrum: Callable | None = None
+    spectrum_bins: Callable | None = None
 
 
 class Unsupported(NotImplementedError):
@@ -152,6 +163,78 @@ class TuneModel:
                 total = total + part
         return total
 
+    # ------------------------------------------------------------ spectra
+
+    def _spectrum_of(self, channel, values, energy, eprime, cosine):
+        if channel.spectrum is None:
+            raise Unsupported(f"{channel.name} ({channel.algorithm}) has no point density"
+                              + ("; use spectrum_bins" if channel.spectrum_bins is not None else ""))
+        return channel.spectrum(values, energy, eprime, cosine)
+
+    def spectrum(self, parameters=None, energy=1.0, eprime=(0.5,), cosine=(0.5,)):
+        """Point density d2sigma/dE' dcos of each channel, GeV^-3 per target.
+
+        ``eprime`` (total lepton energy, GeV) and ``cosine`` are arrays of one
+        shape; ``energy`` is the beam energy. A channel without a point density
+        raises Unsupported; it is never left out silently.
+        """
+        full = self._split(parameters or {})
+        energy = jnp.asarray(energy, dtype=jnp.float64)
+        eprime, cosine = jnp.broadcast_arrays(jnp.asarray(eprime, jnp.float64), jnp.asarray(cosine, jnp.float64))
+        return {name: self._spectrum_of(channel, {k: full[k] for k in channel.parameters}, energy, eprime, cosine)
+                for name, channel in self.channels.items()}
+
+    def spectrum_bins(self, parameters=None, energy=1.0, eprime_edges=(0.2, 0.6), cosine_edges=(0.0, 1.0), order=8):
+        """Integral of each channel over the grid of (E', cos) bins, shape (n_E', n_cos), GeV^-2 per target.
+
+        A channel's own ``spectrum_bins`` is used when it has one; otherwise its
+        point density is integrated over each bin with an ``order`` x ``order``
+        Gauss-Legendre rule (enough for smooth densities; a density with an
+        edge inside a bin needs a finer grid of bins).
+        """
+        full = self._split(parameters or {})
+        energy = jnp.asarray(energy, dtype=jnp.float64)
+        e_edges, c_edges = jnp.asarray(eprime_edges, jnp.float64), jnp.asarray(cosine_edges, jnp.float64)
+        out = {}
+        for name, channel in self.channels.items():
+            values = {k: full[k] for k in channel.parameters}
+            if channel.spectrum_bins is not None:
+                out[name] = channel.spectrum_bins(values, energy, e_edges, c_edges)
+            else:
+                out[name] = _bin_quadrature(lambda e, c: self._spectrum_of(channel, values, energy, e, c),
+                                            e_edges, c_edges, order)
+        return out
+
+    def spectrum_jvp(self, tangent, parameters=None, energy=1.0, eprime=(0.5,), cosine=(0.5,)):
+        """Directional derivative of the summed point density along {parameter: rate}.
+
+        One forward pass per channel that depends on a moving parameter, as for
+        ``jvp``; a dependence without a defined derivative raises.
+        """
+        full = self._split(parameters or {})
+        unknown = set(tangent) - set(self.parameters)
+        if unknown:
+            raise KeyError(f"Unknown parameters: {sorted(unknown)}")
+        energy = jnp.asarray(energy, dtype=jnp.float64)
+        eprime, cosine = jnp.broadcast_arrays(jnp.asarray(eprime, jnp.float64), jnp.asarray(cosine, jnp.float64))
+        total = jnp.zeros(eprime.shape)
+        for channel in self.channels.values():
+            moving = tuple(k for k in tangent if k in channel.parameters)
+            if not moving:
+                continue
+            undefined = [k for k in moving if k not in channel.differentiable]
+            if undefined:
+                raise ValueError(f"{channel.name} depends on {undefined} but defines no derivative for them")
+            keys = tuple(channel.differentiable)
+            fixed = {k: full[k] for k in channel.parameters if k not in keys}
+            point = tuple(jnp.asarray(full[k], jnp.float64) for k in keys)
+            rates = tuple(jnp.asarray(tangent.get(k, 0.0), jnp.float64) for k in keys)
+
+            def function(*values, channel=channel, fixed=fixed, keys=keys):
+                return self._spectrum_of(channel, {**fixed, **dict(zip(keys, values))}, energy, eprime, cosine)
+            total = total + jax.jvp(function, point, rates)[1]
+        return total
+
     def jacobian(self, wrt, parameters=None, energies=(1.0,)):
         """d total / d parameter, shape (N, len(wrt)).
 
@@ -161,6 +244,21 @@ class TuneModel:
         most parameters reach only one or two channels.
         """
         return jnp.stack([self.jvp({key: 1.0}, parameters, energies) for key in wrt], axis=-1)
+
+
+def _bin_quadrature(density, e_edges, c_edges, order):
+    """Gauss-Legendre integral of density(e, c) over every bin of the grid, shape (n_e, n_c)."""
+    x, w = np.polynomial.legendre.leggauss(order)
+    x, w = jnp.asarray((x + 1) / 2), jnp.asarray(w / 2)
+    e_lo, e_w = e_edges[:-1], jnp.diff(e_edges)
+    c_lo, c_w = c_edges[:-1], jnp.diff(c_edges)
+    e = e_lo[:, None] + e_w[:, None] * x[None, :]                  # (n_e, order)
+    c = c_lo[:, None] + c_w[:, None] * x[None, :]                  # (n_c, order)
+    grid_e = jnp.broadcast_to(e[:, None, :, None], (e.shape[0], c.shape[0], order, order))
+    grid_c = jnp.broadcast_to(c[None, :, None, :], grid_e.shape)
+    values = density(grid_e.reshape(-1), grid_c.reshape(-1)).reshape(grid_e.shape)
+    weights = (e_w[:, None, None, None] * w[None, None, :, None]) * (c_w[None, :, None, None] * w[None, None, None, :])
+    return jnp.sum(values * weights, axis=(2, 3))
 
 
 def build_tune(name, probe, target, *, generators=None, config_root=None, accuracy=1e-3, strict=True):

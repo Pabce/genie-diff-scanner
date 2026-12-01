@@ -1,0 +1,356 @@
+{
+ "tune": "G18_10a_02_11a",
+ "spec": "g18_10a_rest",
+ "seed": 1,
+ "factors": {
+  "DFR-Beta": 1.0011821624700257,
+  "DFR-Ma": 1.0450463696325936,
+  "DFR-t-max": 0.9644159612719634,
+  "MEC-CC-XSecScale": 1.0448649447137244,
+  "Mo": 0.9811831452010485,
+  "NSV-Q3Max": 0.9923326448972576,
+  "Res-DeltaM-Lambda": 1.0327702593820443,
+  "Res-DeltaM-Sigma": 0.9909199136369161,
+  "Scale-LambdaP": 1.004959368767306,
+  "Scale-SigmaP": 0.9527559113243068,
+  "Scale-SigmaPP": 1.0253513108674808,
+  "WeinbergAngle": 1.0038143313219279
+ },
+ "not_moved": {},
+ "ignored_by_port": [],
+ "compared": "sigma(moved)/sigma(nominal), port over native, at GENIE's own knots nearest the listed energies",
+ "results": {
+  "MEC-CC|14|1000060120": {
+   "worst": 8.728488013987068e-05,
+   "largest_response": 0.044896272222778144,
+   "tolerance": 0.001,
+   "state": "pass"
+  },
+  "QEL-CC-CHARM|14|1000060120": {
+   "worst": 8.103539777093438e-06,
+   "largest_response": 0.020019060397967525,
+   "tolerance": 0.001,
+   "state": "pass"
+  },
+  "NUE-EL|14|1000060120": {
+   "worst": 2.6816993070610806e-11,
+   "largest_response": 0.006838574893666016,
+   "tolerance": 0.001,
+   "state": "pass"
+  },
+  "NUE-EL|-14|1000060120": {
+   "worst": 7.09166059209565e-11,
+   "largest_response": 0.00594956760981491,
+   "tolerance": 0.001,
+   "state": "pass"
+  },
+  "IMD|14|1000060120": {
+   "worst": 0.0,
+   "largest_response": 0.0,
+   "tolerance": 0.001,
+   "state": "pass"
+  },
+  "DFR-CC|14|1000010010": {
+   "worst": 0.0001374466271588659,
+   "largest_response": 0.023420654053865286,
+   "tolerance": 0.001,
+   "state": "pass"
+  },
+  "DFR-NC|14|1000010010": {
+   "worst": 0.0001179297665965251,
+   "largest_response": 0.023231662416683063,
+   "tolerance": 0.001,
+   "state": "pass"
+  }
+ },
+ "rows": [
+  {
+   "generator": "MEC-CC",
+   "probe": 14,
+   "target": 1000060120,
+   "energy_GeV": 0.75479,
+   "native_response": 1.0448649446977263,
+   "port_response": 1.0448649447137244,
+   "deviation": 1.5311085732605534e-11
+  },
+  {
+   "generator": "MEC-CC",
+   "probe": 14,
+   "target": 1000060120,
+   "energy_GeV": 0.93909,
+   "native_response": 1.0448649447218417,
+   "port_response": 1.0448649447137246,
+   "deviation": -7.768563570209608e-12
+  },
+  {
+   "generator": "MEC-CC",
+   "probe": 14,
+   "target": 1000060120,
+   "energy_GeV": 1.80862,
+   "native_response": 1.0444928144302952,
+   "port_response": 1.044452084344835,
+   "deviation": -3.899508440596833e-05
+  },
+  {
+   "generator": "MEC-CC",
+   "probe": 14,
+   "target": 1000060120,
+   "energy_GeV": 5.39198,
+   "native_response": 1.0448962722227781,
+   "port_response": 1.0448050685768986,
+   "deviation": -8.728488013987068e-05
+  },
+  {
+   "generator": "MEC-CC",
+   "probe": 14,
+   "target": 1000060120,
+   "energy_GeV": 8.34659,
+   "native_response": 1.0448801876675418,
+   "port_response": 1.0448034484513384,
+   "deviation": -7.34430771193173e-05
+  },
+  {
+   "generator": "MEC-CC",
+   "probe": 14,
+   "target": 1000060120,
+   "energy_GeV": 16.07495,
+   "native_response": 1.044837019605134,
+   "port_response": 1.0447998215290926,
+   "deviation": -3.5601797546802594e-05
+  },
+  {
+   "generator": "QEL-CC-CHARM",
+   "probe": 14,
+   "target": 1000060120,
+   "energy_GeV": 5.09475,
+   "native_response": 1.0200190603979675,
+   "port_response": 1.0200107946329382,
+   "deviation": -8.103539777093438e-06
+  },
+  {
+   "generator": "QEL-CC-CHARM",
+   "probe": 14,
+   "target": 1000060120,
+   "energy_GeV": 7.81122,
+   "native_response": 1.0191044956825048,
+   "port_response": 1.0191069260111365,
+   "deviation": 2.3847688259692745e-06
+  },
+  {
+   "generator": "QEL-CC-CHARM",
+   "probe": 14,
+   "target": 1000060120,
+   "energy_GeV": 15.47649,
+   "native_response": 1.0186752499603207,
+   "port_response": 1.0186811398715128,
+   "deviation": 5.781932163717585e-06
+  },
+  {
+   "generator": "NUE-EL",
+   "probe": 14,
+   "target": 1000060120,
+   "energy_GeV": 0.66261,
+   "native_response": 0.9931664517126854,
+   "port_response": 0.9931664517393191,
+   "deviation": 2.6816993070610806e-11
+  },
+  {
+   "generator": "NUE-EL",
+   "probe": 14,
+   "target": 1000060120,
+   "energy_GeV": 1.11922,
+   "native_response": 0.993164309030344,
+   "port_response": 0.9931643090456559,
+   "deviation": 1.54172230537597e-11
+  },
+  {
+   "generator": "NUE-EL",
+   "probe": 14,
+   "target": 1000060120,
+   "energy_GeV": 1.89048,
+   "native_response": 0.9931630402943803,
+   "port_response": 0.9931630403041097,
+   "deviation": 9.796385924687456e-12
+  },
+  {
+   "generator": "NUE-EL",
+   "probe": 14,
+   "target": 1000060120,
+   "energy_GeV": 5.3937,
+   "native_response": 0.9931618443413677,
+   "port_response": 0.9931618443340037,
+   "deviation": -7.41473549226157e-12
+  },
+  {
+   "generator": "NUE-EL",
+   "probe": 14,
+   "target": 1000060120,
+   "energy_GeV": 9.11054,
+   "native_response": 0.9931615810117392,
+   "port_response": 0.9931615810130169,
+   "deviation": 1.2865264409356314e-12
+  },
+  {
+   "generator": "NUE-EL",
+   "probe": 14,
+   "target": 1000060120,
+   "energy_GeV": 15.38868,
+   "native_response": 0.993161425106334,
+   "port_response": 0.9931614251163431,
+   "deviation": 1.0077938483732396e-11
+  },
+  {
+   "generator": "NUE-EL",
+   "probe": -14,
+   "target": 1000060120,
+   "energy_GeV": 0.66261,
+   "native_response": 1.0059439765479026,
+   "port_response": 1.0059439765533187,
+   "deviation": 5.384137580222159e-12
+  },
+  {
+   "generator": "NUE-EL",
+   "probe": -14,
+   "target": 1000060120,
+   "energy_GeV": 1.11922,
+   "native_response": 1.0059463599350604,
+   "port_response": 1.0059463599434568,
+   "deviation": 8.346656699131927e-12
+  },
+  {
+   "generator": "NUE-EL",
+   "probe": -14,
+   "target": 1000060120,
+   "energy_GeV": 1.89048,
+   "native_response": 1.0059477711413483,
+   "port_response": 1.0059477711446099,
+   "deviation": 3.242295321115307e-12
+  },
+  {
+   "generator": "NUE-EL",
+   "probe": -14,
+   "target": 1000060120,
+   "energy_GeV": 5.3937,
+   "native_response": 1.0059491012892097,
+   "port_response": 1.0059491013605482,
+   "deviation": 7.09166059209565e-11
+  },
+  {
+   "generator": "NUE-EL",
+   "probe": -14,
+   "target": 1000060120,
+   "energy_GeV": 9.11054,
+   "native_response": 1.0059493942634734,
+   "port_response": 1.0059493942333502,
+   "deviation": -2.9945046442492185e-11
+  },
+  {
+   "generator": "NUE-EL",
+   "probe": -14,
+   "target": 1000060120,
+   "energy_GeV": 15.38868,
+   "native_response": 1.005949567609815,
+   "port_response": 1.0059495676249481,
+   "deviation": 1.5043744028275796e-11
+  },
+  {
+   "generator": "IMD",
+   "probe": 14,
+   "target": 1000060120,
+   "energy_GeV": 12.0817,
+   "native_response": 1.0,
+   "port_response": 1.0,
+   "deviation": 0.0
+  },
+  {
+   "generator": "IMD",
+   "probe": 14,
+   "target": 1000060120,
+   "energy_GeV": 15.15772,
+   "native_response": 1.0,
+   "port_response": 1.0,
+   "deviation": 0.0
+  },
+  {
+   "generator": "IMD",
+   "probe": 14,
+   "target": 1000060120,
+   "energy_GeV": 19.0169,
+   "native_response": 1.0,
+   "port_response": 1.0,
+   "deviation": 0.0
+  },
+  {
+   "generator": "DFR-CC",
+   "probe": 14,
+   "target": 1000010010,
+   "energy_GeV": 1.97351,
+   "native_response": 1.0070774981110007,
+   "port_response": 1.0070453467804523,
+   "deviation": -3.1925378740638166e-05
+  },
+  {
+   "generator": "DFR-CC",
+   "probe": 14,
+   "target": 1000010010,
+   "energy_GeV": 4.80931,
+   "native_response": 1.0139227338922605,
+   "port_response": 1.0140139122392535,
+   "deviation": 8.992632667670364e-05
+  },
+  {
+   "generator": "DFR-CC",
+   "probe": 14,
+   "target": 1000010010,
+   "energy_GeV": 8.20706,
+   "native_response": 1.0188644872381574,
+   "port_response": 1.018757267734371,
+   "deviation": -0.00010523431244224835
+  },
+  {
+   "generator": "DFR-CC",
+   "probe": 14,
+   "target": 1000010010,
+   "energy_GeV": 14.00532,
+   "native_response": 1.0234206540538653,
+   "port_response": 1.0235613197709297,
+   "deviation": 0.0001374466271588659
+  },
+  {
+   "generator": "DFR-NC",
+   "probe": 14,
+   "target": 1000010010,
+   "energy_GeV": 1.97351,
+   "native_response": 1.006722492074036,
+   "port_response": 1.0067256743026387,
+   "deviation": 3.160978946814552e-06
+  },
+  {
+   "generator": "DFR-NC",
+   "probe": 14,
+   "target": 1000010010,
+   "energy_GeV": 4.80931,
+   "native_response": 1.0138024325019757,
+   "port_response": 1.013743319339805,
+   "deviation": -5.830836489972846e-05
+  },
+  {
+   "generator": "DFR-NC",
+   "probe": 14,
+   "target": 1000010010,
+   "energy_GeV": 8.20706,
+   "native_response": 1.018630917914681,
+   "port_response": 1.0185107910082833,
+   "deviation": -0.0001179297665965251
+  },
+  {
+   "generator": "DFR-NC",
+   "probe": 14,
+   "target": 1000010010,
+   "energy_GeV": 14.00532,
+   "native_response": 1.023231662416683,
+   "port_response": 1.0233330642498444,
+   "deviation": 9.909958505560645e-05
+  }
+ ]
+}

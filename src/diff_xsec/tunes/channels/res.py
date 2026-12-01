@@ -152,7 +152,7 @@ def _blocked_total(current, probe, hit, a, z, ion, parametrized, resonances, pro
     return jax.jit(jax.vmap(one, in_axes=(None, None, 0)))
 
 
-def build(tune, generator, probe, target, *, accuracy=1e-3):
+def build(tune, generator, probe, target, *, accuracy=1e-3, _scanner=None):
     if generator == "RES-EM":
         from . import res_berger_sehgal_em
         return res_berger_sehgal_em.build(tune, generator, probe, target, accuracy=accuracy)
@@ -303,5 +303,45 @@ def build(tune, generator, probe, target, *, accuracy=1e-3):
                      " This configuration has not been compared with a GENIE spline.")
     if not xml["UseDRJoinScheme"]:
         notes.append("UseDRJoinScheme is false: no Wcut, as in GENIE.")
+
+    # Lepton spectrum (docs/SPECTRA.md): the density folded over the nuclear state.
+    from . import res_fold
+
+    def inputs(parameters):
+        p = {key: jnp.asarray(parameters[names[key]], dtype=jnp.float64) for key in kernel_keys}
+        p.update({key: jnp.asarray(value) for key, value in fixed.items()})
+        widths = {key: _concrete(p[key]) for key in rs.WIDTH_KEYS}
+        counts = (nominal_counts if None in widths.values() or min(widths.values()) <= 0
+                  else rs.normalization_counts(widths, constants))
+        fermi = None
+        if pauli and parametrized:
+            fermi = tuple(nuclear_general.parameterized_fermi_momentum(nuclear_general.Target(a, z), neutron=flag)
+                          for flag in (False, True))
+        elif pauli:
+            fermi = tuple(jnp.asarray(parameters[fermi_names[i]], dtype=jnp.float64) if i in fermi_names
+                          else fermi_fixed[i] for i in (0, 1))
+        return p, counts, fermi
+
+    spectrum, spectrum_notes = res_fold.spectrum(
+        tune, generator, probe, target, current=current, species=species, profile=profile, constants=constants,
+        inputs=inputs, accuracy=accuracy, scanner=_scanner, family="RS" if rein_sehgal else "BSKLN",
+        tau=nuclear.get("tau"))
+    notes.extend(spectrum_notes)
+    if pauli and spectrum is not None:
+        notes.append("Spectrum: the Pauli factor multiplies the density of each nuclear state, as GENIE's XSec applies "
+                     "it on a moved nucleon. No mainstream tune uses it; switched on in an XML overlay it follows the "
+                     "scanner (validation/g18_01a/spectra_summary.json).")
     return Channel(name=generator, probe=probe, target=target, algorithm=owner, parameters=nominal,
-                   sigma=sigma, differentiable=tuple(nominal), notes=tuple(notes))
+                   sigma=sigma, differentiable=tuple(nominal), notes=tuple(notes), spectrum=spectrum)
+
+
+def build_scanner_fold(tune, generator, probe, target, *, accuracy=1e-3, binding="shell"):
+    """RES-CC or RES-NC with the spectrum of the scanner's nuclear fold, for comparisons with the scanner only.
+
+    It differs from ``build`` on a correlated local Fermi gas, where the scanner
+    keeps the whole SRC tail and binds the nucleon with ``binding``
+    (fold_local_fgm.species); elsewhere it is the same channel.
+    """
+    if generator not in ("RES-CC", "RES-NC"):
+        raise Unsupported(f"{generator} has no scanner-fold variant")
+    return build(tune, generator, probe, target, accuracy=accuracy, _scanner=binding)

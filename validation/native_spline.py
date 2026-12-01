@@ -66,18 +66,26 @@ def write_overrides(tune, overrides, directory, files=("CommonParam.xml",)):
 
 def native_spline(tune_name, probe, target, generator_list, out_dir, *, overrides=None,
                   override_files=("CommonParam.xml",), emax=20.0, knots=30, timeout=3000,
-                  emin=0.2, points=41):
-    """Run gmkspl and return the path of the reduced JSON reference."""
+                  emin=0.2, points=41, xml_dir=None):
+    """Run gmkspl and return the path of the reduced JSON reference.
+
+    ``xml_dir`` is a directory of already edited XML files passed with
+    ``--xml-path``; it replaces ``overrides``.
+    """
     out_dir = Path(out_dir).resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
     reduced = out_dir / "reference.json"
     record = dict(tune=tune_name, probe=probe, target=target, generator_list=generator_list,
                   overrides=overrides or {}, emax=emax, knots=knots)
+    if xml_dir is not None:
+        record["xml_files"] = {p.name: p.stat().st_size for p in sorted(Path(xml_dir).glob("*.xml"))}
     receipt = out_dir / "request.json"
     if reduced.is_file() and receipt.is_file() and json.loads(receipt.read_text()) == record:
         return reduced
     xml_path = ""
-    if overrides:
+    if xml_dir is not None:
+        xml_path = f"--xml-path {Path(xml_dir).resolve()}"
+    elif overrides:
         tune = resolve_tune(tune_name)
         write_overrides(tune, overrides, out_dir / "xml", override_files)
         xml_path = f"--xml-path {out_dir / 'xml'}"

@@ -24,7 +24,7 @@ import jax.numpy as jnp
 from ...core.contracts import Target
 from ...models import mec_empirical
 from ..api import Channel, Unsupported
-from . import mec, qe, qe_ahrens_fermi_gas
+from . import mec, mec_empirical_fold, qe, qe_ahrens_fermi_gas
 
 EMPIRICAL = mec.EMPIRICAL
 CLUSTERS = ("nn", "pn", "pp")
@@ -91,8 +91,10 @@ def _charged_current(tune, config, probe, target, a, z, accuracy):
         "-Mass and -Width shape only the W,Q2 distribution. The total does not depend on these four, so their "
         "derivative is exactly zero.",
     ) + tuple(child.notes)
-    return Channel("MEC-CC", probe, target, owner, {**child.parameters, **nominal}, sigma,
-                   differentiable=tuple(child.differentiable) + tuple(nominal), notes=notes)
+    channel = Channel("MEC-CC", probe, target, owner, {**child.parameters, **nominal}, sigma,
+                      differentiable=tuple(child.differentiable) + tuple(nominal), notes=notes)
+    return mec_empirical_fold.attach(channel, tune, "MEC-CC", probe, target, names=names, rate_keys=rate_keys,
+                                     accuracy=accuracy)
 
 
 def _neutral_current(tune, config, probe, target, a, z, accuracy):
@@ -122,5 +124,7 @@ def _neutral_current(tune, config, probe, target, a, z, accuracy):
         "-Mass and -Width shape only the W,Q2 distribution. The total does not depend on these four, so their "
         "derivative is exactly zero.",
     ) + tuple(elastic_notes)
-    return Channel("MEC-NC", probe, target, owner, {**elastic, **nominal}, sigma,
-                   differentiable=tuple(elastic) + tuple(nominal), notes=notes)
+    channel = Channel("MEC-NC", probe, target, owner, {**elastic, **nominal}, sigma,
+                      differentiable=tuple(elastic) + tuple(nominal), notes=notes)
+    return mec_empirical_fold.attach(channel, tune, "MEC-NC", probe, target, names=names, rate_keys=rate_keys,
+                                     accuracy=accuracy)

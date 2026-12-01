@@ -13,9 +13,18 @@ Generators built here and the one algorithm each accepts:
 Each builder returns None where GENIE's interaction lists produce nothing for
 the probe and target, and raises Unsupported when the tune selects another
 algorithm or sub-algorithm. Cross sections are GeV^-2 per target.
+
+Lepton spectra (docs/SPECTRA.md). The coherent and diffractive channels have a
+point density: the target stays at rest, so the model's own variables fix the
+lepton (the diffractive |t| is integrated). The other five scatter on a target
+at rest too, an atomic electron or, as in their totals, a nucleon, and leave
+one particle behind: the lepton lies on a two-body line and the channel gives
+``spectrum_bins``, each bin the part of the total's integral whose lepton
+falls inside it.
 """
 from __future__ import annotations
 
+import dataclasses
 import json
 import os
 from functools import lru_cache
@@ -74,7 +83,8 @@ def build(tune, generator, probe, target, *, accuracy=1e-3):
         return coherent_rein_sehgal.build(tune, generator, probe, target, accuracy=accuracy)
     if abs(probe) not in LEPTON_MASS:
         return None
-    return builders[generator](tune, generator, probe, target, _level(accuracy))
+    from . import spectra_unbuilt
+    return spectra_unbuilt.mark(builders[generator](tune, generator, probe, target, _level(accuracy)))
 
 
 # ----------------------------------------------------------------------------
@@ -148,23 +158,69 @@ def _over_energies(kernel):
     return run
 
 
-def _channel(generator, probe, target, algorithm, names, values, kernel, notes, constant=None):
+def _channel(generator, probe, target, algorithm, names, values, kernel, notes, constant=None, bins=None):
     """Assemble a Channel. `names` are the public parameter names in the order
     of the kernel's parameter vector; `constant` maps positions the channel
-    does not depend on to the values held there."""
+    does not depend on to the values held there. `bins` is a compiled
+    (parameter vector, energy, E' edges, cos edges) -> bin integrals of the
+    lepton spectrum, for a channel whose lepton lies on a line."""
     constant = constant or {}
     public = {name: value for i, (name, value) in enumerate(zip(names, values)) if i not in constant}
     run = _over_energies(kernel)
 
-    def sigma(parameters, energies):
+    def pack(parameters):
         if set(parameters) != set(public):
             raise KeyError(f'{generator} takes exactly {sorted(public)}')
-        theta = jnp.stack([jnp.asarray(constant[i] if i in constant else parameters[name], dtype=jnp.float64)
-                           for i, name in enumerate(names)]) if names else jnp.zeros(0)
-        return run(theta, energies)
+        return jnp.stack([jnp.asarray(constant[i] if i in constant else parameters[name], dtype=jnp.float64)
+                          for i, name in enumerate(names)]) if names else jnp.zeros(0)
+
+    def sigma(parameters, energies):
+        return run(pack(parameters), energies)
+
+    spectrum_bins = None
+    if bins is not None:
+        def spectrum_bins(parameters, energy, eprime_edges, cosine_edges):
+            return bins(pack(parameters), jnp.asarray(energy, jnp.float64), jnp.asarray(eprime_edges, jnp.float64),
+                        jnp.asarray(cosine_edges, jnp.float64))
 
     return Channel(name=generator, probe=probe, target=target, algorithm=f'{algorithm}/Default',
-                   parameters=public, sigma=sigma, differentiable=tuple(public), notes=tuple(notes))
+                   parameters=public, sigma=sigma, differentiable=tuple(public), notes=tuple(notes),
+                   spectrum_bins=spectrum_bins)
+
+
+# ----------------------------------------------------------------------------
+# lepton lines: two-body scattering on a target at rest (docs/SPECTRA.md)
+
+LINE_NOTE = ("Spectrum: bin integrals only (spectrum_bins). The outgoing lepton of a target at rest lies on a line "
+             "E'(cos); a bin holds the part of the total's own integral whose lepton falls inside it.")
+
+
+def _segments(energy, target_mass, final_mass, lepton_mass, edges, lowest, highest, forward=None):
+    """(start, end), up to five intervals of the lab lepton energy between `lowest`
+    and `highest` whose point of the two-body line lies in the bin `edges` =
+    [E' low, E' high, cos low, cos high]. The line is that of a lepton of mass
+    `lepton_mass` from a target of mass `target_mass` at rest that becomes a
+    particle of mass `final_mass`: cos = ((1 + M/E) E' - M - (m^2 + M^2 - M_f^2) / (2E)) / p'.
+    A lepton slower in the centre of mass than the centre of mass itself stays
+    inside a forward cone and passes each angle twice, so a bin can hold two
+    pieces of the line. `forward` is the discriminant of the line at cos = 1
+    where a cancellation-free form is known. Empty intervals have end == start."""
+    lower = jnp.clip(edges[0], lowest, highest)
+    upper = jnp.clip(edges[1], lower, highest)
+    offset = -target_mass - (lepton_mass**2 + target_mass**2 - final_mass**2)/(2*energy)
+    return leptonic._angular_energy_segments(lower, upper, jnp.clip(edges[2], -1., 1.), jnp.clip(edges[3], -1., 1.),
+                                             mass=lepton_mass, boost_ratio=target_mass/energy, offset=offset,
+                                             forward_discriminant=forward)
+
+
+def _bin_table(one_bin):
+    """Compiled (theta, energy, E' edges, cos edges) -> (n_E', n_cos) from a function of one bin."""
+    def table(theta, energy, e_edges, c_edges):
+        low_e, low_c = jnp.meshgrid(e_edges[:-1], c_edges[:-1], indexing='ij')
+        high_e, high_c = jnp.meshgrid(e_edges[1:], c_edges[1:], indexing='ij')
+        edges = jnp.stack([low_e.ravel(), high_e.ravel(), low_c.ravel(), high_c.ravel()], axis=1)
+        return jax.lax.map(lambda one: one_bin(theta, energy, one), edges, batch_size=16).reshape(low_e.shape)
+    return jax.jit(table)
 
 
 def _is_zero_tangent(tangent):
@@ -240,7 +296,47 @@ def _coherent(tune, generator, probe, target, level):
     constant = None
     if current == 'NC':
         constant = {2: values[2]}                     # the Cabibbo angle only enters the charged current
-    return _channel(generator, probe, target, algorithm, names, values, kernel, notes, constant)
+    channel = _channel(generator, probe, target, algorithm, names, values, kernel, notes, constant)
+
+    # Lepton spectrum (docs/SPECTRA.md): the nucleus is at rest, so (Q2, y) fix the lepton.
+    points = _coherent_points(current, mass_number, float(masses[str(target)]), lepton_mass)
+
+    def spectrum(parameters, energy, eprime, cosine):
+        theta = jnp.stack([jnp.asarray(constant[i] if constant and i in constant else parameters[name], dtype=jnp.float64)
+                           for i, name in enumerate(names)])
+        eprime, cosine = jnp.broadcast_arrays(jnp.asarray(eprime, jnp.float64), jnp.asarray(cosine, jnp.float64))
+        return points(theta, jnp.asarray(energy, jnp.float64), eprime.ravel(), cosine.ravel()).reshape(eprime.shape)
+
+    spectrum_notes = ("Spectrum: d2sigma/dQ2 dy times 2 p' at y = 1 - E'/E and Q2 = 2 E (E' - p' cos) - m^2, inside the "
+                      "Q2 range of the total.",)
+    if current == 'CC':
+        spectrum_notes += (
+            "Spectrum: its integral over the lepton plane is below the total. GENIE's lepton-mass correction switches "
+            "the density on at Q2 = m^2 y / (1 - y), a little below the smallest Q2 a massive lepton reaches, "
+            "2 E (E' - p') - m^2; the total includes the sliver between them (0.4% for muon neutrinos of 1 GeV on "
+            "carbon), which no lepton (E', cos) has.",)
+    return dataclasses.replace(channel, spectrum=spectrum, notes=channel.notes + spectrum_notes)
+
+
+@lru_cache(maxsize=None)
+def _coherent_points(current, mass_number, target_mass, lepton_mass):
+    """Compiled (theta, energy, E' array, cos array) -> d2sigma/dE' dcos, GeV^-3 per nucleus."""
+    fit, table, _ = _coherent_assets()
+    options = dict(mass_number=mass_number, target_mass=target_mass, lepton_mass=lepton_mass, current=current,
+                   use_rs_pion_xsec=False, fit=fit, nucleus_table=table, constants=coherent_core.CONSTANTS)
+
+    def one(theta, energy, eprime, cosine):
+        inside = (eprime > lepton_mass) & (eprime < energy) & (jnp.abs(cosine) <= 1)
+        safe = jnp.where(inside, eprime, 0.5 * (energy + lepton_mass))
+        momentum = jnp.sqrt(safe * safe - lepton_mass * lepton_mass)
+        q2 = 2 * energy * (safe - momentum * jnp.where(inside, cosine, 1.0)) - lepton_mass * lepton_mass
+        inside &= (q2 > coherent_core.CONSTANTS.epsilon) & (q2 < theta[3])          # COHXSec's Q2 range
+        value = coherent_point.density({'COH-Ma': theta[0], 'COH-Ro': theta[1], 'CabibboAngle': theta[2]}, energy,
+                                       jnp.where(inside, q2, 0.02), (energy - safe) / energy, **options).value
+        return jnp.where(inside, 2 * momentum * value, 0.0)
+
+    return jax.jit(lambda theta, energy, eprime, cosine: jax.lax.map(
+        lambda x: one(theta, energy, x[0], x[1]), (eprime, cosine), batch_size=16))
 
 
 # ----------------------------------------------------------------------------
@@ -290,6 +386,47 @@ def _diffractive_kernel(current, lepton_mass, order):
     return jax.jit(value)
 
 
+# |t| panels as fractions of the range from the kinematic minimum to DFR-t-max: the density falls like
+# exp(-DFR-Beta |t|) times the square of a tabulated pion-nucleon cross section at E_pi = y E - |t| / 2M.
+T_PANELS = (0., 1/64, 1/32, 1/16, 1/8, 1/4, 1/2, 1.)
+
+
+@lru_cache(maxsize=None)
+def _diffractive_points(current, lepton_mass, order):
+    """Compiled (theta, energy, E' array, cos array) -> d2sigma/dE' dcos, GeV^-3 per free proton:
+    the model's d3sigma/dx dy d|t| integrated over |t| at fixed x, y, times dx dy / dE' dcos."""
+    table, constants, phase = _diffractive_assets()
+    mass = constants.proton_mass
+    pion = constants.pion_mass if current == 'CC' else constants.neutral_pion_mass
+    x, w = np.polynomial.legendre.leggauss(order)
+    nodes, weights, fractions = jnp.asarray((x + 1)/2), jnp.asarray(w/2), jnp.asarray(T_PANELS)
+
+    def one(theta, energy, eprime, cosine):
+        inside = (eprime > lepton_mass) & (eprime < energy) & (jnp.abs(cosine) <= 1)
+        safe = jnp.where(inside, eprime, .5*(energy + lepton_mass))
+        momentum = jnp.sqrt(safe*safe - lepton_mass*lepton_mass)
+        q2 = 2*energy*(safe - momentum*jnp.where(inside, cosine, 1.)) - lepton_mass*lepton_mass
+        y = (energy - safe)/energy
+        bjorken = q2/(2*mass*energy*y)
+        inside &= (q2 > 0) & (bjorken > 0) & (bjorken < 1)
+        q2, bjorken = jnp.where(inside, q2, .1), jnp.where(inside, bjorken, .1)
+        lowest = diffractive_rein.t_lower(q2, energy*y, mass, pion)
+        inside &= jnp.isfinite(lowest) & (theta[2] > lowest)
+        lowest = jnp.where(inside, lowest, .1)
+        edges = lowest + (jnp.where(inside, theta[2], .2) - lowest)*fractions
+        width = jnp.diff(edges)
+        t = (edges[:-1, None] + width[:, None]*nodes).ravel()
+        parameters = {'DFR-Ma': theta[0], 'DFR-Beta': theta[1], 'phase::DFR-t-max': theta[2]}
+        values = jax.vmap(lambda one_t: diffractive_rein.density(
+            parameters, energy, bjorken, jnp.where(inside, y, .4), one_t, mass=mass, lepton_mass=lepton_mass, current=current,
+            table=table, constants=constants, phase_constants=phase).value)(t)
+        integral = jnp.sum((width[:, None]*weights).ravel()*values)
+        return jnp.where(inside, integral*momentum/(mass*energy*y), 0.)       # dx dy = p' dE' dcos / (M E y)
+
+    return jax.jit(lambda theta, energy, eprime, cosine: jax.lax.map(
+        lambda item: one(theta, energy, item[0], item[1]), (eprime, cosine), batch_size=16))
+
+
 def _diffractive(tune, generator, probe, target, level):
     if target != FREE_PROTON:
         return None                                   # GENIE: diffraction off free protons only
@@ -306,9 +443,42 @@ def _diffractive(tune, generator, probe, target, level):
     names, values = zip(*read)
     lepton_mass = LEPTON_MASS[abs(probe)] if current == 'CC' else 0.
     kernel = _diffractive_kernel(current, lepton_mass, (24, 48, 96)[level])
-    return _channel(generator, probe, target, algorithm, names, values, kernel,
-                    ['identical for neutrinos and antineutrinos',
-                     'DFR-t-max is one coordinate: the same CommonParam value caps KPhaseSpace and DFRXSec'])
+    channel = _channel(generator, probe, target, algorithm, names, values, kernel,
+                       ['identical for neutrinos and antineutrinos',
+                        'DFR-t-max is one coordinate: the same CommonParam value caps KPhaseSpace and DFRXSec'])
+
+    # Lepton spectrum (docs/SPECTRA.md): GENIE lists diffraction for a free proton only, which stays at
+    # rest, so (x, y) fix the lepton and |t| is integrated.
+    points = _diffractive_points(current, lepton_mass, (8, 12, 16)[level])
+
+    def spectrum(parameters, energy, eprime, cosine):
+        theta = jnp.stack([jnp.asarray(parameters[name], dtype=jnp.float64) for name in names])
+        eprime, cosine = jnp.broadcast_arrays(jnp.asarray(eprime, jnp.float64), jnp.asarray(cosine, jnp.float64))
+        return points(theta, jnp.asarray(energy, jnp.float64), eprime.ravel(), cosine.ravel()).reshape(eprime.shape)
+
+    return dataclasses.replace(channel, spectrum=spectrum, notes=channel.notes + (
+        "Spectrum: d3sigma/dx dy d|t| integrated over |t| from its kinematic minimum to DFR-t-max, times "
+        "p' / (M E y), at y = 1 - E'/E and x = Q2 / (2 M E y), Q2 = 2 E (E' - p' cos) - m^2; the proton is at rest.",))
+
+
+# ----------------------------------------------------------------------------
+# quasi-elastic lines on a nucleon at rest
+
+QUASIELASTIC_NOTE = (" The nucleon is at rest, as in the total (QELXSec); each final baryon has its own line, and close "
+                     "to its threshold the lepton passes each lab angle twice.")
+
+
+def _line_pieces(between, energy, mass, baryon, lepton_mass, edges, lower, upper):
+    """Sum of between(Q2 low, Q2 high) over the pieces of the quasi-elastic line of a nucleon of mass
+    `mass` at rest, final baryon `baryon`, inside the lepton bin: E' = E - (Q2 + M_f^2 - M^2) / (2M)."""
+    def lepton_energy(q2):
+        return energy - (q2 + baryon**2 - mass**2)/(2*mass)
+
+    def transfer(eprime):
+        return jnp.clip(2*mass*(energy - eprime) + mass**2 - baryon**2, lower, upper)
+
+    start, end = _segments(energy, mass, baryon, lepton_mass, edges, lepton_energy(upper), lepton_energy(lower))
+    return sum(between(transfer(end[i]), transfer(start[i])) for i in range(start.shape[0]))
 
 
 # ----------------------------------------------------------------------------
@@ -329,21 +499,30 @@ def _charm_kernel(probe, target, lepton_mass, rule):
     nucleus = Target(target, mass_number, protons)
     channels = [(charm, hit) for charm, (hit, *_) in charm_kovalenko.CHANNELS.items() if counts[hit]]
 
-    def one(theta, energy, charm, hit):
+    def one(theta, energy, charm, hit, edges=None):
         mass, baryon = NUCLEON_MASS[hit], CHARM_MASS[charm]
         lower, upper, allowed = weak_q2_limits(energy, mass, baryon, lepton_mass)       # QELXSec limits
         allowed &= upper > lower
         energy = jnp.where(allowed, energy, 20.)
-        # The GRV98 lookup scale is max(0.3, Q2) and the grid starts at 0.8 GeV^2: two kinks in Q2.
-        q2, weight = _q2_nodes(jnp.where(allowed, lower, .1), jnp.where(allowed, upper, 1.), rule, breaks=(.3, .8))
+        lower, upper = jnp.where(allowed, lower, .1), jnp.where(allowed, upper, 1.)
         controls = {'charm': dict(zip(charm_kovalenko.KEYS, theta)), 'pdf': {}}
-        density = jax.vmap(lambda q: charm_kovalenko.prediction(
-            grid, controls, energy, q, target=nucleus, hit_pdg=hit, probe_pdg=probe, current=Current.CC,
-            charm_pdg=charm, hit_mass=mass, resonance_mass=baryon, lepton_mass=lepton_mass, gf=GF,
-            assume_free_nucleon=True).values[0])(q2)
-        return jnp.where(allowed, counts[hit]*jnp.sum(weight*density), 0.)
 
-    return jax.jit(lambda theta, energy: sum(one(theta, energy, charm, hit) for charm, hit in channels)), channels
+        def between(low, high):
+            # The GRV98 lookup scale is max(0.3, Q2) and the grid starts at 0.8 GeV^2: two kinks in Q2.
+            q2, weight = _q2_nodes(low, high, rule, breaks=(.3, .8))
+            density = jax.vmap(lambda q: charm_kovalenko.prediction(
+                grid, controls, energy, q, target=nucleus, hit_pdg=hit, probe_pdg=probe, current=Current.CC,
+                charm_pdg=charm, hit_mass=mass, resonance_mass=baryon, lepton_mass=lepton_mass, gf=GF,
+                assume_free_nucleon=True).values[0])(q2)
+            return jnp.sum(weight*density)
+
+        value = between(lower, upper) if edges is None else _line_pieces(between, energy, mass, baryon, lepton_mass,
+                                                                        edges, lower, upper)
+        return jnp.where(allowed, counts[hit]*value, 0.)
+
+    total = jax.jit(lambda theta, energy: sum(one(theta, energy, charm, hit) for charm, hit in channels))
+    bins = _bin_table(lambda theta, energy, edges: sum(one(theta, energy, charm, hit, edges) for charm, hit in channels))
+    return total, channels, bins
 
 
 def _charm(tune, generator, probe, target, level):
@@ -356,7 +535,7 @@ def _charm(tune, generator, probe, target, level):
     owner = f'{algorithm}/Default'
     read = [_read(tune, owner, key, KOVALENKO_SOURCE_DEFAULTS[key]) for key in charm_kovalenko.KEYS]
     names, values = zip(*read)
-    kernel, channels = _charm_kernel(probe, target, LEPTON_MASS[probe], ((2, 6), (3, 10), (6, 20))[level])
+    kernel, channels, bins = _charm_kernel(probe, target, LEPTON_MASS[probe], ((2, 6), (3, 10), (6, 20))[level])
     used = set()
     for charm, _hit in channels:
         used |= {charm_kovalenko.CHANNELS[charm][1], charm_kovalenko.CHANNELS[charm][2], 'Mo'}
@@ -364,7 +543,7 @@ def _charm(tune, generator, probe, target, level):
     return _channel(generator, probe, target, algorithm, names, values, kernel,
                     ['sum of Lambda_c+ and Sigma_c+ on neutrons and Sigma_c++ on protons, stationary nucleons',
                      'parameters absent from the XML take the defaults compiled into KovalenkoQELCharmPXSec',
-                     'Charm-Mass is not read by this algorithm'], constant)
+                     'Charm-Mass is not read by this algorithm', LINE_NOTE + QUASIELASTIC_NOTE], constant, bins)
 
 
 # ----------------------------------------------------------------------------
@@ -384,21 +563,30 @@ def _hyperon_kernel(probe, target, lepton_mass, rule):
                                  'axial': {k: p[k] for k in pais_core.AXIAL_KEYS},
                                  'strange': {k: p[k] for k in pais_core.SU3_KEYS}}}
 
-    def one(theta, energy, hyperon, hit):
+    def one(theta, energy, hyperon, hit, edges=None):
         mass, recoil = NUCLEON_MASS[hit], HYPERON_MASS[hyperon]
         lower, upper, allowed = weak_q2_limits(energy, mass, recoil, lepton_mass)       # QELXSec limits
         allowed &= upper > lower
         energy = jnp.where(allowed, energy, 5.)
-        q2, weight = _q2_nodes(jnp.where(allowed, lower, .1), jnp.where(allowed, upper, 1.), rule)
-        density = strange_pais.prediction(
-            controls(theta), energy, q2, target=nucleus, hit_pdg=hit, probe_pdg=probe, current=Current.CC,
-            hyperon_pdg=hyperon, hit_mass=mass, hyperon_mass=recoil, lepton_mass=lepton_mass, gf=GF,
-            assume_free_nucleon=True, pion_mass=constants['pion_mass'],
-            proton_mass=constants['bba07_proton_mass'], neutron_mass=constants['bba07_neutron_mass']).values[0]
-        return jnp.where(allowed, counts[hit]*jnp.sum(weight*density), 0.)
+        lower, upper = jnp.where(allowed, lower, .1), jnp.where(allowed, upper, 1.)
+
+        def between(low, high):
+            q2, weight = _q2_nodes(low, high, rule)
+            density = strange_pais.prediction(
+                controls(theta), energy, q2, target=nucleus, hit_pdg=hit, probe_pdg=probe, current=Current.CC,
+                hyperon_pdg=hyperon, hit_mass=mass, hyperon_mass=recoil, lepton_mass=lepton_mass, gf=GF,
+                assume_free_nucleon=True, pion_mass=constants['pion_mass'],
+                proton_mass=constants['bba07_proton_mass'], neutron_mass=constants['bba07_neutron_mass']).values[0]
+            return jnp.sum(weight*density)
+
+        value = between(lower, upper) if edges is None else _line_pieces(between, energy, mass, recoil, lepton_mass,
+                                                                        edges, lower, upper)
+        return jnp.where(allowed, counts[hit]*value, 0.)
 
     channels = [(hyperon, hit) for hyperon, hit in PAIS_HYPERONS if counts[hit]]
-    return jax.jit(lambda theta, energy: sum(one(theta, energy, hyperon, hit) for hyperon, hit in channels))
+    total = jax.jit(lambda theta, energy: sum(one(theta, energy, hyperon, hit) for hyperon, hit in channels))
+    bins = _bin_table(lambda theta, energy, edges: sum(one(theta, energy, hyperon, hit, edges) for hyperon, hit in channels))
+    return total, bins
 
 
 def _hyperon(tune, generator, probe, target, level):
@@ -420,10 +608,10 @@ def _hyperon(tune, generator, probe, target, level):
                  else form if key in pais_core.SU3_KEYS or key.startswith('AnomMagnMoment') else elastic)
         read.append(_read(tune, owner, key))
     names, values = zip(*read)
-    kernel = _hyperon_kernel(probe, target, LEPTON_MASS[-probe], ((4, 8), (6, 12), (10, 24))[level])
+    kernel, bins = _hyperon_kernel(probe, target, LEPTON_MASS[-probe], ((4, 8), (6, 12), (10, 24))[level])
     return _channel(generator, probe, target, algorithm, names, values, kernel,
                     ['sum of Lambda and Sigma0 on protons and Sigma- on neutrons, stationary nucleons',
-                     'BBA07 elastic and dipole axial form factors only'])
+                     'BBA07 elastic and dipole axial form factors only', LINE_NOTE + QUASIELASTIC_NOTE], bins=bins)
 
 
 # ----------------------------------------------------------------------------
@@ -442,7 +630,18 @@ def _nu_electron_kernel(probe, electrons):
         lower, upper = leptonic.native_leptonic_y_bounds(energy, electron, electron_mass=electron)
         return leptonic.nu_electron_integral({'WeinbergAngle': theta[0]}, energy, lower, jnp.maximum(upper, lower),
                                              probe=probe, electrons=electrons)
-    return jax.jit(kernel)
+
+    def one_bin(theta, energy, edges):
+        # GENIE's primary lepton of this process is the electron: E' = (1 - y) E, on the line of a
+        # particle of the electron's mass leaving a massless one behind.
+        lower, upper = leptonic.native_leptonic_y_bounds(energy, electron, electron_mass=electron)
+        upper = jnp.maximum(upper, lower)
+        start, end = _segments(energy, electron, 0., electron, edges, energy*(1 - upper), energy*(1 - lower),
+                               forward=electron**2)
+        return jnp.sum(jax.vmap(lambda a, b: leptonic.nu_electron_integral(
+            {'WeinbergAngle': theta[0]}, energy, 1 - b/energy, 1 - a/energy, probe=probe, electrons=electrons))(start, end))
+
+    return jax.jit(kernel), _bin_table(one_bin)
 
 
 def _nu_electron(tune, generator, probe, target, level):
@@ -453,8 +652,11 @@ def _nu_electron(tune, generator, probe, target, level):
     settings = _require_model(tune, generator, algorithm)
     _require(settings, algorithm, 'XSec-Integrator', 'genie::NuElectronXSec/Default')
     name, value = _read(tune, f'{algorithm}/Default', 'WeinbergAngle')
-    return _channel(generator, probe, target, algorithm, (name,), (value,), _nu_electron_kernel(probe, electrons),
-                    ['analytic; nu_e and anti-nu_e include the charged-current exchange term'])
+    kernel, bins = _nu_electron_kernel(probe, electrons)
+    return _channel(generator, probe, target, algorithm, (name,), (value,), kernel,
+                    ['analytic; nu_e and anti-nu_e include the charged-current exchange term',
+                     LINE_NOTE + " GENIE's primary lepton of this process is the recoil electron, E' = (1 - y) E "
+                     "(total energy); it never leaves the forward hemisphere."], bins=bins)
 
 
 @lru_cache(maxsize=None)
@@ -467,7 +669,23 @@ def _imd_kernel(electrons, order):
         return bardin_integrals.full_support_total({}, energy, order=order, li2_order=order, electrons=electrons,
                                                    constants=constants, final_mass=pinned['final_mass'],
                                                    epsilon=pinned['epsilon'])
-    return jax.jit(kernel)
+
+    def one_bin(theta, energy, edges):
+        low, high, above = bardin_imd.support(energy, constants=constants, final_mass=pinned['final_mass'],
+                                              epsilon=pinned['epsilon'])
+        above &= high > low
+        safe = jnp.where(above, energy, 20.)
+        low, high = jnp.where(above, low, .1), jnp.where(above, high, .2)
+        electron, muon = constants.electron_mass, pinned['final_mass']
+        threshold = (constants.muon_mass**2 - electron**2)/(2*electron)
+        start, end = _segments(safe, electron, 0., muon, edges, safe*(1 - high), safe*(1 - low),
+                               forward=(electron*(safe - threshold)/safe)**2)
+        parts = jax.lax.map(lambda piece: bardin_integrals.integral(
+            {}, safe, 1 - piece[1]/safe, 1 - piece[0]/safe, order=order, li2_order=order, electrons=electrons,
+            constants=constants, final_mass=pinned['final_mass'], epsilon=pinned['epsilon']), (start, end))
+        return jnp.where(above, jnp.sum(parts), 0.)
+
+    return jax.jit(kernel), _bin_table(one_bin)
 
 
 def _inverse_muon_decay(tune, generator, probe, target, level):
@@ -477,8 +695,12 @@ def _inverse_muon_decay(tune, generator, probe, target, level):
     algorithm = 'genie::BardinIMDRadCorPXSec'
     settings = _require_model(tune, generator, algorithm)
     _require(settings, algorithm, 'XSec-Integrator', 'genie::IMDXSec/Default')
-    return _channel(generator, probe, target, algorithm, (), (), _imd_kernel(electrons, (32, 64, 128)[level]),
-                    ['one-loop radiative corrections of Bardin and Dokuchaeva; no XML physics parameters'])
+    kernel, bins = _imd_kernel(electrons, (32, 64, 128)[level])
+    return _channel(generator, probe, target, algorithm, (), (), kernel,
+                    ['one-loop radiative corrections of Bardin and Dokuchaeva; no XML physics parameters',
+                     LINE_NOTE + " The muon has E' = (1 - y) E and the two-body angle of nu_mu e -> mu nu_e, as GENIE's "
+                     "NuEPrimaryLeptonGenerator gives it, although the cross section includes radiated photons. It stays "
+                     "inside a narrow forward cone and passes each angle twice."], bins=bins)
 
 
 @lru_cache(maxsize=None)
@@ -490,7 +712,20 @@ def _imd_annihilation_kernel(electrons):
         value = leptonic.imd_annihilation_integral({}, energy, lower, jnp.maximum(upper, lower), probe=-12,
                                                    electrons=electrons)
         return jnp.where(energy > leptonic.imd_annihilation_threshold(), value, 0.)
-    return jax.jit(kernel)
+
+    def one_bin(theta, energy, edges):
+        threshold = leptonic.imd_annihilation_threshold()
+        above = energy > threshold
+        safe = jnp.where(above, energy, 20.)
+        lower, upper = leptonic.native_leptonic_y_bounds(safe, muon, electron_mass=electron)
+        upper = jnp.maximum(upper, lower)
+        start, end = _segments(safe, electron, 0., muon, edges, safe*(1 - upper), safe*(1 - lower),
+                               forward=(electron*(safe - threshold)/safe)**2)
+        parts = jax.vmap(lambda a, b: leptonic.imd_annihilation_integral({}, safe, 1 - b/safe, 1 - a/safe, probe=-12,
+                                                                         electrons=electrons))(start, end)
+        return jnp.where(above, jnp.sum(parts), 0.)
+
+    return jax.jit(kernel), _bin_table(one_bin)
 
 
 def _imd_annihilation(tune, generator, probe, target, level):
@@ -500,5 +735,8 @@ def _imd_annihilation(tune, generator, probe, target, level):
     algorithm = 'genie::IMDAnnihilationPXSec'
     settings = _require_model(tune, generator, algorithm)
     _require(settings, algorithm, 'XSec-Integrator', 'genie::IMDXSec/Default')
-    return _channel(generator, probe, target, algorithm, (), (), _imd_annihilation_kernel(electrons),
-                    ['analytic; no XML physics parameters'])
+    kernel, bins = _imd_annihilation_kernel(electrons)
+    return _channel(generator, probe, target, algorithm, (), (), kernel,
+                    ['analytic; no XML physics parameters',
+                     LINE_NOTE + " The muon of anti-nu_e e -> mu anti-nu_mu stays inside a narrow forward cone and "
+                     "passes each angle twice."], bins=bins)

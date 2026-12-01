@@ -265,6 +265,28 @@ def build(tune, generator, probe, target, *, accuracy=1e-3):
         energies = jnp.atleast_1d(jnp.asarray(energies, dtype=jnp.float64))
         return jnp.stack([total(values, limit, energy) for energy in energies]) if energies.size else energies
 
+    # Lepton spectrum (docs/SPECTRA.md): the point density the total integrates, inside its rectangle.
+    @jax.jit
+    def points(values, q3max, energy, eprime, cosine):
+        box = mec_tensor_totals.domain(energy, lepton_mass, q3max)
+
+        def one(x):
+            inside = ((x[0] > lepton_mass) & (x[0] < energy) & (jnp.abs(x[1]) <= 1) & box.supported
+                      & (energy - x[0] <= box.q0_upper) & (x[1] >= box.cosine_lower))
+            kinetic = jnp.where(inside, x[0] - lepton_mass, 0.5 * (energy - lepton_mass))
+            value = mec_general.differential(tensor, profile, values, energy, kinetic, jnp.where(inside, x[1], 1.0),
+                                             incident_mass=0.0, final_mass=lepton_mass).values[0]
+            return jnp.where(inside, value, 0.0)
+
+        return jax.lax.map(one, (eprime, cosine), batch_size=8)
+
+    def spectrum(parameters, energy, eprime, cosine):
+        values = {key: jnp.asarray(parameters[name], dtype=jnp.float64) for key, name in internal.items()}
+        values.update({key: jnp.asarray(value, dtype=jnp.float64) for key, value in fixed.items()})
+        limit = jnp.asarray(parameters[q3max_name], dtype=jnp.float64)
+        eprime, cosine = jnp.broadcast_arrays(jnp.asarray(eprime, jnp.float64), jnp.asarray(cosine, jnp.float64))
+        return points(values, limit, jnp.asarray(energy, jnp.float64), eprime.ravel(), cosine.ravel()).reshape(eprime.shape)
+
     edge = float(tensor.q3[-1])
     notes = [
         f"Carbon tensor {path.name}" + ("" if target == CARBON else
@@ -272,6 +294,8 @@ def build(tune, generator, probe, target, *, accuracy=1e-3):
                                         f"(row {row}) and shifted in q0 by twice the removal-energy difference") + ".",
         "GENIE integrates this with VEGAS at relative tolerance 5e-4; here a fixed Gauss-Legendre rule on the "
         "panels between tensor knots.",
+        "Spectrum: the tensor contraction itself, d2sigma/dT dcos at T = E' - m, zero outside the lepton rectangle; "
+        "GENIE samples the lepton from it before anything else.",
     ]
     if zeroed:
         notes.append(f"{zeroed} entry of {path.name} is too small for a normal double (1.3e-312 at q0 = q3 = 0) and is "
@@ -290,7 +314,7 @@ def build(tune, generator, probe, target, *, accuracy=1e-3):
         notes.append(
             f"At E = {q3max_name} GENIE's rectangle jumps from every angle to the forward hemisphere, so the total "
             "has a step at that energy and no derivative with respect to Q3Max there.")
-    return Channel("MEC-CC", probe, target, owner, nominal, sigma, differentiable=tuple(differentiable),
+    return Channel("MEC-CC", probe, target, owner, nominal, sigma, differentiable=tuple(differentiable), spectrum=spectrum,
                    notes=tuple(notes))
 
 
@@ -366,12 +390,36 @@ def _build_em(tune, probe, target, accuracy):
         energies = jnp.atleast_1d(jnp.asarray(energies, dtype=jnp.float64))
         return jnp.stack([total(values, energy) for energy in energies]) if energies.size else energies
 
+    @jax.jit
+    def points(values, energy, eprime, cosine):
+        point_values = {key: value for key, value in values.items() if key != "NSV-Q3Max"}
+        # GENIE's events lie in the lepton rectangle the total is integrated over.
+        box = mec_tensor_totals.domain(energy, lepton_mass, values["NSV-Q3Max"])
+
+        def one(x):
+            inside = ((x[0] > lepton_mass) & (x[0] < energy) & (jnp.abs(x[1]) <= 1) & box.supported
+                      & (energy - x[0] <= box.q0_upper) & (x[1] >= box.cosine_lower))
+            kinetic = jnp.where(inside, x[0] - lepton_mass, 0.5 * (energy - lepton_mass))
+            value = mec_general.differential(tensor, profile, point_values, energy, kinetic, jnp.where(inside, x[1], 1.0),
+                                             incident_mass=lepton_mass, final_mass=lepton_mass).values[0]
+            return jnp.where(inside, value, 0.0)
+
+        return jax.lax.map(one, (eprime, cosine), batch_size=8)
+
+    def spectrum(parameters, energy, eprime, cosine):
+        values = {key: jnp.asarray(parameters[name], dtype=jnp.float64) for key, name in internal.items()}
+        values.update({key: jnp.asarray(value, dtype=jnp.float64) for key, value in fixed.items()})
+        eprime, cosine = jnp.broadcast_arrays(jnp.asarray(eprime, jnp.float64), jnp.asarray(cosine, jnp.float64))
+        return points(values, jnp.asarray(energy, jnp.float64), eprime.ravel(), cosine.ravel()).reshape(eprime.shape)
+
     edge = float(tensor.q3[-1])
     notes = [
         f"Carbon tensor {path.name}" + ("" if target == CARBON else
                                         f", scaled to {target} by (A/12)(kF/kF_carbon)^2 with the {table_name} table "
                                         f"(row {row}) and shifted in q0 by twice the removal-energy difference") + ".",
         "For electrons the energy transfer is also lowered by twice carbon's removal energy.",
+        "Spectrum: the tensor contraction itself, d2sigma/dT dcos at T = E' - m, zero outside the lepton rectangle; "
+        "GENIE samples the lepton from it before anything else.",
         "GENIE integrates this with VEGAS at relative tolerance 5e-4; here models.mec_tensor_totals.integral, a "
         "fixed Gauss-Legendre rule on the panels between tensor knots.",
         f"{q3max_name} is a live input without a gradient. The tensor ends at q3 = {edge:g} GeV: a rectangle with "
@@ -381,4 +429,5 @@ def _build_em(tune, probe, target, accuracy):
     if zeroed:
         notes.append(f"{zeroed} entry of {path.name} is too small for a normal double and is read as zero.")
     differentiable = tuple(name for name in nominal if name != q3max_name)
-    return Channel("MEC-EM", probe, target, owner, nominal, sigma, differentiable=differentiable, notes=tuple(notes))
+    return Channel("MEC-EM", probe, target, owner, nominal, sigma, differentiable=differentiable, notes=tuple(notes),
+                   spectrum=spectrum)

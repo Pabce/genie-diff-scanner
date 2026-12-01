@@ -21,7 +21,7 @@ import jax.numpy as jnp
 
 from ...assets.tensors import read_tensor
 from ...core.contracts import Target
-from ...models import free_weak, mec_empirical, mec_empirical_nc, mec_nieves, mec_nieves_integrals
+from ...models import free_weak, mec_empirical, mec_empirical_nc, mec_nieves, mec_nieves_integrals, mec_tensor_totals
 from ...numerics.moving_boundary import gauss_legendre
 from ..api import Channel, Unsupported
 from ..resolve import split_algorithm
@@ -158,9 +158,32 @@ def _nieves_cc(tune, config, probe, target, a, z, accuracy):
         "(1.2 - Q3Max)^(3/2). At the usual tune value 1.2 the derivative is therefore zero, but finite differences "
         "only approach it as sqrt(step), and autodiff evaluates a square root at zero there. Away from 1.2 "
         "autodiff agrees with finite differences.",
+        "Spectrum: the tensor contraction itself, d2sigma/dT dcos at T = E' - m, zero outside the lepton rectangle; "
+        "GENIE samples the lepton from it before anything else.",
     )
+
+    # Lepton spectrum (docs/SPECTRA.md): the point density the total integrates.
+    @jax.jit
+    def points(scale, q3max, energy, eprime, cosine):
+        box = mec_tensor_totals.domain(energy, lepton_mass, q3max)
+
+        def one(x):
+            inside = ((x[0] > lepton_mass) & (x[0] < energy) & (jnp.abs(x[1]) <= 1) & box.supported
+                      & (energy - x[0] <= box.q0_upper) & (x[1] >= box.cosine_lower))
+            kinetic = jnp.where(inside, x[0] - lepton_mass, 0.5 * (energy - lepton_mass))
+            value = mec_nieves.differential(bundle, profile, {profile.scale_key: scale}, energy, kinetic,
+                                            jnp.where(inside, x[1], 1.0)).values[0]
+            return jnp.where(inside, value, 0.0)
+
+        return jax.lax.map(one, (eprime, cosine), batch_size=8)
+
+    def spectrum(parameters, energy, eprime, cosine):
+        scale, q3max = (jnp.asarray(parameters[name], dtype=jnp.float64) for name in (scale_name, q3max_name))
+        eprime, cosine = jnp.broadcast_arrays(jnp.asarray(eprime, jnp.float64), jnp.asarray(cosine, jnp.float64))
+        return points(scale, q3max, jnp.asarray(energy, jnp.float64), eprime.ravel(), cosine.ravel()).reshape(eprime.shape)
+
     return Channel("MEC-CC", probe, target, f"{NIEVES}/{config}", {scale_name: scale, q3max_name: q3max},
-                   sigma, differentiable=(scale_name,), notes=notes)
+                   sigma, differentiable=(scale_name,), notes=notes, spectrum=spectrum)
 
 
 def _empirical_nc(tune, config, probe, target, a, z, accuracy):
@@ -218,5 +241,8 @@ def _empirical_nc(tune, config, probe, target, a, z, accuracy):
         "and -Width shape only the W,Q2 distribution. The total does not depend on these four, so their derivative "
         "is exactly zero.",
     )
-    return Channel("MEC-NC", probe, target, f"{EMPIRICAL}/{config}", nominal, sigma,
-                   differentiable=tuple(nominal), notes=notes)
+    from . import mec_empirical_fold
+    channel = Channel("MEC-NC", probe, target, f"{EMPIRICAL}/{config}", nominal, sigma,
+                      differentiable=tuple(nominal), notes=notes)
+    return mec_empirical_fold.attach(channel, tune, "MEC-NC", probe, target, names=names, rate_keys=rate_keys,
+                                     accuracy=accuracy)

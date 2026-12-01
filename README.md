@@ -34,6 +34,13 @@ tensor/PDF-production inputs are phase two. Discrete model choices and numerical
 settings are separate from continuous physics controls. Fixed tensor files can
 remain model assets for XML parity; their hidden physics is not differentiable.
 
+**Status, 2026-12-01:** the seven mainstream tune rows (G18_10a, G18_10i,
+AR23_20i/G24_20i, G21_11a, G18_02a, G18_01a, GEM21_11a) build every generator
+through `diff_xsec.tunes` with gradients: totals pass the four checks
+([docs/TUNE_STATUS.md](docs/TUNE_STATUS.md)), and every generator has a lepton
+spectrum on free nucleons and C12, O16, Ar40, Fe56
+([docs/SPECTRA.md](docs/SPECTRA.md)).
+
 **Status, 2026-10-29:** standalone JAX/x64 **C12 QE+MEC+RES+DIS point spectra**
 are implemented. RES/DIS include the native LocalFGM histogram measure,
 remnant-mass binding, boosts, support and nuclear DIS correction. The nuclear

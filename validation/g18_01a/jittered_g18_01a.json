@@ -1,0 +1,509 @@
+{
+ "tune": "G18_01a_00_000",
+ "spec": "g18_01a",
+ "seed": 1,
+ "factors": {
+  "CKM-Vud": 1.0011821624700257,
+  "COH-Ma": 1.0450463696325936,
+  "COH-ReImAmpl": 0.9644159612719634,
+  "COH-Ro": 1.0448649447137244,
+  "MaxNWidthForGNRes": 0.9811831452010485,
+  "MaxNWidthForN0Res": 0.9923326448972576,
+  "MaxNWidthForN2Res": 1.0327702593820443,
+  "RES-CC-XSecScale": 0.9909199136369161,
+  "RES-Ma": 1.004959368767306,
+  "RES-Mv": 0.9527559113243068,
+  "RES-NC-XSecScale": 1.0253513108674808,
+  "RES-Omega": 1.0038143313219279,
+  "RES-Zeta": 0.9829731716499093,
+  "Wcut": 1.0288428703428405,
+  "WeinbergAngle": 0.9803194829291645
+ },
+ "not_moved": {},
+ "ignored_by_port": [],
+ "compared": "sigma(moved)/sigma(nominal), port over native, at GENIE's own knots nearest the listed energies",
+ "results": {
+  "RES-CC|14|1000010010": {
+   "worst": 2.26762951749393e-06,
+   "largest_response": 0.06932205672799918,
+   "tolerance": 0.001,
+   "state": "pass"
+  },
+  "RES-NC|14|1000010010": {
+   "worst": 0.0005504803791207546,
+   "largest_response": 0.0597655307442273,
+   "tolerance": 0.001,
+   "state": "pass"
+  },
+  "RES-CC|-14|1000010010": {
+   "worst": 1.1024082026800386e-05,
+   "largest_response": 0.03405589375451956,
+   "tolerance": 0.001,
+   "state": "pass"
+  },
+  "RES-NC|-14|1000010010": {
+   "worst": 0.0005760687625191441,
+   "largest_response": 0.06376364474961016,
+   "tolerance": 0.001,
+   "state": "pass"
+  },
+  "COH-CC-PION|14|1000060120": {
+   "worst": 8.854360635579539e-06,
+   "largest_response": 0.06168638769677093,
+   "tolerance": 0.001,
+   "state": "pass"
+  },
+  "COH-NC-PION|14|1000060120": {
+   "worst": 8.42156229704516e-05,
+   "largest_response": 0.053680992251818216,
+   "tolerance": 0.001,
+   "state": "pass"
+  },
+  "COH-CC-PION|-14|1000060120": {
+   "worst": 8.854360635579539e-06,
+   "largest_response": 0.06168638769677093,
+   "tolerance": 0.001,
+   "state": "pass"
+  },
+  "COH-NC-PION|-14|1000060120": {
+   "worst": 8.42156229704516e-05,
+   "largest_response": 0.053680992251818216,
+   "tolerance": 0.001,
+   "state": "pass"
+  }
+ },
+ "rows": [
+  {
+   "generator": "RES-CC",
+   "probe": 14,
+   "target": 1000010010,
+   "energy_GeV": 0.63193,
+   "native_response": 0.9474451829720902,
+   "port_response": 0.9474452563277168,
+   "deviation": 7.742466578974927e-08
+  },
+  {
+   "generator": "RES-CC",
+   "probe": 14,
+   "target": 1000010010,
+   "energy_GeV": 0.97323,
+   "native_response": 0.9306779432720008,
+   "port_response": 0.9306800537047764,
+   "deviation": 2.26762951749393e-06
+  },
+  {
+   "generator": "RES-CC",
+   "probe": 14,
+   "target": 1000010010,
+   "energy_GeV": 1.86008,
+   "native_response": 0.9320971682415298,
+   "port_response": 0.9320973955656168,
+   "deviation": 2.438845376762089e-07
+  },
+  {
+   "generator": "RES-CC",
+   "probe": 14,
+   "target": 1000010010,
+   "energy_GeV": 5.47513,
+   "native_response": 0.9415265234029776,
+   "port_response": 0.9415251137006297,
+   "deviation": -1.4972518700417936e-06
+  },
+  {
+   "generator": "RES-CC",
+   "probe": 14,
+   "target": 1000010010,
+   "energy_GeV": 8.43218,
+   "native_response": 0.9435123222454186,
+   "port_response": 0.943510849178857,
+   "deviation": -1.5612584244317773e-06
+  },
+  {
+   "generator": "RES-CC",
+   "probe": 14,
+   "target": 1000010010,
+   "energy_GeV": 16.11601,
+   "native_response": 0.9454410351823629,
+   "port_response": 0.9454394713058466,
+   "deviation": -1.6541237983780377e-06
+  },
+  {
+   "generator": "RES-NC",
+   "probe": 14,
+   "target": 1000010010,
+   "energy_GeV": 0.63193,
+   "native_response": 0.9978337447933074,
+   "port_response": 0.9979153584665114,
+   "deviation": 8.179085306525558e-05
+  },
+  {
+   "generator": "RES-NC",
+   "probe": 14,
+   "target": 1000010010,
+   "energy_GeV": 0.97323,
+   "native_response": 0.9898896543332605,
+   "port_response": 0.9897605152756004,
+   "deviation": -0.00013045803347355722
+  },
+  {
+   "generator": "RES-NC",
+   "probe": 14,
+   "target": 1000010010,
+   "energy_GeV": 1.86008,
+   "native_response": 1.0225535310949339,
+   "port_response": 1.0231164267504023,
+   "deviation": 0.0005504803791207546
+  },
+  {
+   "generator": "RES-NC",
+   "probe": 14,
+   "target": 1000010010,
+   "energy_GeV": 5.47513,
+   "native_response": 1.0517782630979076,
+   "port_response": 1.0517967501678027,
+   "deviation": 1.7576965168242253e-05
+  },
+  {
+   "generator": "RES-NC",
+   "probe": 14,
+   "target": 1000010010,
+   "energy_GeV": 8.43218,
+   "native_response": 1.055878771555266,
+   "port_response": 1.05593127482122,
+   "deviation": 4.972471023045877e-05
+  },
+  {
+   "generator": "RES-NC",
+   "probe": 14,
+   "target": 1000010010,
+   "energy_GeV": 16.11601,
+   "native_response": 1.0597655307442273,
+   "port_response": 1.0597836707166017,
+   "deviation": 1.7116967714336795e-05
+  },
+  {
+   "generator": "RES-CC",
+   "probe": -14,
+   "target": 1000010010,
+   "energy_GeV": 0.63193,
+   "native_response": 0.9725705124656548,
+   "port_response": 0.9725704801435333,
+   "deviation": -3.3233705010182746e-08
+  },
+  {
+   "generator": "RES-CC",
+   "probe": -14,
+   "target": 1000010010,
+   "energy_GeV": 0.97323,
+   "native_response": 0.9659441062454804,
+   "port_response": 0.965954754892541,
+   "deviation": 1.1024082026800386e-05
+  },
+  {
+   "generator": "RES-CC",
+   "probe": -14,
+   "target": 1000010010,
+   "energy_GeV": 1.86008,
+   "native_response": 1.0028783949311695,
+   "port_response": 1.0028788339085957,
+   "deviation": 4.377175022440838e-07
+  },
+  {
+   "generator": "RES-CC",
+   "probe": -14,
+   "target": 1000010010,
+   "energy_GeV": 5.47513,
+   "native_response": 1.0204683604404423,
+   "port_response": 1.0204665682288414,
+   "deviation": -1.7562637611989729e-06
+  },
+  {
+   "generator": "RES-CC",
+   "probe": -14,
+   "target": 1000010010,
+   "energy_GeV": 8.43218,
+   "native_response": 1.0197986402599608,
+   "port_response": 1.0197969378059135,
+   "deviation": -1.669402154624855e-06
+  },
+  {
+   "generator": "RES-CC",
+   "probe": -14,
+   "target": 1000010010,
+   "energy_GeV": 16.11601,
+   "native_response": 1.0187225537148894,
+   "port_response": 1.0187209962650945,
+   "deviation": -1.528826263030858e-06
+  },
+  {
+   "generator": "RES-NC",
+   "probe": -14,
+   "target": 1000010010,
+   "energy_GeV": 0.63193,
+   "native_response": 0.9925837228382663,
+   "port_response": 0.992523672280834,
+   "deviation": -6.049923653850264e-05
+  },
+  {
+   "generator": "RES-NC",
+   "probe": -14,
+   "target": 1000010010,
+   "energy_GeV": 0.97323,
+   "native_response": 1.0041204222451778,
+   "port_response": 1.0043780955180972,
+   "deviation": 0.00025661590702763526
+  },
+  {
+   "generator": "RES-NC",
+   "probe": -14,
+   "target": 1000010010,
+   "energy_GeV": 1.86008,
+   "native_response": 1.0405802476551547,
+   "port_response": 1.0411796934307231,
+   "deviation": 0.0005760687625191441
+  },
+  {
+   "generator": "RES-NC",
+   "probe": -14,
+   "target": 1000010010,
+   "energy_GeV": 5.47513,
+   "native_response": 1.0620787105701204,
+   "port_response": 1.0620899191518407,
+   "deviation": 1.0553437903126905e-05
+  },
+  {
+   "generator": "RES-NC",
+   "probe": -14,
+   "target": 1000010010,
+   "energy_GeV": 8.43218,
+   "native_response": 1.0630934228793265,
+   "port_response": 1.0631146657890043,
+   "deviation": 1.998216640286543e-05
+  },
+  {
+   "generator": "RES-NC",
+   "probe": -14,
+   "target": 1000010010,
+   "energy_GeV": 16.11601,
+   "native_response": 1.0637636447496102,
+   "port_response": 1.063766059511303,
+   "deviation": 2.2700171271594627e-06
+  },
+  {
+   "generator": "COH-CC-PION",
+   "probe": 14,
+   "target": 1000060120,
+   "energy_GeV": 0.743,
+   "native_response": 0.9383136123032291,
+   "port_response": 0.9383135576282358,
+   "deviation": -5.8269423508505724e-08
+  },
+  {
+   "generator": "COH-CC-PION",
+   "probe": 14,
+   "target": 1000060120,
+   "energy_GeV": 1.07123,
+   "native_response": 0.9400279040131949,
+   "port_response": 0.9400316924486107,
+   "deviation": 4.030130807519683e-06
+  },
+  {
+   "generator": "COH-CC-PION",
+   "probe": 14,
+   "target": 1000060120,
+   "energy_GeV": 1.85449,
+   "native_response": 0.9488362431831154,
+   "port_response": 0.9488355829114101,
+   "deviation": -6.958752999386419e-07
+  },
+  {
+   "generator": "COH-CC-PION",
+   "probe": 14,
+   "target": 1000060120,
+   "energy_GeV": 4.62868,
+   "native_response": 0.9655733744542251,
+   "port_response": 0.9655819239891026,
+   "deviation": 8.854360635579539e-06
+  },
+  {
+   "generator": "COH-CC-PION",
+   "probe": 14,
+   "target": 1000060120,
+   "energy_GeV": 8.01303,
+   "native_response": 0.9749377640949285,
+   "port_response": 0.9749411398344673,
+   "deviation": 3.462517981223101e-06
+  },
+  {
+   "generator": "COH-CC-PION",
+   "probe": 14,
+   "target": 1000060120,
+   "energy_GeV": 13.87192,
+   "native_response": 0.9835596793658135,
+   "port_response": 0.9835617841879375,
+   "deviation": 2.140004483841551e-06
+  },
+  {
+   "generator": "COH-NC-PION",
+   "probe": 14,
+   "target": 1000060120,
+   "energy_GeV": 0.743,
+   "native_response": 0.9466813797164962,
+   "port_response": 0.9466016543543488,
+   "deviation": -8.42156229704516e-05
+  },
+  {
+   "generator": "COH-NC-PION",
+   "probe": 14,
+   "target": 1000060120,
+   "energy_GeV": 1.07123,
+   "native_response": 0.9463190077481818,
+   "port_response": 0.9462513021606634,
+   "deviation": -7.154626184613377e-05
+  },
+  {
+   "generator": "COH-NC-PION",
+   "probe": 14,
+   "target": 1000060120,
+   "energy_GeV": 1.85449,
+   "native_response": 0.9525634571194819,
+   "port_response": 0.9525217757388217,
+   "deviation": -4.375706452797168e-05
+  },
+  {
+   "generator": "COH-NC-PION",
+   "probe": 14,
+   "target": 1000060120,
+   "energy_GeV": 4.62868,
+   "native_response": 0.9670133659999111,
+   "port_response": 0.9670146309306972,
+   "deviation": 1.3080799403653032e-06
+  },
+  {
+   "generator": "COH-NC-PION",
+   "probe": 14,
+   "target": 1000060120,
+   "energy_GeV": 8.01303,
+   "native_response": 0.9756558375611925,
+   "port_response": 0.9756668843021995,
+   "deviation": 1.1322374736888463e-05
+  },
+  {
+   "generator": "COH-NC-PION",
+   "probe": 14,
+   "target": 1000060120,
+   "energy_GeV": 13.87192,
+   "native_response": 0.9838748691877295,
+   "port_response": 0.9838790293856449,
+   "deviation": 4.2283811139132155e-06
+  },
+  {
+   "generator": "COH-CC-PION",
+   "probe": -14,
+   "target": 1000060120,
+   "energy_GeV": 0.743,
+   "native_response": 0.9383136123032291,
+   "port_response": 0.9383135576282358,
+   "deviation": -5.8269423508505724e-08
+  },
+  {
+   "generator": "COH-CC-PION",
+   "probe": -14,
+   "target": 1000060120,
+   "energy_GeV": 1.07123,
+   "native_response": 0.9400279040131949,
+   "port_response": 0.9400316924486107,
+   "deviation": 4.030130807519683e-06
+  },
+  {
+   "generator": "COH-CC-PION",
+   "probe": -14,
+   "target": 1000060120,
+   "energy_GeV": 1.85449,
+   "native_response": 0.9488362431831154,
+   "port_response": 0.9488355829114101,
+   "deviation": -6.958752999386419e-07
+  },
+  {
+   "generator": "COH-CC-PION",
+   "probe": -14,
+   "target": 1000060120,
+   "energy_GeV": 4.62868,
+   "native_response": 0.9655733744542251,
+   "port_response": 0.9655819239891026,
+   "deviation": 8.854360635579539e-06
+  },
+  {
+   "generator": "COH-CC-PION",
+   "probe": -14,
+   "target": 1000060120,
+   "energy_GeV": 8.01303,
+   "native_response": 0.9749377640949285,
+   "port_response": 0.9749411398344673,
+   "deviation": 3.462517981223101e-06
+  },
+  {
+   "generator": "COH-CC-PION",
+   "probe": -14,
+   "target": 1000060120,
+   "energy_GeV": 13.87192,
+   "native_response": 0.9835596793658135,
+   "port_response": 0.9835617841879375,
+   "deviation": 2.140004483841551e-06
+  },
+  {
+   "generator": "COH-NC-PION",
+   "probe": -14,
+   "target": 1000060120,
+   "energy_GeV": 0.743,
+   "native_response": 0.9466813797164962,
+   "port_response": 0.9466016543543488,
+   "deviation": -8.42156229704516e-05
+  },
+  {
+   "generator": "COH-NC-PION",
+   "probe": -14,
+   "target": 1000060120,
+   "energy_GeV": 1.07123,
+   "native_response": 0.9463190077481818,
+   "port_response": 0.9462513021606634,
+   "deviation": -7.154626184613377e-05
+  },
+  {
+   "generator": "COH-NC-PION",
+   "probe": -14,
+   "target": 1000060120,
+   "energy_GeV": 1.85449,
+   "native_response": 0.9525634571194819,
+   "port_response": 0.9525217757388217,
+   "deviation": -4.375706452797168e-05
+  },
+  {
+   "generator": "COH-NC-PION",
+   "probe": -14,
+   "target": 1000060120,
+   "energy_GeV": 4.62868,
+   "native_response": 0.9670133659999111,
+   "port_response": 0.9670146309306972,
+   "deviation": 1.3080799403653032e-06
+  },
+  {
+   "generator": "COH-NC-PION",
+   "probe": -14,
+   "target": 1000060120,
+   "energy_GeV": 8.01303,
+   "native_response": 0.9756558375611925,
+   "port_response": 0.9756668843021995,
+   "deviation": 1.1322374736888463e-05
+  },
+  {
+   "generator": "COH-NC-PION",
+   "probe": -14,
+   "target": 1000060120,
+   "energy_GeV": 13.87192,
+   "native_response": 0.9838748691877295,
+   "port_response": 0.9838790293856449,
+   "deviation": 4.2283811139132155e-06
+  }
+ ]
+}

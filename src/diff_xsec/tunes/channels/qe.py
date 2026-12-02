@@ -275,14 +275,36 @@ def _build_cc(tune, probe, target, accuracy, *, rule=None):
             do_rpa=bool(settings.get("RPA", True)), do_coulomb=bool(settings.get("Coulomb", True)),
             coulomb_rmax_mode=settings.get("RmaxMode", "VertexGenerator"))
 
-        def point(values, energy, **bins):
-            ff = {key: values[names[key]] for key in ff_keys}
+        def controls_of(values):
             r0 = values[names["NUCL-R0"]]
             scale = values[names["CoulombScale"]] if "CoulombScale" in names else 1.
-            controls = nieves.Controls(r0, values[cutoff_name], nuclear_coulomb.Parameters(r0, scale, ALPHA, HBARC))
+            return nieves.Controls(r0, values[cutoff_name], nuclear_coulomb.Parameters(r0, scale, ALPHA, HBARC))
+
+        def point(values, energy, **bins):
+            ff = {key: values[names[key]] for key in ff_keys}
             live = nuclear_map.with_xml(child, {key: values[names[key]] for key in nuclear_keys})
-            return nieves.integral(ff, state, spec, energy, config=config_flags, controls=controls,
+            return nieves.integral(ff, state, spec, energy, config=config_flags, controls=controls_of(values),
                                    rule=orders, child=live, radial_panels=panels, **bins, **physics).values[0]
+
+        # GENIE's event convention (QELEventGenerator): the vertex radius is drawn first (VertexGenerator, by the
+        # density) and kept, and only the nucleon momentum and the lepton angles are thrown again in the
+        # accept-reject loop, so every radius gives one event. The event spectrum is sigma times the vertex average
+        # of each radius's normalised spectrum, sum_r w_r bin_r / sigma_r; the plain average sum_r w_r bin_r (the
+        # NewQELXSec integral with the bin as limits, spectrum_bins_raw) also weights a radius by its cross section.
+        def vertex_weights(values):
+            return nieves.generated_vertex_rule(child, controls_of(values), config_flags, orders, NUCLEON_MASS[hit],
+                                                radial_panels=panels).weights
+
+        radii = int(vertex_weights({name: jnp.asarray(value, jnp.float64) for name, value in nominal.items()}).shape[0])
+
+        def radial(values, energy, **bins):
+            """Each vertex radius's term of the integral (its weight times its value), shape (radii,)."""
+            return jax.lax.map(lambda i: point(values, energy, _radial_part=(i, 1), **bins), jnp.arange(radii))
+
+        radial_total = jax.jit(radial)
+        radial_bin = jax.jit(lambda values, energy, bounds: radial(values, energy, energy_bin=(bounds[0], bounds[1]),
+                                                                  cosine_bin=(bounds[2], bounds[3])))
+        weights_of = jax.jit(vertex_weights)
 
     kernel = jax.jit(point)
     run = _energy_loop(kernel)
@@ -295,21 +317,61 @@ def _build_cc(tune, probe, target, accuracy, *, rule=None):
     in_bin = jax.jit(lambda values, energy, bounds: point(values, energy, energy_bin=(bounds[0], bounds[1]),
                                                            cosine_bin=(bounds[2], bounds[3])))
 
-    def spectrum_bins(parameters, energy, eprime_edges, cosine_edges):
-        values = {name: jnp.asarray(parameters[name], dtype=jnp.float64) for name in nominal}
-        energy = jnp.asarray(energy, dtype=jnp.float64)
-        e_edges, c_edges = jnp.asarray(eprime_edges, jnp.float64), jnp.asarray(cosine_edges, jnp.float64)
-        return jnp.stack([jnp.stack([in_bin(values, energy, jnp.stack([e_edges[i], e_edges[i + 1], c_edges[j], c_edges[j + 1]]))
-                                     for j in range(c_edges.shape[0] - 1)]) for i in range(e_edges.shape[0] - 1)])
+    def grid(eprime_edges, cosine_edges):
+        """The (n_E' x n_cos, 4) regions of a grid of bins, E' major."""
+        e, c = jnp.asarray(eprime_edges, jnp.float64), jnp.asarray(cosine_edges, jnp.float64)
+        e_lo, c_lo = jnp.meshgrid(e[:-1], c[:-1], indexing="ij")
+        e_hi, c_hi = jnp.meshgrid(e[1:], c[1:], indexing="ij")
+        return jnp.stack([e_lo.ravel(), e_hi.ravel(), c_lo.ravel(), c_hi.ravel()], axis=1)
+
+    def values_of(parameters):
+        return {name: jnp.asarray(parameters[name], dtype=jnp.float64) for name in nominal}
+
+    def spectrum_regions_raw(parameters, energy, regions):
+        values, energy, regions = values_of(parameters), jnp.asarray(energy, jnp.float64), jnp.asarray(regions, jnp.float64)
+        return jnp.stack([in_bin(values, energy, regions[k]) for k in range(regions.shape[0])])
+
+    def spectrum_bins_raw(parameters, energy, eprime_edges, cosine_edges):
+        shape = (jnp.shape(eprime_edges)[0] - 1, jnp.shape(cosine_edges)[0] - 1)
+        return spectrum_regions_raw(parameters, energy, grid(eprime_edges, cosine_edges)).reshape(shape)
+
+    spectrum_regions, spectrum_bins = spectrum_regions_raw, spectrum_bins_raw
+    if a > 1:
+        def spectrum_regions(parameters, energy, regions):
+            values, energy = values_of(parameters), jnp.asarray(energy, dtype=jnp.float64)
+            try:
+                above = bool(energy > values[cutoff_name])
+            except jax.errors.ConcretizationTypeError as error:
+                raise ValueError("QEL-CC event bins need a concrete beam energy and cutoff") from error
+            if above:           # one nucleon at rest at the centre: one state, the event spectrum is the plain one
+                return spectrum_regions_raw(parameters, energy, regions)
+            regions = jnp.asarray(regions, jnp.float64)
+            # the per-radius totals, once for all the regions of this energy
+            terms, w = radial_total(values, energy), weights_of(values)
+            # sum_r w_r bin_r / sigma_r times sigma, with each radius's term w_r bin_r: factor_r = sigma w_r / (w_r sigma_r) / sum w
+            factor = jnp.where(terms > 0, jnp.sum(terms) * w / jnp.where(terms > 0, terms, 1.) / jnp.sum(w), 0.)
+            return jnp.stack([jnp.dot(factor, radial_bin(values, energy, regions[k])) for k in range(regions.shape[0])])
+
+        def spectrum_bins(parameters, energy, eprime_edges, cosine_edges):
+            shape = (jnp.shape(eprime_edges)[0] - 1, jnp.shape(cosine_edges)[0] - 1)
+            return spectrum_regions(parameters, energy, grid(eprime_edges, cosine_edges)).reshape(shape)
 
     notes.append("Spectrum: bin integrals only (spectrum_bins). The nucleon average of the total, with the bin in "
                  "lepton energy and cosine as integration limits; a free nucleon or a nucleon at rest above the "
                  "cutoff gives the elastic line's share of each bin.")
+    if a > 1:
+        notes.append("Spectrum on a nucleus in GENIE's event convention: QELEventGenerator keeps the vertex radius drawn by "
+                     "the density and rethrows only the nucleon momentum and the lepton angles, so each radius's spectrum "
+                     "enters normalised: sigma x sum_r w_r bin_r / sigma_r (spectrum_bins). spectrum_bins_raw is the "
+                     "plain average sum_r w_r bin_r, in which a radius also counts by its cross section; the two have "
+                     "the same plane integral, sigma.")
     if a == 1 and neutrino:
         notes.append("Spectrum on a free neutron: the lepton takes up to M_n - M_p (1.3 MeV) more than the beam energy. "
                      "Bins that stop at E' = E leave out the most forward part, 0.5% of the muon-neutrino total at 1 GeV.")
     return Channel(name="QEL-CC", probe=probe, target=target, algorithm=owner, parameters=nominal,
-                   sigma=sigma, differentiable=tuple(differentiable), notes=tuple(notes), spectrum_bins=spectrum_bins)
+                   sigma=sigma, differentiable=tuple(differentiable), notes=tuple(notes), spectrum_bins=spectrum_bins,
+                   spectrum_bins_raw=spectrum_bins_raw if a > 1 else None, spectrum_regions=spectrum_regions,
+                   spectrum_regions_raw=spectrum_regions_raw if a > 1 else None)
 
 
 # ---------------------------------------------------------------- QEL-NC

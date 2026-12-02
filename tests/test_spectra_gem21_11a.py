@@ -10,6 +10,7 @@ validation/gem21_11a/scanner_spectra.json (nb per GeV per unit cosine).
 Run through the memory guard:
     scripts/memguard.py --limit-gb 6 --timeout 900 -- .venv/bin/python -m pytest tests/test_spectra_gem21_11a.py -q -p no:warnings
 """
+import dataclasses
 import gc
 import json
 import os
@@ -26,9 +27,21 @@ jax.config.update("jax_enable_x64", True)
 from diff_xsec.models import dis_join, inelastic_bound, inelastic_fold, nuclear_c12, res_em  # noqa: E402
 from diff_xsec.models.tensor_em import GEV2_TO_NB  # noqa: E402
 from diff_xsec.observables import inelastic_c12  # noqa: E402
-from diff_xsec.tunes import Unsupported, build_channel, build_tune, resolve_tune  # noqa: E402
+from diff_xsec.tunes import Unsupported, build_channel as _build_channel, build_tune, resolve_tune  # noqa: E402
 from diff_xsec.tunes.channels import dis_kno_em  # noqa: E402
 from diff_xsec.tunes.resolve import DEFAULT_CONFIG_ROOT  # noqa: E402
+
+
+def build_channel(*args, **kwargs):
+    """The channel in the raw convention: its ``spectrum`` is the plain average over nuclear states, the
+    convention of the scanner references and of the identities in this file. GENIE's event convention, which
+    ``spectrum`` is for resonance production and DIS on a nucleus (docs/OBSERVABLES.md), has
+    tests/test_spectra_event.py."""
+    channel = _build_channel(*args, **kwargs)
+    if channel is None or channel.spectrum_raw is None:
+        return channel
+    return dataclasses.replace(channel, spectrum=channel.spectrum_raw, spectrum_raw=None)
+
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 REFERENCE = ROOT / "validation/gem21_11a/scanner_spectra.json"
@@ -298,8 +311,8 @@ def test_elastic_line_on_a_free_nucleon_has_bins_only(tune, channels):
     assert np.all((bins > 0).sum(axis=0) <= 8) and (bins > 0).sum() >= 8
     model = build_tune(tune, ELECTRON, PROTON, strict=False)
     with pytest.raises(Unsupported, match="spectrum_bins"):
-        model.spectrum(energy=energy, eprime=[0.9], cosine=[0.8])
-    summed = model.spectrum_bins(energy=energy, eprime_edges=[0.6, 0.8, 1.0], cosine_edges=[0.7, 0.9])
+        model.spectrum(energy=energy, eprime=[0.9], cosine=[0.8], convention="raw")
+    summed = model.spectrum_bins(energy=energy, eprime_edges=[0.6, 0.8, 1.0], cosine_edges=[0.7, 0.9], convention="raw")
     assert set(summed) == {"QEL-EM", "RES-EM", "DIS-EM"} and all(np.all(np.isfinite(v)) for v in summed.values())
 
 
@@ -353,15 +366,15 @@ def test_whole_tune_spectrum(tune):
     model = build_tune(tune, ELECTRON, C12, strict=False)
     energy, cosine = K2
     eprime = np.asarray([0.5137, 0.7137, 0.9337])
-    parts = model.spectrum(energy=energy, eprime=eprime, cosine=np.full(3, cosine))
+    parts = model.spectrum(energy=energy, eprime=eprime, cosine=np.full(3, cosine), convention="raw")
     assert set(parts) == set(GENERATORS)
     total = sum(np.asarray(v) for v in parts.values())
     assert np.all(np.isfinite(total)) and np.all(total > 0)
     assert np.argmax(np.asarray(parts["QEL-EM"])) == 2 and np.asarray(parts["DIS-EM"])[0] > np.asarray(parts["DIS-EM"])[2]
     # Wcut reaches RES and DIS and nothing else; the scale of one channel is that channel.
-    tangent = np.asarray(model.spectrum_jvp({"MEC-EM-XSecScale": 1.0}, energy=energy, eprime=eprime, cosine=np.full(3, cosine)))
+    tangent = np.asarray(model.spectrum_jvp({"MEC-EM-XSecScale": 1.0}, energy=energy, eprime=eprime, cosine=np.full(3, cosine), convention="raw"))
     assert np.allclose(tangent, np.asarray(parts["MEC-EM"]), rtol=1e-12)
-    bins = model.spectrum_bins(energy=energy, eprime_edges=[0.85, 0.95], cosine_edges=[0.75, 0.80], order=4)
+    bins = model.spectrum_bins(energy=energy, eprime_edges=[0.85, 0.95], cosine_edges=[0.75, 0.80], order=4, convention="raw")
     assert all(np.asarray(v).shape == (1, 1) for v in bins.values()) and float(bins["QEL-EM"][0, 0]) > 0
     del model
     jax.clear_caches()

@@ -322,17 +322,32 @@ def build(tune, generator, probe, target, *, accuracy=1e-3, _scanner=None):
                           else fermi_fixed[i] for i in (0, 1))
         return p, counts, fermi
 
-    spectrum, spectrum_notes = res_fold.spectrum(
+    def species_totals(parameters, energy):
+        """The total of each struck species (its nucleons counted) at one beam energy: what GENIE's splines add up to."""
+        p, counts, fermi = inputs(parameters)
+        chunk = jnp.full((CHUNK,), energy)
+        out = []
+        for hit, count, active in species:
+            if pauli or rein_sehgal:
+                out.append(_blocked_total(current, probe, hit, a, z, ion, parametrized, active, profile, counts, constants,
+                                          orders, **nuclear)(p, None if parametrized else fermi, chunk)[0])
+            else:
+                out.append(count * _free_total(current, probe, hit, active, profile, counts, constants, orders)(p, chunk)[0])
+        return jnp.stack(out)
+
+    spectrum_raw, spectrum_event, spectrum_notes = res_fold.spectrum(
         tune, generator, probe, target, current=current, species=species, profile=profile, constants=constants,
         inputs=inputs, accuracy=accuracy, scanner=_scanner, family="RS" if rein_sehgal else "BSKLN",
-        tau=nuclear.get("tau"))
+        tau=nuclear.get("tau"), totals=species_totals if _scanner is None else None)    # a scanner fold is the state average only
+    spectrum = spectrum_raw if spectrum_event is None else spectrum_event
     notes.extend(spectrum_notes)
     if pauli and spectrum is not None:
         notes.append("Spectrum: the Pauli factor multiplies the density of each nuclear state, as GENIE's XSec applies "
                      "it on a moved nucleon. No mainstream tune uses it; switched on in an XML overlay it follows the "
                      "scanner (validation/g18_01a/spectra_summary.json).")
     return Channel(name=generator, probe=probe, target=target, algorithm=owner, parameters=nominal,
-                   sigma=sigma, differentiable=tuple(nominal), notes=tuple(notes), spectrum=spectrum)
+                   sigma=sigma, differentiable=tuple(nominal), notes=tuple(notes), spectrum=spectrum,
+                   spectrum_raw=None if spectrum_event is None else spectrum_raw)
 
 
 def build_scanner_fold(tune, generator, probe, target, *, accuracy=1e-3, binding="shell"):

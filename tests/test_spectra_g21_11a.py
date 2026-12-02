@@ -17,6 +17,7 @@ below 1% raise Unsupported as in G18_10a.
 Run through the memory guard:
     scripts/memguard.py --limit-gb 6 --timeout 900 -- .venv/bin/python -m pytest tests/test_spectra_g21_11a.py -q -p no:warnings
 """
+import dataclasses
 import gc
 import json
 import pathlib
@@ -29,9 +30,21 @@ jax.config.update("jax_enable_x64", True)
 
 from diff_xsec.models import inelastic_fold  # noqa: E402
 from diff_xsec.models.tensor_em import GEV2_TO_NB  # noqa: E402
-from diff_xsec.tunes import build_channel, build_tune, resolve_tune  # noqa: E402
+from diff_xsec.tunes import build_channel as _build_channel, build_tune, resolve_tune  # noqa: E402
 from diff_xsec.tunes.channels import fold_local_fgm, mec_empirical_fold  # noqa: E402
 from diff_xsec.tunes.resolve import DEFAULT_CONFIG_ROOT  # noqa: E402
+
+
+def build_channel(*args, **kwargs):
+    """The channel in the raw convention: its ``spectrum`` is the plain average over nuclear states, the
+    convention of the scanner references and of the identities in this file. GENIE's event convention, which
+    ``spectrum`` is for resonance production and DIS on a nucleus (docs/OBSERVABLES.md), has
+    tests/test_spectra_event.py."""
+    channel = _build_channel(*args, **kwargs)
+    if channel is None or channel.spectrum_raw is None:
+        return channel
+    return dataclasses.replace(channel, spectrum=channel.spectrum_raw, spectrum_raw=None)
+
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 REFERENCE = ROOT / "validation/g21_11a/scanner_spectra.json"
@@ -302,13 +315,13 @@ def test_whole_tune_bins_are_the_sum_of_the_channels(probe, target, tune):
     model = build_tune(tune, probe, target)
     assert not model.unsupported and set(model.channels) | set(model.absent) == set(tune.generators("Default"))
     energy, e_edges, c_edges = 3.0, np.asarray([1.0, 2.0, 2.9]), np.asarray([0.8, 1.0])
-    bins = model.spectrum_bins(energy=energy, eprime_edges=e_edges, cosine_edges=c_edges, order=2)
+    bins = model.spectrum_bins(energy=energy, eprime_edges=e_edges, cosine_edges=c_edges, order=2, convention="raw")
     assert set(bins) == set(model.channels) and len(bins) >= 11
     for name, channel in model.channels.items():
         values = np.asarray(bins[name])
         assert values.shape == (2, 1) and np.all(np.isfinite(values)) and np.all(values >= 0), name
         if channel.spectrum_bins is not None:
-            assert np.array_equal(values, np.asarray(channel.spectrum_bins(dict(channel.parameters), energy, e_edges, c_edges))), name
+            assert np.array_equal(values, np.asarray((channel.spectrum_bins_raw or channel.spectrum_bins)(dict(channel.parameters), energy, e_edges, c_edges))), name
     assert np.all(sum(np.asarray(v) for v in bins.values()) > 0)
     del model
     jax.clear_caches()
@@ -320,13 +333,13 @@ def test_tune_spectrum_of_the_point_density_channels(tune):
     built = ("QEL-CC", "MEC-CC", "COH-CC-PION")
     model = build_tune(tune, NUMU, C12, generators=built)
     eprime, cosine = np.asarray([0.55, 0.70, 0.85, 1.2, 0.05]), np.asarray([0.8, 0.8, 0.8, 0.8, 0.8])
-    parts = model.spectrum(energy=1.0, eprime=eprime, cosine=cosine)
+    parts = model.spectrum(energy=1.0, eprime=eprime, cosine=cosine, convention="raw")
     assert set(parts) == set(built)
     for name, values in parts.items():
         values = np.asarray(values)
         assert np.all(np.isfinite(values)) and np.all(values >= 0) and np.all(values[3:] == 0), name
     assert np.argmax(np.asarray(parts["QEL-CC"])) == 2 and np.asarray(parts["MEC-CC"])[1] > 0
-    tangent = np.asarray(model.spectrum_jvp({"QEL-CC-XSecScale": 1.0}, energy=1.0, eprime=eprime, cosine=cosine))
+    tangent = np.asarray(model.spectrum_jvp({"QEL-CC-XSecScale": 1.0}, energy=1.0, eprime=eprime, cosine=cosine, convention="raw"))
     assert np.allclose(tangent, np.asarray(parts["QEL-CC"]), rtol=1e-12)
-    bins = model.spectrum_bins(energy=1.0, eprime_edges=[0.6, 0.8, 0.95], cosine_edges=[0.7, 0.9], order=6)
+    bins = model.spectrum_bins(energy=1.0, eprime_edges=[0.6, 0.8, 0.95], cosine_edges=[0.7, 0.9], order=6, convention="raw")
     assert all(np.asarray(v).shape == (2, 1) for v in bins.values()) and float(bins["QEL-CC"][0, 0]) > 0

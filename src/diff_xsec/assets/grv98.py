@@ -106,6 +106,43 @@ def effective_q2(grid,q2):
     return jnp.minimum(jnp.where(q2<=.8,.80001,q2),grid.q2[-1])
 
 
+Q2_FLOOR_BRANCH=.8
+
+
+@jax.custom_jvp
+def floor_on_smooth_branch(q2_floor):
+    """A lower limit of the Q2 the PDFs are read at (PDF-Q2min), for differentiation.
+
+    ``evaluate`` reads every Q2 <= 0.8 GeV^2 at 0.80001, as GENIE does: below and at 0.8 the PDFs do not
+    depend on the limit, above it they do, and the value steps at 0.8 (0.80001 gives the prediction of 0.8).
+    The value passes through unchanged. The derivative is that of the branch above 0.8; at or below 0.8 a
+    derivative with respect to the limit is NaN, not the zero of the constant branch, because no two-sided
+    derivative exists there. Derivatives with respect to anything else are untouched.
+
+    ``evaluate`` selects the constant 0.80001 with ``where``, which drops the tangent of the limit and with it
+    this NaN: multiply the result by ``one_on_smooth_branch`` of the same limit to carry it to the output."""
+    return q2_floor
+
+
+@floor_on_smooth_branch.defjvp
+def _floor_on_smooth_branch_jvp(primals,tangents):
+    (q2_floor,),(rate,)=primals,tangents
+    return q2_floor,jnp.where(q2_floor>Q2_FLOOR_BRANCH,rate,jnp.where(rate!=0,jnp.nan,0.))
+
+
+@jax.custom_jvp
+def one_on_smooth_branch(q2_floor):
+    """One, with no derivative above 0.8 GeV^2 and a NaN derivative with respect to the limit at or below it
+    (see ``floor_on_smooth_branch``): a factor that marks every result built with that limit."""
+    return jnp.ones_like(q2_floor)
+
+
+@one_on_smooth_branch.defjvp
+def _one_on_smooth_branch_jvp(primals,tangents):
+    (q2_floor,),(rate,)=primals,tangents
+    return jnp.ones_like(q2_floor),jnp.where((q2_floor<=Q2_FLOOR_BRANCH)&(rate!=0),jnp.nan,0.)*jnp.ones_like(q2_floor)
+
+
 def diagonal_crossings(grid,q2):
     """x positions of triangle edges at this Q2; differentiable within a row."""
     q=effective_q2(grid,q2);gq=jnp.log(grid.q2)

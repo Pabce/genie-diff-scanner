@@ -1,0 +1,4585 @@
+{
+ "what": "Fits of the 250 Sealock C12 electron points (37.5 degrees; 0.961, 1.108, 1.299, 1.501 GeV) through the tune interface (GEM21_11a_00_000, diff_xsec.observables.lepton.PointSpectrum, accuracy 1e-2) against the early prepared 8-control fit (scripts/benchmark_sealock_fit.py, audit/fit-c12-2026-10-30) and the 36-control Gauss-Newton fit (docs/LONG_GAUSS_NEWTON.md).",
+ "date": "2026-12-01",
+ "machine": "Apple M5 Pro, 48 GB, CPU, float64",
+ "genie": "local reference /Users/pbarham/opt/genie-dev; no GENIE run in this comparison",
+ "data": {
+  "file": "out/student-presentation-2026-10-28/sealock-points.csv",
+  "sha256": "d1e5d99462107fd0f70e6b8c4fb79f033fab4220a1e6f124957724d164a9afce",
+  "points": 250,
+  "note": "point spectra with the tabulated random errors; no measured value is stored here"
+ },
+ "objective": "chi2 = sum over the points of ((prediction - measured)/random error)^2; diagonal errors, no covariance, no priors, no systematic errors",
+ "dof": "nu_eff of a spectrum = its points minus the leverage of the whitened Jacobian there (scripts/fit_quality.py), a local-linear allocation of the shared parameters at the saved parameter values, on the directions that keep the active bounds fixed. A diagnostic: no p-value, and no fit here claims convergence.",
+ "drivers": {
+  "fit": "scripts/sealock_tune_fit.py",
+  "plots": "scripts/plot_sealock_tune_fit.py",
+  "commands": [
+   "scripts/memguard.py --limit-gb 14 --timeout 3000 -- .venv/bin/python -u scripts/benchmark_sealock_fit.py --data out/student-presentation-2026-10-28/sealock-points.csv --tensor-dir $GENIE/data/evgen/hadron_tensors/crpa_susav2 --pdf $GENIE/data/evgen/pdfs/GRV98lo_patched.LHgrid --out out/sealock/fit/early-benchmark --steps 50",
+   "scripts/memguard.py --limit-gb 6 -- .venv/bin/python -u scripts/sealock_tune_fit.py descent --out out/sealock/fit/A-tune-raw --convention raw --steps 50 --cut-floor 1.6866359966699755",
+   "scripts/memguard.py --limit-gb 6 -- .venv/bin/python -u scripts/sealock_tune_fit.py gauss-newton --out out/sealock/fit/B-raw --convention raw --steps 40",
+   "scripts/memguard.py --limit-gb 6 --timeout 3500 -- .venv/bin/python -u scripts/sealock_tune_fit.py gauss-newton --out out/sealock/fit/C-event --convention event --steps 40"
+  ]
+ },
+ "A_like_for_like": {
+  "early_prepared": {
+   "recorded": {
+    "chi2_per_point": [
+     10.91256473102596,
+     4.534915245988643
+    ],
+    "chi2": [
+     2728.14118275649,
+     1133.7288114971607
+    ],
+    "steps": 50,
+    "loss_and_gradient_seconds": 0.007603145524626598,
+    "descent_seconds": 1.3549746646895073,
+    "preparation_seconds": [
+     129.75023037410574,
+     379.04358483402757
+    ],
+    "peak_rss_gib": 11.706436157226562,
+    "plan_gib": 7.483174726366997,
+    "parameters": {
+     "DIS-EM-XSecScale": 1.0228604360558682,
+     "NRB-EM-XSecScale": 1.0228604360558682,
+     "RES-EM-XSecScale": 1.1738489031643922,
+     "RES-Mv": 0.7607259259560669,
+     "RES-Omega": 1.0848108291441694,
+     "Wcut": 1.6943676559497247,
+     "QEL-EM-XSecScale": 0.8837231061269637,
+     "MEC-EM-XSecScale": 1.2361298723620466
+    }
+   },
+   "rerun_today": {
+    "steps_reached": 50,
+    "steps_asked": 50,
+    "ended": "The first process was killed after step 30 by scripts/memwatch.py --limit-gb 7 (its log: 9.9 GB over the 7.0 GB limit, 22:16:04). With the watchdog stopped, the same command resumed from the saved prepared points at step 30 and completed steps 31 to 50 (out/sealock/fit/early-benchmark-resume.log; 45 s, peak 6.89 GB): final chi2/N 4.534915245988643, the record's 4.534915, loss+gradient calls 9.4 to 11.4 ms (median about 10.2 ms).",
+    "identical_to_the_record_through_step": 30,
+    "final_chi2_per_point_after_resume": 4.534915245988643,
+    "resume_loss_gradient_seconds_median": 0.0102,
+    "largest_relative_chi2_difference": 0.0,
+    "largest_parameter_difference": 0.0,
+    "largest_gradient_difference": 0.0,
+    "same_line_search": true,
+    "preparation_seconds": [
+     131.47808299656026,
+     384.13099653599784
+    ],
+    "preparation_wall_seconds": 558.7537168341223,
+    "compilation_seconds": 2.0971064171753824,
+    "plan_bytes": [
+     2008767960,
+     6026229720
+    ],
+    "cut_floor": 1.6866359966699755,
+    "descent_seconds_30_steps": 0.9115575824398547,
+    "seconds_per_call_from_the_step_times": 0.009115575824398547,
+    "peak_gib_when_it_ended": 9.89,
+    "wall_seconds": [
+     564
+    ]
+   },
+   "coarse_plan_check": {
+    "note": "the recorded endpoint and the start evaluated today on the saved coarse plan (orders 4,48,8; 2.0 GB): the refined plan (6.0 GB) does not fit under the limits in force",
+    "chi2_per_point": {
+     "start": [
+      10.912565197216093,
+      10.91256473102596
+     ],
+     "step_30": [
+      4.964808033199048,
+      4.964808238067033
+     ],
+     "step_50_recorded": [
+      4.534915072321027,
+      4.534915245988643
+     ]
+    },
+    "columns": [
+     "coarse plan today",
+     "refined plan, history"
+    ],
+    "orders": [
+     4,
+     48,
+     8
+    ],
+    "assembly_seconds": 8.245189124951139,
+    "loss_and_gradient_seconds_median": 0.010559895541518927,
+    "loss_seconds_median": 0.010022812522947788,
+    "plan_bytes": 2008767960
+   },
+   "per_spectrum_at_the_recorded_endpoint": {
+    "0.961": {
+     "points": 60,
+     "chi2": 296.3688,
+     "nu_eff": 58.0631,
+     "chi2_per_nu_eff": 5.1043
+    },
+    "1.108": {
+     "points": 61,
+     "chi2": 162.9334,
+     "nu_eff": 59.3553,
+     "chi2_per_nu_eff": 2.7451
+    },
+    "1.299": {
+     "points": 65,
+     "chi2": 144.6695,
+     "nu_eff": 63.9699,
+     "chi2_per_nu_eff": 2.2615
+    },
+    "1.501": {
+     "points": 64,
+     "chi2": 529.757,
+     "nu_eff": 61.6117,
+     "chi2_per_nu_eff": 8.5983
+    }
+   },
+   "joint_at_the_recorded_endpoint": {
+    "chi2": 1133.7288,
+    "nu": 243.0,
+    "chi2_per_nu": 4.6656,
+    "rank": 7,
+    "columns": 8
+   }
+  },
+  "tune_interface": {
+   "convention": "raw",
+   "controls": [
+    "DIS-EM-XSecScale",
+    "NRB-EM-XSecScale",
+    "RES-EM-XSecScale",
+    "RES-Mv",
+    "RES-Omega",
+    "Wcut",
+    "QEL-EM-XSecScale",
+    "MEC-EM-XSecScale"
+   ],
+   "start": "nominal",
+   "coordinate_scales": [
+    0.1,
+    0.1,
+    0.1,
+    0.084,
+    0.105,
+    0.17,
+    0.1,
+    0.5
+   ],
+   "steps": 50,
+   "stop": "step_budget",
+   "chi2_per_point": [
+    10.912576083197319,
+    4.534925072778274
+   ],
+   "chi2": [
+    2728.1440207993296,
+    1133.7312681945687
+   ],
+   "parameters": {
+    "DIS-EM-XSecScale": 1.0228625309891635,
+    "NRB-EM-XSecScale": 1.0228625309891635,
+    "RES-EM-XSecScale": 1.173854825362969,
+    "RES-Mv": 0.7607271621416906,
+    "RES-Omega": 1.0848113866486575,
+    "Wcut": 1.6943101475347906,
+    "QEL-EM-XSecScale": 0.8837266599449746,
+    "MEC-EM-XSecScale": 1.2361121486133082
+   },
+   "per_spectrum": {
+    "0.961": {
+     "points": 60,
+     "chi2": 296.3433,
+     "nu_eff": 58.0646,
+     "chi2_per_nu_eff": 5.1037
+    },
+    "1.108": {
+     "points": 61,
+     "chi2": 162.9226,
+     "nu_eff": 59.3418,
+     "chi2_per_nu_eff": 2.7455
+    },
+    "1.299": {
+     "points": 65,
+     "chi2": 144.66,
+     "nu_eff": 63.9751,
+     "chi2_per_nu_eff": 2.2612
+    },
+    "1.501": {
+     "points": 64,
+     "chi2": 529.8053,
+     "nu_eff": 61.6185,
+     "chi2_per_nu_eff": 8.5982
+    }
+   },
+   "joint": {
+    "chi2": 1133.7313,
+    "nu": 243.0,
+    "chi2_per_nu": 4.6656,
+    "rank": 7,
+    "columns": 8
+   },
+   "loss_and_gradient_seconds": 4.595113646122627,
+   "loss_seconds": 1.776492582866922,
+   "first_loss_and_gradient_seconds": 8.63988050003536,
+   "build_seconds": [
+    1.9108321252278984
+   ],
+   "descent_seconds": 441.0407000002451,
+   "peak_gib": 0.92,
+   "wall_seconds": [
+    453
+   ]
+  },
+  "step_by_step": {
+   "steps_compared": 50,
+   "same_step_length_and_trials": 50,
+   "largest_relative_chi2_difference": 2.328661633921314e-05,
+   "relative_chi2_difference_at_the_end": 2.1669180345629258e-06,
+   "largest_parameter_difference_in_coordinate_scales": 0.0003382847937301559,
+   "parameter_difference_at_the_end_in_coordinate_scales": {
+    "DIS-EM-XSecScale": 2.0949332952824307e-05,
+    "NRB-EM-XSecScale": 2.0949332952824307e-05,
+    "RES-EM-XSecScale": 5.922198576868709e-05,
+    "RES-Mv": 1.4716495519561165e-05,
+    "RES-Omega": 5.309566553619794e-06,
+    "Wcut": -0.0003382847937301559,
+    "QEL-EM-XSecScale": 3.553818010870735e-05,
+    "MEC-EM-XSecScale": -3.544749747685927e-05
+   },
+   "chi2_per_point": {
+    "0": [
+     10.91256473102596,
+     10.912576083197319
+    ],
+    "1": [
+     9.045975088004688,
+     9.045892047193611
+    ],
+    "2": [
+     8.395137191701721,
+     8.395128716749769
+    ],
+    "5": [
+     6.649514111645958,
+     6.649549440759923
+    ],
+    "10": [
+     5.885082328662375,
+     5.885113622771432
+    ],
+    "20": [
+     5.334654675099854,
+     5.334680319366889
+    ],
+    "30": [
+     4.964808238067033,
+     4.964808316581528
+    ],
+    "40": [
+     4.715737510149058,
+     4.715710892018828
+    ],
+    "50": [
+     4.534915245988643,
+     4.534925072778274
+    ]
+   },
+   "columns": [
+    "early prepared, recorded",
+    "tune interface"
+   ]
+  },
+  "final_parameters": {
+   "DIS-EM-XSecScale": [
+    1.0228604360558682,
+    1.0228625309891635
+   ],
+   "NRB-EM-XSecScale": [
+    1.0228604360558682,
+    1.0228625309891635
+   ],
+   "RES-EM-XSecScale": [
+    1.1738489031643922,
+    1.173854825362969
+   ],
+   "RES-Mv": [
+    0.7607259259560669,
+    0.7607271621416906
+   ],
+   "RES-Omega": [
+    1.0848108291441694,
+    1.0848113866486575
+   ],
+   "Wcut": [
+    1.6943676559497247,
+    1.6943101475347906
+   ],
+   "QEL-EM-XSecScale": [
+    0.8837231061269637,
+    0.8837266599449746
+   ],
+   "MEC-EM-XSecScale": [
+    1.2361298723620466,
+    1.2361121486133082
+   ]
+  }
+ },
+ "reference_36_controls": {
+  "source": "docs/LONG_GAUSS_NEWTON.md, audit/long-gauss-newton-2026-10-30/safe/fit",
+  "chi2": 528.8370540748117,
+  "steps": 100,
+  "optimizer": "adaptive Gauss-Newton with profiled QE/MEC/RES normalisations, staged quadrature rules, three workers",
+  "median_step_seconds": 7.27,
+  "step_seconds_total": 1130.93,
+  "parameters": {
+   "Wcut": 2.335267203,
+   "RES-EM-XSecScale": 0.465978086275769,
+   "RES-Mv": 0.8009997574809731,
+   "RES-Omega": 1.117974650027746,
+   "MaxNWidthForN0Res": 2.0735980285280493,
+   "MaxNWidthForGNRes": 5.2144699893201825,
+   "MaxNWidthForN2Res": 2.061270145593956,
+   "DIS-EM-XSecScale": 0.7167061589589492,
+   "NRB-EM-XSecScale": 0.821848966231542,
+   "BY-A": 1.0000000161269895e-08,
+   "BY-B": 1.0000000050247593e-08,
+   "BY-CsU": 0.5726545852425721,
+   "BY-CsD": 0.7848995781327645,
+   "BY-Cv1U": 0.38423266289242103,
+   "BY-Cv2U": 0.07045680577109159,
+   "BY-Cv1D": 0.04472251979669184,
+   "BY-Cv2D": 0.774129839354325,
+   "BY-X0": 0.00782494126865996,
+   "BY-X1": 0.023624569775613696,
+   "BY-X2": 0.046118178551316384,
+   "PDF-Q2min": 1.0927355654558326,
+   "LowQ2CutoffF1F2": 0.9807914795044688,
+   "KNO-Alpha-vp": 0.591082322582878,
+   "KNO-Beta-vp": 2.258744927116626,
+   "KNO-LevyC-vp": 0.3944809611692577,
+   "DIS-HMultWgt-vp-EM-m2": 0.00014401750955989057,
+   "DIS-HMultWgt-vp-EM-m3": 0.951856150419879,
+   "KNO-Alpha-vn": -0.21108240157290598,
+   "KNO-Beta-vn": 0.9133711002901509,
+   "KNO-LevyC-vn": 5.689747135035271,
+   "DIS-HMultWgt-vn-EM-m2": 0.7988933629750362,
+   "DIS-HMultWgt-vn-EM-m3": 0.9378728195792881,
+   "QEL-EM-XSecScale": 0.9560649593506886,
+   "MEC-EM-XSecScale": 1.1061386728863793,
+   "RFG-NucRemovalE@Pdg=1000060120": 0.0012617189870569312,
+   "NUCL-R0": 1.4000000044272018
+  },
+  "per_spectrum": {
+   "0.961": {
+    "points": 60,
+    "chi2": 106.9293,
+    "nu_eff": 52.2253,
+    "chi2_per_nu_eff": 2.0475
+   },
+   "1.108": {
+    "points": 61,
+    "chi2": 88.8359,
+    "nu_eff": 53.9191,
+    "chi2_per_nu_eff": 1.6476
+   },
+   "1.299": {
+    "points": 65,
+    "chi2": 125.2975,
+    "nu_eff": 58.6058,
+    "chi2_per_nu_eff": 2.138
+   },
+   "1.501": {
+    "points": 64,
+    "chi2": 207.7743,
+    "nu_eff": 55.2498,
+    "chi2_per_nu_eff": 3.7606
+   }
+  },
+  "joint": {
+   "chi2": 528.8371,
+   "nu": 220.0,
+   "chi2_per_nu": 2.4038,
+   "rank": 30,
+   "columns": 33
+  },
+  "active_bounds": [
+   "BY-A lower",
+   "BY-B lower",
+   "GENIE AGKY legacy multiplicity-cap compatibility"
+  ]
+ },
+ "tune_interface_at_the_reference_endpoint": {
+  "reference_chi2": 528.8370540748117,
+  "not_parameters_of_the_tune_interface": {
+   "NUCL-R0": 1.4000000044272018
+  },
+  "components": [
+   "QEL-EM",
+   "MEC-EM",
+   "RES-EM",
+   "DIS-EM"
+  ],
+  "with_the_reference_PDF-Q2min": {
+   "chi2": 528.8440995227415,
+   "chi2_of_the_saved_reference_prediction": 528.8370540748117,
+   "per_spectrum_chi2": {
+    "0.961": 106.91488171199744,
+    "1.108": 88.82936666412085,
+    "1.299": 125.31013364090322,
+    "1.501": 207.78971750572006
+   },
+   "largest_component_difference_in_random_errors": {
+    "QEL-EM": 2.680117336638975e-13,
+    "MEC-EM": 6.767073673905716e-14,
+    "RES-EM": 0.0006349240516885465,
+    "DIS-EM": 0.0018949388023207297
+   },
+   "largest_total_difference_in_random_errors": 0.0018817540111907777,
+   "rms_total_difference_in_random_errors": 0.0005408144249882621
+  },
+  "with_nominal_PDF-Q2min": {
+   "chi2": 572.5241151556665,
+   "chi2_of_the_saved_reference_prediction": 528.8370540748117,
+   "per_spectrum_chi2": {
+    "0.961": 93.71856279514571,
+    "1.108": 98.95496443037537,
+    "1.299": 123.27167710801994,
+    "1.501": 256.57891082212547
+   },
+   "largest_component_difference_in_random_errors": {
+    "QEL-EM": 2.680117336638975e-13,
+    "MEC-EM": 6.767073673905716e-14,
+    "RES-EM": 0.0006349240516885465,
+    "DIS-EM": 1.2125741788181512
+   },
+   "largest_total_difference_in_random_errors": 1.212808774493792,
+   "rms_total_difference_in_random_errors": 0.4095614493832367
+  }
+ },
+ "B_full_fit_raw": {
+  "convention": "raw",
+  "controls": 34,
+  "left_out": {
+   "PDF-Q2min": "no declared derivative",
+   "NUCL-R0": "not a parameter of the tune interface"
+  },
+  "optimizer": "projected Gauss-Newton, trust region (diff_xsec.inference.gauss_newton, trust_region), identity metric, bounds and KNO domain of NativeKNOConstraints, Wcut <= 2.335267203",
+  "start": "nominal",
+  "held_at_given_values": {},
+  "steps": 40,
+  "stop": "step_budget",
+  "trials": 49,
+  "chi2": [
+   2728.1440207993296,
+   576.9583058761964
+  ],
+  "chi2_per_point": [
+   10.912576083197319,
+   2.3078332235047854
+  ],
+  "chi2_by_step": [
+   2728.144,
+   1230.5824,
+   958.3839,
+   839.3379,
+   789.7024,
+   755.8192,
+   739.8254,
+   732.5602,
+   719.236,
+   718.4561,
+   716.9992,
+   713.4815,
+   708.5828,
+   702.2113,
+   694.2349,
+   692.0335,
+   689.9437,
+   687.6776,
+   683.0358,
+   682.0344,
+   680.4483,
+   676.143,
+   674.0192,
+   671.0859,
+   668.6317,
+   666.8358,
+   665.7612,
+   665.0357,
+   663.7674,
+   662.4566,
+   660.1195,
+   656.5186,
+   651.9936,
+   642.521,
+   626.3471,
+   599.3083,
+   586.8872,
+   582.5362,
+   578.795,
+   577.7903,
+   576.9583
+  ],
+  "last_relative_decreases": [
+   0.006463820845712859,
+   0.0017389547650306007,
+   0.001441983248516983
+  ],
+  "gradient_norm": [
+   13.439530374453293,
+   0.023497133919120824
+  ],
+  "trust_radius_at_the_end": 1.0,
+  "parameters": {
+   "Wcut": 1.6442934220657934,
+   "RES-EM-XSecScale": 0.7140444438657907,
+   "RES-Mv": 0.7256083522396284,
+   "RES-Omega": 1.4863912346005972,
+   "MaxNWidthForN0Res": 4.327408017597837,
+   "MaxNWidthForGNRes": 4.802072279663822,
+   "MaxNWidthForN2Res": 2.053323076931987,
+   "DIS-EM-XSecScale": 0.7774321700009076,
+   "NRB-EM-XSecScale": 0.8297978607605151,
+   "BY-A": 1.0000000161269895e-08,
+   "BY-B": 0.010305475962725352,
+   "BY-CsU": 0.40507760075233207,
+   "BY-CsD": 0.6222015800940066,
+   "BY-Cv1U": 0.3110868324236454,
+   "BY-Cv2U": 0.17373346620288782,
+   "BY-Cv1D": 0.0036101983070201404,
+   "BY-Cv2D": 0.4973413309878734,
+   "BY-X0": -0.0005821864397690781,
+   "BY-X1": 0.04524037321378158,
+   "BY-X2": 0.07311699582494546,
+   "LowQ2CutoffF1F2": 0.9220623001655655,
+   "KNO-Alpha-vp": 0.571051932076857,
+   "KNO-Beta-vp": 2.217418075749765,
+   "KNO-LevyC-vp": 3.443501004730394,
+   "DIS-HMultWgt-vp-EM-m2": 0.05651677206615983,
+   "DIS-HMultWgt-vp-EM-m3": 1.266227284049652,
+   "KNO-Alpha-vn": -0.2106209084035783,
+   "KNO-Beta-vn": 0.9357433011731233,
+   "KNO-LevyC-vn": 5.670525699805848,
+   "DIS-HMultWgt-vn-EM-m2": 0.49260169306429674,
+   "DIS-HMultWgt-vn-EM-m3": 0.9418452005673918,
+   "QEL-EM-XSecScale": 0.9425410477424945,
+   "MEC-EM-XSecScale": 1.3503306335332639,
+   "RFG-NucRemovalE@Pdg=1000060120": 0.00010254673965175848
+  },
+  "active_bounds": [
+   "BY-A lower"
+  ],
+  "native_domain": {
+   "passed": true,
+   "minimum_margin": 87.91379135696738
+  },
+  "per_spectrum": {
+   "0.961": {
+    "points": 60,
+    "chi2": 112.2979,
+    "nu_eff": 51.065,
+    "chi2_per_nu_eff": 2.1991
+   },
+   "1.108": {
+    "points": 61,
+    "chi2": 88.6667,
+    "nu_eff": 53.5414,
+    "chi2_per_nu_eff": 1.656
+   },
+   "1.299": {
+    "points": 65,
+    "chi2": 131.1982,
+    "nu_eff": 58.003,
+    "chi2_per_nu_eff": 2.2619
+   },
+   "1.501": {
+    "points": 64,
+    "chi2": 244.7954,
+    "nu_eff": 54.3906,
+    "chi2_per_nu_eff": 4.5007
+   }
+  },
+  "joint": {
+   "chi2": 576.9583,
+   "nu": 217.0,
+   "chi2_per_nu": 2.6588,
+   "rank": 33,
+   "columns": 33
+  },
+  "value_and_jacobian_seconds": 8.929974020458758,
+  "value_seconds": 1.829355290858075,
+  "step_seconds": 11.039385688025504,
+  "first_value_and_jacobian_seconds": 12.334610417019576,
+  "step_seconds_total": 444.9393924586475,
+  "build_seconds": [
+   1.6623361250385642
+  ],
+  "invocations": 1,
+  "peak_gib": 1.07,
+  "wall_seconds": [
+   459
+  ]
+ },
+ "C_full_fit_event": {
+  "convention": "event",
+  "controls": 34,
+  "left_out": {
+   "PDF-Q2min": "no declared derivative",
+   "NUCL-R0": "not a parameter of the tune interface"
+  },
+  "optimizer": "projected Gauss-Newton, trust region (diff_xsec.inference.gauss_newton, trust_region), identity metric, bounds and KNO domain of NativeKNOConstraints, Wcut <= 2.335267203",
+  "start": "nominal",
+  "held_at_given_values": {},
+  "steps": 40,
+  "stop": "step_budget",
+  "trials": 49,
+  "chi2": [
+   2899.0949741388986,
+   638.3700232468655
+  ],
+  "chi2_per_point": [
+   11.596379896555595,
+   2.5534800929874617
+  ],
+  "chi2_by_step": [
+   2899.095,
+   1056.2562,
+   870.9629,
+   803.448,
+   764.5445,
+   738.1318,
+   722.0595,
+   714.0525,
+   705.9747,
+   693.8721,
+   679.47,
+   678.1776,
+   676.0689,
+   675.2641,
+   674.2393,
+   672.7162,
+   671.1652,
+   670.0366,
+   668.3672,
+   665.179,
+   659.1759,
+   658.8341,
+   657.8604,
+   656.2939,
+   654.2819,
+   653.0806,
+   651.4666,
+   648.7599,
+   648.2155,
+   647.519,
+   645.6875,
+   645.3139,
+   644.2183,
+   643.7508,
+   643.2553,
+   641.3782,
+   640.8707,
+   640.3849,
+   639.7466,
+   639.2079,
+   638.37
+  ],
+  "last_relative_decreases": [
+   0.00099759902136132,
+   0.0008428726686918357,
+   0.0013124900064994827
+  ],
+  "gradient_norm": [
+   19.633139183910025,
+   0.3024843779288516
+  ],
+  "trust_radius_at_the_end": 0.25,
+  "parameters": {
+   "Wcut": 1.66346156769637,
+   "RES-EM-XSecScale": 0.9765187783148225,
+   "RES-Mv": 0.7033507969663688,
+   "RES-Omega": 1.5128357677358846,
+   "MaxNWidthForN0Res": 4.874800290928217,
+   "MaxNWidthForGNRes": 4.607012094628729,
+   "MaxNWidthForN2Res": 2.0443075039256944,
+   "DIS-EM-XSecScale": 1.060009478624855,
+   "NRB-EM-XSecScale": 0.7141003246698652,
+   "BY-A": 0.38852407808202427,
+   "BY-B": 0.19098634883905793,
+   "BY-CsU": 0.370485177625389,
+   "BY-CsD": 0.6139750961493567,
+   "BY-Cv1U": 0.24633526058158978,
+   "BY-Cv2U": 0.21318682898213884,
+   "BY-Cv1D": 0.06510568356496244,
+   "BY-Cv2D": 0.39654106349505597,
+   "BY-X0": -0.0010913142872925469,
+   "BY-X1": 0.050194284064232465,
+   "BY-X2": 0.07808941387244749,
+   "LowQ2CutoffF1F2": 0.8805305015470892,
+   "KNO-Alpha-vp": 0.5186059830003303,
+   "KNO-Beta-vp": 1.628162014554582,
+   "KNO-LevyC-vp": 4.212861320231185,
+   "DIS-HMultWgt-vp-EM-m2": 0.09520463941744034,
+   "DIS-HMultWgt-vp-EM-m3": 0.9803334778662723,
+   "KNO-Alpha-vn": -0.21045203667604806,
+   "KNO-Beta-vn": 0.9510929870991027,
+   "KNO-LevyC-vn": 5.663457223533973,
+   "DIS-HMultWgt-vn-EM-m2": 0.38615997583265,
+   "DIS-HMultWgt-vn-EM-m3": 0.9444808450297464,
+   "QEL-EM-XSecScale": 0.9349250339192107,
+   "MEC-EM-XSecScale": 1.3499210762496021,
+   "RFG-NucRemovalE@Pdg=1000060120": 0.0026237746185937584
+  },
+  "active_bounds": [],
+  "native_domain": {
+   "passed": true,
+   "minimum_margin": 90.67514326133855
+  },
+  "per_spectrum": {
+   "0.961": {
+    "points": 60,
+    "chi2": 129.4752,
+    "nu_eff": 50.8856,
+    "chi2_per_nu_eff": 2.5444
+   },
+   "1.108": {
+    "points": 61,
+    "chi2": 93.5656,
+    "nu_eff": 52.8891,
+    "chi2_per_nu_eff": 1.7691
+   },
+   "1.299": {
+    "points": 65,
+    "chi2": 133.0223,
+    "nu_eff": 57.7667,
+    "chi2_per_nu_eff": 2.3028
+   },
+   "1.501": {
+    "points": 64,
+    "chi2": 282.3069,
+    "nu_eff": 54.4587,
+    "chi2_per_nu_eff": 5.1839
+   }
+  },
+  "joint": {
+   "chi2": 638.37,
+   "nu": 216.0,
+   "chi2_per_nu": 2.9554,
+   "rank": 34,
+   "columns": 34
+  },
+  "value_and_jacobian_seconds": 47.06313410401344,
+  "value_seconds": 5.093939125072211,
+  "step_seconds": 53.016461729537696,
+  "first_value_and_jacobian_seconds": 55.50725075020455,
+  "step_seconds_total": 2151.7855789980385,
+  "build_seconds": [
+   1.5965053329709917
+  ],
+  "invocations": 1,
+  "peak_gib": 3.24,
+  "wall_seconds": [
+   2210
+  ]
+ },
+ "B_from_the_reference_endpoint": {
+  "convention": "raw",
+  "controls": 34,
+  "left_out": {
+   "PDF-Q2min": "no declared derivative",
+   "NUCL-R0": "not a parameter of the tune interface"
+  },
+  "optimizer": "projected Gauss-Newton, trust region (diff_xsec.inference.gauss_newton, trust_region), identity metric, bounds and KNO domain of NativeKNOConstraints, Wcut <= 2.335267203",
+  "start": "audit/long-gauss-newton-2026-10-30/safe/fit/summary.json",
+  "held_at_given_values": {
+   "PDF-Q2min": 1.0927355654558326
+  },
+  "steps": 20,
+  "stop": "step_budget",
+  "trials": 31,
+  "chi2": [
+   528.8440995227418,
+   517.3729063864805
+  ],
+  "chi2_per_point": [
+   2.1153763980909672,
+   2.069491625545922
+  ],
+  "chi2_by_step": [
+   528.8441,
+   526.6814,
+   526.3095,
+   526.268,
+   526.2421,
+   526.2328,
+   526.2178,
+   526.1878,
+   526.1281,
+   526.0475,
+   525.8872,
+   525.5703,
+   524.9507,
+   523.7552,
+   521.5258,
+   517.7073,
+   517.6323,
+   517.5821,
+   517.5477,
+   517.4863,
+   517.3729
+  ],
+  "last_relative_decreases": [
+   6.642599798836641e-05,
+   0.00011875375357960426,
+   0.0002191156275458334
+  ],
+  "gradient_norm": [
+   0.051013746131549534,
+   0.024028578164594368
+  ],
+  "trust_radius_at_the_end": 0.25,
+  "parameters": {
+   "Wcut": 2.335267203,
+   "RES-EM-XSecScale": 0.4465258762582345,
+   "RES-Mv": 0.819210135996011,
+   "RES-Omega": 1.013168471133652,
+   "MaxNWidthForN0Res": 2.0531540265101085,
+   "MaxNWidthForGNRes": 5.416545274733142,
+   "MaxNWidthForN2Res": 2.0577012276165667,
+   "DIS-EM-XSecScale": 0.6808707476009659,
+   "NRB-EM-XSecScale": 0.7907502359334408,
+   "BY-A": 1.0000000161269895e-08,
+   "BY-B": 1.0000000050247593e-08,
+   "BY-CsU": 0.6495151600035134,
+   "BY-CsD": 0.8969931436081545,
+   "BY-Cv1U": 0.39966317738337487,
+   "BY-Cv2U": 1.0000000022492017e-08,
+   "BY-Cv1D": 0.05843938548688249,
+   "BY-Cv2D": 0.9243490642727958,
+   "BY-X0": -0.0009478361141510069,
+   "BY-X1": -0.0008270553918238374,
+   "BY-X2": 0.019172801960317974,
+   "LowQ2CutoffF1F2": 1.0187092763913868,
+   "KNO-Alpha-vp": 0.5904854937792741,
+   "KNO-Beta-vp": 2.2213817247460996,
+   "KNO-LevyC-vp": 0.36214358377617817,
+   "DIS-HMultWgt-vp-EM-m2": 1.000000000861423e-08,
+   "DIS-HMultWgt-vp-EM-m3": 0.9388938178614239,
+   "KNO-Alpha-vn": -0.21115569338868176,
+   "KNO-Beta-vn": 0.910000388622273,
+   "KNO-LevyC-vn": 5.69242300061507,
+   "DIS-HMultWgt-vn-EM-m2": 0.8967622365499923,
+   "DIS-HMultWgt-vn-EM-m3": 0.9368683473401922,
+   "QEL-EM-XSecScale": 0.9576253265230504,
+   "MEC-EM-XSecScale": 1.0498986324217066,
+   "RFG-NucRemovalE@Pdg=1000060120": 0.0023729135505046947
+  },
+  "active_bounds": [
+   "Wcut upper",
+   "BY-A lower",
+   "BY-B lower",
+   "BY-Cv2U lower",
+   "DIS-HMultWgt-vp-EM-m2 lower",
+   "GENIE AGKY legacy multiplicity-cap compatibility"
+  ],
+  "native_domain": {
+   "passed": true,
+   "minimum_margin": 82.49987148750641
+  },
+  "per_spectrum": {
+   "0.961": {
+    "points": 60,
+    "chi2": 103.8798,
+    "nu_eff": 53.0074,
+    "chi2_per_nu_eff": 1.9597
+   },
+   "1.108": {
+    "points": 61,
+    "chi2": 90.1136,
+    "nu_eff": 54.6051,
+    "chi2_per_nu_eff": 1.6503
+   },
+   "1.299": {
+    "points": 65,
+    "chi2": 124.175,
+    "nu_eff": 59.4021,
+    "chi2_per_nu_eff": 2.0904
+   },
+   "1.501": {
+    "points": 64,
+    "chi2": 199.2045,
+    "nu_eff": 55.9855,
+    "chi2_per_nu_eff": 3.5581
+   }
+  },
+  "joint": {
+   "chi2": 517.3729,
+   "nu": 223.0,
+   "chi2_per_nu": 2.3201,
+   "rank": 27,
+   "columns": 29
+  },
+  "value_and_jacobian_seconds": 8.613176437560469,
+  "value_seconds": 1.8441502085188404,
+  "step_seconds": 10.463515937444754,
+  "first_value_and_jacobian_seconds": 12.231928791152313,
+  "step_seconds_total": 209.6584380408749,
+  "build_seconds": [
+   1.6697854998055845
+  ],
+  "invocations": 1,
+  "peak_gib": 1.07,
+  "wall_seconds": [
+   224
+  ]
+ },
+ "C_from_the_reference_endpoint": {
+  "convention": "event",
+  "controls": 34,
+  "left_out": {
+   "PDF-Q2min": "no declared derivative",
+   "NUCL-R0": "not a parameter of the tune interface"
+  },
+  "optimizer": "projected Gauss-Newton, trust region (diff_xsec.inference.gauss_newton, trust_region), identity metric, bounds and KNO domain of NativeKNOConstraints, Wcut <= 2.335267203",
+  "start": "audit/long-gauss-newton-2026-10-30/safe/fit/summary.json",
+  "held_at_given_values": {
+   "PDF-Q2min": 1.0927355654558326
+  },
+  "steps": 13,
+  "stop": "chi2 fell by less than 1e-5 of itself over three accepted steps",
+  "trials": 27,
+  "chi2": [
+   2155.8467134055886,
+   521.2882911544623
+  ],
+  "chi2_per_point": [
+   8.623386853622355,
+   2.085153164617849
+  ],
+  "chi2_by_step": [
+   2155.8467,
+   595.6292,
+   555.9251,
+   530.0868,
+   528.1167,
+   525.603,
+   524.5811,
+   521.421,
+   521.2999,
+   521.296,
+   521.2884,
+   521.2883,
+   521.2883,
+   521.2883
+  ],
+  "last_relative_decreases": [
+   1.1661909992954683e-07,
+   5.8285075468374786e-08,
+   7.28535533369829e-09
+  ],
+  "gradient_norm": [
+   23.11039464095575,
+   0.03305524747066393
+  ],
+  "trust_radius_at_the_end": 0.0001220703125,
+  "parameters": {
+   "Wcut": 1.6944889547299762,
+   "RES-EM-XSecScale": 0.4295510074107608,
+   "RES-Mv": 0.8272602598774014,
+   "RES-Omega": 1.0921569147243408,
+   "MaxNWidthForN0Res": 2.185371423294371,
+   "MaxNWidthForGNRes": 5.226754252679796,
+   "MaxNWidthForN2Res": 2.0548020087145407,
+   "DIS-EM-XSecScale": 0.6744607236237359,
+   "NRB-EM-XSecScale": 0.7628105446793771,
+   "BY-A": 1.0000000161269895e-08,
+   "BY-B": 1.0000000050247593e-08,
+   "BY-CsU": 0.5816519600718353,
+   "BY-CsD": 0.7992943486941586,
+   "BY-Cv1U": 0.3884811119086972,
+   "BY-Cv2U": 0.060384188632699426,
+   "BY-Cv1D": 0.05666071630962011,
+   "BY-Cv2D": 0.7906470313371302,
+   "BY-X0": 0.007152733159296227,
+   "BY-X1": 0.02119584206872087,
+   "BY-X2": 0.043291638513271356,
+   "LowQ2CutoffF1F2": 0.9861479547381427,
+   "KNO-Alpha-vp": 0.590817526786402,
+   "KNO-Beta-vp": 2.2534320058769217,
+   "KNO-LevyC-vp": 0.4286183022536454,
+   "DIS-HMultWgt-vp-EM-m2": 1.000000000861423e-08,
+   "DIS-HMultWgt-vp-EM-m3": 0.9124981028226299,
+   "KNO-Alpha-vn": -0.21092516133830494,
+   "KNO-Beta-vn": 0.9243271655908925,
+   "KNO-LevyC-vn": 5.683212115533042,
+   "DIS-HMultWgt-vn-EM-m2": 0.8062380189622733,
+   "DIS-HMultWgt-vn-EM-m3": 0.9433930391542157,
+   "QEL-EM-XSecScale": 0.9546718251036403,
+   "MEC-EM-XSecScale": 1.1186591560896253,
+   "RFG-NucRemovalE@Pdg=1000060120": 0.001482164333523179
+  },
+  "active_bounds": [
+   "BY-A lower",
+   "BY-B lower",
+   "DIS-HMultWgt-vp-EM-m2 lower"
+  ],
+  "native_domain": {
+   "passed": true,
+   "minimum_margin": 85.53512624896318
+  },
+  "per_spectrum": {
+   "0.961": {
+    "points": 60,
+    "chi2": 102.1655,
+    "nu_eff": 52.1644,
+    "chi2_per_nu_eff": 1.9585
+   },
+   "1.108": {
+    "points": 61,
+    "chi2": 88.2178,
+    "nu_eff": 53.3523,
+    "chi2_per_nu_eff": 1.6535
+   },
+   "1.299": {
+    "points": 65,
+    "chi2": 125.9167,
+    "nu_eff": 58.7139,
+    "chi2_per_nu_eff": 2.1446
+   },
+   "1.501": {
+    "points": 64,
+    "chi2": 204.9883,
+    "nu_eff": 55.7695,
+    "chi2_per_nu_eff": 3.6756
+   }
+  },
+  "joint": {
+   "chi2": 521.2883,
+   "nu": 220.0,
+   "chi2_per_nu": 2.3695,
+   "rank": 30,
+   "columns": 31
+  },
+  "value_and_jacobian_seconds": 46.009342584060505,
+  "value_seconds": 5.027534541557543,
+  "step_seconds": 55.325019916985184,
+  "first_value_and_jacobian_seconds": 56.432864875067025,
+  "step_seconds_total": 736.2553179995157,
+  "build_seconds": [
+   1.7653720420785248
+  ],
+  "invocations": 1,
+  "peak_gib": 3.22,
+  "wall_seconds": [
+   795
+  ]
+ },
+ "B_against_the_reference": {
+  "chi2": [
+   528.8370540748117,
+   576.9583058761964
+  ],
+  "columns": [
+   "36-control reference",
+   "tune interface, raw"
+  ],
+  "parameters": {
+   "Wcut": [
+    2.335267203,
+    1.6442934220657934,
+    -4.064551652554155
+   ],
+   "RES-EM-XSecScale": [
+    0.465978086275769,
+    0.7140444438657907,
+    2.480663575900217
+   ],
+   "RES-Mv": [
+    0.8009997574809731,
+    0.7256083522396284,
+    -0.8975167290636272
+   ],
+   "RES-Omega": [
+    1.117974650027746,
+    1.4863912346005972,
+    3.5087293768842964
+   ],
+   "MaxNWidthForN0Res": [
+    2.0735980285280493,
+    4.327408017597837,
+    3.756349981782979
+   ],
+   "MaxNWidthForGNRes": [
+    5.2144699893201825,
+    4.802072279663822,
+    -1.0309942741409017
+   ],
+   "MaxNWidthForN2Res": [
+    2.061270145593956,
+    2.053323076931987,
+    -0.03973534330984574
+   ],
+   "DIS-EM-XSecScale": [
+    0.7167061589589492,
+    0.7774321700009076,
+    0.607260110419584
+   ],
+   "NRB-EM-XSecScale": [
+    0.821848966231542,
+    0.8297978607605151,
+    0.07948894528973072
+   ],
+   "BY-A": [
+    1.0000000161269895e-08,
+    1.0000000161269895e-08,
+    0.0
+   ],
+   "BY-B": [
+    1.0000000050247593e-08,
+    0.010305475962725352,
+    0.3378841299254197
+   ],
+   "BY-CsU": [
+    0.5726545852425721,
+    0.40507760075233207,
+    -4.61644585372562
+   ],
+   "BY-CsD": [
+    0.7848995781327645,
+    0.6222015800940066,
+    -2.619935556179675
+   ],
+   "BY-Cv1U": [
+    0.38423266289242103,
+    0.3110868324236454,
+    -2.513602421607411
+   ],
+   "BY-Cv2U": [
+    0.07045680577109159,
+    0.17373346620288782,
+    5.464373567819906
+   ],
+   "BY-Cv1D": [
+    0.04472251979669184,
+    0.0036101983070201404,
+    -2.035263440082757
+   ],
+   "BY-Cv2D": [
+    0.774129839354325,
+    0.4973413309878734,
+    -10.854451308488297
+   ],
+   "BY-X0": [
+    0.00782494126865996,
+    -0.0005821864397690781,
+    -0.8407127708429037
+   ],
+   "BY-X1": [
+    0.023624569775613696,
+    0.04524037321378158,
+    2.1615803438167887
+   ],
+   "BY-X2": [
+    0.046118178551316384,
+    0.07311699582494546,
+    2.6998817273629077
+   ],
+   "LowQ2CutoffF1F2": [
+    0.9807914795044688,
+    0.9220623001655655,
+    -0.7341147417362913
+   ],
+   "KNO-Alpha-vp": [
+    0.591082322582878,
+    0.571051932076857,
+    -0.5007597626505239
+   ],
+   "KNO-Beta-vp": [
+    2.258744927116626,
+    2.217418075749765,
+    -0.2910341645553575
+   ],
+   "KNO-LevyC-vp": [
+    0.3944809611692577,
+    3.443501004730394,
+    3.8449180877189613
+   ],
+   "DIS-HMultWgt-vp-EM-m2": [
+    0.00014401750955989057,
+    0.05651677206615983,
+    5.637275455659992
+   ],
+   "DIS-HMultWgt-vp-EM-m3": [
+    0.951856150419879,
+    1.266227284049652,
+    3.14371133629773
+   ],
+   "KNO-Alpha-vn": [
+    -0.21108240157290598,
+    -0.2106209084035783,
+    0.02307465846638351
+   ],
+   "KNO-Beta-vn": [
+    0.9133711002901509,
+    0.9357433011731233,
+    0.1575507104434678
+   ],
+   "KNO-LevyC-vn": [
+    5.689747135035271,
+    5.670525699805848,
+    -0.03682267285329926
+   ],
+   "DIS-HMultWgt-vn-EM-m2": [
+    0.7988933629750362,
+    0.49260169306429674,
+    -10.209722330357982
+   ],
+   "DIS-HMultWgt-vn-EM-m3": [
+    0.9378728195792881,
+    0.9418452005673918,
+    0.039723809881037075
+   ],
+   "QEL-EM-XSecScale": [
+    0.9560649593506886,
+    0.9425410477424945,
+    -0.13523911608194106
+   ],
+   "MEC-EM-XSecScale": [
+    1.1061386728863793,
+    1.3503306335332639,
+    0.48838392129376906
+   ],
+   "RFG-NucRemovalE@Pdg=1000060120": [
+    0.0012617189870569312,
+    0.00010254673965175848,
+    -0.5795861237025863
+   ]
+  },
+  "parameter_columns": [
+   "reference",
+   "tune interface",
+   "difference in coordinate scales"
+  ],
+  "reference_only": {
+   "PDF-Q2min": 1.0927355654558326,
+   "NUCL-R0": 1.4000000044272018
+  }
+ },
+ "B_from_the_reference_endpoint_against_the_reference": {
+  "chi2": [
+   528.8370540748117,
+   517.3729063864805
+  ],
+  "columns": [
+   "36-control reference",
+   "tune interface, raw"
+  ],
+  "parameters": {
+   "Wcut": [
+    2.335267203,
+    2.335267203,
+    0.0
+   ],
+   "RES-EM-XSecScale": [
+    0.465978086275769,
+    0.4465258762582345,
+    -0.194522100175345
+   ],
+   "RES-Mv": [
+    0.8009997574809731,
+    0.819210135996011,
+    0.21679022041711818
+   ],
+   "RES-Omega": [
+    1.117974650027746,
+    1.013168471133652,
+    -0.9981540847056587
+   ],
+   "MaxNWidthForN0Res": [
+    2.0735980285280493,
+    2.0531540265101085,
+    -0.03407333669656805
+   ],
+   "MaxNWidthForGNRes": [
+    5.2144699893201825,
+    5.416545274733142,
+    0.5051882135323993
+   ],
+   "MaxNWidthForN2Res": [
+    2.061270145593956,
+    2.0577012276165667,
+    -0.01784458988694615
+   ],
+   "DIS-EM-XSecScale": [
+    0.7167061589589492,
+    0.6808707476009659,
+    -0.35835411357983293
+   ],
+   "NRB-EM-XSecScale": [
+    0.821848966231542,
+    0.7907502359334408,
+    -0.31098730298101174
+   ],
+   "BY-A": [
+    1.0000000161269895e-08,
+    1.0000000161269895e-08,
+    0.0
+   ],
+   "BY-B": [
+    1.0000000050247593e-08,
+    1.0000000050247593e-08,
+    0.0
+   ],
+   "BY-CsU": [
+    0.5726545852425721,
+    0.6495151600035134,
+    2.117371205535574
+   ],
+   "BY-CsD": [
+    0.7848995781327645,
+    0.8969931436081545,
+    1.8050493635328513
+   ],
+   "BY-Cv1U": [
+    0.38423266289242103,
+    0.39966317738337487,
+    0.5302582299296852
+   ],
+   "BY-Cv2U": [
+    0.07045680577109159,
+    1.0000000022492017e-08,
+    -3.727872792121247
+   ],
+   "BY-Cv1D": [
+    0.04472251979669184,
+    0.05843938548688249,
+    0.6790527569401311
+   ],
+   "BY-Cv2D": [
+    0.774129839354325,
+    0.9243490642727958,
+    5.890949996802777
+   ],
+   "BY-X0": [
+    0.00782494126865996,
+    -0.0009478361141510069,
+    -0.8772777382810968
+   ],
+   "BY-X1": [
+    0.023624569775613696,
+    -0.0008270553918238374,
+    -2.4451625167437534
+   ],
+   "BY-X2": [
+    0.046118178551316384,
+    0.019172801960317974,
+    -2.694537659099841
+   ],
+   "LowQ2CutoffF1F2": [
+    0.9807914795044688,
+    1.0187092763913868,
+    0.47397246108647473
+   ],
+   "KNO-Alpha-vp": [
+    0.591082322582878,
+    0.5904854937792741,
+    -0.014920720090097483
+   ],
+   "KNO-Beta-vp": [
+    2.258744927116626,
+    2.2213817247460996,
+    -0.2631211434544095
+   ],
+   "KNO-LevyC-vp": [
+    0.3944809611692577,
+    0.36214358377617817,
+    -0.040778533913088916
+   ],
+   "DIS-HMultWgt-vp-EM-m2": [
+    0.00014401750955989057,
+    1.000000000861423e-08,
+    -0.014400750955988192
+   ],
+   "DIS-HMultWgt-vp-EM-m3": [
+    0.951856150419879,
+    0.9388938178614239,
+    -0.12962332558455136
+   ],
+   "KNO-Alpha-vn": [
+    -0.21108240157290598,
+    -0.21115569338868176,
+    -0.0036645907887891674
+   ],
+   "KNO-Beta-vn": [
+    0.9133711002901509,
+    0.910000388622273,
+    -0.023737406111816524
+   ],
+   "KNO-LevyC-vn": [
+    5.689747135035271,
+    5.69242300061507,
+    0.00512617927164546
+   ],
+   "DIS-HMultWgt-vn-EM-m2": [
+    0.7988933629750362,
+    0.8967622365499923,
+    3.26229578583187
+   ],
+   "DIS-HMultWgt-vn-EM-m3": [
+    0.9378728195792881,
+    0.9368683473401922,
+    -0.010044722390959437
+   ],
+   "QEL-EM-XSecScale": [
+    0.9560649593506886,
+    0.9576253265230504,
+    0.01560367172361854
+   ],
+   "MEC-EM-XSecScale": [
+    1.1061386728863793,
+    1.0498986324217066,
+    -0.11248008092934558
+   ],
+   "RFG-NucRemovalE@Pdg=1000060120": [
+    0.0012617189870569312,
+    0.0023729135505046947,
+    0.5555972817238818
+   ]
+  },
+  "parameter_columns": [
+   "reference",
+   "tune interface",
+   "difference in coordinate scales"
+  ],
+  "reference_only": {
+   "PDF-Q2min": 1.0927355654558326,
+   "NUCL-R0": 1.4000000044272018
+  }
+ },
+ "C_against_B": {
+  "chi2": [
+   576.9583058761964,
+   638.3700232468655
+  ],
+  "chi2_at_the_start": [
+   2728.1440207993296,
+   2899.0949741388986
+  ],
+  "columns": [
+   "raw",
+   "event"
+  ],
+  "parameters": {
+   "Wcut": [
+    1.6442934220657934,
+    1.66346156769637,
+    0.11275379782692094
+   ],
+   "RES-EM-XSecScale": [
+    0.7140444438657907,
+    0.9765187783148225,
+    2.6247433444903177
+   ],
+   "RES-Mv": [
+    0.7256083522396284,
+    0.7033507969663688,
+    -0.2649708961102329
+   ],
+   "RES-Omega": [
+    1.4863912346005972,
+    1.5128357677358846,
+    0.2518526965265465
+   ],
+   "MaxNWidthForN0Res": [
+    4.327408017597837,
+    4.874800290928217,
+    0.9123204555506331
+   ],
+   "MaxNWidthForGNRes": [
+    4.802072279663822,
+    4.607012094628729,
+    -0.48765046258773204
+   ],
+   "MaxNWidthForN2Res": [
+    2.053323076931987,
+    2.0443075039256944,
+    -0.04507786503146205
+   ],
+   "DIS-EM-XSecScale": [
+    0.7774321700009076,
+    1.060009478624855,
+    2.8257730862394745
+   ],
+   "NRB-EM-XSecScale": [
+    0.8297978607605151,
+    0.7141003246698652,
+    -1.1569753609064992
+   ],
+   "BY-A": [
+    1.0000000161269895e-08,
+    0.38852407808202427,
+    7.221636953197473
+   ],
+   "BY-B": [
+    0.010305475962725352,
+    0.19098634883905793,
+    5.923963045125658
+   ],
+   "BY-CsU": [
+    0.40507760075233207,
+    0.370485177625389,
+    -0.9529593147918196
+   ],
+   "BY-CsD": [
+    0.6222015800940066,
+    0.6139750961493567,
+    -0.13247156110547287
+   ],
+   "BY-Cv1U": [
+    0.3110868324236454,
+    0.24633526058158978,
+    -2.225139925843835
+   ],
+   "BY-Cv2U": [
+    0.17373346620288782,
+    0.21318682898213884,
+    2.087479512129683
+   ],
+   "BY-Cv1D": [
+    0.0036101983070201404,
+    0.06510568356496244,
+    3.0443309533634797
+   ],
+   "BY-Cv2D": [
+    0.4973413309878734,
+    0.39654106349505597,
+    -3.952951666384998
+   ],
+   "BY-X0": [
+    -0.0005821864397690781,
+    -0.0010913142872925469,
+    -0.050912784752346875
+   ],
+   "BY-X1": [
+    0.04524037321378158,
+    0.050194284064232465,
+    0.4953910850450882
+   ],
+   "BY-X2": [
+    0.07311699582494546,
+    0.07808941387244749,
+    0.49724180475020224
+   ],
+   "LowQ2CutoffF1F2": [
+    0.9220623001655655,
+    0.8805305015470892,
+    -0.5191474827309527
+   ],
+   "KNO-Alpha-vp": [
+    0.571051932076857,
+    0.5186059830003303,
+    -1.3111487269131665
+   ],
+   "KNO-Beta-vp": [
+    2.217418075749765,
+    1.628162014554582,
+    -4.149690571797064
+   ],
+   "KNO-LevyC-vp": [
+    3.443501004730394,
+    4.212861320231185,
+    0.970189552964427
+   ],
+   "DIS-HMultWgt-vp-EM-m2": [
+    0.05651677206615983,
+    0.09520463941744034,
+    3.8687867351280505
+   ],
+   "DIS-HMultWgt-vp-EM-m3": [
+    1.266227284049652,
+    0.9803334778662723,
+    -2.8589380618337965
+   ],
+   "KNO-Alpha-vn": [
+    -0.2106209084035783,
+    -0.21045203667604806,
+    0.008443586376512267
+   ],
+   "KNO-Beta-vn": [
+    0.9357433011731233,
+    0.9510929870991027,
+    0.10809637976041836
+   ],
+   "KNO-LevyC-vn": [
+    5.670525699805848,
+    5.663457223533973,
+    -0.013541142283286529
+   ],
+   "DIS-HMultWgt-vn-EM-m2": [
+    0.49260169306429674,
+    0.38615997583265,
+    -3.5480572410548916
+   ],
+   "DIS-HMultWgt-vn-EM-m3": [
+    0.9418452005673918,
+    0.9444808450297464,
+    0.02635644462354536
+   ],
+   "QEL-EM-XSecScale": [
+    0.9425410477424945,
+    0.9349250339192107,
+    -0.07616013823283807
+   ],
+   "MEC-EM-XSecScale": [
+    1.3503306335332639,
+    1.3499210762496021,
+    -0.0008191145673235312
+   ],
+   "RFG-NucRemovalE@Pdg=1000060120": [
+    0.00010254673965175848,
+    0.0026237746185937584,
+    1.2606139394709999
+   ]
+  },
+  "parameter_columns": [
+   "raw",
+   "event",
+   "difference in coordinate scales"
+  ]
+ },
+ "C_against_B_from_the_reference_endpoint": {
+  "chi2": [
+   517.3729063864805,
+   521.2882911544623
+  ],
+  "chi2_at_the_start": [
+   528.8440995227418,
+   2155.8467134055886
+  ],
+  "columns": [
+   "raw",
+   "event"
+  ],
+  "parameters": {
+   "Wcut": [
+    2.335267203,
+    1.6944889547299762,
+    -3.7692838133530806
+   ],
+   "RES-EM-XSecScale": [
+    0.4465258762582345,
+    0.4295510074107608,
+    -0.1697486884747368
+   ],
+   "RES-Mv": [
+    0.819210135996011,
+    0.8272602598774014,
+    0.09583480811179011
+   ],
+   "RES-Omega": [
+    1.013168471133652,
+    1.0921569147243408,
+    0.7522708913398943
+   ],
+   "MaxNWidthForN0Res": [
+    2.0531540265101085,
+    2.185371423294371,
+    0.22036232797377095
+   ],
+   "MaxNWidthForGNRes": [
+    5.416545274733142,
+    5.226754252679796,
+    -0.47447755513336576
+   ],
+   "MaxNWidthForN2Res": [
+    2.0577012276165667,
+    2.0548020087145407,
+    -0.01449609451013023
+   ],
+   "DIS-EM-XSecScale": [
+    0.6808707476009659,
+    0.6744607236237359,
+    -0.06410023977230006
+   ],
+   "NRB-EM-XSecScale": [
+    0.7907502359334408,
+    0.7628105446793771,
+    -0.27939691254063703
+   ],
+   "BY-A": [
+    1.0000000161269895e-08,
+    1.0000000161269895e-08,
+    0.0
+   ],
+   "BY-B": [
+    1.0000000050247593e-08,
+    1.0000000050247593e-08,
+    0.0
+   ],
+   "BY-CsU": [
+    0.6495151600035134,
+    0.5816519600718353,
+    -1.8695096399911326
+   ],
+   "BY-CsD": [
+    0.8969931436081545,
+    0.7992943486941586,
+    -1.5732495155232835
+   ],
+   "BY-Cv1U": [
+    0.39966317738337487,
+    0.3884811119086972,
+    -0.38426341837380235
+   ],
+   "BY-Cv2U": [
+    1.0000000022492017e-08,
+    0.060384188632699426,
+    3.194930086386212
+   ],
+   "BY-Cv1D": [
+    0.05843938548688249,
+    0.05666071630962011,
+    -0.08805292956744463
+   ],
+   "BY-Cv2D": [
+    0.9243490642727958,
+    0.7906470313371302,
+    -5.24321697786924
+   ],
+   "BY-X0": [
+    -0.0009478361141510069,
+    0.007152733159296227,
+    0.8100569273447233
+   ],
+   "BY-X1": [
+    -0.0008270553918238374,
+    0.02119584206872087,
+    2.2022897460544706
+   ],
+   "BY-X2": [
+    0.019172801960317974,
+    0.043291638513271356,
+    2.411883655295338
+   ],
+   "LowQ2CutoffF1F2": [
+    1.0187092763913868,
+    0.9861479547381427,
+    -0.4070165206655512
+   ],
+   "KNO-Alpha-vp": [
+    0.5904854937792741,
+    0.590817526786402,
+    0.008300825178197968
+   ],
+   "KNO-Beta-vp": [
+    2.2213817247460996,
+    2.2534320058769217,
+    0.22570620514663445
+   ],
+   "KNO-LevyC-vp": [
+    0.36214358377617817,
+    0.4286183022536454,
+    0.08382688332593596
+   ],
+   "DIS-HMultWgt-vp-EM-m2": [
+    1.000000000861423e-08,
+    1.000000000861423e-08,
+    0.0
+   ],
+   "DIS-HMultWgt-vp-EM-m3": [
+    0.9388938178614239,
+    0.9124981028226299,
+    -0.2639571503879401
+   ],
+   "KNO-Alpha-vn": [
+    -0.21115569338868176,
+    -0.21092516133830494,
+    0.011526602518840965
+   ],
+   "KNO-Beta-vn": [
+    0.910000388622273,
+    0.9243271655908925,
+    0.10089279555365849
+   ],
+   "KNO-LevyC-vn": [
+    5.69242300061507,
+    5.683212115533042,
+    -0.017645373720359403
+   ],
+   "DIS-HMultWgt-vn-EM-m2": [
+    0.8967622365499923,
+    0.8062380189622733,
+    -3.0174739195906337
+   ],
+   "DIS-HMultWgt-vn-EM-m3": [
+    0.9368683473401922,
+    0.9433930391542157,
+    0.06524691814023487
+   ],
+   "QEL-EM-XSecScale": [
+    0.9576253265230504,
+    0.9546718251036403,
+    -0.029535014194100873
+   ],
+   "MEC-EM-XSecScale": [
+    1.0498986324217066,
+    1.1186591560896253,
+    0.13752104733583748
+   ],
+   "RFG-NucRemovalE@Pdg=1000060120": [
+    0.0023729135505046947,
+    0.001482164333523179,
+    -0.4453746084907579
+   ]
+  },
+  "parameter_columns": [
+   "raw",
+   "event",
+   "difference in coordinate scales"
+  ]
+ },
+ "each_endpoint_in_the_other_convention": {
+  "B-raw": {
+   "fitted_in": "raw",
+   "evaluated_in": "event",
+   "chi2_fitted": 576.9583058761964,
+   "chi2_in_the_other_convention": 1541.9311762029806,
+   "per_spectrum_chi2_in_the_other_convention": {
+    "0.961": 322.9608068356451,
+    "1.108": 485.81103110312495,
+    "1.299": 235.96367895277385,
+    "1.501": 497.1956593114371
+   },
+   "shift_of_the_points_in_random_errors": {
+    "smallest": -1.1232073509014435e-08,
+    "largest": 5.731267563435677,
+    "rms": 1.9667069476004335
+   },
+   "ratio_of_the_totals": {
+    "smallest": 0.9999999997133386,
+    "largest": 1.1199457971629463
+   }
+  },
+  "C-event": {
+   "fitted_in": "event",
+   "evaluated_in": "raw",
+   "chi2_fitted": 638.3700232468655,
+   "chi2_in_the_other_convention": 1068.5196135205945,
+   "per_spectrum_chi2_in_the_other_convention": {
+    "0.961": 244.83271277144627,
+    "1.108": 196.8605033209246,
+    "1.299": 247.5225713048341,
+    "1.501": 379.30382612338946
+   },
+   "shift_of_the_points_in_random_errors": {
+    "smallest": -3.7814801665525364,
+    "largest": 0.0013551905185164106,
+    "rms": 1.323935155188396
+   },
+   "ratio_of_the_totals": {
+    "smallest": 0.9153165862858664,
+    "largest": 1.000037912095475
+   }
+  },
+  "B-from-reference": {
+   "fitted_in": "raw",
+   "evaluated_in": "event",
+   "chi2_fitted": 517.3729063864805,
+   "chi2_in_the_other_convention": 2303.011741231204,
+   "per_spectrum_chi2_in_the_other_convention": {
+    "0.961": 479.2888928786089,
+    "1.108": 841.4001208387141,
+    "1.299": 366.0602213531584,
+    "1.501": 616.2625061607225
+   },
+   "shift_of_the_points_in_random_errors": {
+    "smallest": -1.1731359833292775e-08,
+    "largest": 7.6159336578833985,
+    "rms": 2.672348221975983
+   },
+   "ratio_of_the_totals": {
+    "smallest": 0.9999999997018146,
+    "largest": 1.1518048296172638
+   }
+  },
+  "C-from-reference": {
+   "fitted_in": "event",
+   "evaluated_in": "raw",
+   "chi2_fitted": 521.2882911544623,
+   "chi2_in_the_other_convention": 1644.9818846914236,
+   "per_spectrum_chi2_in_the_other_convention": {
+    "0.961": 425.9977588257645,
+    "1.108": 395.289433178533,
+    "1.299": 387.89311263523837,
+    "1.501": 435.80158005188787
+   },
+   "shift_of_the_points_in_random_errors": {
+    "smallest": -5.924355398828421,
+    "largest": 1.1423926546014779e-08,
+    "rms": 2.116360578567209
+   },
+   "ratio_of_the_totals": {
+    "smallest": 0.879219855410468,
+    "largest": 1.00000000029062
+   }
+  }
+ },
+ "step_in_wcut": {
+  "what": "The event fit from the reference endpoint stopped on the 1e-5 rule because its trust region collapsed: at its last point (Wcut 1.694488955 GeV) any step that lowers Wcut, however short, moves DIS-EM discontinuously. The same step is in the raw convention and with the full fold rule (every knot of GENIE's low-W spline a panel edge), so it is in the model: the spline's 300 knots move with Wcut and its values jump when a knot crosses a multi-pion threshold (diff_xsec.inference.join_branches lists these events for the older path). scripts/sealock_tune_fit.py does not confine a step to one smooth interval of Wcut.",
+  "wcut_change_gev": -2.8555251721778886e-06,
+  "chi2_change_event": 0.7256923257473318,
+  "largest_shift_in_random_errors_event": 0.06617222763558293,
+  "largest_channel_change_in_random_errors_event": {
+   "QEL-EM": 2.4748284680834827e-06,
+   "MEC-EM": 1.196397799095763e-05,
+   "RES-EM": 3.0174682223431955e-05,
+   "DIS-EM": 0.06619560004392513
+  },
+  "points_moved": 173,
+  "raw_convention_largest_change_of_DIS_in_random_errors": 0.07273751508972803,
+  "every_eighth_point_raw": {
+   "grouped_fold": 0.0728128034508057,
+   "full_rule": 0.07374750714436543,
+   "largest_difference_of_the_two_changes": 0.0009800000000000017
+  }
+ },
+ "table": [
+  {
+   "implementation": "early prepared C12 (recorded 2026-10-30)",
+   "controls": 8,
+   "convention": "raw",
+   "optimizer": "backtracking descent",
+   "chi2_start": 2728.1412,
+   "chi2_end": 1133.7288,
+   "steps": 50,
+   "seconds_per_loss_and_gradient": 0.0076,
+   "seconds_per_jacobian": null,
+   "preparation_seconds": 508.8,
+   "peak_gib": 11.71
+  },
+  {
+   "implementation": "early prepared C12 (rerun 2026-12-01; killed by the 7 GB watchdog after step 30, identical to the record that far, then resumed to step 50)",
+   "controls": 8,
+   "convention": "raw",
+   "optimizer": "backtracking descent",
+   "chi2_start": 2728.1412,
+   "chi2_end": 1133.7288,
+   "steps": 50,
+   "seconds_per_loss_and_gradient": 0.0102,
+   "seconds_per_jacobian": null,
+   "preparation_seconds": 515.6,
+   "peak_gib": 9.89
+  },
+  {
+   "implementation": "tune interface",
+   "controls": 8,
+   "convention": "raw",
+   "optimizer": "backtracking descent",
+   "chi2_start": 2728.144,
+   "chi2_end": 1133.7313,
+   "steps": 50,
+   "seconds_per_loss_and_gradient": 4.6,
+   "seconds_per_jacobian": null,
+   "preparation_seconds": 10.6,
+   "peak_gib": 0.92
+  },
+  {
+   "implementation": "older live C12 path (recorded 2026-10-30, docs/LONG_GAUSS_NEWTON.md)",
+   "controls": 36,
+   "convention": "raw",
+   "optimizer": "Gauss-Newton, profiled normalisations",
+   "chi2_start": 2728.1412,
+   "chi2_end": 528.8371,
+   "steps": 100,
+   "seconds_per_loss_and_gradient": null,
+   "seconds_per_jacobian": 7.27,
+   "preparation_seconds": null,
+   "peak_gib": null,
+   "note": "7.27 s is its median step with three workers (a value and Jacobian per trial); its staged path took 1130.9 s of step work"
+  },
+  {
+   "implementation": "tune interface",
+   "controls": 34,
+   "convention": "raw",
+   "optimizer": "Gauss-Newton, trust region",
+   "chi2_start": 2728.144,
+   "chi2_end": 576.9583,
+   "steps": 40,
+   "seconds_per_loss_and_gradient": null,
+   "seconds_per_jacobian": 8.93,
+   "seconds_per_step": 11.04,
+   "preparation_seconds": 14.0,
+   "peak_gib": 1.07
+  },
+  {
+   "implementation": "tune interface",
+   "controls": 34,
+   "convention": "event",
+   "optimizer": "Gauss-Newton, trust region",
+   "chi2_start": 2899.095,
+   "chi2_end": 638.37,
+   "steps": 40,
+   "seconds_per_loss_and_gradient": null,
+   "seconds_per_jacobian": 47.06,
+   "seconds_per_step": 53.02,
+   "preparation_seconds": 57.1,
+   "peak_gib": 3.24
+  },
+  {
+   "implementation": "tune interface, started at the reference endpoint",
+   "controls": 34,
+   "convention": "raw",
+   "optimizer": "Gauss-Newton, trust region",
+   "chi2_start": 528.8441,
+   "chi2_end": 517.3729,
+   "steps": 20,
+   "seconds_per_loss_and_gradient": null,
+   "seconds_per_jacobian": 8.61,
+   "seconds_per_step": 10.46,
+   "preparation_seconds": 13.9,
+   "peak_gib": 1.07
+  },
+  {
+   "implementation": "tune interface, started at the reference endpoint",
+   "controls": 34,
+   "convention": "event",
+   "optimizer": "Gauss-Newton, trust region",
+   "chi2_start": 2155.8467,
+   "chi2_end": 521.2883,
+   "steps": 13,
+   "seconds_per_loss_and_gradient": null,
+   "seconds_per_jacobian": 46.01,
+   "seconds_per_step": 55.33,
+   "preparation_seconds": 58.2,
+   "peak_gib": 3.22
+  }
+ ],
+ "table_notes": "seconds_per_loss_and_gradient: one loss and its gradient over the 8 controls (the early fit's unit). seconds_per_jacobian: one value and Jacobian over all fitted controls. preparation_seconds: quadrature preparation for the early path; build plus the first, compiling call for the tune interface. peak_gib: memguard's process-group peak, or the recorded process peak.",
+ "converged_35_controls": {
+  "what": "The full Sealock fit with 35 controls: the 34 of the earlier sections and PDF-Q2min on its branch above 0.8 GeV^2 (0.80001 gives the nominal prediction; lower bound 0.800000001, docs/ALL_XML_FIT.md). Projected Gauss-Newton with the trust region, bounds and KNO domain as before; each step kept inside one smooth interval of Wcut (diff_xsec.inference.wcut_intervals, the events of join_branches), a step that would leave it tried as it is first and, once one is refused, stopped at the interval's end, where the neighbouring interval is evaluated directly and entered only if chi2 is lower there. Each fit continues the 34-control fit of the same convention and start from the earlier sections. Extended on 2026-12-02 past the finishing chain's budgets (60 and 80 raw steps, 60 and 87 event steps): both raw fits to up to 300 steps and the better event fit (from the reference endpoint) to up to 150, with --recross: a step stopped at an interval end that still lowers chi2 by 2 or more sends the next step across the intervals again (an interval is 0.1 to 1 MeV of Wcut, so the neighbour test alone moves Wcut by that much every second step). The event fit from nominal was not extended.",
+  "date": "2026-12-02",
+  "driver": "scripts/sealock_tune_fit.py gauss-newton --start out/sealock/fit/start-*.json; out/sealock/fit/run_finish.sh, then run_extend.sh (--recross)",
+  "stopping_rule": "converged: chi2 fell by less than 1e-6 of itself over three accepted steps that stayed inside one Wcut interval and the projected gradient of chi2/N in scaled coordinates is below 1e-3; or prediction_below_precision: the trust region shrank until the step's predicted fall of chi2 is below the precision of a value (not a convergence claim); or the step budget (35-control steps counted)",
+  "dof": "nu_eff of a spectrum = its points minus the leverage of the whitened Jacobian there (scripts/fit_quality.py), a local-linear allocation of the shared parameters at the saved parameter values, on the directions that keep the active bounds fixed. A diagnostic: no p-value, and no fit here claims convergence. A Wcut held at the end of its smooth interval counts as an active constraint.",
+  "fits": {
+   "raw, from nominal": {
+    "directory": "out/sealock/fit/B35-nominal",
+    "convention": "raw",
+    "controls": 35,
+    "start": "34-control raw fit from nominal, step 40 (B-raw); PDF-Q2min released at 0.80001, the nominal prediction",
+    "steps_before": 40,
+    "steps": 277,
+    "steps_in_all": 317,
+    "stop": "prediction_below_precision",
+    "stopping_rule_met": false,
+    "step_kinds": {
+     "gauss_newton": 244,
+     "gauss_newton_across": 18,
+     "interval_crossing": 15
+    },
+    "steps_stopped_at_an_interval_end": 33,
+    "chi2": {
+     "start_of_the_chain": 2728.1440207993296,
+     "start": 576.9583058761964,
+     "end": 356.67709719994616
+    },
+    "chi2_by_step": [
+     576.9583,
+     571.6314,
+     570.5271,
+     569.2413,
+     567.5104,
+     565.9827,
+     563.5673,
+     561.8967,
+     560.8783,
+     559.5536,
+     558.0422,
+     556.0016,
+     554.8254,
+     554.4788,
+     553.8181,
+     553.2784,
+     551.6155,
+     551.4648,
+     550.9214,
+     550.7058,
+     550.6913,
+     550.1429,
+     550.1417,
+     549.9939,
+     549.9795,
+     549.3926,
+     548.4101,
+     546.5779,
+     543.2073,
+     543.205,
+     542.9261,
+     542.9183,
+     542.5425,
+     542.4315,
+     542.3322,
+     542.2417,
+     542.1504,
+     541.9961,
+     541.7576,
+     541.292,
+     540.4166,
+     539.3831,
+     537.5399,
+     534.2405,
+     529.505,
+     524.1371,
+     516.1969,
+     515.6117,
+     514.9785,
+     514.4416,
+     513.61,
+     512.0427,
+     510.0498,
+     506.4119,
+     501.5275,
+     492.8511,
+     478.695,
+     466.6237,
+     457.1776,
+     449.1831,
+     436.6788,
+     431.9043,
+     418.8373,
+     412.7755,
+     411.0668,
+     410.4328,
+     407.7951,
+     407.3813,
+     406.7051,
+     405.5027,
+     403.6669,
+     403.0887,
+     402.6466,
+     401.8469,
+     401.6291,
+     401.2547,
+     400.581,
+     399.5253,
+     398.5994,
+     397.9732,
+     397.7822,
+     397.4262,
+     396.7994,
+     395.9814,
+     395.4431,
+     394.701,
+     393.3,
+     390.8743,
+     388.3156,
+     387.5341,
+     387.4967,
+     384.261,
+     383.0253,
+     383.0182,
+     381.8589,
+     381.8527,
+     380.4678,
+     379.8953,
+     379.8355,
+     378.6329,
+     378.6325,
+     378.1176,
+     377.5947,
+     377.1683,
+     376.685,
+     376.3906,
+     376.2685,
+     376.0747,
+     375.8004,
+     375.7962,
+     375.2905,
+     375.2187,
+     374.473,
+     374.3027,
+     374.1402,
+     374.0283,
+     373.8333,
+     373.6791,
+     373.5111,
+     373.2819,
+     373.2255,
+     372.776,
+     372.6096,
+     372.3912,
+     372.2041,
+     372.0206,
+     371.9646,
+     371.8644,
+     371.7124,
+     371.5969,
+     371.3714,
+     371.3231,
+     371.2428,
+     371.0825,
+     370.7879,
+     370.444,
+     370.2429,
+     370.0555,
+     369.9749,
+     369.8737,
+     369.7953,
+     369.7323,
+     369.6715,
+     369.6002,
+     369.534,
+     369.4622,
+     369.3957,
+     369.3168,
+     369.2427,
+     369.1649,
+     369.0863,
+     368.9967,
+     368.9096,
+     368.8116,
+     368.7117,
+     368.6076,
+     368.5005,
+     368.3735,
+     368.1554,
+     367.6522,
+     367.0856,
+     366.6956,
+     366.4873,
+     366.2923,
+     366.0928,
+     365.896,
+     365.8954,
+     365.8921,
+     365.891,
+     365.8892,
+     365.8862,
+     365.8808,
+     365.8707,
+     365.8576,
+     365.8328,
+     365.803,
+     365.7675,
+     365.7312,
+     365.673,
+     365.5802,
+     365.4955,
+     365.3931,
+     365.2982,
+     365.201,
+     365.1245,
+     364.9465,
+     364.7955,
+     364.3937,
+     364.2601,
+     364.1102,
+     364.0053,
+     363.8227,
+     363.7583,
+     363.5322,
+     363.4568,
+     363.3361,
+     363.2139,
+     363.0535,
+     362.7063,
+     362.1552,
+     361.5139,
+     360.7416,
+     360.3612,
+     359.6963,
+     359.4003,
+     359.1489,
+     358.8662,
+     358.8585,
+     358.4811,
+     358.4778,
+     358.0375,
+     358.0341,
+     357.4008,
+     357.2451,
+     357.2425,
+     357.0646,
+     356.9606,
+     356.7326,
+     356.7256,
+     356.7198,
+     356.7185,
+     356.7163,
+     356.7151,
+     356.7129,
+     356.7117,
+     356.7096,
+     356.7084,
+     356.7064,
+     356.7052,
+     356.7032,
+     356.702,
+     356.7001,
+     356.6988,
+     356.6971,
+     356.6957,
+     356.6941,
+     356.6926,
+     356.6911,
+     356.6895,
+     356.6882,
+     356.6864,
+     356.6853,
+     356.6834,
+     356.6825,
+     356.6804,
+     356.6796,
+     356.6788,
+     356.6773,
+     356.6773,
+     356.6772,
+     356.6772,
+     356.6772,
+     356.6772,
+     356.6772,
+     356.6771,
+     356.6771,
+     356.6771,
+     356.6771,
+     356.6771,
+     356.6771,
+     356.6771,
+     356.6771,
+     356.6771,
+     356.6771,
+     356.6771,
+     356.6771,
+     356.6771,
+     356.6771,
+     356.6771,
+     356.6771,
+     356.6771,
+     356.6771,
+     356.6771,
+     356.6771,
+     356.6771,
+     356.6771,
+     356.6771,
+     356.6771
+    ],
+    "last_relative_falls": [
+     1.2016453581544616e-13,
+     1.3163913339996233e-13,
+     2.635970056217858e-13
+    ],
+    "gradient_norm": 0.009433483050451962,
+    "projected_gradient_norm": 0.002646242274739094,
+    "trust_radius": 1e-05,
+    "parameters": {
+     "Wcut": 1.707021274223371,
+     "RES-EM-XSecScale": 0.24433672983672738,
+     "RES-Mv": 0.9320469062830176,
+     "RES-Omega": 2.369118454333897,
+     "MaxNWidthForN0Res": 0.27916814909151544,
+     "MaxNWidthForGNRes": 6.806059248331671,
+     "MaxNWidthForN2Res": 2.150508985054385,
+     "DIS-EM-XSecScale": 0.9726747550121857,
+     "NRB-EM-XSecScale": 1.0205069932574564,
+     "BY-A": 0.9891236925803082,
+     "BY-B": 0.0022496977586810574,
+     "BY-CsU": 1.0144211379191141,
+     "BY-CsD": 1.410794700417186,
+     "BY-Cv1U": 0.7447394398016896,
+     "BY-Cv2U": 1.0000000022492017e-08,
+     "BY-Cv1D": 0.10450388923390841,
+     "BY-Cv2D": 1.4110040122983776,
+     "BY-X0": -0.37417272366303855,
+     "BY-X1": -0.34826160795101513,
+     "BY-X2": -0.26289742159664525,
+     "PDF-Q2min": 0.8439943334754219,
+     "LowQ2CutoffF1F2": 0.5055878888164166,
+     "KNO-Alpha-vp": 0.5707313483943137,
+     "KNO-Beta-vp": 1.7030300767038722,
+     "KNO-LevyC-vp": 0.01350111154085809,
+     "DIS-HMultWgt-vp-EM-m2": 1.000000000861423e-08,
+     "DIS-HMultWgt-vp-EM-m3": 1.5217631793283855,
+     "KNO-Alpha-vn": -0.15221651184257123,
+     "KNO-Beta-vn": 2.5263287937186103,
+     "KNO-LevyC-vn": 1.708808917290693,
+     "DIS-HMultWgt-vn-EM-m2": 1.4677350647087262,
+     "DIS-HMultWgt-vn-EM-m3": 0.6866869280676084,
+     "QEL-EM-XSecScale": 0.9393866118822671,
+     "MEC-EM-XSecScale": 0.7996375012534128,
+     "RFG-NucRemovalE@Pdg=1000060120": 0.02331587027026206
+    },
+    "active_bounds": [
+     "BY-Cv2U lower",
+     "DIS-HMultWgt-vp-EM-m2 lower"
+    ],
+    "wcut_interval": [
+     1.7070212740526318,
+     1.7077641313406113
+    ],
+    "wcut_held_at_an_interval_end": {
+     "end": "lower",
+     "interval": [
+      1.7070212740526318,
+      1.7077641313406113
+     ],
+     "chi2_in_the_neighbouring_interval": [
+      {
+       "wcut": 1.7070212737112276,
+       "chi2": 357.67658325129037,
+       "failure": null
+      },
+      {
+       "wcut": 1.706646606375153,
+       "chi2": 357.6209599605472,
+       "failure": null
+      }
+     ]
+    },
+    "native_domain": {
+     "passed": true,
+     "minimum_margin": 154.96572686709442
+    },
+    "per_spectrum": {
+     "0.961": {
+      "points": 60,
+      "chi2": 67.7062,
+      "nu_eff": 52.1249,
+      "chi2_per_nu_eff": 1.2989
+     },
+     "1.108": {
+      "points": 61,
+      "chi2": 76.2577,
+      "nu_eff": 54.3513,
+      "chi2_per_nu_eff": 1.4031
+     },
+     "1.299": {
+      "points": 65,
+      "chi2": 120.1934,
+      "nu_eff": 59.3036,
+      "chi2_per_nu_eff": 2.0267
+     },
+     "1.501": {
+      "points": 64,
+      "chi2": 92.5198,
+      "nu_eff": 54.2201,
+      "chi2_per_nu_eff": 1.7064
+     }
+    },
+    "joint": {
+     "chi2": 356.6771,
+     "nu": 220.0,
+     "chi2_per_nu": 1.6213,
+     "rank": 30,
+     "columns": 32
+    },
+    "seconds": {
+     "value_and_jacobian": 11.116853582905605,
+     "value": 2.090320833027363,
+     "step": 15.922856124816462,
+     "steps_in_all": 4564.617370861117,
+     "first_value_and_jacobian": 12.599873416125774
+    },
+    "invocations": 3,
+    "peak_gib": 1.11,
+    "wall_seconds": [
+     317,
+     2909,
+     948
+    ]
+   },
+   "raw, from the reference endpoint": {
+    "directory": "out/sealock/fit/B35-reference",
+    "convention": "raw",
+    "controls": 35,
+    "start": "34-control raw fit from the 36-control reference endpoint, step 20 (B-from-reference); PDF-Q2min released at the reference's 1.0927",
+    "steps_before": 20,
+    "steps": 299,
+    "steps_in_all": 319,
+    "stop": "prediction_below_precision",
+    "stopping_rule_met": false,
+    "step_kinds": {
+     "gauss_newton": 299
+    },
+    "steps_stopped_at_an_interval_end": 0,
+    "chi2": {
+     "start_of_the_chain": 528.8440995227418,
+     "start": 517.3729063864805,
+     "end": 341.0948799060195
+    },
+    "chi2_by_step": [
+     517.3729,
+     515.3727,
+     512.0348,
+     506.3796,
+     501.1646,
+     485.901,
+     485.8811,
+     485.852,
+     485.8363,
+     485.8245,
+     485.8102,
+     485.7896,
+     485.7583,
+     485.7101,
+     485.6363,
+     485.5208,
+     485.3866,
+     485.1609,
+     484.7623,
+     484.0295,
+     482.5796,
+     480.6192,
+     476.3796,
+     470.0407,
+     463.6627,
+     455.0308,
+     445.1223,
+     436.2822,
+     432.3532,
+     419.9678,
+     412.9356,
+     411.001,
+     409.9575,
+     408.2607,
+     407.8679,
+     407.1987,
+     406.035,
+     404.3237,
+     403.5816,
+     402.9768,
+     402.4654,
+     401.6709,
+     401.4682,
+     401.1211,
+     400.5204,
+     399.7598,
+     398.5259,
+     398.0227,
+     396.4709,
+     396.3478,
+     396.1769,
+     395.848,
+     395.364,
+     394.5381,
+     394.3887,
+     394.2761,
+     394.1107,
+     393.8045,
+     393.4228,
+     393.199,
+     393.162,
+     393.1037,
+     392.997,
+     392.83,
+     392.4879,
+     391.9459,
+     390.6752,
+     390.5421,
+     390.4895,
+     390.4559,
+     390.4311,
+     390.3794,
+     390.3375,
+     390.2744,
+     390.1691,
+     390.0481,
+     389.8699,
+     389.7222,
+     389.6289,
+     389.4594,
+     389.4263,
+     389.3882,
+     389.3447,
+     389.2896,
+     389.2195,
+     389.1224,
+     389.0175,
+     388.9173,
+     388.8253,
+     388.6259,
+     388.5534,
+     388.4843,
+     388.4388,
+     388.3694,
+     388.2591,
+     388.1486,
+     388.0633,
+     387.9996,
+     387.9696,
+     387.9162,
+     387.8794,
+     387.8459,
+     387.8101,
+     387.7602,
+     387.6679,
+     387.5779,
+     387.534,
+     387.481,
+     387.454,
+     387.4435,
+     387.4282,
+     387.4,
+     387.3755,
+     387.3437,
+     387.3164,
+     387.2867,
+     387.2752,
+     387.2602,
+     387.2487,
+     387.2263,
+     387.1825,
+     387.1373,
+     387.0764,
+     387.0322,
+     387.0015,
+     386.9332,
+     386.9232,
+     386.9065,
+     386.8738,
+     386.8461,
+     386.8219,
+     386.8014,
+     386.7796,
+     386.7662,
+     386.7451,
+     386.7313,
+     386.7179,
+     386.7059,
+     386.6942,
+     386.6739,
+     386.6481,
+     386.628,
+     386.6154,
+     386.591,
+     386.5757,
+     386.5529,
+     386.5394,
+     386.5242,
+     386.5138,
+     386.5021,
+     386.4815,
+     386.4524,
+     386.4309,
+     386.4086,
+     386.3787,
+     386.3653,
+     386.3356,
+     386.323,
+     386.3128,
+     386.3006,
+     386.2798,
+     386.248,
+     386.2233,
+     386.195,
+     386.1714,
+     386.132,
+     386.0687,
+     386.0369,
+     386.0214,
+     386.0002,
+     385.9847,
+     385.9735,
+     385.966,
+     385.9568,
+     385.9387,
+     385.9034,
+     385.8592,
+     385.8114,
+     385.7966,
+     385.7387,
+     385.7121,
+     385.677,
+     385.6504,
+     385.6309,
+     385.603,
+     385.5849,
+     385.5742,
+     385.5637,
+     385.5498,
+     385.5269,
+     385.496,
+     385.4671,
+     385.4364,
+     385.3938,
+     385.377,
+     385.3581,
+     385.3377,
+     385.3144,
+     385.2941,
+     385.2762,
+     385.2602,
+     385.2371,
+     385.1991,
+     385.1764,
+     385.1402,
+     385.1072,
+     385.0782,
+     385.0528,
+     385.0287,
+     384.994,
+     384.9599,
+     384.9248,
+     384.9002,
+     384.864,
+     384.8235,
+     384.7672,
+     384.6992,
+     384.6045,
+     384.5484,
+     384.4603,
+     384.4118,
+     384.3464,
+     384.2619,
+     384.1167,
+     383.9233,
+     383.4565,
+     382.6347,
+     382.2157,
+     381.4791,
+     381.2246,
+     380.8438,
+     380.2259,
+     379.1152,
+     377.1063,
+     376.446,
+     372.9948,
+     372.1707,
+     371.6836,
+     370.9528,
+     369.9814,
+     369.4134,
+     368.4981,
+     368.3091,
+     367.9823,
+     367.4346,
+     366.5389,
+     364.9795,
+     364.4215,
+     363.6673,
+     363.3111,
+     362.605,
+     362.1685,
+     361.565,
+     360.9546,
+     360.0528,
+     359.0432,
+     358.4173,
+     357.9748,
+     357.7986,
+     357.7004,
+     357.5467,
+     357.2791,
+     356.9339,
+     356.5099,
+     355.5229,
+     353.432,
+     349.4327,
+     342.993,
+     341.7668,
+     341.4871,
+     341.2404,
+     341.098,
+     341.0962,
+     341.0954,
+     341.0951,
+     341.095,
+     341.095,
+     341.095,
+     341.0949,
+     341.0949,
+     341.0949,
+     341.0949,
+     341.0949,
+     341.0949,
+     341.0949,
+     341.0949,
+     341.0949,
+     341.0949,
+     341.0949,
+     341.0949,
+     341.0949,
+     341.0949,
+     341.0949,
+     341.0949,
+     341.0949,
+     341.0949,
+     341.0949,
+     341.0949,
+     341.0949,
+     341.0949
+    ],
+    "last_relative_falls": [
+     2.231441816880658e-13,
+     3.616302272316059e-14,
+     1.799818642443048e-14
+    ],
+    "gradient_norm": 0.006938866760788452,
+    "projected_gradient_norm": 0.0024958914561726067,
+    "trust_radius": 1e-05,
+    "parameters": {
+     "Wcut": 2.335267203,
+     "RES-EM-XSecScale": 0.442398510256649,
+     "RES-Mv": 0.9415460978812764,
+     "RES-Omega": 2.166929243412324,
+     "MaxNWidthForN0Res": 1.8239242123057533,
+     "MaxNWidthForGNRes": 7.063576698817121,
+     "MaxNWidthForN2Res": 1.901355746419716,
+     "DIS-EM-XSecScale": 1.1697611210861587,
+     "NRB-EM-XSecScale": 1.2359912020875106,
+     "BY-A": 1.3494473682433394,
+     "BY-B": 0.027118344989216225,
+     "BY-CsU": 1.1133676455594956,
+     "BY-CsD": 1.6170516150268277,
+     "BY-Cv1U": 0.5139600919691959,
+     "BY-Cv2U": 0.0442447808973038,
+     "BY-Cv1D": 0.07293105176607842,
+     "BY-Cv2D": 1.2489844766388878,
+     "BY-X0": -0.3982177126961216,
+     "BY-X1": -0.3453187971848527,
+     "BY-X2": -0.2978655157435366,
+     "PDF-Q2min": 0.8493884308182275,
+     "LowQ2CutoffF1F2": 0.5025428566045451,
+     "KNO-Alpha-vp": 0.6045781986099985,
+     "KNO-Beta-vp": -0.024636612014688586,
+     "KNO-LevyC-vp": 0.34940495774775915,
+     "DIS-HMultWgt-vp-EM-m2": 1.000000000861423e-08,
+     "DIS-HMultWgt-vp-EM-m3": 0.24410172122229978,
+     "KNO-Alpha-vn": -0.13853229307099663,
+     "KNO-Beta-vn": 3.6344065800234775,
+     "KNO-LevyC-vn": 5.5711926763008135,
+     "DIS-HMultWgt-vn-EM-m2": 1.388175599396212,
+     "DIS-HMultWgt-vn-EM-m3": 1.0000000272292198e-08,
+     "QEL-EM-XSecScale": 0.9240181952990886,
+     "MEC-EM-XSecScale": 0.6010800793031046,
+     "RFG-NucRemovalE@Pdg=1000060120": 0.041000000000013526
+    },
+    "active_bounds": [
+     "Wcut upper",
+     "DIS-HMultWgt-vp-EM-m2 lower",
+     "DIS-HMultWgt-vn-EM-m3 lower",
+     "GENIE AGKY legacy multiplicity-cap compatibility"
+    ],
+    "wcut_interval": [
+     2.3349527568267145,
+     2.336041570886179
+    ],
+    "wcut_held_at_an_interval_end": null,
+    "native_domain": {
+     "passed": true,
+     "minimum_margin": 150.4234076672173
+    },
+    "per_spectrum": {
+     "0.961": {
+      "points": 60,
+      "chi2": 65.6222,
+      "nu_eff": 51.0179,
+      "chi2_per_nu_eff": 1.2863
+     },
+     "1.108": {
+      "points": 61,
+      "chi2": 74.9487,
+      "nu_eff": 53.9093,
+      "chi2_per_nu_eff": 1.3903
+     },
+     "1.299": {
+      "points": 65,
+      "chi2": 107.6072,
+      "nu_eff": 58.8018,
+      "chi2_per_nu_eff": 1.83
+     },
+     "1.501": {
+      "points": 64,
+      "chi2": 92.9168,
+      "nu_eff": 55.271,
+      "chi2_per_nu_eff": 1.6811
+     }
+    },
+    "joint": {
+     "chi2": 341.0949,
+     "nu": 219.0,
+     "chi2_per_nu": 1.5575,
+     "rank": 31,
+     "columns": 32
+    },
+    "seconds": {
+     "value_and_jacobian": 10.232940125046298,
+     "value": 2.0495395209873095,
+     "step": 12.750237124972045,
+     "steps_in_all": 4063.650864243973,
+     "first_value_and_jacobian": 12.884356250055134
+    },
+    "invocations": 3,
+    "peak_gib": 1.12,
+    "wall_seconds": [
+     898,
+     2915,
+     279
+    ]
+   },
+   "event, from nominal": {
+    "directory": "out/sealock/fit/C35-nominal",
+    "convention": "event",
+    "controls": 35,
+    "start": "34-control event fit from nominal, step 40 (C-event); PDF-Q2min released at 0.80001, the nominal prediction",
+    "steps_before": 40,
+    "steps": 60,
+    "steps_in_all": 100,
+    "stop": "step_budget",
+    "stopping_rule_met": false,
+    "step_kinds": {
+     "gauss_newton": 32,
+     "interval_crossing": 28
+    },
+    "steps_stopped_at_an_interval_end": 28,
+    "chi2": {
+     "start_of_the_chain": 2899.0949741388986,
+     "start": 638.3700230928903,
+     "end": 464.9437990904047
+    },
+    "chi2_by_step": [
+     638.37,
+     625.9798,
+     625.9687,
+     611.6948,
+     611.6751,
+     591.4895,
+     578.5009,
+     564.2188,
+     564.1999,
+     553.0753,
+     553.0562,
+     541.1429,
+     526.9886,
+     526.8974,
+     520.6483,
+     520.4465,
+     515.6308,
+     515.323,
+     512.5042,
+     512.3815,
+     500.809,
+     500.6958,
+     496.5427,
+     496.1148,
+     492.4776,
+     492.1709,
+     488.1494,
+     487.8912,
+     483.7673,
+     483.6881,
+     479.0289,
+     478.8026,
+     476.2674,
+     476.0412,
+     473.2718,
+     473.2201,
+     472.3272,
+     472.242,
+     471.6596,
+     471.5002,
+     470.7244,
+     470.7167,
+     469.7421,
+     469.6283,
+     469.0846,
+     468.9351,
+     468.4082,
+     468.3973,
+     467.8863,
+     467.8406,
+     467.1296,
+     467.0624,
+     466.6631,
+     466.646,
+     465.8955,
+     465.8583,
+     465.494,
+     465.0896,
+     465.0494,
+     464.9467,
+     464.9438
+    ],
+    "last_relative_falls": [
+     8.648363666475209e-05,
+     0.0002209155145791178,
+     6.188738601195353e-06
+    ],
+    "gradient_norm": 0.052002434843707,
+    "projected_gradient_norm": 0.0437146986173766,
+    "trust_radius": 0.5,
+    "parameters": {
+     "Wcut": 1.6859707707401128,
+     "RES-EM-XSecScale": 0.3730360584803628,
+     "RES-Mv": 0.9010928981341494,
+     "RES-Omega": 0.9388544702409405,
+     "MaxNWidthForN0Res": 2.0195077745114376,
+     "MaxNWidthForGNRes": 5.528113402513761,
+     "MaxNWidthForN2Res": 1.8444431100400704,
+     "DIS-EM-XSecScale": 3.47949917074951,
+     "NRB-EM-XSecScale": 0.13995912023041313,
+     "BY-A": 1.0000000161269895e-08,
+     "BY-B": 1.0000000050247593e-08,
+     "BY-CsU": 0.5696479027745617,
+     "BY-CsD": 0.9992947513275687,
+     "BY-Cv1U": 0.31178885282111174,
+     "BY-Cv2U": 0.14712645619562262,
+     "BY-Cv1D": 0.09589011227150009,
+     "BY-Cv2D": 1.350296601044767,
+     "BY-X0": 0.06130642573259759,
+     "BY-X1": -0.01376240819076572,
+     "BY-X2": -0.02140864895368856,
+     "PDF-Q2min": 0.800000001,
+     "LowQ2CutoffF1F2": 0.9774625829989845,
+     "KNO-Alpha-vp": 0.5531600934538738,
+     "KNO-Beta-vp": 0.5354558223867272,
+     "KNO-LevyC-vp": 1.5411073514855191,
+     "DIS-HMultWgt-vp-EM-m2": 1.000000000861423e-08,
+     "DIS-HMultWgt-vp-EM-m3": 1.0000000272292198e-08,
+     "KNO-Alpha-vn": -0.21310073351387815,
+     "KNO-Beta-vn": 0.8248798364402583,
+     "KNO-LevyC-vn": 5.7611321298691704,
+     "DIS-HMultWgt-vn-EM-m2": 0.7894725525745321,
+     "DIS-HMultWgt-vn-EM-m3": 0.9329775684882785,
+     "QEL-EM-XSecScale": 0.9600300650799382,
+     "MEC-EM-XSecScale": 0.8238961902861874,
+     "RFG-NucRemovalE@Pdg=1000060120": 0.010075324412144355
+    },
+    "active_bounds": [
+     "BY-A lower",
+     "BY-B lower",
+     "PDF-Q2min lower",
+     "DIS-HMultWgt-vp-EM-m2 lower",
+     "DIS-HMultWgt-vp-EM-m3 lower"
+    ],
+    "wcut_interval": [
+     1.6857596125480225,
+     1.686181928932203
+    ],
+    "wcut_held_at_an_interval_end": null,
+    "native_domain": {
+     "passed": true,
+     "minimum_margin": 57.21710759117539
+    },
+    "per_spectrum": {
+     "0.961": {
+      "points": 60,
+      "chi2": 91.3903,
+      "nu_eff": 52.8205,
+      "chi2_per_nu_eff": 1.7302
+     },
+     "1.108": {
+      "points": 61,
+      "chi2": 89.0153,
+      "nu_eff": 53.8002,
+      "chi2_per_nu_eff": 1.6546
+     },
+     "1.299": {
+      "points": 65,
+      "chi2": 116.9377,
+      "nu_eff": 58.8909,
+      "chi2_per_nu_eff": 1.9857
+     },
+     "1.501": {
+      "points": 64,
+      "chi2": 167.6005,
+      "nu_eff": 56.4885,
+      "chi2_per_nu_eff": 2.967
+     }
+    },
+    "joint": {
+     "chi2": 464.9438,
+     "nu": 222.0,
+     "chi2_per_nu": 2.0943,
+     "rank": 28,
+     "columns": 30
+    },
+    "seconds": {
+     "value_and_jacobian": 43.79891097941436,
+     "value": 5.161384167149663,
+     "step": 53.81781739590224,
+     "steps_in_all": 3174.7528376237024,
+     "first_value_and_jacobian": 57.19934987509623
+    },
+    "invocations": 2,
+    "peak_gib": 3.27,
+    "wall_seconds": [
+     3007,
+     230
+    ]
+   },
+   "event, from the reference endpoint": {
+    "directory": "out/sealock/fit/C35-reference",
+    "convention": "event",
+    "controls": 35,
+    "start": "34-control event fit from the 36-control reference endpoint, step 13 (C-from-reference); PDF-Q2min released at the reference's 1.0927",
+    "steps_before": 13,
+    "steps": 149,
+    "steps_in_all": 162,
+    "stop": "converged: chi2 fell by less than 1e-06 of itself over three accepted steps inside one Wcut interval and the projected gradient is below 0.001",
+    "stopping_rule_met": true,
+    "step_kinds": {
+     "gauss_newton": 112,
+     "gauss_newton_across": 5,
+     "interval_crossing": 32
+    },
+    "steps_stopped_at_an_interval_end": 40,
+    "chi2": {
+     "start_of_the_chain": 2155.8467134055886,
+     "start": 521.2882911544623,
+     "end": 353.48413012858276
+    },
+    "chi2_by_step": [
+     521.2883,
+     520.241,
+     519.7377,
+     517.4434,
+     516.4905,
+     516.1426,
+     513.7265,
+     512.7718,
+     512.2449,
+     510.0511,
+     509.108,
+     508.2458,
+     505.9763,
+     503.9881,
+     502.489,
+     502.485,
+     501.2161,
+     501.212,
+     499.4406,
+     498.3904,
+     497.0963,
+     496.5019,
+     493.3199,
+     492.1315,
+     490.6395,
+     489.8372,
+     489.6453,
+     486.4394,
+     486.4039,
+     484.4365,
+     484.4324,
+     482.9931,
+     482.9472,
+     480.7458,
+     480.7358,
+     479.062,
+     479.0594,
+     476.6662,
+     476.5971,
+     475.8216,
+     475.5529,
+     472.4068,
+     472.3512,
+     470.9385,
+     470.8472,
+     468.7841,
+     468.773,
+     466.7457,
+     466.6496,
+     462.8352,
+     462.6025,
+     462.0466,
+     461.9328,
+     455.4113,
+     455.3274,
+     453.2743,
+     453.2511,
+     450.4741,
+     450.2139,
+     445.1193,
+     445.0417,
+     440.7017,
+     440.6682,
+     427.4558,
+     427.1863,
+     425.6435,
+     425.5439,
+     423.6125,
+     423.5923,
+     422.3416,
+     422.2987,
+     422.0998,
+     422.0335,
+     421.6747,
+     421.4628,
+     421.1516,
+     420.9863,
+     420.8381,
+     420.656,
+     420.3907,
+     419.9399,
+     419.337,
+     418.1171,
+     416.6881,
+     414.8681,
+     414.4052,
+     414.1043,
+     413.5274,
+     412.7664,
+     411.3224,
+     409.0656,
+     407.5821,
+     406.1136,
+     403.1814,
+     400.3847,
+     393.7058,
+     390.0868,
+     386.4554,
+     386.4317,
+     382.8532,
+     380.5505,
+     379.6438,
+     378.7873,
+     378.7809,
+     377.8468,
+     377.1814,
+     376.3359,
+     375.6579,
+     374.9637,
+     374.302,
+     373.5193,
+     372.7122,
+     371.9057,
+     371.0131,
+     370.2215,
+     370.215,
+     369.2659,
+     369.2621,
+     368.4283,
+     367.5322,
+     366.825,
+     366.0549,
+     365.4853,
+     364.7651,
+     363.7731,
+     362.4764,
+     362.4614,
+     361.0178,
+     360.9502,
+     360.2971,
+     358.5709,
+     357.8926,
+     357.2547,
+     356.5705,
+     355.7594,
+     355.0446,
+     354.5184,
+     353.9701,
+     353.8551,
+     353.7455,
+     353.6645,
+     353.5991,
+     353.498,
+     353.4912,
+     353.4889,
+     353.4853,
+     353.4842,
+     353.4842,
+     353.4841,
+     353.4841
+    ],
+    "last_relative_falls": [
+     1.829732611565501e-07,
+     8.746435454057437e-08,
+     2.836278016898115e-09
+    ],
+    "gradient_norm": 0.03696203991800575,
+    "projected_gradient_norm": 0.0007447177494657905,
+    "trust_radius": 0.00048828125,
+    "parameters": {
+     "Wcut": 1.7096440812412272,
+     "RES-EM-XSecScale": 0.48345389568640584,
+     "RES-Mv": 0.9285189582580573,
+     "RES-Omega": 2.558812113079739,
+     "MaxNWidthForN0Res": 1.8612127658374398,
+     "MaxNWidthForGNRes": 6.312632924032613,
+     "MaxNWidthForN2Res": 1.8681852869787496,
+     "DIS-EM-XSecScale": 3.928214774725378,
+     "NRB-EM-XSecScale": 0.22819546447250616,
+     "BY-A": 1.0719734634747378,
+     "BY-B": 0.00805088672442067,
+     "BY-CsU": 0.8126695063436049,
+     "BY-CsD": 1.5963714593889602,
+     "BY-Cv1U": 0.7860270268511256,
+     "BY-Cv2U": 1.0000000022492017e-08,
+     "BY-Cv1D": 0.1787503853844203,
+     "BY-Cv2D": 1.8453178716246104,
+     "BY-X0": -0.3640860679255144,
+     "BY-X1": -0.36825598749240407,
+     "BY-X2": -0.3425099766095752,
+     "PDF-Q2min": 0.8930167991750084,
+     "LowQ2CutoffF1F2": 0.5561224882132746,
+     "KNO-Alpha-vp": 0.5571619081959567,
+     "KNO-Beta-vp": 1.3040763825088826,
+     "KNO-LevyC-vp": 0.9775987618759228,
+     "DIS-HMultWgt-vp-EM-m2": 0.003054278626371698,
+     "DIS-HMultWgt-vp-EM-m3": 0.6336576045712443,
+     "KNO-Alpha-vn": -0.14784485712898415,
+     "KNO-Beta-vn": 2.9856925694708103,
+     "KNO-LevyC-vn": 1.9222461438181169,
+     "DIS-HMultWgt-vn-EM-m2": 1.161478627197398,
+     "DIS-HMultWgt-vn-EM-m3": 1.0000000272292198e-08,
+     "QEL-EM-XSecScale": 0.9417397585117135,
+     "MEC-EM-XSecScale": 0.8968934432247351,
+     "RFG-NucRemovalE@Pdg=1000060120": 0.018196703140057894
+    },
+    "active_bounds": [
+     "BY-Cv2U lower",
+     "DIS-HMultWgt-vn-EM-m3 lower"
+    ],
+    "wcut_interval": [
+     1.7096440810701754,
+     1.7105183500760233
+    ],
+    "wcut_held_at_an_interval_end": {
+     "end": "lower",
+     "interval": [
+      1.7096440810701754,
+      1.7105183500760233
+     ],
+     "chi2_in_the_neighbouring_interval": [
+      {
+       "wcut": 1.7096440807282467,
+       "chi2": 353.63363291025144,
+       "failure": null
+      },
+      {
+       "wcut": 1.709523983376551,
+       "chi2": 353.62356054974146,
+       "failure": null
+      }
+     ]
+    },
+    "native_domain": {
+     "passed": true,
+     "minimum_margin": 155.27915924393187
+    },
+    "per_spectrum": {
+     "0.961": {
+      "points": 60,
+      "chi2": 70.0385,
+      "nu_eff": 51.5309,
+      "chi2_per_nu_eff": 1.3592
+     },
+     "1.108": {
+      "points": 61,
+      "chi2": 74.1028,
+      "nu_eff": 53.4746,
+      "chi2_per_nu_eff": 1.3858
+     },
+     "1.299": {
+      "points": 65,
+      "chi2": 117.358,
+      "nu_eff": 58.5989,
+      "chi2_per_nu_eff": 2.0027
+     },
+     "1.501": {
+      "points": 64,
+      "chi2": 91.9847,
+      "nu_eff": 54.3956,
+      "chi2_per_nu_eff": 1.691
+     }
+    },
+    "joint": {
+     "chi2": 353.4841,
+     "nu": 218.0,
+     "chi2_per_nu": 1.6215,
+     "rank": 32,
+     "columns": 32
+    },
+    "seconds": {
+     "value_and_jacobian": 52.4148702500388,
+     "value": 6.007426186930388,
+     "step": 63.40687208296731,
+     "steps_in_all": 10040.116790868575,
+     "first_value_and_jacobian": 54.090454458026215
+    },
+    "invocations": 4,
+    "peak_gib": 3.34,
+    "wall_seconds": [
+     2985,
+     2202,
+     2965,
+     1955
+    ]
+   }
+  },
+  "best_start": {
+   "raw": "raw, from the reference endpoint",
+   "event": "event, from the reference endpoint"
+  },
+  "table": [
+   {
+    "fit": "36-control reference (docs/LONG_GAUSS_NEWTON.md)",
+    "chi2": 528.8371,
+    "joint": {
+     "chi2": 528.8371,
+     "nu": 220.0,
+     "chi2_per_nu": 2.4038,
+     "rank": 30,
+     "columns": 33
+    },
+    "per_spectrum": {
+     "0.961": {
+      "points": 60,
+      "chi2": 106.9293,
+      "nu_eff": 52.2253,
+      "chi2_per_nu_eff": 2.0475
+     },
+     "1.108": {
+      "points": 61,
+      "chi2": 88.8359,
+      "nu_eff": 53.9191,
+      "chi2_per_nu_eff": 1.6476
+     },
+     "1.299": {
+      "points": 65,
+      "chi2": 125.2975,
+      "nu_eff": 58.6058,
+      "chi2_per_nu_eff": 2.138
+     },
+     "1.501": {
+      "points": 64,
+      "chi2": 207.7743,
+      "nu_eff": 55.2498,
+      "chi2_per_nu_eff": 3.7606
+     }
+    },
+    "steps": 100,
+    "seconds_per_step": 7.27
+   },
+   {
+    "fit": "tune interface, 35 controls, raw, from nominal",
+    "chi2": 356.6771,
+    "joint": {
+     "chi2": 356.6771,
+     "nu": 220.0,
+     "chi2_per_nu": 1.6213,
+     "rank": 30,
+     "columns": 32
+    },
+    "per_spectrum": {
+     "0.961": {
+      "points": 60,
+      "chi2": 67.7062,
+      "nu_eff": 52.1249,
+      "chi2_per_nu_eff": 1.2989
+     },
+     "1.108": {
+      "points": 61,
+      "chi2": 76.2577,
+      "nu_eff": 54.3513,
+      "chi2_per_nu_eff": 1.4031
+     },
+     "1.299": {
+      "points": 65,
+      "chi2": 120.1934,
+      "nu_eff": 59.3036,
+      "chi2_per_nu_eff": 2.0267
+     },
+     "1.501": {
+      "points": 64,
+      "chi2": 92.5198,
+      "nu_eff": 54.2201,
+      "chi2_per_nu_eff": 1.7064
+     }
+    },
+    "steps": "40 + 277",
+    "stop": "prediction_below_precision",
+    "seconds_per_step": 15.92,
+    "seconds_per_value_and_jacobian": 11.12,
+    "peak_gib": 1.11
+   },
+   {
+    "fit": "tune interface, 35 controls, raw, from the reference endpoint",
+    "chi2": 341.0949,
+    "joint": {
+     "chi2": 341.0949,
+     "nu": 219.0,
+     "chi2_per_nu": 1.5575,
+     "rank": 31,
+     "columns": 32
+    },
+    "per_spectrum": {
+     "0.961": {
+      "points": 60,
+      "chi2": 65.6222,
+      "nu_eff": 51.0179,
+      "chi2_per_nu_eff": 1.2863
+     },
+     "1.108": {
+      "points": 61,
+      "chi2": 74.9487,
+      "nu_eff": 53.9093,
+      "chi2_per_nu_eff": 1.3903
+     },
+     "1.299": {
+      "points": 65,
+      "chi2": 107.6072,
+      "nu_eff": 58.8018,
+      "chi2_per_nu_eff": 1.83
+     },
+     "1.501": {
+      "points": 64,
+      "chi2": 92.9168,
+      "nu_eff": 55.271,
+      "chi2_per_nu_eff": 1.6811
+     }
+    },
+    "steps": "20 + 299",
+    "stop": "prediction_below_precision",
+    "seconds_per_step": 12.75,
+    "seconds_per_value_and_jacobian": 10.23,
+    "peak_gib": 1.12
+   },
+   {
+    "fit": "tune interface, 35 controls, event, from nominal",
+    "chi2": 464.9438,
+    "joint": {
+     "chi2": 464.9438,
+     "nu": 222.0,
+     "chi2_per_nu": 2.0943,
+     "rank": 28,
+     "columns": 30
+    },
+    "per_spectrum": {
+     "0.961": {
+      "points": 60,
+      "chi2": 91.3903,
+      "nu_eff": 52.8205,
+      "chi2_per_nu_eff": 1.7302
+     },
+     "1.108": {
+      "points": 61,
+      "chi2": 89.0153,
+      "nu_eff": 53.8002,
+      "chi2_per_nu_eff": 1.6546
+     },
+     "1.299": {
+      "points": 65,
+      "chi2": 116.9377,
+      "nu_eff": 58.8909,
+      "chi2_per_nu_eff": 1.9857
+     },
+     "1.501": {
+      "points": 64,
+      "chi2": 167.6005,
+      "nu_eff": 56.4885,
+      "chi2_per_nu_eff": 2.967
+     }
+    },
+    "steps": "40 + 60",
+    "stop": "step_budget",
+    "seconds_per_step": 53.82,
+    "seconds_per_value_and_jacobian": 43.8,
+    "peak_gib": 3.27
+   },
+   {
+    "fit": "tune interface, 35 controls, event, from the reference endpoint",
+    "chi2": 353.4841,
+    "joint": {
+     "chi2": 353.4841,
+     "nu": 218.0,
+     "chi2_per_nu": 1.6215,
+     "rank": 32,
+     "columns": 32
+    },
+    "per_spectrum": {
+     "0.961": {
+      "points": 60,
+      "chi2": 70.0385,
+      "nu_eff": 51.5309,
+      "chi2_per_nu_eff": 1.3592
+     },
+     "1.108": {
+      "points": 61,
+      "chi2": 74.1028,
+      "nu_eff": 53.4746,
+      "chi2_per_nu_eff": 1.3858
+     },
+     "1.299": {
+      "points": 65,
+      "chi2": 117.358,
+      "nu_eff": 58.5989,
+      "chi2_per_nu_eff": 2.0027
+     },
+     "1.501": {
+      "points": 64,
+      "chi2": 91.9847,
+      "nu_eff": 54.3956,
+      "chi2_per_nu_eff": 1.691
+     }
+    },
+    "steps": "13 + 149",
+    "stop": "converged: chi2 fell by less than 1e-06 of itself over three accepted steps inside one Wcut interval and the projected gradient is below 0.001",
+    "seconds_per_step": 63.41,
+    "seconds_per_value_and_jacobian": 52.41,
+    "peak_gib": 3.34
+   }
+  ],
+  "best_raw_against_the_reference": {
+   "fit": "raw, from the reference endpoint",
+   "chi2": [
+    528.8370540748117,
+    341.0948799060195
+   ],
+   "columns": [
+    "36-control reference",
+    "tune interface"
+   ],
+   "parameters": {
+    "Wcut": [
+     2.335267203,
+     2.335267203,
+     0.0
+    ],
+    "RES-EM-XSecScale": [
+     0.465978086275769,
+     0.442398510256649,
+     -0.23579576019119974
+    ],
+    "RES-Mv": [
+     0.8009997574809731,
+     0.9415460978812764,
+     1.6731707190512302
+    ],
+    "RES-Omega": [
+     1.117974650027746,
+     2.166929243412324,
+     9.990043746519792
+    ],
+    "MaxNWidthForN0Res": [
+     2.0735980285280493,
+     1.8239242123057533,
+     -0.41612302703716
+    ],
+    "MaxNWidthForGNRes": [
+     5.2144699893201825,
+     7.063576698817121,
+     4.622766773742346
+    ],
+    "MaxNWidthForN2Res": [
+     2.061270145593956,
+     1.901355746419716,
+     -0.7995719958712
+    ],
+    "DIS-EM-XSecScale": [
+     0.7167061589589492,
+     1.1697611210861587,
+     4.530549621272095
+    ],
+    "NRB-EM-XSecScale": [
+     0.821848966231542,
+     1.2359912020875106,
+     4.141422358559685
+    ],
+    "BY-A": [
+     1.0000000161269895e-08,
+     1.3494473682433394,
+     25.08266465136318
+    ],
+    "BY-B": [
+     1.0000000050247593e-08,
+     0.027118344989216225,
+     0.88912573735135
+    ],
+    "BY-CsU": [
+     0.5726545852425721,
+     1.1133676455594956,
+     14.895676592752716
+    ],
+    "BY-CsD": [
+     0.7848995781327645,
+     1.6170516150268277,
+     13.400193830822275
+    ],
+    "BY-Cv1U": [
+     0.38423266289242103,
+     0.5139600919691959,
+     4.457987253497418
+    ],
+    "BY-Cv2U": [
+     0.07045680577109159,
+     0.0442447808973038,
+     -1.386879622951735
+    ],
+    "BY-Cv1D": [
+     0.04472251979669184,
+     0.07293105176607842,
+     1.3964619786825039
+    ],
+    "BY-Cv2D": [
+     0.774129839354325,
+     1.2489844766388878,
+     18.621750481747558
+    ],
+    "BY-X0": [
+     0.00782494126865996,
+     -0.3982177126961216,
+     -40.604265396478155
+    ],
+    "BY-X1": [
+     0.023624569775613696,
+     -0.3453187971848527,
+     -36.894336696046636
+    ],
+    "BY-X2": [
+     0.046118178551316384,
+     -0.2978655157435366,
+     -34.3983694294853
+    ],
+    "PDF-Q2min": [
+     1.0927355654558326,
+     0.8493884308182275,
+     -3.041839182970064
+    ],
+    "LowQ2CutoffF1F2": [
+     0.9807914795044688,
+     0.5025428566045451,
+     -5.978107786249044
+    ],
+    "KNO-Alpha-vp": [
+     0.591082322582878,
+     0.6045781986099985,
+     0.33739690067801364
+    ],
+    "KNO-Beta-vp": [
+     2.258744927116626,
+     -0.024636612014688586,
+     -16.080151684023342
+    ],
+    "KNO-LevyC-vp": [
+     0.3944809611692577,
+     0.34940495774775915,
+     -0.05684237505863623
+    ],
+    "DIS-HMultWgt-vp-EM-m2": [
+     0.00014401750955989057,
+     1.000000000861423e-08,
+     -0.014400750955988192
+    ],
+    "DIS-HMultWgt-vp-EM-m3": [
+     0.951856150419879,
+     0.24410172122229978,
+     -7.0775442919757925
+    ],
+    "KNO-Alpha-vn": [
+     -0.21108240157290598,
+     -0.13853229307099663,
+     3.6275054250954666
+    ],
+    "KNO-Beta-vn": [
+     0.9133711002901509,
+     3.6344065800234775,
+     19.162221688262864
+    ],
+    "KNO-LevyC-vn": [
+     5.689747135035271,
+     5.5711926763008135,
+     -0.22711582133037764
+    ],
+    "DIS-HMultWgt-vn-EM-m2": [
+     0.7988933629750362,
+     1.388175599396212,
+     19.64274121403919
+    ],
+    "DIS-HMultWgt-vn-EM-m3": [
+     0.9378728195792881,
+     1.0000000272292198e-08,
+     -9.378728095792878
+    ],
+    "QEL-EM-XSecScale": [
+     0.9560649593506886,
+     0.9240181952990886,
+     -0.3204676405160001
+    ],
+    "MEC-EM-XSecScale": [
+     1.1061386728863793,
+     0.6010800793031046,
+     -1.0101171871665495
+    ],
+    "RFG-NucRemovalE@Pdg=1000060120": [
+     0.0012617189870569312,
+     0.041000000000013526,
+     19.869140506478296
+    ]
+   },
+   "parameter_columns": [
+    "reference",
+    "tune interface",
+    "difference in coordinate scales"
+   ],
+   "reference_only": {
+    "NUCL-R0": 1.4000000044272018
+   }
+  },
+  "raw_against_event": {
+   "best of each": {
+    "fits": [
+     "raw, from the reference endpoint",
+     "event, from the reference endpoint"
+    ],
+    "chi2": [
+     341.0948799060195,
+     353.48413012858276
+    ],
+    "columns": [
+     "raw",
+     "event",
+     "difference in coordinate scales"
+    ],
+    "parameters": {
+     "Wcut": [
+      2.335267203,
+      1.7096440812412272,
+      -3.6801360103457212
+     ],
+     "RES-EM-XSecScale": [
+      0.442398510256649,
+      0.48345389568640584,
+      0.4105538542975684
+     ],
+     "RES-Mv": [
+      0.9415460978812764,
+      0.9285189582580573,
+      -0.15508499551451319
+     ],
+     "RES-Omega": [
+      2.166929243412324,
+      2.558812113079739,
+      3.732217806356332
+     ],
+     "MaxNWidthForN0Res": [
+      1.8239242123057533,
+      1.8612127658374398,
+      0.062147589219477446
+     ],
+     "MaxNWidthForGNRes": [
+      7.063576698817121,
+      6.312632924032613,
+      -1.87735943696127
+     ],
+     "MaxNWidthForN2Res": [
+      1.901355746419716,
+      1.8681852869787496,
+      -0.16585229720483152
+     ],
+     "DIS-EM-XSecScale": [
+      1.1697611210861587,
+      3.928214774725378,
+      27.584536536392193
+     ],
+     "NRB-EM-XSecScale": [
+      1.2359912020875106,
+      0.22819546447250616,
+      -10.077957376150044
+     ],
+     "BY-A": [
+      1.3494473682433394,
+      1.0719734634747378,
+      -5.157507523579956
+     ],
+     "BY-B": [
+      0.027118344989216225,
+      0.00805088672442067,
+      -0.6251625660588707
+     ],
+     "BY-CsU": [
+      1.1133676455594956,
+      0.8126695063436049,
+      -8.283695295203602
+     ],
+     "BY-CsD": [
+      1.6170516150268277,
+      1.5963714593889602,
+      -0.33301377838756063
+     ],
+     "BY-Cv1U": [
+      0.5139600919691959,
+      0.7860270268511256,
+      9.349379205564594
+     ],
+     "BY-Cv2U": [
+      0.0442447808973038,
+      1.0000000022492017e-08,
+      -2.340993169169512
+     ],
+     "BY-Cv1D": [
+      0.07293105176607842,
+      0.1787503853844203,
+      5.238580872195143
+     ],
+     "BY-Cv2D": [
+      1.2489844766388878,
+      1.8453178716246104,
+      23.385623332773434
+     ],
+     "BY-X0": [
+      -0.3982177126961216,
+      -0.3640860679255144,
+      3.4131644770607203
+     ],
+     "BY-X1": [
+      -0.3453187971848527,
+      -0.36825598749240407,
+      -2.293719030755137
+     ],
+     "BY-X2": [
+      -0.2978655157435366,
+      -0.3425099766095752,
+      -4.464446086603862
+     ],
+     "PDF-Q2min": [
+      0.8493884308182275,
+      0.8930167991750084,
+      0.545354604459762
+     ],
+     "LowQ2CutoffF1F2": [
+      0.5025428566045451,
+      0.5561224882132746,
+      0.6697453951091182
+     ],
+     "KNO-Alpha-vp": [
+      0.6045781986099985,
+      0.5571619081959567,
+      -1.1854072603510457
+     ],
+     "KNO-Beta-vp": [
+      -0.024636612014688586,
+      1.3040763825088826,
+      9.357133764250502
+     ],
+     "KNO-LevyC-vp": [
+      0.34940495774775915,
+      0.9775987618759228,
+      0.7921737756975581
+     ],
+     "DIS-HMultWgt-vp-EM-m2": [
+      1.000000000861423e-08,
+      0.003054278626371698,
+      0.3054268626371689
+     ],
+     "DIS-HMultWgt-vp-EM-m3": [
+      0.24410172122229978,
+      0.6336576045712443,
+      3.8955588334894453
+     ],
+     "KNO-Alpha-vn": [
+      -0.13853229307099663,
+      -0.14784485712898415,
+      -0.46562820289937623
+     ],
+     "KNO-Beta-vn": [
+      3.6344065800234775,
+      2.9856925694708103,
+      -4.568408525018784
+     ],
+     "KNO-LevyC-vn": [
+      5.5711926763008135,
+      1.9222461438181169,
+      -6.990319027744629
+     ],
+     "DIS-HMultWgt-vn-EM-m2": [
+      1.388175599396212,
+      1.161478627197398,
+      -7.5565657399604635
+     ],
+     "DIS-HMultWgt-vn-EM-m3": [
+      1.0000000272292198e-08,
+      1.0000000272292198e-08,
+      0.0
+     ],
+     "QEL-EM-XSecScale": [
+      0.9240181952990886,
+      0.9417397585117135,
+      0.1772156321262497
+     ],
+     "MEC-EM-XSecScale": [
+      0.6010800793031046,
+      0.8968934432247351,
+      0.591626727843261
+     ],
+     "RFG-NucRemovalE@Pdg=1000060120": [
+      0.041000000000013526,
+      0.018196703140057894,
+      -11.401648429977815
+     ]
+    }
+   },
+   "from nominal": {
+    "fits": [
+     "raw, from nominal",
+     "event, from nominal"
+    ],
+    "chi2": [
+     356.67709719994616,
+     464.9437990904047
+    ],
+    "columns": [
+     "raw",
+     "event",
+     "difference in coordinate scales"
+    ],
+    "parameters": {
+     "Wcut": [
+      1.707021274223371,
+      1.6859707707401128,
+      -0.12382649107798946
+     ],
+     "RES-EM-XSecScale": [
+      0.24433672983672738,
+      0.3730360584803628,
+      1.2869932864363542
+     ],
+     "RES-Mv": [
+      0.9320469062830176,
+      0.9010928981341494,
+      -0.36850009701033537
+     ],
+     "RES-Omega": [
+      2.369118454333897,
+      0.9388544702409405,
+      -13.621561753266253
+     ],
+     "MaxNWidthForN0Res": [
+      0.27916814909151544,
+      2.0195077745114376,
+      2.9005660423665365
+     ],
+     "MaxNWidthForGNRes": [
+      6.806059248331671,
+      5.528113402513761,
+      -3.1948646145447746
+     ],
+     "MaxNWidthForN2Res": [
+      2.150508985054385,
+      1.8444431100400704,
+      -1.530329375071573
+     ],
+     "DIS-EM-XSecScale": [
+      0.9726747550121857,
+      3.47949917074951,
+      25.068244157373243
+     ],
+     "NRB-EM-XSecScale": [
+      1.0205069932574564,
+      0.13995912023041313,
+      -8.805478730270432
+     ],
+     "BY-A": [
+      0.9891236925803082,
+      1.0000000161269895e-08,
+      -18.385198560972267
+     ],
+     "BY-B": [
+      0.0022496977586810574,
+      1.0000000050247593e-08,
+      -0.07376025438298384
+     ],
+     "BY-CsU": [
+      1.0144211379191141,
+      0.5696479027745617,
+      -12.25270620232927
+     ],
+     "BY-CsD": [
+      1.410794700417186,
+      0.9992947513275687,
+      -6.626408197900437
+     ],
+     "BY-Cv1U": [
+      0.7447394398016896,
+      0.31178885282111174,
+      -14.87802704400611
+     ],
+     "BY-Cv2U": [
+      1.0000000022492017e-08,
+      0.14712645619562262,
+      7.784468052678444
+     ],
+     "BY-Cv1D": [
+      0.10450388923390841,
+      0.09589011227150009,
+      -0.4264246020994219
+     ],
+     "BY-Cv2D": [
+      1.4110040122983776,
+      1.350296601044767,
+      -2.3806827942592377
+     ],
+     "BY-X0": [
+      -0.37417272366303855,
+      0.06130642573259759,
+      43.54791493956361
+     ],
+     "BY-X1": [
+      -0.34826160795101513,
+      -0.01376240819076572,
+      33.44991997602494
+     ],
+     "BY-X2": [
+      -0.26289742159664525,
+      -0.02140864895368856,
+      24.14887726429567
+     ],
+     "PDF-Q2min": [
+      0.8439943334754219,
+      0.800000001,
+      -0.5499291559427729
+     ],
+     "LowQ2CutoffF1F2": [
+      0.5055878888164166,
+      0.9774625829989845,
+      5.898433677282098
+     ],
+     "KNO-Alpha-vp": [
+      0.5707313483943137,
+      0.5531600934538738,
+      -0.43928137351099683
+     ],
+     "KNO-Beta-vp": [
+      1.7030300767038722,
+      0.5354558223867272,
+      -8.222353903641867
+     ],
+     "KNO-LevyC-vp": [
+      0.01350111154085809,
+      1.5411073514855191,
+      1.9263634803841878
+     ],
+     "DIS-HMultWgt-vp-EM-m2": [
+      1.000000000861423e-08,
+      1.000000000861423e-08,
+      0.0
+     ],
+     "DIS-HMultWgt-vp-EM-m3": [
+      1.5217631793283855,
+      1.0000000272292198e-08,
+      -15.21763169328385
+     ],
+     "KNO-Alpha-vn": [
+      -0.15221651184257123,
+      -0.21310073351387815,
+      -3.044211083565345
+     ],
+     "KNO-Beta-vn": [
+      2.5263287937186103,
+      0.8248798364402583,
+      -11.982034910410931
+     ],
+     "KNO-LevyC-vn": [
+      1.708808917290693,
+      5.7611321298691704,
+      7.7630712884645146
+     ],
+     "DIS-HMultWgt-vn-EM-m2": [
+      1.4677350647087262,
+      0.7894725525745321,
+      -22.608750404473138
+     ],
+     "DIS-HMultWgt-vn-EM-m3": [
+      0.6866869280676084,
+      0.9329775684882785,
+      2.4629064042067004
+     ],
+     "QEL-EM-XSecScale": [
+      0.9393866118822671,
+      0.9600300650799382,
+      0.20643453197671024
+     ],
+     "MEC-EM-XSecScale": [
+      0.7996375012534128,
+      0.8238961902861874,
+      0.04851737806554923
+     ],
+     "RFG-NucRemovalE@Pdg=1000060120": [
+      0.02331587027026206,
+      0.010075324412144355,
+      -6.620272929058853
+     ]
+    }
+   },
+   "from the reference endpoint": {
+    "fits": [
+     "raw, from the reference endpoint",
+     "event, from the reference endpoint"
+    ],
+    "chi2": [
+     341.0948799060195,
+     353.48413012858276
+    ],
+    "columns": [
+     "raw",
+     "event",
+     "difference in coordinate scales"
+    ],
+    "parameters": {
+     "Wcut": [
+      2.335267203,
+      1.7096440812412272,
+      -3.6801360103457212
+     ],
+     "RES-EM-XSecScale": [
+      0.442398510256649,
+      0.48345389568640584,
+      0.4105538542975684
+     ],
+     "RES-Mv": [
+      0.9415460978812764,
+      0.9285189582580573,
+      -0.15508499551451319
+     ],
+     "RES-Omega": [
+      2.166929243412324,
+      2.558812113079739,
+      3.732217806356332
+     ],
+     "MaxNWidthForN0Res": [
+      1.8239242123057533,
+      1.8612127658374398,
+      0.062147589219477446
+     ],
+     "MaxNWidthForGNRes": [
+      7.063576698817121,
+      6.312632924032613,
+      -1.87735943696127
+     ],
+     "MaxNWidthForN2Res": [
+      1.901355746419716,
+      1.8681852869787496,
+      -0.16585229720483152
+     ],
+     "DIS-EM-XSecScale": [
+      1.1697611210861587,
+      3.928214774725378,
+      27.584536536392193
+     ],
+     "NRB-EM-XSecScale": [
+      1.2359912020875106,
+      0.22819546447250616,
+      -10.077957376150044
+     ],
+     "BY-A": [
+      1.3494473682433394,
+      1.0719734634747378,
+      -5.157507523579956
+     ],
+     "BY-B": [
+      0.027118344989216225,
+      0.00805088672442067,
+      -0.6251625660588707
+     ],
+     "BY-CsU": [
+      1.1133676455594956,
+      0.8126695063436049,
+      -8.283695295203602
+     ],
+     "BY-CsD": [
+      1.6170516150268277,
+      1.5963714593889602,
+      -0.33301377838756063
+     ],
+     "BY-Cv1U": [
+      0.5139600919691959,
+      0.7860270268511256,
+      9.349379205564594
+     ],
+     "BY-Cv2U": [
+      0.0442447808973038,
+      1.0000000022492017e-08,
+      -2.340993169169512
+     ],
+     "BY-Cv1D": [
+      0.07293105176607842,
+      0.1787503853844203,
+      5.238580872195143
+     ],
+     "BY-Cv2D": [
+      1.2489844766388878,
+      1.8453178716246104,
+      23.385623332773434
+     ],
+     "BY-X0": [
+      -0.3982177126961216,
+      -0.3640860679255144,
+      3.4131644770607203
+     ],
+     "BY-X1": [
+      -0.3453187971848527,
+      -0.36825598749240407,
+      -2.293719030755137
+     ],
+     "BY-X2": [
+      -0.2978655157435366,
+      -0.3425099766095752,
+      -4.464446086603862
+     ],
+     "PDF-Q2min": [
+      0.8493884308182275,
+      0.8930167991750084,
+      0.545354604459762
+     ],
+     "LowQ2CutoffF1F2": [
+      0.5025428566045451,
+      0.5561224882132746,
+      0.6697453951091182
+     ],
+     "KNO-Alpha-vp": [
+      0.6045781986099985,
+      0.5571619081959567,
+      -1.1854072603510457
+     ],
+     "KNO-Beta-vp": [
+      -0.024636612014688586,
+      1.3040763825088826,
+      9.357133764250502
+     ],
+     "KNO-LevyC-vp": [
+      0.34940495774775915,
+      0.9775987618759228,
+      0.7921737756975581
+     ],
+     "DIS-HMultWgt-vp-EM-m2": [
+      1.000000000861423e-08,
+      0.003054278626371698,
+      0.3054268626371689
+     ],
+     "DIS-HMultWgt-vp-EM-m3": [
+      0.24410172122229978,
+      0.6336576045712443,
+      3.8955588334894453
+     ],
+     "KNO-Alpha-vn": [
+      -0.13853229307099663,
+      -0.14784485712898415,
+      -0.46562820289937623
+     ],
+     "KNO-Beta-vn": [
+      3.6344065800234775,
+      2.9856925694708103,
+      -4.568408525018784
+     ],
+     "KNO-LevyC-vn": [
+      5.5711926763008135,
+      1.9222461438181169,
+      -6.990319027744629
+     ],
+     "DIS-HMultWgt-vn-EM-m2": [
+      1.388175599396212,
+      1.161478627197398,
+      -7.5565657399604635
+     ],
+     "DIS-HMultWgt-vn-EM-m3": [
+      1.0000000272292198e-08,
+      1.0000000272292198e-08,
+      0.0
+     ],
+     "QEL-EM-XSecScale": [
+      0.9240181952990886,
+      0.9417397585117135,
+      0.1772156321262497
+     ],
+     "MEC-EM-XSecScale": [
+      0.6010800793031046,
+      0.8968934432247351,
+      0.591626727843261
+     ],
+     "RFG-NucRemovalE@Pdg=1000060120": [
+      0.041000000000013526,
+      0.018196703140057894,
+      -11.401648429977815
+     ]
+    }
+   }
+  },
+  "each_endpoint_in_the_other_convention": {
+   "B35-nominal": {
+    "fitted_in": "raw",
+    "evaluated_in": "event",
+    "chi2_fitted": 356.67709719994616,
+    "chi2_in_the_other_convention": 2365.6176326821414,
+    "per_spectrum_chi2_in_the_other_convention": {
+     "0.961": 577.4171690022139,
+     "1.108": 920.6160745261316,
+     "1.299": 375.6373924881778,
+     "1.501": 491.94699666561814
+    },
+    "shift_of_the_points_in_random_errors": {
+     "smallest": -0.059800292441437836,
+     "largest": 8.340173497761999,
+     "rms": 2.8341654115188426
+    },
+    "ratio_of_the_totals": {
+     "smallest": 0.9985317332045417,
+     "largest": 1.1631965392510935
+    }
+   },
+   "B35-reference": {
+    "fitted_in": "raw",
+    "evaluated_in": "event",
+    "chi2_fitted": 341.0948799060195,
+    "chi2_in_the_other_convention": 2595.0121185538046,
+    "per_spectrum_chi2_in_the_other_convention": {
+     "0.961": 724.5041786163939,
+     "1.108": 1025.2318060605246,
+     "1.299": 396.4279208439059,
+     "1.501": 448.8482130329804
+    },
+    "shift_of_the_points_in_random_errors": {
+     "smallest": -0.0013885347254085057,
+     "largest": 8.164772705359148,
+     "rms": 3.002124079509263
+    },
+    "ratio_of_the_totals": {
+     "smallest": 0.999967820208238,
+     "largest": 1.1668845942193613
+    }
+   },
+   "C35-nominal": {
+    "fitted_in": "event",
+    "evaluated_in": "raw",
+    "chi2_fitted": 464.9437990904047,
+    "chi2_in_the_other_convention": 1778.876606745957,
+    "per_spectrum_chi2_in_the_other_convention": {
+     "0.961": 487.53603487332487,
+     "1.108": 433.0349513503261,
+     "1.299": 397.08898543915905,
+     "1.501": 461.2166350831471
+    },
+    "shift_of_the_points_in_random_errors": {
+     "smallest": -5.750404614678623,
+     "largest": 0.11248041317212107,
+     "rms": 2.279271747590645
+    },
+    "ratio_of_the_totals": {
+     "smallest": 0.86432759036305,
+     "largest": 1.0029838583188733
+    }
+   },
+   "C35-reference": {
+    "fitted_in": "event",
+    "evaluated_in": "raw",
+    "chi2_fitted": 353.48413012858276,
+    "chi2_in_the_other_convention": 1000.79496203203,
+    "per_spectrum_chi2_in_the_other_convention": {
+     "0.961": 324.1313349983198,
+     "1.108": 228.53252393654398,
+     "1.299": 242.409327448624,
+     "1.501": 205.72177564854215
+    },
+    "shift_of_the_points_in_random_errors": {
+     "smallest": -3.9146455902574733,
+     "largest": 0.4183947870577118,
+     "rms": 1.6136086737494653
+    },
+    "ratio_of_the_totals": {
+     "smallest": 0.8926489261203692,
+     "largest": 1.0096726776046587
+    }
+   }
+  },
+  "pdf_floor_derivative": {
+   "what": "PDF-Q2min on its smooth branch: the Jacobian column of the Sealock observable against central differences on every tenth point, and the tangent of the DIS-EM total on C12 at 1.5 and 4 GeV; the derivative is refused (NaN, raised by PointSpectrum) at or below 0.8.",
+   "observable": {
+    "raw": {
+     "points": 25,
+     "value_at_0_80001_against_nominal_in_random_errors": 0.0,
+     "largest_relative_difference": {
+      "0.80001": 1.3625303286354014e-07,
+      "0.9": 0.00019102580108983316,
+      "1.0927355654558326": 8.873402388035252e-05
+     },
+     "largest_derivative_in_random_errors_per_gev2": {
+      "0.80001": 3.2038290961170106,
+      "0.9": 2.854304658999983,
+      "1.0927355654558326": 2.1477828033854105
+     },
+     "at_nominal": "no error"
+    },
+    "event": {
+     "points": 25,
+     "value_at_0_80001_against_nominal_in_random_errors": 1.455026246021721e-10,
+     "largest_relative_difference": {
+      "0.80001": 2.1307295833586656e-06,
+      "0.9": 0.00015599174073867723,
+      "1.0927355654558326": 9.137844000620383e-05
+     },
+     "largest_derivative_in_random_errors_per_gev2": {
+      "0.80001": 3.6384607441684644,
+      "0.9": 3.238309218967176,
+      "1.0927355654558326": 2.4229479014267343
+     },
+     "at_nominal": "DIS-EM: the derivative with respect to PDF-Q2min is not a number at 25 of 25 points. A channel may define a derivative on one branch of a parameter only: see its notes."
+    }
+   },
+   "total": {
+    "value_at_0_80001_against_nominal": 3.5338398873818733e-13,
+    "largest_relative_difference": {
+     "0.80001": 9.337979278711828e-10,
+     "0.9": 1.8010430924420007e-09,
+     "1.0927355654558326": 5.62450286345495e-09
+    },
+    "tangent_at_nominal": [
+     null,
+     null
+    ]
+   },
+   "note": "pdf-floor-check.json was written before the raw convention carried the NaN to its result; wcut-events-check.json and the tests hold the raw refusal."
+  },
+  "wcut_events": {
+   "what": "The Wcut values listed by inference/join_branches.py against the steps the tune interface has: the point where the event fit of the earlier section stalled, and DIS-EM (raw, eight points) scanned in steps of 1e-5 GeV over 20 MeV at two fitted parameter vectors. A step is a change above 20 times the median change between neighbouring scan points.",
+   "listed": 5101,
+   "median_spacing_gev_between_1_6_and_1_8": 0.000816503042129213,
+   "stall": {
+    "wcut": 1.6944889547299762,
+    "nearest_event_below": 1.694488762310345,
+    "distance_gev": 1.9241963111760185e-07
+   },
+   "scans": {
+    "event fit from the reference endpoint": {
+     "wcut": [
+      1.685,
+      1.705
+     ],
+     "step_gev": 1e-05,
+     "scanned": 2001,
+     "listed_events": 25,
+     "intervals_with_a_listed_event": 25,
+     "steps_found": 8,
+     "steps_found_on_a_listed_event": 8,
+     "steps_found_off_the_list": 0,
+     "median_change_in_random_errors": 4.365879121310695e-05,
+     "largest_change_off_the_list_in_random_errors": 4.5049948801229026e-05,
+     "largest_step_in_random_errors": 0.01482027124461274,
+     "median_step_in_random_errors": 0.01001562116234797,
+     "listed_events_without_a_step": 17,
+     "largest_change_at_a_listed_event_without_a_step": 0.0004517282769370626
+    },
+    "raw fit from nominal": {
+     "wcut": [
+      1.635,
+      1.655
+     ],
+     "step_gev": 1e-05,
+     "scanned": 2001,
+     "listed_events": 19,
+     "intervals_with_a_listed_event": 19,
+     "steps_found": 9,
+     "steps_found_on_a_listed_event": 9,
+     "steps_found_off_the_list": 0,
+     "median_change_in_random_errors": 7.911517718861498e-05,
+     "largest_change_off_the_list_in_random_errors": 0.00010598900816370019,
+     "largest_step_in_random_errors": 0.011488722940349506,
+     "median_step_in_random_errors": 0.006081523755189442,
+     "listed_events_without_a_step": 10,
+     "largest_change_at_a_listed_event_without_a_step": 0.0007065007352856857
+    }
+   },
+   "pdf_floor_at_nominal_raw": "DIS-EM: the derivative with respect to PDF-Q2min is not a number at 8 of 8 points. A channel may define a derivative on one branch of a parameter only: see its notes."
+  }
+ }
+}

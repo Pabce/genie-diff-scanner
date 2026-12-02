@@ -29,13 +29,20 @@ import jax.numpy as jnp
 
 from ..api import Channel, Unsupported
 from ..resolve import split_algorithm
-from ...models import inelastic_bound, inelastic_fold, res_em
+from ...models import event_fold, inelastic_bound, inelastic_fold, res_em
 from ...models.inelastic_common import Common, mass, supported
 from ...models.tensor_em import GEV2_TO_NB
 from ...numerics.moving_boundary import gauss_legendre
 from . import fold_local_fgm, res
 
 ELECTRON = 11
+# Fold for accuracy 1e-2 (inelastic_fold.Grouped): native momentum bins per node, W nodes per panel (the panels
+# end at every pole and half a width to each side), azimuth nodes, W panels a node may reach.
+COARSE_ORDERS = (4, 4, 4, 32)
+EVENT_NOTE = ("Spectrum: GENIE's event convention (models.event_fold). GENIE picks each resonance on a proton or a neutron "
+              "by its spline and then samples W, Q2 for the moved nucleon, so every nuclear state gives one event: the "
+              "density of each resonance is divided by its integral over the state's W, Q2 limits and multiplied by its "
+              "spline. spectrum_raw is the state average itself, in which a state counts by its cross section.")
 WIDTH_KEYS = ("MaxNWidthForN0Res", "MaxNWidthForGNRes", "MaxNWidthForN2Res")   # oscillator level 0, 1, 2
 
 
@@ -94,7 +101,7 @@ def _total(included, orders, normalisation_order):
 
 def _fold_orders(accuracy):
     """Gauss-Legendre nodes per momentum panel, per W panel and in azimuth of the nuclear fold."""
-    return (2, 6, 6) if accuracy >= 1e-3 else (4, 10, 8)
+    return inelastic_fold.orders_for(accuracy, coarse=COARSE_ORDERS)
 
 
 def fold_kernel(p, c, neutron, norms, weights):
@@ -130,21 +137,74 @@ def _spectrum(included, species, counts, orders, normalisation_order):
     rule, norm_rule = inelastic_fold.rules(*orders), gauss_legendre(normalisation_order)
     weights = jnp.asarray(included, dtype=jnp.float64)
 
-    def one(p, c, energy, eprime, cosine):
-        inside = (eprime > c.electron_mass) & (eprime < energy) & (jnp.abs(cosine) < 1)
-        lab = inelastic_fold.Lab(energy, jnp.where(inside, eprime, 0.5 * energy), jnp.where(inside, cosine, 0.0),
-                                 c.electron_mass, c.electron_mass)
+    def points(p, c, energy, eprime, cosine):
+        # the normalisations depend on the parameters only: once per call, not once per lepton point
         norms = res_em.normalizations(p, c, norm_rule)
-        total = jnp.zeros(())
-        for neutron, count in counts:
-            kernel = fold_kernel(p, c, neutron, norms, weights)
-            if species is None:
-                total = total + inelastic_fold.at_rest(count, mass(c, neutron), lab, kernel)[0]
-            else:
-                total = total + inelastic_fold.spectrum(species[neutron], lab, kernel, rule)[0]
-        return jnp.where(inside, total, 0.0)
+        kernels = [fold_kernel(p, c, neutron, norms, weights) for neutron, _ in counts]
 
-    return jax.jit(lambda p, c, energy, eprime, cosine: jax.lax.map(lambda x: one(p, c, energy, x[0], x[1]), (eprime, cosine)))
+        def one(eprime_value, cosine_value):
+            inside = (eprime_value > c.electron_mass) & (eprime_value < energy) & (jnp.abs(cosine_value) < 1)
+            lab = inelastic_fold.Lab(energy, jnp.where(inside, eprime_value, 0.5 * energy), jnp.where(inside, cosine_value, 0.0),
+                                     c.electron_mass, c.electron_mass)
+            total = jnp.zeros(())
+            for (neutron, count), kernel in zip(counts, kernels):
+                if species is None:
+                    total = total + inelastic_fold.at_rest(count, mass(c, neutron), lab, kernel)[0]
+                else:
+                    total = total + inelastic_fold.spectrum(species[neutron], lab, kernel, rule)[0]
+            return jnp.where(inside, total, 0.0)
+
+        return inelastic_fold.map_points(one, eprime, cosine)
+
+    return jax.jit(points)
+
+
+def _event_spectrum(included, species, counts, orders, normalisation_order):
+    """The same in GENIE's event convention (models.event_fold): compiled (resonance parameters, common
+    inputs, total of each struck species, energy, E' array, cos array) -> d2sigma/dE' dcos, GeV^-3.
+
+    GENIE picks a resonance on a proton or a neutron by its spline, then samples W, Q2 for the moved
+    nucleon: each resonance's density is divided by its own integral over the state's limits. The
+    spline of a resonance is the species' total shared among the resonances as for a nucleon at rest."""
+    rule, norm_rule = inelastic_fold.rules(*orders), gauss_legendre(normalisation_order)
+    weights = jnp.asarray(included, dtype=jnp.float64)
+    bounds = {neutron: event_fold.mass_range(species[neutron]) for neutron, _ in counts}
+
+    def points(p, c, totals, energy, eprime, cosine):
+        norms = res_em.normalizations(p, c, norm_rule)
+        limits = event_fold.em_limits(c.electron_mass, c.q2_min)
+        level = jnp.asarray(res_em.INDEX)
+        caps = jnp.asarray(p.masses) + jnp.minimum(jnp.asarray(p.nwidths)[level], p.nwidths[1]) * jnp.asarray(p.widths)
+        # W edges of a state's integral: the cuts, and the poles; a pole on Wcut or on a cap moves with it (tie_to_moving)
+        cut = jnp.asarray(c.wcut, jnp.float64)
+        poles = inelastic_fold.tie_to_moving(jnp.asarray(p.masses), jnp.concatenate([cut[None], caps]))
+        marks = jnp.concatenate([poles, caps, jnp.stack([cut, jnp.asarray((c.proton_mass + c.neutron_mass) / 2 + c.neutral_pion_mass)])])
+        kernels = []
+        for index, (neutron, _) in enumerate(counts):
+            raw = fold_kernel(p, c, neutron, norms, weights)
+
+            def components(er, m, w, q2, neutron=neutron):
+                return weights * res_em.raw_channels(p, c, er, w, q2, neutron, norms) / GEV2_TO_NB
+
+            table = event_fold.table(components, raw, limits, energy, c.electron_mass, bounds[neutron], edges=lambda m: marks)
+            rest = event_fold.state_totals(components, raw, limits, energy, mass(c, neutron), marks)
+            whole = jnp.sum(rest)
+            rates = jnp.where(whole > 0, totals[index] * rest / jnp.where(whole > 0, whole, 1.0), 0.0)
+            kernels.append(event_fold.kernel(raw, components, limits, table, rates))
+
+        def one(eprime_value, cosine_value):
+            inside = (eprime_value > c.electron_mass) & (eprime_value < energy) & (jnp.abs(cosine_value) < 1)
+            lab = inelastic_fold.Lab(energy, jnp.where(inside, eprime_value, 0.5 * energy), jnp.where(inside, cosine_value, 0.0),
+                                     c.electron_mass, c.electron_mass)
+            total = jnp.zeros(())
+            for (neutron, _), kernel in zip(counts, kernels):
+                # the rates count the struck nucleons
+                total = total + inelastic_fold.spectrum(inelastic_fold.recount(species[neutron], 1.0), lab, kernel, rule)[0]
+            return jnp.where(inside, total, 0.0)
+
+        return inelastic_fold.map_points(one, eprime, cosine)
+
+    return jax.jit(points)
 
 
 def build(tune, generator, probe, target, *, accuracy=1e-3):
@@ -234,11 +294,26 @@ def build(tune, generator, probe, target, *, accuracy=1e-3):
         notes.extend(fold_notes)
         points = _spectrum(included, nuclear, species, _fold_orders(accuracy), _normalisation_order(accuracy))
 
-        def spectrum(parameters, energy, eprime, cosine):
+        def spectrum_raw(parameters, energy, eprime, cosine):
             p, c = inputs(parameters)
             eprime, cosine = jnp.broadcast_arrays(jnp.asarray(eprime, jnp.float64), jnp.asarray(cosine, jnp.float64))
             values = points(p, c, jnp.asarray(energy, jnp.float64), eprime.ravel(), cosine.ravel())
             return values.reshape(eprime.shape)
 
+        spectrum = spectrum_raw
+        if nuclear is not None:
+            event_points = _event_spectrum(included, nuclear, species, _fold_orders(accuracy), _normalisation_order(accuracy))
+
+            def spectrum(parameters, energy, eprime, cosine):
+                p, c = inputs(parameters)
+                energy = jnp.asarray(energy, jnp.float64)
+                totals = jnp.stack([count * kernel(p, c, energy, neutron) for neutron, count in species])
+                eprime, cosine = jnp.broadcast_arrays(jnp.asarray(eprime, jnp.float64), jnp.asarray(cosine, jnp.float64))
+                return event_points(p, c, totals, energy, eprime.ravel(), cosine.ravel()).reshape(eprime.shape)
+
+            notes.append(EVENT_NOTE)
+
     return Channel(name=generator, probe=probe, target=target, algorithm=owner, parameters=nominal,
-                   sigma=sigma, differentiable=tuple(nominal), notes=tuple(notes), spectrum=spectrum)
+                   sigma=sigma, differentiable=tuple(nominal), notes=tuple(notes), spectrum=spectrum,
+                   spectrum_raw=spectrum_raw if nuclear is not None and spectrum is not None else None,
+                   scales=(names["RES-EM-XSecScale"],))

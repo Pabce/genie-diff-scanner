@@ -1,0 +1,1200 @@
+{
+ "date": "2026-12-01",
+ "what": "GENIE's event convention for resonance production and DIS on a nucleus (models.event_fold, docs/OBSERVABLES.md): Channel.spectrum is the spline rate of each interaction times its lepton density normalised state by state; Channel.spectrum_raw is the plain state average (the scanner's convention).",
+ "scripts": "out/spectra/event/{checks,compare_events,composition,reweighted,collect}.py; samples by out/spectra/event/events/run_events.sh",
+ "table": {
+  "x_nodes": 64,
+  "m_nodes": 4,
+  "w_order": 8,
+  "q2_order": 10,
+  "q2_panels": 3
+ },
+ "table_convergence": {
+  "gem21_11a|RES-EM|11|C12|E=1.108|cos=0.7934": {
+   "eprime": [
+    0.45,
+    0.6,
+    0.75
+   ],
+   "default": {
+    "x_nodes": 64,
+    "m_nodes": 4,
+    "w_order": 8,
+    "q2_order": 10,
+    "q2_panels": 3
+   },
+   "default over (nodes x2) - 1": 5.291289918218922e-06,
+   "default over (inner 6,8,4) - 1": 0.00043995280284381266,
+   "default over (inner 8,10,6) - 1": 4.440892098500626e-16,
+   "default over (inner 12,12,8) - 1": 5.63373348172469e-06
+  },
+  "gem21_11a|DIS-EM|11|C12|E=1.108|cos=0.7934": {
+   "eprime": [
+    0.45,
+    0.6,
+    0.75
+   ],
+   "default": {
+    "x_nodes": 64,
+    "m_nodes": 4,
+    "w_order": 8,
+    "q2_order": 10,
+    "q2_panels": 3
+   },
+   "default over (nodes x2) - 1": 4.2044470016100455e-05,
+   "default over (inner 6,8,4) - 1": 9.903502997299363e-05,
+   "default over (inner 8,10,6) - 1": 3.301015156775833e-07,
+   "default over (inner 12,12,8) - 1": 0.00019005863904353326
+  },
+  "g18_10a|DIS-CC|14|C12|E=3.0|cos=0.95": {
+   "eprime": [
+    1.0,
+    1.8,
+    2.5
+   ],
+   "default": {
+    "x_nodes": 64,
+    "m_nodes": 4,
+    "w_order": 8,
+    "q2_order": 10,
+    "q2_panels": 3
+   },
+   "default over (nodes x2) - 1": 2.787548599059164e-06,
+   "default over (inner 6,8,4) - 1": 2.5603683959207757e-05,
+   "default over (inner 8,10,6) - 1": 4.011833043171542e-05,
+   "default over (inner 12,12,8) - 1": 4.9847767610078364e-05
+  },
+  "g18_10a|DIS-CC-CHARM|14|C12|E=10.0|cos=0.97": {
+   "eprime": [
+    3.0,
+    5.0
+   ],
+   "default": {
+    "x_nodes": 64,
+    "m_nodes": 4,
+    "w_order": 8,
+    "q2_order": 10,
+    "q2_panels": 3
+   },
+   "default over (nodes x2) - 1": 6.866511508274442e-07,
+   "default over (inner 6,8,4) - 1": 2.067081743017951e-05,
+   "default over (inner 8,10,6) - 1": 1.2057148630395531e-05,
+   "default over (inner 12,12,8) - 1": 2.0224996588713573e-05
+  },
+  "g18_10a|RES-CC|14|C12|E=1.0|cos=0.9": {
+   "eprime": [
+    0.35,
+    0.5,
+    0.7
+   ],
+   "default": {
+    "x_nodes": 64,
+    "m_nodes": 4,
+    "w_order": 8,
+    "q2_order": 10,
+    "q2_panels": 3
+   },
+   "default over (nodes x2) - 1": 2.2193130597703004e-06,
+   "default over (inner 6,8,4) - 1": 0.0009516620120766373,
+   "default over (inner 8,10,6) - 1": 8.881784197001252e-16,
+   "default over (inner 12,12,8) - 1": 1.8312533077935456e-05
+  }
+ },
+ "jvp_against_finite_differences": {
+  "gem21_11a|RES-EM|11|C12|Wcut|E=1.108|cos=0.7934": {
+   "mismatch": 3.1324840365846904e-05,
+   "dlnS_dlnp": 0.06190704625909742,
+   "jvp_seconds": 4.91
+  },
+  "gem21_11a|RES-EM|11|C12|MaxNWidthForN2Res|E=1.108|cos=0.7934": {
+   "mismatch": 6.566321690389671e-09,
+   "dlnS_dlnp": 0.004197481110451057,
+   "jvp_seconds": 4.91
+  },
+  "gem21_11a|RES-EM|11|C12|MaxNWidthForGNRes|E=1.108|cos=0.7934": {
+   "mismatch": 7.386008306017901e-09,
+   "dlnS_dlnp": 0.009201597182012937,
+   "jvp_seconds": 5.04
+  },
+  "gem21_11a|RES-EM|11|C12|RES-Mv|E=1.108|cos=0.7934": {
+   "mismatch": 6.3156383305981774e-09,
+   "dlnS_dlnp": 2.2460488742581184,
+   "jvp_seconds": 2.92
+  },
+  "g18_10a|RES-CC|14|C12|Wcut|E=1.0|cos=0.9": {
+   "mismatch": 0.0,
+   "dlnS_dlnp": 0.0,
+   "jvp_seconds": 37.01
+  },
+  "g18_10a|RES-CC|14|C12|RES-Ma|E=1.0|cos=0.9": {
+   "mismatch": 8.082883636150285e-09,
+   "dlnS_dlnp": 0.48214163591087916,
+   "jvp_seconds": 18.85
+  },
+  "g18_10a|RES-CC|14|C12|RES-Mv|E=1.0|cos=0.9": {
+   "mismatch": 2.865919571838555e-09,
+   "dlnS_dlnp": 0.5841407201762921,
+   "jvp_seconds": 20.02
+  },
+  "gem21_11a|RES-EM|11|C12|Wcut=1.72|E=1.108|cos=0.7934": {
+   "mismatch": 0.0016328870037520121,
+   "dlnS_dlnp": 0.06537816101915557,
+   "jvp_seconds": 2.22,
+   "note": "Kink of the model in Wcut, in the total as well: 1.713 GeV is the Delta's normalisation cap (1.233 + 4 x 0.12), 1.7203 GeV the largest W of a nucleon at rest at this beam energy. The central difference straddles it; jax.jvp returns one side."
+  },
+  "gem21_11a|RES-EM|11|C12|Wcut=1.68|E=1.108|cos=0.7934": {
+   "mismatch": 1.6986432245686537e-06,
+   "dlnS_dlnp": 0.13132636926926677,
+   "jvp_seconds": 2.25
+  },
+  "gem21_11a|RES-EM|11|C12|Wcut=1.713|E=1.108|cos=0.7934": {
+   "mismatch": 1.1849784513778154,
+   "dlnS_dlnp": 0.08338715268713977,
+   "jvp_seconds": 2.28,
+   "note": "Kink of the model in Wcut, in the total as well: 1.713 GeV is the Delta's normalisation cap (1.233 + 4 x 0.12), 1.7203 GeV the largest W of a nucleon at rest at this beam energy. The central difference straddles it; jax.jvp returns one side."
+  },
+  "gem21_11a|RES-EM|11|C12|Wcut=1.735|E=1.108|cos=0.7934": {
+   "mismatch": 9.85326068524577e-07,
+   "dlnS_dlnp": 0.04178260477577267,
+   "jvp_seconds": 2.25
+  },
+  "gem21_11a|RES-EM|11|C12|Wcut=1.66|E=1.108|cos=0.7934": {
+   "mismatch": 2.826498937889458e-06,
+   "dlnS_dlnp": 0.14783001874485638,
+   "jvp_seconds": 2.26
+  },
+  "gem21_11a|DIS-EM|11|C12|Wcut|E=1.108|cos=0.7934": {
+   "mismatch": 0.007208206703261995,
+   "dlnS_dlnp": 0.025766083184669906,
+   "jvp_seconds": 7.38,
+   "note": "The step of this central difference, 1e-4 of Wcut, is too large: GENIE's 300-knot spline of the low-W factor, whose knots move with Wcut, gives the dependence structure on that scale. With smaller steps the difference converges to jax.jvp in both conventions (validation/sealock/observable_summary.json, wcut_step_scans)."
+  },
+  "gem21_11a|DIS-EM|11|C12|BY-A|E=1.108|cos=0.7934": {
+   "mismatch": 6.928357657790261e-06,
+   "dlnS_dlnp": 0.24136504224216446,
+   "jvp_seconds": 7.15
+  },
+  "g18_10a|DIS-CC|14|C12|Wcut|E=3.0|cos=0.95": {
+   "mismatch": 0.00482551886011105,
+   "dlnS_dlnp": 0.009203784617965838,
+   "jvp_seconds": 13.43,
+   "note": "The step of this central difference, 1e-4 of Wcut, is too large: GENIE's 300-knot spline of the low-W factor, whose knots move with Wcut, gives the dependence structure on that scale. With smaller steps the difference converges to jax.jvp in both conventions (validation/sealock/observable_summary.json, wcut_step_scans)."
+  },
+  "g18_10a|DIS-CC|14|C12|BY-A|E=3.0|cos=0.95": {
+   "mismatch": 3.738774619331773e-06,
+   "dlnS_dlnp": 0.13071855793185222,
+   "jvp_seconds": 13.58
+  },
+  "g18_10a|RES-CC|14|C12|MaxNWidthForN2Res|E=1.0|cos=0.9": {
+   "mismatch": 6.733990282860716e-09,
+   "dlnS_dlnp": 0.0009233399402879594,
+   "jvp_seconds": 31.69
+  },
+  "g18_10a|RES-CC|14|C12|Wcut|E=3.0|cos=0.95": {
+   "mismatch": 2.091458441807959e-06,
+   "dlnS_dlnp": 1.0901362407432977,
+   "jvp_seconds": 32.1
+  }
+ },
+ "derivative_against_a_finer_table": {
+  "gem21_11a|RES-EM|11|C12|Wcut=1.68|E=1.108|cos=0.7934": {
+   "eprime": [
+    0.45,
+    0.6,
+    0.75
+   ],
+   "nodes": [
+    64,
+    256
+   ],
+   "value": 1.5346215563871723e-05,
+   "derivative": 0.012036213163240444
+  }
+ },
+ "pins": {
+  "gem21_11a|RES-EM|11|C12": {
+   "energy": 1.108,
+   "cosine": 0.7934,
+   "eprime": [
+    0.45,
+    0.55,
+    0.65,
+    0.75,
+    0.85
+   ],
+   "event": [
+    0.019999610552219944,
+    0.030990118492955826,
+    0.023519163488940197,
+    0.0016333863821392817,
+    1.4570969146565967e-06
+   ],
+   "raw": [
+    0.019443100535036922,
+    0.030506325824554655,
+    0.02392866873064533,
+    0.001701975027404874,
+    1.5747185503032243e-06
+   ]
+  },
+  "gem21_11a|DIS-EM|11|C12": {
+   "energy": 1.108,
+   "cosine": 0.7934,
+   "eprime": [
+    0.45,
+    0.7
+   ],
+   "event": [
+    0.010355087930324169,
+    0.005149124791439192
+   ],
+   "raw": [
+    0.009187468262023393,
+    0.004728646765163979
+   ]
+  },
+  "g18_10a|RES-CC|14|C12": {
+   "energy": 1.0,
+   "cosine": 0.9,
+   "eprime": [
+    0.35,
+    0.5,
+    0.65,
+    0.8
+   ],
+   "event": [
+    9.960661787101192e-11,
+    4.6291692122438666e-10,
+    4.338482711922707e-10,
+    2.597472377548409e-13
+   ],
+   "raw": [
+    8.334013346402492e-11,
+    3.9944821065094884e-10,
+    4.484232016864311e-10,
+    3.101411539362066e-13
+   ]
+  },
+  "g18_10a|DIS-CC|14|C12": {
+   "energy": 3.0,
+   "cosine": 0.95,
+   "eprime": [
+    1.8
+   ],
+   "event": [
+    9.769603192930657e-10
+   ],
+   "raw": [
+    9.937375966438081e-10
+   ]
+  }
+ },
+ "other_rows_one_point": {
+  "g18_02a|DIS-CC|14|C12": {
+   "energy": 3.0,
+   "cosine": 0.95,
+   "eprime": [
+    1.8
+   ],
+   "event_over_raw": [
+    0.981114234268497
+   ]
+  },
+  "g21_11a|RES-NC|14|C12": {
+   "energy": 1.0,
+   "cosine": 0.9,
+   "eprime": [
+    0.6
+   ],
+   "event_over_raw": [
+    1.014497285783287
+   ]
+  },
+  "ar23_20i|RES-CC|14|C12": {
+   "energy": 1.0,
+   "cosine": 0.9,
+   "eprime": [
+    0.6
+   ],
+   "event_over_raw": [
+    1.0213408380908766
+   ]
+  }
+ },
+ "changes_after_the_first_summary": "2026-12-01, later: the W integral of a state now ends where the Q2 range closes on its floor (models.event_fold, Limits.w_end), a few MeV below the kinematic end for electrons. Before, an upper cut inside that zone got a spurious slope: the kink recorded at Wcut = 1.7 GeV was this (a pole edge at 1.7 bounded the zone) and is gone. Values moved by 1e-5 or less; the pins, the Wcut entries of RES-EM and the two electron plane integrals were recomputed, the GENIE comparisons were not.",
+ "plane_integral_over_sigma": {
+  "gem21_11a|RES-EM|11|C12|E=1.108|8x4": {
+   "sigma": 0.020986992471233385,
+   "points": 512,
+   "event_over_sigma": 1.0001386575607334,
+   "grid": "8x4",
+   "raw_over_sigma": 0.959175
+  },
+  "gem21_11a|DIS-EM|11|C12|E=1.108|6x4": {
+   "sigma": 0.007012451106912281,
+   "points": 384,
+   "event_over_sigma": 1.0001205397512292,
+   "grid": "6x4",
+   "raw_over_sigma": 0.883961
+  },
+  "g18_10a|RES-CC|14|C12|E=1.0|8x4": {
+   "sigma": 9.606987976873677e-11,
+   "points": 512,
+   "event_over_sigma": 1.0001286683137247,
+   "grid": "8x4"
+  },
+  "g18_10a|DIS-CC|14|C12|E=3.0|8x4": {
+   "sigma": 2.6780895143287954e-10,
+   "points": 512,
+   "event_over_sigma": 1.0014804917267277,
+   "grid": "8x4",
+   "tolerance": 0.002,
+   "note": "512 points of the lepton plane; not repeated on a finer grid"
+  },
+  "g18_10a|DIS-CC-CHARM|14|C12|E=10.0|12x8": {
+   "sigma": 3.278416313372995e-11,
+   "points": 1536,
+   "event_over_sigma": 1.0002352155613927,
+   "grid": "12x8",
+   "coarser_grids": {
+    "8x4": 1.001863389103574
+   }
+  },
+  "g18_10a|DIS-CC-CHARM|14|C12|E=5.0|8x4": {
+   "sigma": 1.193993492378098e-12,
+   "points": 512,
+   "event_over_sigma": 0.9424831886857161,
+   "allowed_share": 0.9432995520851949,
+   "grid": "8x4"
+  },
+  "g18_10a|RES-NC|-14|Ar40|E=2.0|8x4": {
+   "sigma": 1.2397956427012819e-10,
+   "points": 512,
+   "event_over_sigma": 1.0001585054114839,
+   "grid": "8x4"
+  },
+  "gem21_11a|RES-EM|11|Ar40|E=1.501|8x4": {
+   "sigma": 0.08019160138709475,
+   "points": 512,
+   "event_over_sigma": 1.000763879710173,
+   "grid": "8x4"
+  },
+  "g18_10a|DIS-NC|14|Ar40|E=5.0|6x4": {
+   "sigma": 7.176039579095348e-10,
+   "points": 384,
+   "event_over_sigma": 1.000883268686232,
+   "grid": "6x4"
+  },
+  "g18_01a|RES-CC|14|C12|E=1.0|8x4": {
+   "sigma": 1.0345016620137533e-10,
+   "points": 512,
+   "event_over_sigma": 1.0001303773047283,
+   "grid": "8x4"
+  }
+ },
+ "cost_per_point_seconds": {
+  "gem21_11a|RES-EM|11|C12|cos=0.7934": {
+   "E=0.961": {
+    "raw": {
+     "per_point": 0.153,
+     "per_call": 0.02,
+     "n": 12
+    },
+    "event": {
+     "per_point": 0.245,
+     "per_call": 0.17,
+     "n": 12
+    },
+    "event_over_raw_range": [
+     0.9069554335156241,
+     1.0487696475164554
+    ]
+   },
+   "E=1.108": {
+    "raw": {
+     "per_point": 0.136,
+     "per_call": 0.02,
+     "n": 12
+    },
+    "event": {
+     "per_point": 0.232,
+     "per_call": 0.16,
+     "n": 12
+    },
+    "event_over_raw_range": [
+     0.9383959717447606,
+     1.0279355656997358
+    ]
+   },
+   "E=1.299": {
+    "raw": {
+     "per_point": 0.151,
+     "per_call": 0.01,
+     "n": 12
+    },
+    "event": {
+     "per_point": 0.234,
+     "per_call": 0.17,
+     "n": 12
+    },
+    "event_over_raw_range": [
+     0.9469491065987009,
+     1.0073283402797375
+    ]
+   },
+   "E=1.501": {
+    "raw": {
+     "per_point": 0.136,
+     "per_call": 0.01,
+     "n": 12
+    },
+    "event": {
+     "per_point": 0.243,
+     "per_call": 0.16,
+     "n": 12
+    },
+    "event_over_raw_range": [
+     0.9481113221003258,
+     1.0022418052245425
+    ]
+   }
+  },
+  "gem21_11a|DIS-EM|11|C12|cos=0.7934": {
+   "E=0.961": {
+    "raw": {
+     "per_point": 0.767,
+     "per_call": 0.23,
+     "n": 8
+    },
+    "event": {
+     "per_point": 1.059,
+     "per_call": 0.62,
+     "n": 8
+    },
+    "event_over_raw_range": [
+     1.003016133569159,
+     1.1661444795346838
+    ]
+   },
+   "E=1.108": {
+    "raw": {
+     "per_point": 0.747,
+     "per_call": 0.12,
+     "n": 8
+    },
+    "event": {
+     "per_point": 1.097,
+     "per_call": 0.67,
+     "n": 8
+    },
+    "event_over_raw_range": [
+     0.9793472373219899,
+     1.1325443026168363
+    ]
+   },
+   "E=1.299": {
+    "raw": {
+     "per_point": 0.741,
+     "per_call": 0.11,
+     "n": 8
+    },
+    "event": {
+     "per_point": 1.097,
+     "per_call": 0.86,
+     "n": 8
+    },
+    "event_over_raw_range": [
+     0.9603884913352628,
+     1.1150073581858257
+    ]
+   },
+   "E=1.501": {
+    "raw": {
+     "per_point": 0.791,
+     "per_call": 0.12,
+     "n": 8
+    },
+    "event": {
+     "per_point": 1.147,
+     "per_call": 0.8,
+     "n": 8
+    },
+    "event_over_raw_range": [
+     0.9551565552704574,
+     1.1053465055964629
+    ]
+   }
+  },
+  "g18_10a|RES-CC|14|C12|cos=0.9": {
+   "E=1.0": {
+    "raw": {
+     "per_point": 0.626,
+     "per_call": 0.04,
+     "n": 6
+    },
+    "event": {
+     "per_point": 0.743,
+     "per_call": 0.96,
+     "n": 6
+    },
+    "event_over_raw_range": [
+     0.8652331531255214,
+     1.2011342475436793
+    ]
+   }
+  },
+  "g18_10a|DIS-CC|14|C12|cos=0.95": {
+   "E=3.0": {
+    "raw": {
+     "per_point": 0.48,
+     "per_call": -0.01,
+     "n": 4
+    },
+    "event": {
+     "per_point": 0.56,
+     "per_call": 1.15,
+     "n": 4
+    },
+    "event_over_raw_range": [
+     0.9599035488515972,
+     1.041534352056613
+    ]
+   }
+  },
+  "g18_10a|DIS-CC-CHARM|14|C12|cos=0.97": {
+   "E=10.0": {
+    "raw": {
+     "per_point": 0.107,
+     "per_call": -0.0,
+     "n": 4
+    },
+    "event": {
+     "per_point": 0.124,
+     "per_call": 0.1,
+     "n": 4
+    },
+    "event_over_raw_range": [
+     0.6205046992237832,
+     1.025920128803143
+    ]
+   }
+  },
+  "g18_01a|RES-CC|14|C12|cos=0.9": {
+   "E=1.0": {
+    "raw": {
+     "per_point": 0.243,
+     "per_call": 0.01,
+     "n": 4
+    },
+    "event": {
+     "per_point": 0.443,
+     "per_call": 0.61,
+     "n": 4
+    },
+    "event_over_raw_range": [
+     0.9289332430326698,
+     1.2323820134813113
+    ]
+   }
+  },
+  "g18_10a|RES-NC|-14|Ar40|cos=0.9": {
+   "E=1.0": {
+    "raw": {
+     "per_point": 0.243,
+     "per_call": 0.02,
+     "n": 4
+    },
+    "event": {
+     "per_point": 0.4,
+     "per_call": 1.25,
+     "n": 4
+    },
+    "event_over_raw_range": [
+     0.8367726850870152,
+     1.0361375705481684
+    ]
+   }
+  }
+ },
+ "genie_samples": {
+  "res_cc": {
+   "command": "gmkspl -p 14 -t 1000060120 -n 12 -e 2 --tune G18_10a_02_11a --event-generator-list CCRES; gevgen -n 200000 -p 14 -t 1000060120 -e 1.0 --seed 20261201 (same tune, list and spline)",
+   "tune": "G18_10a_02_11a",
+   "energy": 1.0,
+   "events": 200000,
+   "e_edges": [
+    0.1056583745,
+    0.25,
+    0.35,
+    0.45,
+    0.55,
+    0.65,
+    0.75,
+    1.0
+   ],
+   "cos_edges": [
+    -1.0,
+    0.0,
+    0.4,
+    0.7,
+    0.85,
+    0.95,
+    1.0
+   ],
+   "quadrature": "4 x 4 Gauss-Legendre nodes per bin",
+   "event": {
+    "chi2": [
+     75.89461438376321,
+     32
+    ],
+    "sum_over_sigma": 1.0002099191033702,
+    "events_over_prediction": [
+     [
+      0.9946829491842798,
+      1.010979147454439,
+      0.9960286774355277,
+      0.9974274525307255,
+      0.964472561481897,
+      1.0059728537963932
+     ],
+     [
+      0.9810095918329215,
+      0.9947938604761115,
+      1.0267546981491305,
+      1.042699377013003,
+      0.9987029313670304,
+      0.9889345729927015
+     ],
+     [
+      1.033830371262045,
+      0.9887611544727514,
+      0.9832486883549,
+      1.0167611457519157,
+      1.0518920886220555,
+      1.0399286464822368
+     ],
+     [
+      0.0,
+      0.9740877843272584,
+      0.9833206813345662,
+      0.9864558872604767,
+      1.02380969451252,
+      1.0270734523224425
+     ],
+     [
+      0.0,
+      0.0,
+      0.9740279653707651,
+      0.9872908115902789,
+      0.9986679037952366,
+      1.043700622142506
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.9537398180642173,
+      1.011646551286258,
+      1.021065956295099
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.9189238154268047,
+      1.0189673767990646
+     ]
+    ]
+   },
+   "raw": {
+    "chi2": [
+     3019.627081167977,
+     32
+    ],
+    "sum_over_sigma": 0.928868040530144,
+    "events_over_prediction": [
+     [
+      1.130965015459027,
+      1.2264334532684091,
+      1.23557714115262,
+      1.2966980021786094,
+      1.3166621849724758,
+      1.4301664973618202
+     ],
+     [
+      0.9741162574630419,
+      1.10367727425978,
+      1.2271395175885655,
+      1.2489779896716176,
+      1.1866989200922646,
+      1.1819547894742168
+     ],
+     [
+      0.9299357644909347,
+      0.9718880757466063,
+      1.0697620218470254,
+      1.2039755770367924,
+      1.2741622771405832,
+      1.2491820820434771
+     ],
+     [
+      0.0,
+      0.8782194262059303,
+      0.9664394704780461,
+      1.0522843562127946,
+      1.1697301175987094,
+      1.219370121182891
+     ],
+     [
+      0.0,
+      0.0,
+      0.8939625123535934,
+      0.9598044568314587,
+      1.0261878757404927,
+      1.1237675449239195
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.88046020459304,
+      0.9702191896034846,
+      1.0067598423875173
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.8479760240122381,
+      0.9791887832755343
+     ]
+    ]
+   },
+   "composition_weighted": {
+    "composition_chi2": 27.57090553349289,
+    "event": {
+     "chi2": [
+      77.69359340183013,
+      32
+     ]
+    },
+    "raw": {
+     "chi2": [
+      2578.6096474558112,
+      32
+     ]
+    }
+   },
+   "genie_log": {
+    "events_abandoned_at_the_1000_try_cap": 124,
+    "tries_above_the_cached_maximum": 7472,
+    "sum_of_xsec_over_bound_minus_one": 5443,
+    "largest_xsec_over_bound": 9.75,
+    "note": "a try above the bound is accepted once where it should count xsec/bound times: the sample is short of about 5400 events (2.7%) in the densest part of the affected states"
+   },
+   "test_bins": {
+    "e_edges": [
+     0.25,
+     0.35
+    ],
+    "cos_edges": [
+     0.4,
+     0.7,
+     0.85
+    ],
+    "counts": [
+     [
+      9573.0,
+      3321.0
+     ]
+    ]
+   }
+  },
+  "res_em": {
+   "command": "gmkspl -p 11 -t 1000060120 -n 12 -e 2 --tune GEM21_11a_00_000 --event-generator-list EMRES; gevgen -n 200000 -p 11 -t 1000060120 -e 1.108 --seed 20261202 (same tune, list and spline)",
+   "tune": "GEM21_11a_00_000",
+   "energy": 1.108,
+   "events": 200000,
+   "e_edges": [
+    0.0005109989461,
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.45,
+    0.6,
+    0.75,
+    0.9,
+    1.108
+   ],
+   "lnq2_edges": [
+    -3.912023005428146,
+    -3.2188758248682006,
+    -2.5257286443082556,
+    -1.8325814637483102,
+    -1.1394342831883648,
+    -0.4462871026284195,
+    0.2468600779315258,
+    1.6094379124341003
+   ],
+   "quadrature": "4 x 4 Gauss-Legendre nodes per bin",
+   "event": {
+    "chi2": [
+     137.16162986116842,
+     55
+    ],
+    "sum_over_sigma": 0.9995340370301258,
+    "events_over_prediction": [
+     [
+      0.9683062213748254,
+      0.8642406211523275,
+      1.021881399233201,
+      0.9513388537324494,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.9223160745857731,
+      0.9514863375614349,
+      0.9921392493045602,
+      0.9712569989365004,
+      1.0029042532091048,
+      0.0,
+      0.0
+     ],
+     [
+      0.9439299425435684,
+      1.0141386793745872,
+      0.9833444805470423,
+      0.975061288076565,
+      0.8968950491506592,
+      0.0,
+      0.0
+     ],
+     [
+      0.9623594153759195,
+      0.9556394495058346,
+      0.9983155530494601,
+      1.0287458414118196,
+      0.9969998906381509,
+      0.6306148911241327,
+      0.0
+     ],
+     [
+      1.0216411171340818,
+      1.0222795759423773,
+      0.9709257601461874,
+      0.9782713094895249,
+      1.0085028266826868,
+      0.8494549104105139,
+      0.0
+     ],
+     [
+      0.9684645234302068,
+      0.9878677450530285,
+      1.0209687397084188,
+      1.0280800162640218,
+      1.0345721336799816,
+      0.9754021927094965,
+      0.0
+     ],
+     [
+      0.9997428820947837,
+      0.9998440433087505,
+      0.9900740419812245,
+      0.9940730397506041,
+      1.0332200289873859,
+      1.0169680838579356,
+      0.0
+     ],
+     [
+      0.9991264429884329,
+      1.0096059059355387,
+      1.0131610269879148,
+      0.9885167768932944,
+      1.0211332821866437,
+      0.9309799860111764,
+      0.0
+     ],
+     [
+      0.9978738620550863,
+      1.0226839277435853,
+      1.0113747720037098,
+      1.0174878315667548,
+      0.9608532095725366,
+      0.0,
+      0.0
+     ],
+     [
+      1.0088756284822236,
+      1.027077720692352,
+      0.9983172808802934,
+      1.0377832828979154,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      1.0473061623518416,
+      0.8844624820489163,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ]
+   },
+   "raw": {
+    "chi2": [
+     1448.535488502398,
+     55
+    ],
+    "sum_over_sigma": 0.9589774248044539,
+    "events_over_prediction": [
+     [
+      1.5944643047241038,
+      1.332707294700325,
+      1.3919774628848165,
+      1.1542979535205544,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      1.282024103462626,
+      1.2671281437353328,
+      1.2344309701922827,
+      1.1099072552028018,
+      1.0648556635090585,
+      0.0,
+      0.0
+     ],
+     [
+      1.1657361139078064,
+      1.2201927982616412,
+      1.134847381579381,
+      1.0647567283033468,
+      0.9283437542439389,
+      0.0,
+      0.0
+     ],
+     [
+      1.110841356404348,
+      1.0851193507404298,
+      1.1029324599015284,
+      1.0918297437312148,
+      1.0169820655183188,
+      0.6380292421838105,
+      0.0
+     ],
+     [
+      1.1333036480495766,
+      1.1196071756468198,
+      1.0399163291220144,
+      1.0142509400225275,
+      1.0230257810799255,
+      0.8545608659105678,
+      0.0
+     ],
+     [
+      1.0397022892717538,
+      1.0488896498499978,
+      1.064225569533801,
+      1.0474132026476493,
+      1.0507085698897616,
+      0.9740219558137302,
+      0.0
+     ],
+     [
+      1.0258582780940027,
+      1.0211354093498524,
+      1.0057138639605065,
+      1.0114978830165406,
+      1.051643588747752,
+      1.00252225984933,
+      0.0
+     ],
+     [
+      1.0260891479662508,
+      1.0378196315943358,
+      1.0417658157006906,
+      1.0086990598549948,
+      1.0185225050845186,
+      0.8981421081520266,
+      0.0
+     ],
+     [
+      1.0133107109212254,
+      1.0342382596057507,
+      1.0151611652439403,
+      1.0086081517700265,
+      0.934673046066458,
+      0.0,
+      0.0
+     ],
+     [
+      0.9950733847992758,
+      1.0095321501520313,
+      0.9756751466889083,
+      1.005324968880995,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      1.0073338791439297,
+      0.8437917869370223,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ]
+   },
+   "coarse_bins": {
+    "e_edges": [
+     0.0005109989461,
+     0.3,
+     0.45,
+     0.55,
+     0.65,
+     0.75,
+     0.85,
+     1.108
+    ],
+    "event_chi2": [
+     180.45862311879472,
+     36
+    ],
+    "raw_chi2": [
+     926.4324189552807,
+     36
+    ],
+    "composition_weighted": {
+     "event": {
+      "chi2": [
+       125.15500938043806,
+       36
+      ],
+      "chi2 for E' > 0.3 GeV": [
+       27.51455003408176,
+       30
+      ]
+     },
+     "raw": {
+      "chi2": [
+       1014.3486291436026,
+       36
+      ],
+      "chi2 for E' > 0.3 GeV": [
+       63.09616941532976,
+       30
+      ]
+     }
+    }
+   },
+   "composition": {
+    "chi2_against_the_library_totals": 164.72786313816553,
+    "note": "events per resonance and struck nucleon against the library's totals; the sample's mix is GENIE's 12-knot spline interpolated at the beam energy and its restarts after abandoned events",
+    "largest_shifts": {
+     "P33(1232) on 2112": {
+      "events": 67795,
+      "sample_over_library": 1.0079735559572571
+     },
+     "P33(1232) on 2212": {
+      "events": 67700,
+      "sample_over_library": 1.0070823870009007
+     },
+     "D33(1700) on 2212": {
+      "events": 3782,
+      "sample_over_library": 0.9392861607181383
+     },
+     "F15(1680) on 2212": {
+      "events": 995,
+      "sample_over_library": 0.812675585511948
+     },
+     "P13(1720) on 2212": {
+      "events": 1954,
+      "sample_over_library": 0.8995747866493273
+     },
+     "D13(1700) on 2112": {
+      "events": 803,
+      "sample_over_library": 0.822284534601004
+     },
+     "D33(1700) on 2112": {
+      "events": 3902,
+      "sample_over_library": 0.9604958042535672
+     },
+     "D15(1675) on 2112": {
+      "events": 1122,
+      "sample_over_library": 0.9013353416058931
+     }
+    }
+   },
+   "composition_weighted": {
+    "event": {
+     "chi2": [
+      96.46957062487706,
+      55
+     ],
+     "chi2 for E' > 0.3 GeV": [
+      21.396059520543158,
+      23
+     ]
+    },
+    "raw": {
+     "chi2": [
+      1379.1234919234414,
+      55
+     ],
+     "chi2 for E' > 0.3 GeV": [
+      62.189260939045276,
+      23
+     ]
+    }
+   },
+   "weighted_events": 199997.68813778966,
+   "genie_log": {
+    "events_abandoned_at_the_1000_try_cap": 852,
+    "tries_above_the_cached_maximum": 25,
+    "sum_of_xsec_over_bound_minus_one": 25,
+    "largest_xsec_over_bound": 5.47
+   },
+   "test_slice": {
+    "e_edges": [
+     0.05,
+     0.1
+    ],
+    "lnq2_edges": [
+     -3.912023005428146,
+     -3.2188758248682006,
+     -2.5257286443082556,
+     -1.8325814637483102,
+     -1.1394342831883648,
+     -0.4462871026284195
+    ],
+    "weighted_counts": [
+     2450.105989706522,
+     2213.9775674579764,
+     1797.1066286201276,
+     979.1080238383145,
+     98.50701619482615
+    ],
+    "errors": [
+     50.767531120601575,
+     48.11169338088281,
+     43.249491180718316,
+     31.78579308148761,
+     10.017871278055205
+    ]
+   }
+  }
+ }
+}

@@ -53,6 +53,22 @@ class Channel:
     ``spectrum_bins(parameters, energy, eprime_edges, cosine_edges)``: integrals
     over the (n_E', n_cos) grid of bins, GeV^-2 per target, for channels with no
     point density (or to override the generic bin quadrature).
+    Both are in GENIE's event convention (docs/OBSERVABLES.md): the lepton
+    spectrum of its events, at the rate of its spline.
+    ``spectrum_raw``: the plain average over nuclear states, with the signature
+    of ``spectrum``, where that is another function (resonance production and
+    deep inelastic scattering on a nucleus); None where the two coincide.
+    ``spectrum_bins_raw``: the same for ``spectrum_bins`` (nucleon-averaged QE
+    on a nucleus, whose events are normalised radius by radius).
+    ``spectrum_regions(parameters, energy, regions)`` and ``spectrum_regions_raw``:
+    the integrals over any list of lab regions, ``regions`` of shape (n, 4) with
+    rows (E'_lo, E'_hi, cos_lo, cos_hi), shape (n,); the same numbers as
+    ``spectrum_bins`` over each region, for a channel that shares work across
+    the bins of one energy (the per-radius totals of the QE event convention).
+
+    ``scales`` names the parameters that multiply the whole channel: ``sigma``
+    and every spectrum are proportional to them, so the derivative with
+    respect to one is the value over it and needs no differentiation.
     """
     name: str
     probe: int
@@ -64,6 +80,11 @@ class Channel:
     notes: tuple = ()
     spectrum: Callable | None = None
     spectrum_bins: Callable | None = None
+    spectrum_raw: Callable | None = None
+    scales: tuple = ()
+    spectrum_bins_raw: Callable | None = None
+    spectrum_regions: Callable | None = None
+    spectrum_regions_raw: Callable | None = None
 
 
 class Unsupported(NotImplementedError):
@@ -165,32 +186,41 @@ class TuneModel:
 
     # ------------------------------------------------------------ spectra
 
-    def _spectrum_of(self, channel, values, energy, eprime, cosine):
+    def _spectrum_of(self, channel, values, energy, eprime, cosine, convention="event"):
+        if convention not in ("event", "raw"):
+            raise ValueError(f"convention must be 'event' or 'raw', not {convention!r}")
         if channel.spectrum is None:
             raise Unsupported(f"{channel.name} ({channel.algorithm}) has no point density"
                               + ("; use spectrum_bins" if channel.spectrum_bins is not None else ""))
+        if convention == "raw" and channel.spectrum_raw is not None:
+            return channel.spectrum_raw(values, energy, eprime, cosine)
         return channel.spectrum(values, energy, eprime, cosine)
 
-    def spectrum(self, parameters=None, energy=1.0, eprime=(0.5,), cosine=(0.5,)):
+    def spectrum(self, parameters=None, energy=1.0, eprime=(0.5,), cosine=(0.5,), convention="event"):
         """Point density d2sigma/dE' dcos of each channel, GeV^-3 per target.
 
         ``eprime`` (total lepton energy, GeV) and ``cosine`` are arrays of one
         shape; ``energy`` is the beam energy. A channel without a point density
         raises Unsupported; it is never left out silently.
+
+        ``convention`` is "event", the spectrum of GENIE's events (docs/OBSERVABLES.md),
+        or "raw", the plain average over nuclear states where the two differ
+        (resonance production and deep inelastic scattering on a nucleus).
         """
         full = self._split(parameters or {})
         energy = jnp.asarray(energy, dtype=jnp.float64)
         eprime, cosine = jnp.broadcast_arrays(jnp.asarray(eprime, jnp.float64), jnp.asarray(cosine, jnp.float64))
-        return {name: self._spectrum_of(channel, {k: full[k] for k in channel.parameters}, energy, eprime, cosine)
+        return {name: self._spectrum_of(channel, {k: full[k] for k in channel.parameters}, energy, eprime, cosine, convention)
                 for name, channel in self.channels.items()}
 
-    def spectrum_bins(self, parameters=None, energy=1.0, eprime_edges=(0.2, 0.6), cosine_edges=(0.0, 1.0), order=8):
+    def spectrum_bins(self, parameters=None, energy=1.0, eprime_edges=(0.2, 0.6), cosine_edges=(0.0, 1.0), order=8,
+                      convention="event"):
         """Integral of each channel over the grid of (E', cos) bins, shape (n_E', n_cos), GeV^-2 per target.
 
         A channel's own ``spectrum_bins`` is used when it has one; otherwise its
         point density is integrated over each bin with an ``order`` x ``order``
         Gauss-Legendre rule (enough for smooth densities; a density with an
-        edge inside a bin needs a finer grid of bins).
+        edge inside a bin needs a finer grid of bins). ``convention`` as in ``spectrum``.
         """
         full = self._split(parameters or {})
         energy = jnp.asarray(energy, dtype=jnp.float64)
@@ -199,17 +229,18 @@ class TuneModel:
         for name, channel in self.channels.items():
             values = {k: full[k] for k in channel.parameters}
             if channel.spectrum_bins is not None:
-                out[name] = channel.spectrum_bins(values, energy, e_edges, c_edges)
+                bins = channel.spectrum_bins_raw if convention == "raw" and channel.spectrum_bins_raw is not None else channel.spectrum_bins
+                out[name] = bins(values, energy, e_edges, c_edges)
             else:
-                out[name] = _bin_quadrature(lambda e, c: self._spectrum_of(channel, values, energy, e, c),
+                out[name] = _bin_quadrature(lambda e, c: self._spectrum_of(channel, values, energy, e, c, convention),
                                             e_edges, c_edges, order)
         return out
 
-    def spectrum_jvp(self, tangent, parameters=None, energy=1.0, eprime=(0.5,), cosine=(0.5,)):
+    def spectrum_jvp(self, tangent, parameters=None, energy=1.0, eprime=(0.5,), cosine=(0.5,), convention="event"):
         """Directional derivative of the summed point density along {parameter: rate}.
 
         One forward pass per channel that depends on a moving parameter, as for
-        ``jvp``; a dependence without a defined derivative raises.
+        ``jvp``; a dependence without a defined derivative raises. ``convention`` as in ``spectrum``.
         """
         full = self._split(parameters or {})
         unknown = set(tangent) - set(self.parameters)
@@ -231,7 +262,7 @@ class TuneModel:
             rates = tuple(jnp.asarray(tangent.get(k, 0.0), jnp.float64) for k in keys)
 
             def function(*values, channel=channel, fixed=fixed, keys=keys):
-                return self._spectrum_of(channel, {**fixed, **dict(zip(keys, values))}, energy, eprime, cosine)
+                return self._spectrum_of(channel, {**fixed, **dict(zip(keys, values))}, energy, eprime, cosine, convention)
             total = total + jax.jvp(function, point, rates)[1]
         return total
 

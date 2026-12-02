@@ -37,21 +37,33 @@ The reference definition is the independent scanner in tune mode with
 | Family | Kinematics in GENIE's chain | Here |
 | --- | --- | --- |
 | SuSAv2 QE and MEC, Nieves MEC (hadron tensors) | lepton sampled from the nuclear tensor first | direct point density |
-| RES, DIS (all models) | FermiMover moves the nucleon (momentum from the tune's nuclear model: LocalFGM, LocalFGM with the correlated tail, or Bodek-Ritchie; energy as FermiMover is configured, by default E_N = M_A - sqrt(p^2 + M_{A-1}^2)), then W, Q2 are sampled; event W/Q2 limits applied after the move | point density folded over the nuclear state, with the event phase-space veto; raw state average, not renormalised to the spline |
+| RES, DIS (all models) | FermiMover moves the nucleon (momentum from the tune's nuclear model: LocalFGM, LocalFGM with the correlated tail, or Bodek-Ritchie; energy as FermiMover is configured, by default E_N = M_A - sqrt(p^2 + M_{A-1}^2)), then W, Q2 are sampled; event W/Q2 limits applied after the move | point density folded over the nuclear state, with the event phase-space veto. `spectrum` is GENIE's event convention (each interaction's density normalised state by state, times its spline; [OBSERVABLES.md](OBSERVABLES.md)); `spectrum_raw` is the raw state average, the scanner's quantity |
 | Empirical MEC (CC, NC, EM) | di-nucleon cluster moved first, W and Q2 sampled from the shape normalised for that cluster state | folded over cluster states, shape normalised state by state (as the scanner's EM path); GENIE's sampler bound is not reproduced (below) |
-| Rosenbluth QE (electrons, free-nucleon route of the hybrid) | nucleon moved first | folded on nuclei; a line on a free nucleon |
-| Nieves and Llewellyn-Smith QE through NewQELXSec, Ahrens NC QE | struck nucleon averaged | bin integrals only |
+| Rosenbluth QE (electrons, free-nucleon route of the hybrid) | reached only for a free nucleon at rest (`QELEventGeneratorSuSA.cxx:75` hands a target that is not a nucleus to `QELEventGenerator`; every nucleus goes to SuSAv2) | a line on a free nucleon (bins) |
+| Nieves and Llewellyn-Smith QE through NewQELXSec, Ahrens NC QE | struck nucleon averaged; QELEventGenerator keeps the vertex radius and rethrows the nucleon momentum, so each radius enters normalised | bin integrals only; Nieves on a nucleus in GENIE's event convention since 2026-12-02 (`spectrum_bins_raw` keeps the plain average; [OBSERVABLES.md](OBSERVABLES.md)) |
 | Coherent pion (Berger-Sehgal, Rein-Sehgal) | lepton from (Q2, y) or (x, y) on the nucleus at rest | point density by the Jacobian to (E', cos) |
 | Scattering on atomic electrons (NUE-EL, IMD, IMD-ANH) | two-body kinematics on an electron at rest; NUE-EL's primary lepton is the recoil electron (`Interaction::FSPrimLeptonPdg`), IMD's muon is placed on the two-body line although the Bardin cross section includes radiated photons | bins on the two-body line |
 | QEL charm and hyperon (QEL-CC-CHARM, QEL-CC-LAMBDA) | nucleon at rest, as their totals (QELXSec) | bins, one line per final baryon |
 | Charm DIS (DIS-CC-CHARM) | moved nucleon, charm-hadron threshold as an event limit | folded like DIS |
 | Diffractive pion (DFR-CC, DFR-NC) | listed for a free proton only (`DFRInteractionListGenerator`), not moved | point density with \|t\| integrated, by the Jacobian |
 
-For RES and DIS the scanner's fold is the raw average over nuclear states:
-its integral over the lepton plane is the Fermi-averaged total, not the spline
-total. GENIE's events would have the spline's rate with the folded shape. Both
-are useful; this library returns the raw fold (the scanner's, and the
-2026-10-29 C12 prototype's) and states it on the channel.
+For RES, DIS and charm DIS on a nucleus there are two spectra. The scanner's
+fold is the raw average over nuclear states: a state counts by its cross
+section, and the integral over the lepton plane is the Fermi-averaged total,
+not the spline total (0.96 of it for RES-EM and 0.88 for DIS-EM on C12 at
+1.108 GeV). GENIE's events have the spline's rate and every nuclear state
+gives one event: `Channel.spectrum` returns that (since 2026-12-01),
+`Channel.spectrum_raw` the raw fold, and `TuneModel.spectrum`,
+`spectrum_bins` and `spectrum_jvp` take `convention="event"` or `"raw"`. The
+scanner comparisons of this document are in the raw convention. On C12 the two
+differ by -9% to +5% for RES-EM and -4% to +17% for DIS-EM at the Sealock
+kinematics (37.5 degrees, 0.96 to 1.5 GeV), by -16% to +20% for numu RES-CC at
+1 GeV and cos 0.9, and by tens of percent at the lowest lepton energies.
+
+Not in the event convention yet: QEL-NC, QEL-CC-LAMBDA and QEL-CC-CHARM on a
+nucleus. GENIE moves the nucleon (`FermiMover`) and samples Q2 for it
+(`QELKinematicsGenerator`), so its leptons are smeared around the line of a
+nucleon at rest on which the library's bins sit.
 
 ## Checks (the four of VALIDATION.md, for spectra)
 
@@ -68,9 +80,9 @@ are useful; this library returns the raw fold (the scanner's, and the
    kinematics; for channels the scanner cannot evaluate (NewQELXSec QE,
    coherent pion, neutrino empirical MEC), check 2 against the validated total
    is the end-to-end check, and the cell says so. Neutrino empirical MEC also
-   has one GENIE event sample (G18_02a, below); event samples are not a
-   reference for RES/DIS, whose raw fold is a different quantity from the
-   event distribution.
+   has one GENIE event sample (G18_02a, below). Event samples are the
+   reference for the event convention of RES/DIS ([OBSERVABLES.md](OBSERVABLES.md)),
+   not for the raw fold, which the scanner checks.
 
 ## Status
 
@@ -138,6 +150,16 @@ has a spectrum where a muon has none (tested).
   uses neither. The two factors differ by up to 6% at low W (C12, E = 2.222
   GeV, E' = 1.1 GeV). The spectrum therefore does not integrate to `sigma` for
   DIS-EM; that is GENIE's own inconsistency, reproduced on purpose.
+- Accuracy 1e-2 (2026-12-02): the weak RES and DIS folds of a radius-averaged
+  state take the grouped fold of the electron channels
+  (`inelastic_fold.weak_rule`; a window of W panels per momentum node, 32
+  for DIS, and for RES 64 up to 3 GeV, 128 to 6 GeV, 256 above; 16 native
+  bins a momentum node; the event convention's state table 32 W nodes).
+  Against the full rule on numu C12 (120 points from 0.8 to 5 GeV, both
+  conventions): RES-CC 2.5e-4 and DIS-CC 6.2e-4 of the peak, 16 to 100 times
+  faster.
+  Accuracy 1e-3, which every check in this document uses, keeps the full
+  rule ([OBSERVABLES.md](OBSERVABLES.md), neutrino observables).
 - Moving W boundaries that coincide (Wcut on a resonance pole) need both
   derivative terms kept; the fold skips empty panels, so the RES kernel keeps
   them explicitly.

@@ -34,8 +34,8 @@ import jax.numpy as jnp
 
 from ..api import Channel, Unsupported
 from ..resolve import split_algorithm
-from ...assets.grv98 import load as load_pdf
-from ...models import dis_em, dis_join, inelastic_bound, inelastic_fold, inelastic_parameters
+from ...assets.grv98 import floor_on_smooth_branch, load as load_pdf, one_on_smooth_branch
+from ...models import dis_em, dis_join, event_fold, inelastic_bound, inelastic_fold, inelastic_parameters
 from ...models.inelastic_common import mass, supported
 from ...models.tensor_em import GEV2_TO_NB
 from ...numerics.moving_boundary import gauss_legendre
@@ -45,6 +45,19 @@ from . import dis, fold_local_fgm
 ELECTRON = 11
 PDF_FILE = "GRV98lo_patched.LHgrid"
 FLOOR = "EM-Q2-min"
+# Fold for accuracy 1e-2 (inelastic_fold.Grouped): native momentum bins per node, W nodes per panel, azimuth nodes,
+# W panels a node may reach. Along GENIE's low-W spline the W panels then end on a grid of EDGE_STEP GeV and next to
+# each step of the function it interpolates, not at every knot: the spline is one cubic between knots and smooth
+# across them. The grid does not move with Wcut, so the number of panels in a nucleon's reach does not either.
+COARSE_ORDERS = (4, 2, 4, 80)
+EDGE_STEP, EDGE_COUNT = 0.02, 96
+# W edges for the integral of the density over one state's limits (the event convention)
+TABLE_GRID = (1.2, 1.4, 1.6, 1.8, 2.0, 2.4, 3.0, 4.0, 5.5, 8.0)
+EVENT_NOTE = ("Spectrum: GENIE's event convention (models.event_fold). GENIE picks each struck quark of a proton or a "
+              "neutron by its spline and then samples x, y for the moved nucleon, so every nuclear state gives one event: "
+              "the density of each struck quark is divided by its integral over the state's W, Q2 limits and multiplied "
+              "by its spline (the nucleon's total shared among the quarks as for a nucleon at rest). spectrum_raw is the "
+              "state average itself, in which a state counts by its cross section.")
 Q2_BATCH = 8      # Q2 nodes evaluated together; each carries a few hundred W nodes of PDF interpolation
 # GENIE's nuclear modification of the structure functions (utils::nuclear::DISNuclFactor): the
 # iron-to-deuterium fit for every A > 2, and no change for a free nucleon.
@@ -112,20 +125,57 @@ def _total(path, orders, neutron):
     return jax.jit(one)
 
 
-def fold_kernel(grid, p, neutron, modification, cached):
+def _sparse_edges(join, c):
+    """W panel edges along the low-W spline for the grouped fold, in place of all its knots: a grid of EDGE_STEP
+    from the first knot, and the two knots to each side of every step of the function the spline interpolates
+    (the multi-pion thresholds and Wcut), where it rings."""
+    x = join.x
+    spacing = x[1] - x[0]
+    steps = jnp.concatenate([c.neutron_mass + jnp.arange(1, 18) * c.charged_pion_mass, jnp.reshape(jnp.asarray(c.wcut, jnp.float64), (1,))])
+    cell = jnp.floor((steps - x[0]) / spacing)                             # a step lies between knots cell and cell + 1
+    # The knots are evenly spaced: their positions, continued past the last one for a step above the spline's range.
+    # (Taking the last knot for each of those would stack edges on one W, and every copy takes a place in the window.)
+    near = (x[0] + spacing * (cell[:, None] + jnp.arange(-1, 3)[None, :])).ravel()
+    return jnp.concatenate([x[0] + EDGE_STEP * jnp.arange(EDGE_COUNT), near])
+
+
+def fold_kernel(grid, p, neutron, modification, cached, parts=False, sparse=False):
     """The electron DIS model as models.inelastic_fold takes it: the event-chain density in
     GeV^-3, GENIE's electromagnetic W, Q2 limits (with the pion floor of DIS) inverted for
     the rest-frame energy, and the W values where the density has a kink: Wcut, the knots
-    of the low-W spline and the crossings of the PDF grid."""
+    of the low-W spline (all of them, or the edges of _sparse_edges with ``sparse``) and the
+    crossings of the PDF grid. With ``parts`` the result is (kernel, the density struck
+    quark by struck quark, W edges(m) for integrating it)."""
     c = p.common
     join = dis_join.build(p.dis, c, neutron) if cached else None
+    edges = join if join is None or not sparse else join._replace(x=_sparse_edges(join, c))
     # observables.inelastic_c12 holds the boundary list; nothing of carbon enters it.
     shell = inelastic_c12.Parameters(common=c, res=p.res, dis=p.dis, nuclear_dis=modification)
-    return inelastic_fold.Kernel(
+    kernel = inelastic_fold.Kernel(
         densities=(lambda er, m, w, q2: inelastic_bound.dis_raw(grid, p.dis, c, modification, er, m, w, q2, neutron, join) / GEV2_TO_NB,),
         minimum_energy=lambda m, w, q2: inelastic_bound.minimum_energy(c, m, w, q2, neutron, True)[None],
-        boundaries=lambda q2: inelastic_c12._boundary_coefficients(grid, shell, q2, neutron, join, "dis" if cached else None),
+        boundaries=lambda q2: inelastic_c12._boundary_coefficients(grid, shell, q2, neutron, edges, "dis" if cached else None),
         w_floor=c.neutron_mass + 2e-6, q2_floor=c.q2_min)
+    if not parts:
+        return kernel
+
+    def components(er, m, w, q2):
+        return inelastic_bound.dis_raw(grid, p.dis, c, modification, er, m, w, q2, neutron, join, quarks=True) / GEV2_TO_NB
+
+    pdg = mass(c, neutron)
+    # the density starts with a step at the pion threshold of the physical W
+    fixed = jnp.concatenate([jnp.asarray(TABLE_GRID), jnp.stack([jnp.asarray(c.neutron_mass + c.charged_pion_mass, jnp.float64),
+                                                                jnp.asarray(c.neutron_mass + c.charged_pion_mass + 0.001, jnp.float64)])])
+
+    def marks(m):
+        # Wcut and the steps of the low-W factor, one at each multi-pion threshold, are values of the W
+        # reconstructed with the PDG mass (GENIE's spline of the factor rings over a few MeV around each step)
+        moving = jnp.concatenate([jnp.stack([jnp.asarray(c.wcut, jnp.float64), jnp.asarray(c.neutron_mass + c.charged_pion_mass + 0.001)]),
+                                  c.neutron_mass + jnp.arange(2, 18) * c.charged_pion_mass])
+        moved = jnp.sqrt(jnp.maximum(m * m + m * (moving * moving - pdg * pdg) / pdg, 1e-30))
+        return jnp.concatenate([moved, inelastic_fold.tie_to_moving(fixed, moved)])      # a fixed edge on Wcut moves with it
+
+    return kernel, components, marks
 
 
 def _spectrum(path, species, counts, modification, cached, orders):
@@ -134,22 +184,63 @@ def _spectrum(path, species, counts, modification, cached, orders):
     ``species`` maps neutron flags to nuclear species for a nucleus, or is None
     for free nucleons at rest (``counts`` then gives how many of each)."""
     grid, rule = _grid(path), inelastic_fold.rules(*orders)
+    sparse = isinstance(rule, inelastic_fold.Grouped)
 
-    def one(p, energy, eprime, cosine):
+    def points(p, energy, eprime, cosine):
         c = p.common
-        inside = (eprime > c.electron_mass) & (eprime < energy) & (jnp.abs(cosine) < 1)
-        lab = inelastic_fold.Lab(energy, jnp.where(inside, eprime, 0.5 * energy), jnp.where(inside, cosine, 0.0),
-                                 c.electron_mass, c.electron_mass)
-        total = jnp.zeros(())
-        for neutron, count in counts:
-            kernel = fold_kernel(grid, p, neutron, modification, cached)
-            if species is None:
-                total = total + inelastic_fold.at_rest(count, mass(c, neutron), lab, kernel)[0]
-            else:
-                total = total + inelastic_fold.spectrum(species[neutron], lab, kernel, rule)[0]
-        return jnp.where(inside, total, 0.0)
+        # the kernels hold GENIE's low-W spline, a function of the parameters only: once per call, not once per lepton point
+        kernels = [fold_kernel(grid, p, neutron, modification, cached, sparse=sparse) for neutron, _ in counts]
 
-    return jax.jit(lambda p, energy, eprime, cosine: jax.lax.map(lambda x: one(p, energy, x[0], x[1]), (eprime, cosine)))
+        def one(eprime_value, cosine_value):
+            inside = (eprime_value > c.electron_mass) & (eprime_value < energy) & (jnp.abs(cosine_value) < 1)
+            lab = inelastic_fold.Lab(energy, jnp.where(inside, eprime_value, 0.5 * energy), jnp.where(inside, cosine_value, 0.0),
+                                     c.electron_mass, c.electron_mass)
+            total = jnp.zeros(())
+            for (neutron, count), kernel in zip(counts, kernels):
+                if species is None:
+                    total = total + inelastic_fold.at_rest(count, mass(c, neutron), lab, kernel)[0]
+                else:
+                    total = total + inelastic_fold.spectrum(species[neutron], lab, kernel, rule)[0]
+            return jnp.where(inside, total, 0.0)
+
+        return inelastic_fold.map_points(one, eprime, cosine)
+
+    return jax.jit(points)
+
+
+def _event_spectrum(path, species, counts, modification, cached, orders):
+    """The same in GENIE's event convention (models.event_fold): compiled (kernel inputs, total of each
+    struck species, energy, E' array, cos array) -> d2sigma/dE' dcos, GeV^-3."""
+    grid, rule = _grid(path), inelastic_fold.rules(*orders)
+    sparse = isinstance(rule, inelastic_fold.Grouped)
+    bounds = {neutron: event_fold.mass_range(species[neutron]) for neutron, _ in counts}
+
+    def points(p, totals, energy, eprime, cosine):
+        c = p.common
+        limits = event_fold.em_limits(c.electron_mass, c.q2_min)
+        kernels = []
+        for index, (neutron, _) in enumerate(counts):
+            raw, components, marks = fold_kernel(grid, p, neutron, modification, cached, parts=True, sparse=sparse)
+            table = event_fold.table(components, raw, limits, energy, c.electron_mass, bounds[neutron], edges=marks)
+            # the spline of a struck quark: the nucleon's total shared among the quarks as for a nucleon at rest
+            rest = event_fold.state_totals(components, raw, limits, energy, mass(c, neutron), marks(mass(c, neutron)))
+            whole = jnp.sum(rest)
+            rates = jnp.where(whole > 0, totals[index] * rest / jnp.where(whole > 0, whole, 1.0), 0.0)
+            kernels.append(event_fold.kernel(raw, components, limits, table, rates))
+
+        def one(eprime_value, cosine_value):
+            inside = (eprime_value > c.electron_mass) & (eprime_value < energy) & (jnp.abs(cosine_value) < 1)
+            lab = inelastic_fold.Lab(energy, jnp.where(inside, eprime_value, 0.5 * energy), jnp.where(inside, cosine_value, 0.0),
+                                     c.electron_mass, c.electron_mass)
+            total = jnp.zeros(())
+            for (neutron, _), kernel in zip(counts, kernels):
+                # the rates count the struck nucleons
+                total = total + inelastic_fold.spectrum(inelastic_fold.recount(species[neutron], 1.0), lab, kernel, rule)[0]
+            return jnp.where(inside, total, 0.0)
+
+        return inelastic_fold.map_points(one, eprime, cosine)
+
+    return jax.jit(points)
 
 
 def build(tune, generator, probe, target, *, accuracy=1e-3):
@@ -208,8 +299,11 @@ def build(tune, generator, probe, target, *, accuracy=1e-3):
     def inputs(values):
         p = template
         for key in keys:
-            p = inelastic_parameters.replace(p, key, jnp.asarray(values[key], jnp.float64))
-        return p._replace(common=p.common._replace(q2_min=jnp.asarray(values[FLOOR], jnp.float64)))
+            value = jnp.asarray(values[key], jnp.float64)
+            p = inelastic_parameters.replace(p, key, floor_on_smooth_branch(value) if key == "PDF-Q2min" else value)
+        # at or below 0.8 the PDFs are read at a constant and would give PDF-Q2min a zero derivative: mark the result
+        marked = p.dis._replace(scale=p.dis.scale * one_on_smooth_branch(jnp.asarray(values["PDF-Q2min"], jnp.float64)))
+        return p._replace(dis=marked, common=p.common._replace(q2_min=jnp.asarray(values[FLOOR], jnp.float64)))
 
     def sigma(values, energies):
         p = inputs(values)
@@ -228,10 +322,13 @@ def build(tune, generator, probe, target, *, accuracy=1e-3):
         "parameters that set it.",
         "GENIE's electron coupling is alpha^2 pi^2 / (2 sin^4(WeinbergAngle) Q^4) with charge-squared structure "
         "functions, so the total scales as 1/sin^4 of the angle; reproduced as it is.",
-        "PDF-Q2min is a live input without a gradient: its value, 0.8 GeV^2, is the first Q2 knot of the GRV98 "
-        "grid, where the slopes to the left and to the right differ.",
+        "PDF-Q2min has its derivative on the branch above 0.8 GeV^2 only. GENIE reads the PDFs at 0.80001 for "
+        "every Q2 <= 0.8, the first Q2 knot of the GRV98 grid: at or below 0.8 the prediction does not depend "
+        "on PDF-Q2min and the value steps at 0.8, so a derivative asked for there is NaN, never the zero of the "
+        "constant branch. PDF-Q2min = 0.80001 gives the nominal prediction and is where a fit starts; the "
+        "derivative has kinks where PDF-Q2min crosses a Q2 knot of the grid (1.0, 1.3, ... GeV^2).",
     )
-    differentiable = tuple(key for key in parameters if key != "PDF-Q2min")
+    differentiable = tuple(parameters)
 
     # Lepton spectrum: folded over the nuclear state on a nucleus, the density itself on a free nucleon.
     spectrum = None
@@ -248,10 +345,24 @@ def build(tune, generator, probe, target, *, accuracy=1e-3):
             "factor is " + ("GENIE's cached 300-knot spline in W (it differs from the direct factor of the total "
                             "by several per cent near Wcut)." if cached else "evaluated directly (UseCache is false)."),)
         counts = tuple((neutron, count) for neutron, count in ((False, z), (True, n)) if count)
-        points = _spectrum(str(path), nuclear, counts, modification, cached, (2, 6, 6) if accuracy >= 1e-3 else (4, 10, 8))
+        points = _spectrum(str(path), nuclear, counts, modification, cached, inelastic_fold.orders_for(accuracy, coarse=COARSE_ORDERS))
 
-        def spectrum(values, energy, eprime, cosine):
+        def spectrum_raw(values, energy, eprime, cosine):
             eprime, cosine = jnp.broadcast_arrays(jnp.asarray(eprime, jnp.float64), jnp.asarray(cosine, jnp.float64))
             return points(inputs(values), jnp.asarray(energy, jnp.float64), eprime.ravel(), cosine.ravel()).reshape(eprime.shape)
 
-    return Channel(generator, probe, target, owner, parameters, sigma, differentiable, notes, spectrum=spectrum)
+        spectrum = spectrum_raw
+        if nuclear is not None:
+            event_points = _event_spectrum(str(path), nuclear, counts, modification, cached, inelastic_fold.orders_for(accuracy, coarse=COARSE_ORDERS))
+
+            def spectrum(values, energy, eprime, cosine):
+                p, energy = inputs(values), jnp.asarray(energy, jnp.float64)
+                totals = jnp.stack([count * piece(p, energy) for count, piece in pieces])
+                eprime, cosine = jnp.broadcast_arrays(jnp.asarray(eprime, jnp.float64), jnp.asarray(cosine, jnp.float64))
+                return event_points(p, totals, energy, eprime.ravel(), cosine.ravel()).reshape(eprime.shape)
+
+            notes += (EVENT_NOTE,)
+
+    return Channel(generator, probe, target, owner, parameters, sigma, differentiable, notes, spectrum=spectrum,
+                   spectrum_raw=spectrum_raw if spectrum is not None and z + n > 1 else None,
+                   scales=("DIS-EM-XSecScale",))        # NRB-EM-XSecScale is not one: it acts below Wcut only

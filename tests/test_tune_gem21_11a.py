@@ -183,6 +183,24 @@ def test_moving_edges_are_not_a_staircase(generator, target, key, channels):
         assert np.allclose(tangent, finite, rtol=5e-3, atol=1e-3 * np.abs(tangent).max()), (step, tangent, finite)
 
 
+def test_pdf_floor_derivative_exists_above_the_grid_floor_only(channels):
+    """DIS-EM totals in PDF-Q2min: the tangent against central differences on the branch above 0.8 GeV^2, where
+    0.80001 reproduces the nominal total; at or below 0.8 the tangent is NaN, not the zero of the constant branch."""
+    channel = channels("DIS-EM", PROTON)
+    key, energies = "PDF-Q2min", np.asarray([1.5, 4.0])
+    assert key in channel.differentiable and channel.parameters[key] == 0.8
+    base = dict(channel.parameters)
+    sigma = lambda value: np.asarray(channel.sigma({**base, key: value}, energies))
+    tangent = lambda value: np.asarray(jax.jvp(lambda x: channel.sigma({**base, key: x}, energies), (value,), (1.0,))[1])
+    assert np.allclose(sigma(0.80001), sigma(0.8), rtol=1e-12)
+    for at, step in ((0.80001, 5e-6), (0.9, 1e-4), (1.1, 1e-4)):
+        finite = (sigma(at + step) - sigma(at - step)) / (2 * step)
+        assert np.all(finite != 0) and np.allclose(tangent(at), finite, rtol=1e-5), (at, tangent(at), finite)
+    assert np.all(np.isnan(tangent(0.8))) and np.all(np.isnan(tangent(0.5)))
+    other = np.asarray(jax.jvp(lambda x: channel.sigma({**base, "BY-A": x}, energies), (base["BY-A"],), (1.0,))[1])
+    assert np.all(np.isfinite(other))
+
+
 def test_q3max_is_a_parameter_without_gradient(channels):
     """NSV-Q3Max is the corner of GENIE's lepton rectangle. The tensors end at
     q3 = 2 GeV, the tune value: a larger Q3Max changes nothing and a smaller

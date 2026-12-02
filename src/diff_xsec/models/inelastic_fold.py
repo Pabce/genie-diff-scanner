@@ -39,6 +39,7 @@ from typing import NamedTuple
 
 import jax
 import jax.numpy as jnp
+import numpy as np
 from jax.scipy.special import erf
 
 from . import nuclear_general, nuclear_radial
@@ -125,10 +126,64 @@ class Rules(NamedTuple):
     phi: object
 
 
-def rules(momentum=2, w=6, phi=6):
-    """Gauss-Legendre nodes per momentum panel, per W panel and in azimuth (one node: the midpoint)."""
+class Grouped(NamedTuple):
+    """A fold on fixed momentum nodes, for many lepton points at a modest accuracy. One node stands for
+    ``bins`` native 1 MeV bins of the momentum histogram: it sits at their centroid and carries their weight.
+    For each node only the W panels its nucleons can reach are integrated, at most ``panels`` of them; a
+    node that reaches more makes the result NaN (ask for more panels). No momentum panel is cut where a W
+    boundary enters the reach, as the full rule does."""
+    bins: int
+    panels: int
+    w: object
+    phi: object
+
+
+def rules(momentum=2, w=6, phi=6, panels=None):
+    """Gauss-Legendre nodes per momentum panel, per W panel and in azimuth (one node: the midpoint).
+    With ``panels`` the rule is Grouped, and ``momentum`` its number of native bins per node."""
     midpoint = type(gauss_legendre(2))(jnp.asarray([0.5]), jnp.asarray([1.0]))
-    return Rules(*(midpoint if n == 1 else gauss_legendre(n) for n in (momentum, w, phi)))
+    make = lambda n: midpoint if n == 1 else gauss_legendre(n)
+    if panels is not None:
+        return Grouped(int(momentum), int(panels), make(w), make(phi))
+    return Rules(make(momentum), make(w), make(phi))
+
+
+def orders_for(accuracy, coarse=None):
+    """Nodes per momentum panel, per W panel and in azimuth of a fold asked for the relative ``accuracy``.
+
+    ``coarse`` is a channel's own rule for accuracy >= 1e-2, where it has checked one against the finest
+    (the electron folds, on the Sealock C12 points: docs/OBSERVABLES.md); without it 1e-2 is served as 1e-3."""
+    if coarse is not None and accuracy >= 1e-2:
+        return coarse
+    return (2, 6, 6) if accuracy >= 1e-3 else (4, 10, 8)
+
+
+# The grouped rule of weak RES and DIS at 1e-2: 16 native 1 MeV bins per momentum node, 4 W nodes per panel, 4 in
+# azimuth. Against the full rule (numu on C12, G18_10a, event convention, 30 lepton points at 0.8, 1.5, 3 and 5 GeV)
+# RES within 2.1e-4 and DIS within 5.9e-4 of the peak; (4, 4, 4), the electron folds' rule, gave 3.1e-5 and 3.9e-4
+# at twice the cost of a lepton point (docs/OBSERVABLES.md).
+WEAK_GROUPED = (16, 4, 4)
+
+
+def weak_rule(accuracy, shells, panels=32):
+    """The fold rule of a weak RES or DIS spectrum. At accuracy 1e-2 a radius-averaged state takes the grouped
+    fold (WEAK_GROUPED with a window of ``panels`` W panels: 64 for RES, whose poles and caps are W edges, 32 for
+    DIS; the event convention's state table then has event_fold.X_NODES_GROUPED W nodes; checked against the full
+    rules on neutrino kinematics, docs/OBSERVABLES.md); a state summed over vertex radii, or a finer accuracy, the
+    full rule as before."""
+    if accuracy >= 1e-2 and not shells:
+        return rules(*WEAK_GROUPED, panels)
+    return rules(*((1 if shells else 2, 6, 6) if accuracy >= 1e-3 else (2 if shells else 4, 10, 8)))
+
+
+POINT_BATCH = 1          # lepton points a folded spectrum evaluates together (read when a spectrum is compiled)
+
+
+def map_points(function, eprime, cosine):
+    """function(E', cos) at each lepton point of two arrays of one length: one after another, or POINT_BATCH
+    at a time. A batch runs the fold's branches for all its points (both sides of every condition) and needs
+    the memory of that many folds; it pays where many points are evaluated per call."""
+    return jax.lax.map(lambda x: function(x[0], x[1]), (eprime, cosine), batch_size=POINT_BATCH if POINT_BATCH > 1 else None)
 
 
 def tie_to_moving(helpers, moving, tolerance=1e-12):
@@ -323,8 +378,11 @@ def momentum_boundaries(species, lab, coefficients):
     return jnp.sort(jnp.concatenate([edges, roots]))
 
 
-def angular_integral(species, lab, kernel, momentum, rule, coefficients):
-    """Average over the directions of a nucleon of one momentum, times the Jacobian and the density."""
+def angular_integral(species, lab, kernel, momentum, rule, coefficients, window=None):
+    """Average over the directions of a nucleon of one momentum, times the Jacobian and the density.
+
+    ``window``: integrate only that many W panels, starting with the first one the nucleon reaches. The
+    panels beyond its reach have no width and add nothing; NaN if it reaches more than ``window``."""
     ki, kf, q0, q3, q2, qvec = lab_kinematics(lab)
     pn = momentum
     en = bound_energy(species, pn)
@@ -340,6 +398,13 @@ def angular_integral(species, lab, kernel, momentum, rule, coefficients):
         squares = a * m * m + b * m + d
     roots = jnp.sqrt(jnp.maximum(squares, 1e-30))
     edges = jnp.sort(jnp.clip(jnp.concatenate([jnp.array([lower, upper]), roots]), lower, upper))
+    if window is not None and window < roots.shape[0] + 1:
+        # sorted: `lower` and the boundaries under it (as copies of it), those inside the reach, then copies of `upper`
+        below = jnp.sum(roots <= lower)
+        reached = jnp.sum((roots > lower) & (roots < upper)) + 1
+        edges = edges[jnp.minimum(below + jnp.arange(window + 1), edges.shape[0] - 1)]
+    else:
+        reached, window = 0, 1
     widths = jnp.diff(edges)
     wn = edges[:-1, None] + widths[:, None] * rule.w.nodes
     cosq = qvec[2] / q3
@@ -356,14 +421,43 @@ def angular_integral(species, lab, kernel, momentum, rule, coefficients):
         low = jnp.where(b > 0, _acos_clipped(arg), jnp.where(a > emin, 0., jnp.pi))
         phi = low[:, None] + (jnp.pi - low[:, None]) * rule.phi.nodes
         er = a - b * jnp.cos(phi)
-        value = jnp.stack([jax.vmap(lambda energy, f=f: f(energy, m, w, q2))(er[i])
+        # Without an allowed azimuth every node sits at the far end, below the limit, and carries no
+        # weight. A density need not be finite outside its limits (the weak resonance kernels are
+        # not): it is evaluated at an allowed energy there and set to zero.
+        ok = er > emin[:, None]
+        safe = jnp.where(ok, er, emin[:, None] + 1.0)
+        value = jnp.stack([jax.vmap(lambda energy, f=f: f(energy, m, w, q2))(safe[i])
                            for i, f in enumerate(kernel.densities)])
+        value = jnp.where(ok, value, 0.0)
         jac = 2 * m * jnp.sqrt(jnp.maximum(er * er - lab.incident_mass**2, 0.)) * kf / w
         # Uniform orientation: dcos(gamma)/2 = W dW/(2 p |q|), dphi/pi.
         return species.count * jnp.sum(value * jac * rule.phi.weights, axis=-1) * (1 - low / jnp.pi) * w / spread
 
     values = jax.vmap(jax.vmap(at))(wn)
-    return jnp.sum(values * widths[:, None, None] * rule.w.weights[None, :, None], axis=(0, 1))
+    result = jnp.sum(values * widths[:, None, None] * rule.w.weights[None, :, None], axis=(0, 1))
+    return jnp.where(reached > window, jnp.nan, result)
+
+
+def _grouped_fold(species, lab, kernel, rule):
+    """spectrum() with a Grouped rule, for a radius-averaged species whose histogram is fixed numbers."""
+    components = len(kernel.densities)
+    _, _, _, _, q2, _ = lab_kinematics(lab)
+    weights = np.asarray(species.weights)                          # weights[i]: native bin i + 1, from (i + 1) / NBINS
+    used = int(np.flatnonzero(weights > 0)[-1]) + 1
+    nodes = -(-used // rule.bins)
+    padded = np.zeros(nodes * rule.bins)
+    padded[:used] = weights[:used]
+    middle = (np.arange(nodes * rule.bins) + 1.5) / NBINS
+    total = padded.reshape(nodes, rule.bins).sum(axis=1)
+    centre = (padded * middle).reshape(nodes, rule.bins).sum(axis=1) / np.where(total > 0, total, 1.0)
+    total, centre = jnp.asarray(total[total > 0]), jnp.asarray(centre[total > 0])
+
+    def fold():
+        coefficients = kernel.boundaries(q2)
+        values = jax.vmap(lambda pn: angular_integral(species, lab, kernel, pn, rule, coefficients, window=rule.panels))(centre)
+        return total @ values + species.atom * state(species, lab, kernel, jnp.zeros(3))
+
+    return jax.lax.cond(q2 >= kernel.q2_floor, fold, lambda: jnp.zeros(components))
 
 
 def spectrum(species, lab, kernel, rule):
@@ -373,6 +467,11 @@ def spectrum(species, lab, kernel, rule):
             probability, local = item
             return probability * spectrum(local, lab, kernel, rule)
         return jnp.sum(jax.lax.map(shell, (species.probability, species.local)), axis=0)
+    if isinstance(rule, Grouped):
+        if isinstance(species, Species) and not isinstance(species.weights, jax.core.Tracer):
+            return _grouped_fold(species, lab, kernel, rule)
+        # a histogram that ends inside a bin, or one that is not fixed numbers: the full rule, one node per panel
+        rule = Rules(type(rule.w)(jnp.asarray([0.5]), jnp.asarray([1.0])), rule.w, rule.phi)
     components = len(kernel.densities)
     _, _, _, _, q2, _ = lab_kinematics(lab)
     local = isinstance(species, LocalSpecies)

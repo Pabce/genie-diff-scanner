@@ -262,6 +262,7 @@ def _build_kno(tune, generator, probe, target, accuracy, charm_threshold=True, s
 
     internal = None
     pieces = []      # (multiplicity, jitted function of (internal parameters, wcut, energy))
+    quark_pieces = []   # the same integral struck quark by struck quark: the splines GENIE selects with
     for hit, count in ((2212, nucleons[0]), (2112, nucleons[1])):
         if count == 0:
             continue
@@ -285,7 +286,17 @@ def _build_kno(tune, generator, probe, target, accuracy, charm_threshold=True, s
             density = sum(kernel(p, points) for kernel in kernels)
             return jnp.sum(jnp.where(weights != 0, density * weights, 0.0))
 
+        def each(p, wcut, energy, kernels=tuple(kernels), mass=mass):
+            charm = None
+            if cc:
+                delta = jnp.maximum((mass + STRUCTURE.lightest_charm_hadron_mass) ** 2 - mass * mass,
+                                    p["dis:structure:Charm-Mass"] ** 2)
+                charm = (p["dis:structure:BY-A"], p["dis:structure:BY-B"], delta)
+            points, weights = _nodes(energy, mass, lepton_mass, current, wcut, orders, charm=charm)
+            return jnp.stack([jnp.sum(jnp.where(weights != 0, kernel(p, points) * weights, 0.0)) for kernel in kernels])
+
         pieces.append((count, jax.jit(one)))
+        quark_pieces.append((count, jax.jit(each)))
 
     # public XML key -> every internal key that carries it
     carriers = {}
@@ -333,12 +344,19 @@ def _build_kno(tune, generator, probe, target, accuracy, charm_threshold=True, s
                 p[key] = jnp.asarray(values[xml], jnp.float64)
         return p
 
-    spectrum, spectrum_notes = dis_fold.spectrum(
+    def quark_totals(values, energy):
+        """For each struck species, the total of each struck quark (the species' nucleons counted)."""
+        p = inputs(values)
+        return [count * piece(p, p["join:Wcut"], energy) for count, piece in quark_pieces]
+
+    spectrum_raw, spectrum_event, spectrum_notes = dis_fold.spectrum(
         tune, generator, probe, target, current=current, lepton_mass=lepton_mass, quarks=quarks, nucleons=nucleons,
         flat=flat, selections=selections, inputs=inputs, pdf_root=_pdf_root(), accuracy=accuracy,
-        charm_threshold=charm_threshold, scanner=scanner)
+        charm_threshold=charm_threshold, scanner=scanner,
+        totals=quark_totals if scanner is None and charm_threshold else None)      # a scanner fold is the state average only
     return Channel(generator, probe, target, f"{algorithm}/{config}", parameters, sigma, smooth, notes + tuple(spectrum_notes),
-                   spectrum=spectrum)
+                   spectrum=spectrum_raw if spectrum_event is None else spectrum_event,
+                   spectrum_raw=None if spectrum_event is None else spectrum_raw)
 
 
 def _build_charm(tune, generator, probe, target, accuracy, scanner=None):
@@ -380,12 +398,19 @@ def _build_charm(tune, generator, probe, target, accuracy, scanner=None):
              "Derivatives with respect to the CKM elements and the charm mass are not exposed yet.")
     # Lepton spectrum (docs/SPECTRA.md): the event-chain density folded over the nuclear state.
     from . import dis_fold
-    spectrum, spectrum_notes = dis_fold.charm_spectrum(
+    def species_totals(values, energy):
+        """The total of each struck species (its nucleons counted) at one beam energy."""
+        p = {key: values[key.rsplit(":", 1)[-1]] for key in internal}
+        rows = [[float(energy), 0.0, 1e6, 0.0, 1.0]]
+        return jnp.stack([jnp.nan_to_num(count * model.raw_prediction(p, rows).values[0][0], nan=0.0) for count, model in pieces])
+
+    spectrum_raw, spectrum_event, spectrum_notes = dis_fold.charm_spectrum(
         tune, generator, probe, target, lepton_mass=LEPTON_MASS[abs(probe)], nucleons=nucleons,
         inputs=lambda values: {key: jnp.asarray(values[key], jnp.float64) for key in parameters},
-        pdf_root=_pdf_root(), accuracy=accuracy, scanner=scanner)
+        pdf_root=_pdf_root(), accuracy=accuracy, scanner=scanner, totals=species_totals if scanner is None else None)
     return Channel(generator, probe, target, f"{algorithm}/{config}", parameters, sigma, (), notes + tuple(spectrum_notes),
-                   spectrum=spectrum)
+                   spectrum=spectrum_raw if spectrum_event is None else spectrum_event,
+                   spectrum_raw=None if spectrum_event is None else spectrum_raw)
 
 
 def build(tune, generator, probe, target, *, accuracy=1e-3):

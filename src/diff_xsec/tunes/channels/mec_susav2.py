@@ -430,4 +430,4 @@ def _build_em(tune, probe, target, accuracy):
         notes.append(f"{zeroed} entry of {path.name} is too small for a normal double and is read as zero.")
     differentiable = tuple(name for name in nominal if name != q3max_name)
     return Channel("MEC-EM", probe, target, owner, nominal, sigma, differentiable=differentiable, notes=tuple(notes),
-                   spectrum=spectrum)
+                   spectrum=spectrum, scales=(internal[profile.scale_key],))

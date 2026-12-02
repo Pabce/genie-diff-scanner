@@ -20,6 +20,7 @@ the scanner's convention (tunes.channels.dis.build_scanner_fold).
 Run through the memory guard:
     scripts/memguard.py --limit-gb 6 --timeout 900 -- .venv/bin/python -m pytest tests/test_spectra_g18_10a.py -q -p no:warnings
 """
+import dataclasses
 import gc
 import json
 import os
@@ -35,9 +36,21 @@ jax.config.update("jax_enable_x64", True)
 
 from diff_xsec.models import inelastic_fold  # noqa: E402
 from diff_xsec.models.tensor_em import GEV2_TO_NB  # noqa: E402
-from diff_xsec.tunes import build_channel, resolve_tune  # noqa: E402
+from diff_xsec.tunes import build_channel as _build_channel, resolve_tune  # noqa: E402
 from diff_xsec.tunes.channels import dis  # noqa: E402
 from diff_xsec.tunes.resolve import DEFAULT_CONFIG_ROOT  # noqa: E402
+
+
+def build_channel(*args, **kwargs):
+    """The channel in the raw convention: its ``spectrum`` is the plain average over nuclear states, the
+    convention of the scanner references and of the identities in this file. GENIE's event convention, which
+    ``spectrum`` is for resonance production and DIS on a nucleus (docs/OBSERVABLES.md), has
+    tests/test_spectra_event.py."""
+    channel = _build_channel(*args, **kwargs)
+    if channel is None or channel.spectrum_raw is None:
+        return channel
+    return dataclasses.replace(channel, spectrum=channel.spectrum_raw, spectrum_raw=None)
+
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 REFERENCE = ROOT / "validation/g18_10a/scanner_spectra.json"

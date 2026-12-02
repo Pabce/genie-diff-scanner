@@ -1,0 +1,280 @@
+{
+ "check": "MicroBooNE inclusive numu CC d2sigma/dp dcos on Ar (PRL 123, 131801) against tunes, forward-folded",
+ "source": "arXiv:1905.09694v3 ancillary files (https://arxiv.org/src/1905.09694v3/anc/); PRL 123, 131801 (2019)",
+ "files_sha256": {
+  "cross_section.txt": "63b1aa6a37e6880b895e9d4f3f421be7e17f539512edf75e3c6f496daf97f54a",
+  "covariance_matrix.txt": "9d3051ce46f02f9ad58531c2862b0abbb63d3a5a3d0a0f72ac2d0a188ad1972b",
+  "smearing_matrix.txt": "61346c6ad26b3c7b497f8992723bc4b2e586e2a1411cc1bc0c59fa7380f8948e",
+  "flux.txt": "da2aece6b06ae977aa8df9152f3baf095a9fd5a513a04e43a386c9e8848f723d"
+ },
+ "files_location": "data/local/microboone-2019 (git-ignored; downloaded with the user's approval on 2026-12-02)",
+ "command": "scripts/microboone_cc_inclusive.py check|jacobian OUT --panels P --energy-order 3 --bin-order 2 [--tune T]",
+ "panels": [
+  0.115,
+  0.14,
+  0.2087,
+  0.245,
+  0.27,
+  0.2775,
+  0.3181,
+  0.39,
+  0.4622,
+  0.55,
+  0.65,
+  0.7772,
+  0.9,
+  1.05,
+  1.2844,
+  1.5,
+  1.75,
+  2.0,
+  2.5022,
+  3.0019,
+  3.7515,
+  5.0011
+ ],
+ "probe": "numu",
+ "target": "Ar40 per nucleon",
+ "convention": "event",
+ "accuracy": 0.01,
+ "folding": "measured_i = sum_j S_ij sigma_j / (dp dcos)_i, sigma_j the flux-averaged true bin integral; the true overflow (p > 2.5 GeV, 36 bins up to 6.8 GeV) in S's 43rd column, or left out",
+ "flux": "published BNB numu histogram, 0.05 GeV bins to 6.8 GeV, normalised",
+ "paper": {
+  "chi2": 103.9,
+  "bins": 42,
+  "generator": "GENIE v3.0.6, G18_10a_02_11a",
+  "note": "not stated whether the overflow was folded; this library gives about 104 without it, 142.6-145.4 with it"
+ },
+ "G18_10a_02_11a": {
+  "working rule (3 nodes a panel, 2 x 2 a bin)": {
+   "chi2_overflow_folded": 145.4,
+   "chi2_overflow_not_folded": 107.0,
+   "largest_pulls": {
+    "37": 3.04,
+    "42": 2.79,
+    "35": -1.3,
+    "30": -1.13
+   },
+   "flux_averaged_sigma_cc": 0.6806,
+   "overflow_share": 0.0139
+  },
+  "energy order doubled": {
+   "chi2_overflow_folded": 145.5
+  },
+  "bin order doubled": {
+   "chi2_overflow_folded": 142.6
+  },
+  "bin order doubled, rerun with the true bins": {
+   "chi2_overflow_folded": 142.6,
+   "chi2_overflow_not_folded": 104.6,
+   "flux_averaged_sigma_cc": 0.6787
+  },
+  "quadrature": {
+   "energy_doubled": {
+    "largest_change_over_data_error": 0.00582,
+    "largest_change_over_largest_bin": 0.000966,
+    "seconds": 443
+   },
+   "bins_doubled": {
+    "largest_change_over_data_error": 0.0803,
+    "largest_change_over_largest_bin": 0.0143,
+    "seconds": 566
+   }
+  },
+  "cost": {
+   "first_value_seconds": 409,
+   "channel_seconds": {
+    "1000180400:QEL-CC": 136.2,
+    "1000180400:RES-CC": 139.2,
+    "1000180400:DIS-CC": 103.9,
+    "1000180400:COH-CC-PION": 5.2,
+    "1000180400:DIS-CC-CHARM": 8.8,
+    "1000180400:QEL-CC-CHARM": 11.1,
+    "1000180400:IMD": 0.5,
+    "1000180400:MEC-CC": 4.4
+   },
+   "build_seconds": 2,
+   "energy_nodes": 69,
+   "peak_gb": 9.04
+  }
+ },
+ "AR23_20i_00_000": "not compared: stopped after 1341 s with only QEL-CC done (550 s). Its nuclear model (LocalFGM with the correlated tail) sums states over vertex radii, so inelastic_fold.weak_rule gives the RES and DIS folds the full rule, not the grouped one: more than an hour a value at this rule.",
+ "jacobian": {
+  "names": [
+   "QEL-Ma",
+   "RES-Ma",
+   "RES-Mv",
+   "BY-A",
+   "BY-B",
+   "MEC-CC-XSecScale",
+   "Wcut"
+  ],
+  "seconds": 1322,
+  "peak_gb": 10.5
+ },
+ "why_no_fit": {
+  "integral_data": 0.6953,
+  "integral_uncertainty": 0.1828,
+  "leading_mode_share_of_trace": 0.641,
+  "paper_total_sigma": "0.693 +- 0.010 (stat) +- 0.165 (syst) x 1e-38 cm^2 per nucleon",
+  "overflow_folded": {
+   "chi2_minimising_overall_scale": 0.313,
+   "chi2_at_that_scale": 54.87,
+   "prediction_integral_over_data": 0.979,
+   "shape_chi2_41": 149.1,
+   "whitened_relative_column_norms": {
+    "QEL-Ma": 11.4,
+    "RES-Ma": 4.32,
+    "RES-Mv": 7.64,
+    "BY-A": 0.309,
+    "BY-B": 0.51,
+    "MEC-CC-XSecScale": 1.94,
+    "Wcut": 1.23
+   },
+   "linearised_fits_from_nominal": {
+    "full covariance": {
+     "QEL-Ma, MEC-CC-XSecScale, RES-Ma": {
+      "chi2": 53.89,
+      "relative_shift": {
+       "QEL-Ma": "-0.20 +- 0.10",
+       "MEC-CC-XSecScale": "-2.00 +- 0.61",
+       "RES-Ma": "-1.31 +- 0.29"
+      }
+     },
+     "QEL-Ma, MEC-CC-XSecScale, RES-Ma, RES-Mv": {
+      "chi2": 49.07,
+      "relative_shift": {
+       "QEL-Ma": "+0.05 +- 0.15",
+       "MEC-CC-XSecScale": "+0.69 +- 1.37",
+       "RES-Ma": "-11.45 +- 4.63",
+       "RES-Mv": "+5.25 +- 2.39"
+      }
+     },
+     "QEL-Ma, RES-Ma, RES-Mv, BY-A, BY-B, MEC-CC-XSecScale, Wcut": {
+      "chi2": 28.67,
+      "relative_shift": {
+       "QEL-Ma": "+0.06 +- 0.21",
+       "RES-Ma": "+2.68 +- 5.95",
+       "RES-Mv": "+0.30 +- 2.85",
+       "BY-A": "-72.75 +- 32.65",
+       "BY-B": "-15.46 +- 16.68",
+       "MEC-CC-XSecScale": "-1.79 +- 1.62",
+       "Wcut": "-6.54 +- 1.58"
+      }
+     }
+    },
+    "shape only (41 dof)": {
+     "QEL-Ma, MEC-CC-XSecScale, RES-Ma": {
+      "chi2": 96.06,
+      "relative_shift": {
+       "QEL-Ma": "+1.95 +- 0.29",
+       "MEC-CC-XSecScale": "+20.44 +- 2.91",
+       "RES-Ma": "+5.64 +- 0.80"
+      }
+     },
+     "QEL-Ma, MEC-CC-XSecScale, RES-Ma, RES-Mv": {
+      "chi2": 74.4,
+      "relative_shift": {
+       "QEL-Ma": "+2.13 +- 0.29",
+       "MEC-CC-XSecScale": "+22.38 +- 2.94",
+       "RES-Ma": "-14.94 +- 4.49",
+       "RES-Mv": "+10.12 +- 2.17"
+      }
+     },
+     "QEL-Ma, RES-Ma, RES-Mv, BY-A, BY-B, MEC-CC-XSecScale, Wcut": {
+      "chi2": 26.13,
+      "relative_shift": {
+       "QEL-Ma": "+2.32 +- 1.10",
+       "RES-Ma": "+11.41 +- 6.42",
+       "RES-Mv": "-2.00 +- 2.97",
+       "BY-A": "-166.83 +- 45.52",
+       "BY-B": "-72.33 +- 31.90",
+       "MEC-CC-XSecScale": "+13.89 +- 7.79",
+       "Wcut": "-5.13 +- 2.06"
+      }
+     }
+    }
+   }
+  },
+  "overflow_not_folded": {
+   "chi2_minimising_overall_scale": 0.391,
+   "chi2_at_that_scale": 50.04,
+   "prediction_integral_over_data": 0.965,
+   "shape_chi2_41": 112.3,
+   "whitened_relative_column_norms": {
+    "QEL-Ma": 11.0,
+    "RES-Ma": 3.66,
+    "RES-Mv": 6.57,
+    "BY-A": 0.273,
+    "BY-B": 0.465,
+    "MEC-CC-XSecScale": 1.86,
+    "Wcut": 0.896
+   },
+   "linearised_fits_from_nominal": {
+    "full covariance": {
+     "QEL-Ma, MEC-CC-XSecScale, RES-Ma": {
+      "chi2": 51.17,
+      "relative_shift": {
+       "QEL-Ma": "-0.20 +- 0.10",
+       "MEC-CC-XSecScale": "-2.02 +- 0.61",
+       "RES-Ma": "-1.05 +- 0.32"
+      }
+     },
+     "QEL-Ma, MEC-CC-XSecScale, RES-Ma, RES-Mv": {
+      "chi2": 49.23,
+      "relative_shift": {
+       "QEL-Ma": "-0.06 +- 0.14",
+       "MEC-CC-XSecScale": "-0.41 +- 1.30",
+       "RES-Ma": "-7.19 +- 4.42",
+       "RES-Mv": "+3.17 +- 2.27"
+      }
+     },
+     "QEL-Ma, RES-Ma, RES-Mv, BY-A, BY-B, MEC-CC-XSecScale, Wcut": {
+      "chi2": 29.02,
+      "relative_shift": {
+       "QEL-Ma": "+0.09 +- 0.23",
+       "RES-Ma": "+0.89 +- 5.34",
+       "RES-Mv": "+1.07 +- 2.54",
+       "BY-A": "-68.04 +- 31.92",
+       "BY-B": "-14.51 +- 18.71",
+       "MEC-CC-XSecScale": "-1.37 +- 1.56",
+       "Wcut": "-6.20 +- 2.03"
+      }
+     }
+    },
+    "shape only (41 dof)": {
+     "QEL-Ma, MEC-CC-XSecScale, RES-Ma": {
+      "chi2": 75.04,
+      "relative_shift": {
+       "QEL-Ma": "+1.54 +- 0.29",
+       "MEC-CC-XSecScale": "+15.73 +- 2.96",
+       "RES-Ma": "+4.78 +- 0.79"
+      }
+     },
+     "QEL-Ma, MEC-CC-XSecScale, RES-Ma, RES-Mv": {
+      "chi2": 65.2,
+      "relative_shift": {
+       "QEL-Ma": "+1.79 +- 0.30",
+       "MEC-CC-XSecScale": "+18.67 +- 3.11",
+       "RES-Ma": "-8.35 +- 4.26",
+       "RES-Mv": "+6.65 +- 2.12"
+      }
+     },
+     "QEL-Ma, RES-Ma, RES-Mv, BY-A, BY-B, MEC-CC-XSecScale, Wcut": {
+      "chi2": 26.85,
+      "relative_shift": {
+       "QEL-Ma": "+2.29 +- 1.09",
+       "RES-Ma": "+9.06 +- 5.86",
+       "RES-Mv": "-0.43 +- 2.63",
+       "BY-A": "-159.99 +- 44.61",
+       "BY-B": "-61.95 +- 32.20",
+       "MEC-CC-XSecScale": "+14.31 +- 7.67",
+       "Wcut": "-2.99 +- 2.60"
+      }
+     }
+    }
+   }
+  }
+ },
+ "decision": "2026-12-02, the user chose a comparison without a fit after the diagnosis in why_no_fit"
+}

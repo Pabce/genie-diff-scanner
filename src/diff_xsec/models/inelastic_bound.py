@@ -40,11 +40,13 @@ def minimum_energy(c,m,w,q2,neutron,dis):
     return jnp.maximum(jnp.maximum(qlimit,wlimit),jnp.maximum(threshold,ml))
 
 
-def dis_raw(grid,p,c,nd,energy,m,w,q2,neutron,join=None):
+def dis_raw(grid,p,c,nd,energy,m,w,q2,neutron,join=None,quarks=False):
+    """The DIS density of a bound nucleon; with ``quarks`` struck quark by struck quark (dis_em.quark_structure), eight values."""
     pdg=mass(c,neutron)
     x=jnp.clip(q2/(w*w-m*m+q2),0.,1.)
     y=jnp.clip((w*w-m*m+q2)/(2*m*energy),0.,1.)
-    f1,f2,f5=dis_em.structure_functions(grid,p,c,x,q2,neutron)
+    if quarks:(f1,f2,f5),shares=dis_em.quark_structure(grid,p,c,x,q2,neutron)
+    else:f1,f2,f5=dis_em.structure_functions(grid,p,c,x,q2,neutron)
     ml2=c.electron_mass**2
     photon_q2=2*pdg*energy*x*y
     front=c.alpha**2*jnp.pi*pdg*energy/(2*jnp.sin(p.weinberg_angle)**4*photon_q2**2)
@@ -63,7 +65,8 @@ def dis_raw(grid,p,c,nd,energy,m,w,q2,neutron,join=None):
         inner=evaluate(join,wo)
     suppression=jnp.where(wo<c.wcut,p.nrb_scale*inner,1.)
     # KPhaseSpace adds a physical pion W floor specifically for DIS, even EM.
-    return jnp.where((wo>threshold)&(w>=c.neutron_mass+c.charged_pion_mass),bare*suppression,0.)
+    value=jnp.where((wo>threshold)&(w>=c.neutron_mass+c.charged_pion_mass),bare*suppression,0.)
+    return value*shares if quarks else value
 
 
 def lab_kinematics(c,e,ep,cosine):

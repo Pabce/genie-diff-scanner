@@ -24,9 +24,21 @@ import pytest
 jax.config.update("jax_enable_x64", True)
 
 from diff_xsec.models.tensor_em import GEV2_TO_NB  # noqa: E402
-from diff_xsec.tunes import build_channel, build_tune, resolve_tune  # noqa: E402
+from diff_xsec.tunes import build_channel as _build_channel, build_tune, resolve_tune  # noqa: E402
 from diff_xsec.tunes.channels import fold_local_fgm, mec_empirical_fold  # noqa: E402
 from diff_xsec.tunes.resolve import DEFAULT_CONFIG_ROOT  # noqa: E402
+
+
+def build_channel(*args, **kwargs):
+    """The channel in the raw convention: its ``spectrum`` is the plain average over nuclear states, the
+    convention of the scanner references and of the identities in this file. GENIE's event convention, which
+    ``spectrum`` is for resonance production and DIS on a nucleus (docs/OBSERVABLES.md), has
+    tests/test_spectra_event.py."""
+    channel = _build_channel(*args, **kwargs)
+    if channel is None or channel.spectrum_raw is None:
+        return channel
+    return dataclasses.replace(channel, spectrum=channel.spectrum_raw, spectrum_raw=None)
+
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 REFERENCE = ROOT / "validation/g18_01a/scanner_spectra.json"
@@ -287,13 +299,13 @@ def test_whole_tune_bins_are_the_sum_of_the_channels(probe, target, tune):
     model = build_tune(tune, probe, target)
     assert not model.unsupported and set(model.channels) | set(model.absent) == set(tune.generators("Default"))
     energy, e_edges, c_edges = 3.0, np.asarray([1.0, 2.0, 2.9]), np.asarray([0.8, 1.0])
-    bins = model.spectrum_bins(energy=energy, eprime_edges=e_edges, cosine_edges=c_edges, order=2)
+    bins = model.spectrum_bins(energy=energy, eprime_edges=e_edges, cosine_edges=c_edges, order=2, convention="raw")
     assert set(bins) == set(model.channels) and len(bins) >= 11
     for name, channel in model.channels.items():
         values = np.asarray(bins[name])
         assert values.shape == (2, 1) and np.all(np.isfinite(values)) and np.all(values >= 0), name
         if channel.spectrum_bins is not None:
-            assert np.array_equal(values, np.asarray(channel.spectrum_bins(dict(channel.parameters), energy, e_edges, c_edges))), name
+            assert np.array_equal(values, np.asarray((channel.spectrum_bins_raw or channel.spectrum_bins)(dict(channel.parameters), energy, e_edges, c_edges))), name
     assert np.all(sum(np.asarray(v) for v in bins.values()) > 0)
     del model
     jax.clear_caches()

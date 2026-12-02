@@ -380,7 +380,7 @@ is asked for; it is never treated as zero.
 | Bodek-Ritchie QEL-CC and MEC-CC | struck-species Fermi momentum, `RFG-MomentumCutOff` | no gradient: GENIE's own total is a staircase |
 | QEL-CC on deuterium (G18_02a, G18_01a) | port 0.7% low | `Unsupported` |
 | SuSAv2 MEC, Nieves-Simo-Vacas MEC | `NSV-Q3Max` | no gradient at the table edge |
-| DIS-CC, DIS-NC, DIS-EM | `PDF-Q2min`, `Charm-Mass`, KNO shape parameters | no gradient |
+| DIS-CC, DIS-NC, DIS-EM | `PDF-Q2min`, `Charm-Mass`, KNO shape parameters | no gradient, except `PDF-Q2min` of DIS-EM: since 2026-12-02 a derivative on its branch above 0.8 GeV^2 (0.80001 gives the nominal prediction; at or below 0.8 the derivative is NaN, never the zero of the constant branch; [OBSERVABLES.md](OBSERVABLES.md) item 4). DIS-CC and DIS-NC: none yet |
 | DIS-CC-CHARM | no gradients exposed | to do |
 | RES-EM | Pauli-blocked configuration | `Unsupported` |
 | Spectra | everything above is total cross sections | lepton spectra are tracked in [SPECTRA.md](SPECTRA.md) |

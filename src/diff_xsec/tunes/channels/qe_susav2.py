@@ -282,7 +282,7 @@ def _susav2(tune, config, probe, target, a, z, accuracy, generator="QEL-CC"):
                  "rectangle; GENIE samples the lepton from it before anything else.")
     differentiable = tuple(name for name in nominal if name != q3max_name)
     return Channel(generator, probe, target, owner, nominal, sigma, differentiable=differentiable, notes=tuple(notes),
-                   spectrum=spectrum)
+                   spectrum=spectrum, scales=(internal[profile.scale_key],) if em else ())
 
 
 def _rosenbluth(tune, config, probe, target, hit, accuracy):

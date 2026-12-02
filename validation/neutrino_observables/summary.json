@@ -1,0 +1,1799 @@
+{
+ "date": "2026-12-02",
+ "what": "Flux-averaged lepton observables of a neutrino tune (diff_xsec.observables.neutrino), the realistic case of the brief (out/tune-census/_brief/NEUTRINO_OBSERVABLES.md), against a GENIE event sample made for it.",
+ "case": {
+  "tune": "G18_10a_02_11a",
+  "probe": 14,
+  "target": "CH per nucleon",
+  "generators": [
+   "QEL-CC",
+   "RES-CC",
+   "DIS-CC",
+   "COH-CC-PION",
+   "DIS-CC-CHARM",
+   "QEL-CC-CHARM",
+   "IMD",
+   "MEC-CC",
+   "DFR-CC"
+  ],
+  "convention": "event",
+  "flux": "E^2 exp(-E/0.4) + 0.05 exp(-E/1.2) on 0.1..5 GeV, normalised",
+  "bins": {
+   "variable": "p",
+   "slices": [
+    [
+     -1.0,
+     0.0,
+     [
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.5,
+      0.7
+     ]
+    ],
+    [
+     0.0,
+     0.5,
+     [
+      0.1,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.5,
+      0.6,
+      0.9
+     ]
+    ],
+    [
+     0.5,
+     0.75,
+     [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.9,
+      1.2
+     ]
+    ],
+    [
+     0.75,
+     0.86,
+     [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.8,
+      1.0,
+      1.5
+     ]
+    ],
+    [
+     0.86,
+     0.94,
+     [
+      0.1,
+      0.25,
+      0.4,
+      0.5,
+      0.6,
+      0.8,
+      1.0,
+      1.4,
+      2.0
+     ]
+    ],
+    [
+     0.94,
+     1.0,
+     [
+      0.1,
+      0.3,
+      0.5,
+      0.7,
+      0.9,
+      1.1,
+      1.5,
+      2.0,
+      3.0
+     ]
+    ]
+   ]
+  },
+  "count": 48,
+  "units": "1e-38 cm^2 per nucleon per bin (flux-averaged bin integral)",
+  "energy_breaks": [
+   0.1,
+   0.25,
+   0.5,
+   0.75,
+   1.0,
+   1.25,
+   1.5,
+   1.75,
+   2.0,
+   2.5,
+   3.0,
+   4.0,
+   5.0
+  ]
+ },
+ "library": {
+  "energy_nodes": 36,
+  "energy_order": 3,
+  "bin_order": 2,
+  "total": [
+   0.00883699,
+   0.0129204,
+   0.0154748,
+   0.0152807,
+   0.0129078,
+   0.00924484,
+   0.00871924,
+   0.002201,
+   0.0115168,
+   0.00989362,
+   0.0125147,
+   0.0140269,
+   0.0148747,
+   0.0278192,
+   0.0202902,
+   0.0190426,
+   0.00499434,
+   0.0109316,
+   0.0172086,
+   0.0224768,
+   0.0247381,
+   0.0235555,
+   0.0346477,
+   0.0198838,
+   0.00182346,
+   0.00395535,
+   0.00674412,
+   0.00988711,
+   0.0129046,
+   0.0308946,
+   0.0294975,
+   0.0382957,
+   0.00204594,
+   0.0051968,
+   0.00599781,
+   0.00845519,
+   0.0236216,
+   0.0286463,
+   0.0536999,
+   0.0398914,
+   0.00187876,
+   0.00488602,
+   0.0101079,
+   0.015755,
+   0.0209647,
+   0.0490295,
+   0.0559784,
+   0.055073
+  ],
+  "channels": {
+   "QEL-CC": [
+    0.00102082,
+    0.00268333,
+    0.00521779,
+    0.00690674,
+    0.0070707,
+    0.00567724,
+    0.00587687,
+    0.00169621,
+    0.00097695,
+    0.00139736,
+    0.00266161,
+    0.00376544,
+    0.0050619,
+    0.0119181,
+    0.0104552,
+    0.01102,
+    0.000287823,
+    0.00132898,
+    0.0030277,
+    0.00568739,
+    0.00801649,
+    0.00917987,
+    0.0158087,
+    0.0100223,
+    8.4178e-05,
+    0.000388634,
+    0.00091806,
+    0.00178607,
+    0.00310285,
+    0.00948146,
+    0.0111016,
+    0.0168314,
+    8.89295e-05,
+    0.000582351,
+    0.000939705,
+    0.00175353,
+    0.00626241,
+    0.00883393,
+    0.0197383,
+    0.0164315,
+    9.36195e-05,
+    0.000588102,
+    0.00192765,
+    0.00373958,
+    0.00602318,
+    0.015723,
+    0.0196923,
+    0.0210916
+   ],
+   "RES-CC": [
+    0.00473246,
+    0.0062882,
+    0.00650852,
+    0.0055419,
+    0.0040136,
+    0.00253916,
+    0.00212482,
+    0.000408677,
+    0.00647479,
+    0.00509358,
+    0.00590719,
+    0.00621713,
+    0.00602456,
+    0.010051,
+    0.00651647,
+    0.00572076,
+    0.00306088,
+    0.00590192,
+    0.00851757,
+    0.00998127,
+    0.00997699,
+    0.00868489,
+    0.0117602,
+    0.00656311,
+    0.00119091,
+    0.00230308,
+    0.00364138,
+    0.00494533,
+    0.00590289,
+    0.0126985,
+    0.0108679,
+    0.0130831,
+    0.00136232,
+    0.00301987,
+    0.00321659,
+    0.00418422,
+    0.0106656,
+    0.0119818,
+    0.0201021,
+    0.0136838,
+    0.00125832,
+    0.00279793,
+    0.00516605,
+    0.00750862,
+    0.00921379,
+    0.0203621,
+    0.0220508,
+    0.0194159
+   ],
+   "DIS-CC": [
+    0.00240338,
+    0.00298666,
+    0.00275488,
+    0.00206275,
+    0.00131638,
+    0.000731798,
+    0.000506538,
+    6.8302e-05,
+    0.00311872,
+    0.00256144,
+    0.0029158,
+    0.002963,
+    0.00274585,
+    0.00424954,
+    0.00247499,
+    0.00183133,
+    0.00119423,
+    0.00263979,
+    0.00400579,
+    0.00475738,
+    0.00471605,
+    0.00405958,
+    0.00529248,
+    0.00274381,
+    0.000365567,
+    0.000809079,
+    0.00140104,
+    0.00201962,
+    0.00252553,
+    0.00570812,
+    0.00514771,
+    0.00643114,
+    0.000347109,
+    0.000843911,
+    0.000973957,
+    0.00135415,
+    0.0037533,
+    0.00461821,
+    0.00878453,
+    0.00711186,
+    0.000241619,
+    0.000485628,
+    0.000911547,
+    0.00145879,
+    0.00198844,
+    0.00498863,
+    0.00625122,
+    0.00768521
+   ],
+   "COH-CC-PION": [
+    9.79787e-07,
+    3.6755e-07,
+    7.9266e-08,
+    1.19728e-08,
+    1.33746e-09,
+    1.74812e-10,
+    3.47259e-17,
+    0.0,
+    1.06201e-05,
+    3.70481e-06,
+    2.08827e-06,
+    9.12403e-07,
+    3.23857e-07,
+    1.19719e-07,
+    5.33745e-09,
+    5.49766e-12,
+    2.04028e-05,
+    2.8877e-05,
+    2.01361e-05,
+    9.43359e-06,
+    3.22429e-06,
+    7.81163e-07,
+    1.22163e-07,
+    9.4963e-10,
+    1.60793e-05,
+    3.68602e-05,
+    4.39758e-05,
+    3.69849e-05,
+    2.48811e-05,
+    2.07239e-05,
+    4.10666e-06,
+    2.9804e-07,
+    3.29762e-05,
+    0.00010406,
+    9.0391e-05,
+    9.07831e-05,
+    0.000136911,
+    7.26852e-05,
+    4.24407e-05,
+    4.26257e-06,
+    5.62045e-05,
+    0.000247743,
+    0.000447771,
+    0.000582635,
+    0.000584489,
+    0.000939963,
+    0.000641517,
+    0.000340501
+   ],
+   "DIS-CC-CHARM": [
+    5.044e-08,
+    1.92659e-08,
+    4.72247e-09,
+    5.13206e-10,
+    8.79918e-13,
+    0.0,
+    0.0,
+    0.0,
+    2.39619e-07,
+    7.79443e-08,
+    4.12044e-08,
+    2.04275e-08,
+    8.5996e-09,
+    3.5672e-09,
+    4.11352e-11,
+    0.0,
+    2.96842e-07,
+    2.93811e-07,
+    1.87606e-07,
+    8.60654e-08,
+    3.24821e-08,
+    9.00815e-09,
+    1.49722e-09,
+    0.0,
+    1.9903e-07,
+    2.52833e-07,
+    2.29649e-07,
+    1.72766e-07,
+    1.12235e-07,
+    8.50639e-08,
+    1.3536e-08,
+    1.00595e-10,
+    3.30931e-07,
+    3.8952e-07,
+    2.35679e-07,
+    1.88692e-07,
+    2.52963e-07,
+    9.28028e-08,
+    2.61467e-08,
+    0.0,
+    5.49373e-07,
+    4.98755e-07,
+    4.16384e-07,
+    2.95794e-07,
+    1.65397e-07,
+    9.27629e-08,
+    3.38364e-09,
+    0.0
+   ],
+   "QEL-CC-CHARM": [
+    7.33186e-06,
+    4.87656e-06,
+    3.5232e-06,
+    1.67522e-06,
+    6.47787e-07,
+    1.99035e-07,
+    6.66678e-09,
+    0.0,
+    1.65859e-05,
+    9.63627e-06,
+    6.53271e-06,
+    5.90955e-06,
+    5.3956e-06,
+    4.82233e-06,
+    1.82668e-06,
+    5.47386e-07,
+    1.52083e-05,
+    1.65282e-05,
+    2.14351e-05,
+    1.22944e-05,
+    1.41622e-05,
+    6.10054e-06,
+    7.97596e-06,
+    1.83451e-06,
+    1.08847e-05,
+    1.31425e-05,
+    1.26826e-05,
+    2.2672e-05,
+    5.51565e-06,
+    2.54021e-05,
+    1.27793e-05,
+    1.04267e-05,
+    1.27115e-05,
+    1.64356e-05,
+    1.60326e-05,
+    3.05988e-05,
+    1.74093e-05,
+    3.43334e-05,
+    3.41737e-05,
+    1.39597e-05,
+    1.35699e-05,
+    1.91698e-05,
+    5.03057e-05,
+    2.5115e-05,
+    4.71345e-05,
+    6.55386e-05,
+    6.42291e-05,
+    3.1453e-05
+   ],
+   "IMD": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "MEC-CC": [
+    0.000666022,
+    0.000951664,
+    0.000987395,
+    0.000767007,
+    0.000506512,
+    0.00029645,
+    0.000211002,
+    2.78132e-05,
+    0.00090367,
+    0.000816953,
+    0.00101206,
+    0.00106732,
+    0.00103245,
+    0.00159283,
+    0.000841586,
+    0.000469988,
+    0.000404191,
+    0.000991189,
+    0.00158639,
+    0.00200285,
+    0.00199598,
+    0.00161777,
+    0.00177583,
+    0.000552661,
+    0.000149794,
+    0.000389435,
+    0.000703473,
+    0.00104686,
+    0.00131242,
+    0.00291716,
+    0.00234681,
+    0.00193534,
+    0.000192175,
+    0.000600021,
+    0.000729685,
+    0.00100246,
+    0.00269315,
+    0.00302961,
+    0.00492183,
+    0.00262977,
+    0.000200896,
+    0.00070008,
+    0.00150581,
+    0.00231564,
+    0.0029554,
+    0.00665569,
+    0.00697228,
+    0.00634318
+   ],
+   "DFR-CC": [
+    5.94057e-06,
+    5.29425e-06,
+    2.62111e-06,
+    6.38176e-07,
+    8.38669e-09,
+    0.0,
+    0.0,
+    0.0,
+    1.5183e-05,
+    1.08604e-05,
+    9.39248e-06,
+    7.19868e-06,
+    4.25737e-06,
+    2.73648e-06,
+    1.52502e-07,
+    0.0,
+    1.13114e-05,
+    2.39928e-05,
+    2.94302e-05,
+    2.60525e-05,
+    1.5182e-05,
+    6.5179e-06,
+    2.37714e-06,
+    6.31236e-08,
+    5.8493e-06,
+    1.48645e-05,
+    2.32824e-05,
+    2.93904e-05,
+    3.04268e-05,
+    4.31444e-05,
+    1.6681e-05,
+    3.96631e-06,
+    9.3859e-06,
+    2.97589e-05,
+    3.12158e-05,
+    3.92719e-05,
+    9.26091e-05,
+    7.5643e-05,
+    7.65035e-05,
+    1.62332e-05,
+    1.39847e-05,
+    4.68594e-05,
+    9.83043e-05,
+    0.000124338,
+    0.000152062,
+    0.000294435,
+    0.000306101,
+    0.000165071
+   ]
+  },
+  "nuclei": {
+   "1000060120": [
+    0.00837161,
+    0.0122426,
+    0.0147351,
+    0.01464,
+    0.0124475,
+    0.00896365,
+    0.00850457,
+    0.0021772,
+    0.0109361,
+    0.00937644,
+    0.0118758,
+    0.0133339,
+    0.0141921,
+    0.026669,
+    0.019553,
+    0.0184433,
+    0.00476202,
+    0.0103702,
+    0.016311,
+    0.0213654,
+    0.0235701,
+    0.0225583,
+    0.0332791,
+    0.0191712,
+    0.00174181,
+    0.00375712,
+    0.00638649,
+    0.0093664,
+    0.012256,
+    0.0294345,
+    0.0282135,
+    0.0367269,
+    0.00195172,
+    0.00491495,
+    0.0056679,
+    0.00800425,
+    0.0224341,
+    0.0272492,
+    0.051338,
+    0.0384599,
+    0.00178624,
+    0.00462312,
+    0.00951895,
+    0.0148932,
+    0.0198713,
+    0.0464872,
+    0.0530791,
+    0.0529603
+   ],
+   "1000010010": [
+    0.000465379,
+    0.000677768,
+    0.000739664,
+    0.000640693,
+    0.000460296,
+    0.000281188,
+    0.000214672,
+    2.38066e-05,
+    0.000580675,
+    0.000517172,
+    0.000638918,
+    0.000692988,
+    0.000682654,
+    0.00115023,
+    0.000737165,
+    0.000599326,
+    0.000232317,
+    0.000561359,
+    0.000897633,
+    0.00111138,
+    0.00116799,
+    0.000997254,
+    0.00136856,
+    0.000712589,
+    8.16466e-05,
+    0.00019823,
+    0.00035763,
+    0.000520713,
+    0.000648631,
+    0.00146013,
+    0.00128409,
+    0.0015688,
+    9.42247e-05,
+    0.000281853,
+    0.000329911,
+    0.000450942,
+    0.0011875,
+    0.00139714,
+    0.00236187,
+    0.00143152,
+    9.25191e-05,
+    0.0002629,
+    0.000588908,
+    0.000861783,
+    0.00109333,
+    0.00254231,
+    0.00289929,
+    0.00211272
+   ]
+  },
+  "sum_over_bins": {
+   "QEL-CC": 0.303969,
+   "RES-CC": 0.359233,
+   "DIS-CC": 0.141306,
+   "COH-CC-PION": 0.004701,
+   "DIS-CC-CHARM": 6e-06,
+   "QEL-CC-CHARM": 0.000771,
+   "IMD": 0.0,
+   "MEC-CC": 0.077327,
+   "DFR-CC": 0.001919
+  }
+ },
+ "cost": {
+  "machine": "Apple M5 Pro (15 cores), 48 GB",
+  "working_rule": {
+   "settings": "3 energy nodes a panel, 2 x 2 points a bin, threads 6, bin_threads 12 (defaults 4 and 8)",
+   "first_value_seconds": 237.5,
+   "first_channel_seconds": {
+    "1000060120:QEL-CC": 67.93,
+    "1000060120:RES-CC": 86.7,
+    "1000060120:DIS-CC": 53.36,
+    "1000060120:COH-CC-PION": 3.2,
+    "1000060120:DIS-CC-CHARM": 4.46,
+    "1000060120:QEL-CC-CHARM": 5.98,
+    "1000060120:IMD": 0.23,
+    "1000060120:MEC-CC": 3.2,
+    "1000010010:RES-CC": 2.4,
+    "1000010010:DIS-CC": 5.29,
+    "1000010010:DIS-CC-CHARM": 0.54,
+    "1000010010:QEL-CC-CHARM": 2.51,
+    "1000010010:IMD": 0.2,
+    "1000010010:DFR-CC": 1.54
+   },
+   "value_seconds": 121.3,
+   "channel_seconds": {
+    "1000060120:QEL-CC": 49.04,
+    "1000060120:RES-CC": 40.33,
+    "1000060120:DIS-CC": 27.26,
+    "1000060120:COH-CC-PION": 1.05,
+    "1000060120:DIS-CC-CHARM": 0.48,
+    "1000060120:QEL-CC-CHARM": 0.22,
+    "1000060120:IMD": 0.05,
+    "1000060120:MEC-CC": 1.49,
+    "1000010010:RES-CC": 0.06,
+    "1000010010:DIS-CC": 0.74,
+    "1000010010:DIS-CC-CHARM": 0.04,
+    "1000010010:QEL-CC-CHARM": 0.12,
+    "1000010010:IMD": 0.05,
+    "1000010010:DFR-CC": 0.33
+   },
+   "jacobian": {
+    "names": [
+     "QEL-Ma",
+     "RES-Ma",
+     "RES-Mv",
+     "BY-A",
+     "BY-B",
+     "MEC-CC-XSecScale",
+     "Wcut"
+    ],
+    "first_seconds": 786.1,
+    "seconds": 620.0,
+    "channel_seconds": {
+     "1000060120:QEL-CC": 54.06,
+     "1000060120:RES-CC": 372.79,
+     "1000060120:DIS-CC": 188.13,
+     "1000060120:COH-CC-PION": 1.05,
+     "1000060120:DIS-CC-CHARM": 0.45,
+     "1000060120:QEL-CC-CHARM": 0.2,
+     "1000060120:IMD": 0.05,
+     "1000060120:MEC-CC": 1.44,
+     "1000010010:RES-CC": 0.29,
+     "1000010010:DIS-CC": 1.04,
+     "1000010010:DIS-CC-CHARM": 0.04,
+     "1000010010:QEL-CC-CHARM": 0.1,
+     "1000010010:IMD": 0.05,
+     "1000010010:DFR-CC": 0.3
+    }
+   },
+   "peak_gb": 10.16,
+   "values_against_before": {
+    "by_channel": {
+     "QEL-CC": 0.0,
+     "RES-CC": 2.2711386764637335e-05,
+     "DIS-CC": 3.7048840056813455e-06,
+     "COH-CC-PION": 0.0,
+     "DIS-CC-CHARM": 1.3659632415179955e-08,
+     "QEL-CC-CHARM": 0.0,
+     "IMD": 0.0,
+     "MEC-CC": 0.0,
+     "DFR-CC": 0.0
+    },
+    "jacobian_by_column": {
+     "QEL-Ma": 0.0,
+     "RES-Ma": 1.959368287450502e-05,
+     "RES-Mv": 2.4087435318776298e-05,
+     "BY-A": 2.0460066991812848e-05,
+     "BY-B": 2.1166237016367877e-05,
+     "MEC-CC-XSecScale": 0.0,
+     "Wcut": 0.0008887740195383785
+    },
+    "note": "Largest change over the largest bin against library_e3_b2_t6.json (the first grouped rule, QE in the event convention by radius, coherent and diffractive pions at 16 x 16, energies on threads); the Jacobian columns over their largest entry against library_e3_b2_jac.json (before the 32-node table)"
+   }
+  },
+  "fine_rule": {
+   "settings": "6 energy nodes a panel, 3 x 3 points a bin, threads 6, bin_threads 12",
+   "first_value_seconds": 437.7,
+   "first_channel_seconds": {
+    "1000060120:QEL-CC": 113.19,
+    "1000060120:RES-CC": 176.81,
+    "1000060120:DIS-CC": 114.37,
+    "1000060120:COH-CC-PION": 4.0,
+    "1000060120:DIS-CC-CHARM": 4.96,
+    "1000060120:QEL-CC-CHARM": 5.82,
+    "1000060120:IMD": 0.25,
+    "1000060120:MEC-CC": 4.34,
+    "1000010010:RES-CC": 2.31,
+    "1000010010:DIS-CC": 7.28,
+    "1000010010:DIS-CC-CHARM": 0.54,
+    "1000010010:QEL-CC-CHARM": 1.7,
+    "1000010010:IMD": 0.24,
+    "1000010010:DFR-CC": 1.92
+   },
+   "value_seconds": 320.5,
+   "channel_seconds": {
+    "1000060120:QEL-CC": 92.55,
+    "1000060120:RES-CC": 132.22,
+    "1000060120:DIS-CC": 86.95,
+    "1000060120:COH-CC-PION": 2.02,
+    "1000060120:DIS-CC-CHARM": 0.98,
+    "1000060120:QEL-CC-CHARM": 0.39,
+    "1000060120:IMD": 0.1,
+    "1000060120:MEC-CC": 2.84,
+    "1000010010:RES-CC": 0.1,
+    "1000010010:DIS-CC": 1.41,
+    "1000010010:DIS-CC-CHARM": 0.06,
+    "1000010010:QEL-CC-CHARM": 0.2,
+    "1000010010:IMD": 0.09,
+    "1000010010:DFR-CC": 0.6
+   },
+   "peak_gb": 7.47
+  },
+  "before": {
+   "value_seconds": 977.2,
+   "channel_seconds": {
+    "1000060120:QEL-CC": 338.16,
+    "1000060120:RES-CC": 322.9,
+    "1000060120:DIS-CC": 268.13,
+    "1000060120:COH-CC-PION": 3.74,
+    "1000060120:DIS-CC-CHARM": 8.82,
+    "1000060120:QEL-CC-CHARM": 9.38,
+    "1000060120:IMD": 0.48,
+    "1000060120:MEC-CC": 4.91,
+    "1000010010:RES-CC": 4.82,
+    "1000010010:DIS-CC": 8.82,
+    "1000010010:DIS-CC-CHARM": 0.89,
+    "1000010010:QEL-CC-CHARM": 3.24,
+    "1000010010:IMD": 0.49,
+    "1000010010:DFR-CC": 2.41
+   },
+   "peak_gb": 4.35,
+   "note": "library_e3_b2.json: one energy after another, the grouped rule's first version, QE bins in runs of reachable bins and as the plain average (the event convention by radius added about 10%), coherent and diffractive pions at 2 x 2 points; compilation included; a second value about 750 s. Before the grouped rule (full fold rule): RES 60.6 s, DIS 45.9 s, DIS-CC-CHARM 9.7 s an energy for 48 points (measure_c12_order1.log)."
+  },
+  "changes": [
+   "Beam energies from a thread pool (FluxAveragedBins threads for point densities, bin_threads for bin channels; longest first; results summed in energy order, so the numbers are those of one after another, tests/test_observables_neutrino.py::test_threads_give_the_same_numbers); a lock makes the first call of each program shape compile alone (several programs compiling at once took over 10 GB)",
+   "QE spectrum_regions: the reachable bins of an energy in one call, the per-radius totals of the event convention once an energy (regions_check.json: identical numbers, 1.3 to 1.5 times faster in the event convention)",
+   "the grouped weak rule with 16 native bins a node and a 32-node state table (grouped_weak_fold)"
+  ],
+  "qe_bins_by_threads": {
+   "1": {
+    "wall": 9.82,
+    "cpu": 9.8,
+    "identical": true
+   },
+   "2": {
+    "wall": 5.24,
+    "cpu": 10.0,
+    "identical": true
+   },
+   "4": {
+    "wall": 3.09,
+    "cpu": 10.8,
+    "identical": true
+   },
+   "8": {
+    "wall": 2.01,
+    "cpu": 12.5,
+    "identical": true
+   },
+   "12": {
+    "wall": 1.57,
+    "cpu": 13.0,
+    "identical": true
+   },
+   "note": "the 24 reachable QE bins of C12 at 0.9 GeV, one call a bin, wall and CPU seconds by thread count (thread_scaling.py); a QE bin integral uses one core"
+  },
+  "jacobian_against_differences": {
+   "what": "Columns of the realistic Jacobian (before the 32-node table) against central differences of the whole observable, step 1e-4 of the value (fd_check.py)",
+   "columns": {
+    "QEL-Ma": {
+     "difference_over_largest": 5.0135133115411405e-09,
+     "sum_ratio": 1.0000000028617522
+    },
+    "RES-Ma": {
+     "difference_over_largest": 4.641208360584332e-09,
+     "sum_ratio": 1.000000001857866
+    },
+    "Wcut": {
+     "difference_over_largest": 0.17392208690574537,
+     "sum_ratio": 0.990402184583697
+    }
+   },
+   "wcut_one_sided": {
+    "RES-CC": {
+     "h/1": {
+      "step": 0.0001927862,
+      "autodiff_minus_forward": 0.3155354691078318,
+      "autodiff_minus_backward": 0.0022789057911327603,
+      "sum_forward": 1.0184534810362451,
+      "sum_backward": 1.0006118127074923
+     },
+     "h/4": {
+      "step": 4.819655e-05,
+      "autodiff_minus_forward": 0.0027891454688924347,
+      "autodiff_minus_backward": 0.0009950787546470377,
+      "sum_forward": 0.9996443072928547,
+      "sum_backward": 1.0002163821935177
+     },
+     "h/16": {
+      "step": 1.20491375e-05,
+      "autodiff_minus_forward": 0.0001824221130265323,
+      "autodiff_minus_backward": 0.00047199223073496837,
+      "sum_forward": 0.9999610309628706,
+      "sum_backward": 1.000054949241316
+     }
+    },
+    "DIS-CC": {
+     "h/1": {
+      "step": 0.0001927862,
+      "autodiff_minus_forward": 0.1256059540747218,
+      "autodiff_minus_backward": 0.05300363329342593,
+      "sum_forward": 1.008369621196536,
+      "sum_backward": 1.0095675281723693
+     },
+     "h/4": {
+      "step": 4.819655e-05,
+      "autodiff_minus_forward": 0.012006039935768638,
+      "autodiff_minus_backward": 0.012996362262654264,
+      "sum_forward": 1.0001570348256892,
+      "sum_backward": 1.0023231274145548
+     },
+     "h/16": {
+      "step": 1.20491375e-05,
+      "autodiff_minus_forward": 0.003230686072341145,
+      "autodiff_minus_backward": 0.0032372999360243578,
+      "sum_forward": 0.9994091791900067,
+      "sum_backward": 1.0006002884051821
+     }
+    }
+   },
+   "note": "G18_10a's Wcut (1.93 GeV) has non-smooth points within about 2e-4 GeV of it, which the central difference at 1e-4 Wcut crosses (17% off); one-sided differences converge to the autodiff slope as the step falls (wcut_sides.py: RES 1.8e-4 and 4.7e-4, DIS 3.2e-3 of the largest entry at h/16)."
+  }
+ },
+ "quadrature": {
+  "energy_order_doubled": {
+   "energy_nodes": 72,
+   "channels": [
+    "QEL-CC",
+    "RES-CC",
+    "DIS-CC",
+    "COH-CC-PION",
+    "DIS-CC-CHARM",
+    "QEL-CC-CHARM",
+    "IMD",
+    "MEC-CC",
+    "DFR-CC"
+   ],
+   "largest_change_over_largest_bin": 0.04137731608081418,
+   "largest_relative_change_in_a_bin_above_1_percent_of_the_largest": 0.04205756590259607,
+   "worst_bin": 47,
+   "by_channel": {
+    "QEL-CC": 0.004580605002808566,
+    "RES-CC": 0.035451049502884205,
+    "DIS-CC": 0.00015028503771815618,
+    "COH-CC-PION": 0.000437386014055136,
+    "DIS-CC-CHARM": 2.1117756992193238e-07,
+    "QEL-CC-CHARM": 0.0002977525653417519,
+    "IMD": 0.0,
+    "MEC-CC": 0.0048835569607410395,
+    "DFR-CC": 0.000984770140518735
+   }
+  },
+  "bin_points_3x3": {
+   "channels": [
+    "RES-CC",
+    "DIS-CC",
+    "COH-CC-PION",
+    "DIS-CC-CHARM",
+    "MEC-CC",
+    "DFR-CC"
+   ],
+   "largest_change_over_largest_bin": 0.07062732932914813,
+   "largest_relative_change_in_a_bin_above_1_percent_of_the_largest": 0.3154288617361658,
+   "worst_bin": 47,
+   "by_channel": {
+    "RES-CC": 0.0705875890070111,
+    "DIS-CC": 0.008133062616286015,
+    "COH-CC-PION": 0.008810265042298756,
+    "DIS-CC-CHARM": 1.396760507067561e-07,
+    "MEC-CC": 0.009658520531344365,
+    "DFR-CC": 0.0015056234931352713
+   }
+  },
+  "note": "Each order changed alone against the working rule (3 Gauss-Legendre nodes per energy panel, 2 x 2 points a bin); the bin rule only reaches channels with a point density, so that check ran on them alone."
+ },
+ "grouped_weak_fold": {
+  "rule": "inelastic_fold.weak_rule: Grouped (16 native bins a momentum node, 4 W nodes a panel, 4 azimuths), window 32 W panels for DIS; RES 64 to 3 GeV, 128 to 6 GeV, 256 above (res_fold.RES_WINDOWS); the event convention's state table with 32 W nodes (event_fold.X_NODES_GROUPED)",
+  "against_full_rule": {
+   "RES-CC event": {
+    "max_difference_over_peak": 0.0002472057679698434,
+    "speedup": [
+     33.6982,
+     36.1119
+    ],
+    "nan_points": 0,
+    "energies": [
+     0.8,
+     1.5,
+     3.0,
+     5.0
+    ],
+    "grouped_seconds_per_point": [
+     0.0231,
+     0.0242
+    ],
+    "full_seconds_per_point": [
+     0.7779,
+     0.8677
+    ]
+   },
+   "RES-CC raw": {
+    "max_difference_over_peak": 0.0001714099637120144,
+    "speedup": [
+     96.5828,
+     103.7216
+    ],
+    "nan_points": 0,
+    "energies": [
+     0.8,
+     1.5,
+     3.0,
+     5.0
+    ],
+    "grouped_seconds_per_point": [
+     0.007,
+     0.0076
+    ],
+    "full_seconds_per_point": [
+     0.6777,
+     0.7611
+    ]
+   },
+   "DIS-CC event": {
+    "max_difference_over_peak": 0.0005889689464232586,
+    "speedup": [
+     16.3478,
+     25.2617
+    ],
+    "nan_points": 0,
+    "energies": [
+     0.8,
+     1.5,
+     3.0,
+     5.0
+    ],
+    "grouped_seconds_per_point": [
+     0.027,
+     0.0405
+    ],
+    "full_seconds_per_point": [
+     0.5823,
+     0.6812
+    ]
+   },
+   "DIS-CC raw": {
+    "max_difference_over_peak": 0.0006173939676034061,
+    "speedup": [
+     92.2792,
+     99.2308
+    ],
+    "nan_points": 0,
+    "energies": [
+     0.8,
+     1.5,
+     3.0,
+     5.0
+    ],
+    "grouped_seconds_per_point": [
+     0.005,
+     0.006
+    ],
+    "full_seconds_per_point": [
+     0.474,
+     0.5614
+    ]
+   }
+  },
+  "note": "numu C12 G18_10a, 30 points at each of 0.8, 1.5, 3, 5 GeV; the full rule at accuracy 1e-3 (grouped_check_final.json). The first grouped rule, 4 native bins a node and a 64-node table, was within 3.1e-5 (RES) and 3.9e-4 (DIS) at twice the cost of a point. With 32 RES panels 21 of 120 points were NaN from 1.5 GeV, and 64 panels gave NaN from 3.9 GeV on backward muons of a few hundred MeV (find_nan.py), hence the windows by energy.",
+  "variants": {
+   "native_bins_a_node": {
+    "RES-CC (4, 4, 4)": {
+     "0.8": 3.128508886079112e-05,
+     "1.5": 8.142579718125417e-06,
+     "3.0": 7.443026150257451e-06,
+     "5.0": 6.098579819241015e-06,
+     "seconds": 7.43
+    },
+    "DIS-CC (4, 4, 4)": {
+     "0.8": 0.0003871252254205176,
+     "1.5": 0.00013251898873082265,
+     "3.0": 8.193562627715417e-05,
+     "5.0": 0.00010570157018732239,
+     "seconds": 6.8
+    },
+    "RES-CC (8, 4, 4)": {
+     "0.8": 5.3279126237733844e-05,
+     "1.5": 3.748156340378276e-05,
+     "3.0": 4.095843326771543e-05,
+     "5.0": 2.4034950667446437e-05,
+     "seconds": 5.19
+    },
+    "DIS-CC (8, 4, 4)": {
+     "0.8": 0.000383393849267063,
+     "1.5": 0.00013908849504964122,
+     "3.0": 8.37263211475773e-05,
+     "5.0": 0.00010529143845739132,
+     "seconds": 5.65
+    },
+    "RES-CC (16, 4, 4)": {
+     "0.8": 0.00021486531181498874,
+     "1.5": 0.0001612990555458256,
+     "3.0": 0.0001752492440929457,
+     "5.0": 9.589732774289452e-05,
+     "seconds": 4.62
+    },
+    "DIS-CC (16, 4, 4)": {
+     "0.8": 0.0005901656459208729,
+     "1.5": 0.0002692608206223626,
+     "3.0": 9.750019297985311e-05,
+     "5.0": 9.035014277381859e-05,
+     "seconds": 5.18
+    },
+    "RES-CC (4, 3, 3)": {
+     "0.8": 0.0003968490992243619,
+     "1.5": 0.00026740173810603415,
+     "3.0": 4.535627798437188e-05,
+     "5.0": 3.578986714363944e-05,
+     "seconds": 5.37
+    },
+    "DIS-CC (4, 3, 3)": {
+     "0.8": 0.001974411082028546,
+     "1.5": 0.0005578601624506563,
+     "3.0": 0.00013878224460789001,
+     "5.0": 0.00010280440428953627,
+     "seconds": 5.77
+    },
+    "RES-CC (8, 3, 3)": {
+     "0.8": 0.0004094729430946202,
+     "1.5": 0.00026569850839146036,
+     "3.0": 7.877125734353069e-05,
+     "5.0": 5.391247465268939e-05,
+     "seconds": 4.72
+    },
+    "DIS-CC (8, 3, 3)": {
+     "0.8": 0.0019829216532660718,
+     "1.5": 0.0005677076692738932,
+     "3.0": 0.00014888054934289414,
+     "5.0": 0.00010370180709571872,
+     "seconds": 5.15
+    },
+    "RES-CC (16, 3, 3)": {
+     "0.8": 0.0005621136254003714,
+     "1.5": 0.00026176231344457175,
+     "3.0": 0.00021126041321205434,
+     "5.0": 0.00012777236092573167,
+     "seconds": 4.35
+    },
+    "DIS-CC (16, 3, 3)": {
+     "0.8": 0.0021553404999450705,
+     "1.5": 0.0006215387578564602,
+     "3.0": 0.00012279988043690444,
+     "5.0": 8.81432379278757e-05,
+     "seconds": 4.93
+    }
+   },
+   "table_and_totals": {
+    "RES-CC": {
+     "current": {
+      "0.8": 0.0,
+      "1.5": 0.0,
+      "3.0": 0.0,
+      "5.0": 0.0,
+      "spline": 0.0,
+      "seconds": 2.51,
+      "nan": 0
+     },
+     "X 32": {
+      "0.8": 6.222666986940819e-05,
+      "1.5": 3.0192766277181876e-05,
+      "3.0": 1.158216543629017e-05,
+      "5.0": 1.0146592559171236e-05,
+      "spline": 0.0,
+      "seconds": 1.97,
+      "nan": 0
+     },
+     "W 6": {
+      "0.8": 0.0007255984576290864,
+      "1.5": 0.000820866141026217,
+      "3.0": 0.0005991071983521164,
+      "5.0": 0.00034737199537668474,
+      "spline": 0.0,
+      "seconds": 2.45,
+      "nan": 0
+     },
+     "W 4, Q2 6": {
+      "0.8": 0.011225619545720147,
+      "1.5": 0.006510533126805341,
+      "3.0": 0.004709226430183903,
+      "5.0": 0.003075368949307007,
+      "spline": 0.0,
+      "seconds": 2.08,
+      "nan": 0
+     },
+     "X 32, W 4, Q2 6": {
+      "0.8": 0.011176869896344878,
+      "1.5": 0.006501352159752705,
+      "3.0": 0.004705292624802715,
+      "5.0": 0.003065190062978532,
+      "spline": 0.0,
+      "seconds": 1.69,
+      "nan": 0
+     }
+    },
+    "DIS-CC": {
+     "current": {
+      "0.8": 0.0,
+      "1.5": 0.0,
+      "3.0": 0.0,
+      "5.0": 0.0,
+      "spline": 0.0,
+      "seconds": 2.09,
+      "nan": 0
+     },
+     "X 32": {
+      "0.8": 2.057177631752641e-06,
+      "1.5": 2.8906198057366604e-06,
+      "3.0": 5.1947358143133455e-06,
+      "5.0": 6.661141492151842e-06,
+      "spline": 0.0,
+      "seconds": 1.56,
+      "nan": 0
+     },
+     "W 6": {
+      "0.8": 0.0005250456163361824,
+      "1.5": 0.00016207282239474725,
+      "3.0": 2.449816984740659e-05,
+      "5.0": 1.1554833741292929e-05,
+      "spline": 0.0,
+      "seconds": 1.83,
+      "nan": 0
+     },
+     "W 4, Q2 6": {
+      "0.8": 0.00011596872784739595,
+      "1.5": 7.86590143583705e-05,
+      "3.0": 0.0003298538009065395,
+      "5.0": 3.6153652957763316e-05,
+      "spline": 0.0,
+      "seconds": 1.37,
+      "nan": 0
+     },
+     "X 32, W 4, Q2 6": {
+      "0.8": 0.00011099665883487914,
+      "1.5": 6.929923169677043e-05,
+      "3.0": 0.0003245379345819749,
+      "5.0": 4.176566481213899e-05,
+      "spline": 0.0,
+      "seconds": 1.3,
+      "nan": 0
+     },
+     "totals 8/16/24": {
+      "0.8": 3.2649469228204576e-05,
+      "1.5": 3.2699224199855465e-06,
+      "3.0": 2.896725510734469e-06,
+      "5.0": 4.088554169971948e-06,
+      "spline": 0.05542227924095237,
+      "seconds": 2.11,
+      "nan": 0
+     }
+    }
+   },
+   "note": "grouped_variants.py: event-convention points, largest difference over the peak against the full rule, by (native bins, W nodes, azimuths). fixed_part_check.py: the event convention's state table (W nodes X, W and Q2 orders) and the DIS totals orders against the 64-node table, the realistic case's 192 points; seconds of a 1 GeV call. Kept: 16 native bins, 32 table nodes; the DIS totals at 8/16/24 move the spline by 5.5% and save nothing."
+  }
+ },
+ "genie": {
+  "commit": "b230cbdd6b35bedcd0725cd0962a9ff57d58d695",
+  "dirty_files": 22,
+  "commands": [
+   "gmkspl -p 14 -t {1000010010,1000060120} -n 30 -e 5.5 --tune G18_10a_02_11a --event-generator-list {CCQE,CharmCCQE,CCMEC,CCCOHPION,CCDFR,LambdaCCQE,CharmCCDIS,CCRES,CCDIS}; gspladd",
+   "gevgen -n 250000 -p 14 -t 1000060120[0.923076923],1000010010[0.076923077] -e 0.1,5 -f 'x*x*exp(-x/0.4)+0.05*exp(-x/1.2)' --tune G18_10a_02_11a --event-generator-list CC --seed 20261211..14 (GXMLPATH overlay: RES and DIS MaxXSec-SafetyFactor 4)",
+   "gntpc -f gst"
+  ],
+  "runs": [
+   {
+    "run": 1,
+    "seconds": 1448
+   },
+   {
+    "run": 2,
+    "seconds": 1511
+   },
+   {
+    "run": 3,
+    "seconds": 1788
+   },
+   {
+    "run": 4,
+    "seconds": 1507
+   }
+  ],
+  "events": 1000000,
+  "mean_sigma_cc_per_nucleon_e38": 0.9414610303188372,
+  "normalisation": "N_bin / N_events x <sigma_CC> per nucleon, <sigma_CC> = int phi (sigma_C + sigma_H) / int phi / 13 from the CC splines gevgen used (cubic in E); Poisson errors of the sample only",
+  "warnings": "1e6 events: 91 tries above the sampler's bound, 352 unphysical events thrown again, 73 RES states abandoned after 1000 tries",
+  "against_the_working_rule": {
+   "library": "library_e3_b2.json: 3 energy nodes a panel, 2 x 2 points a bin (coherent and diffractive pions too)",
+   "groups": {
+    "QE": {
+     "events": 323398,
+     "ratio_sum": 1.000898236016732,
+     "chi2": 229.75891473139103,
+     "bins": 48,
+     "worst_pull": 6.5149386123844595
+    },
+    "MEC": {
+     "events": 81502,
+     "ratio_sum": 1.0077618627346117,
+     "chi2": 101.25946125437746,
+     "bins": 48,
+     "worst_pull": 3.5470830427809923
+    },
+    "RES": {
+     "events": 382302,
+     "ratio_sum": 0.9980835788199968,
+     "chi2": 334.4364052395346,
+     "bins": 48,
+     "worst_pull": 13.727152452814776
+    },
+    "DIS": {
+     "events": 149929,
+     "ratio_sum": 1.0011339495093137,
+     "chi2": 87.11077231221964,
+     "bins": 48,
+     "worst_pull": 4.184113483335097
+    },
+    "COH": {
+     "events": 5585,
+     "ratio_sum": 0.8941386969503841,
+     "chi2": 220.88035549815896,
+     "bins": 25,
+     "worst_pull": 12.816214980221888
+    },
+    "DFR": {
+     "events": 1985,
+     "ratio_sum": 1.0266441320852926,
+     "chi2": 51.61408134512779,
+     "bins": 28,
+     "worst_pull": 5.268865591057654
+    }
+   },
+   "total": {
+    "events": 944701,
+    "ratio_sum": 0.9998116955085438,
+    "chi2": 242.6292675778684,
+    "bins": 48,
+    "worst_pull": 9.047792893868449
+   }
+  },
+  "against_the_finest": {
+   "library": "library_fine.json: QEL-CC from library_qe_event_e6.json (event convention by vertex radius, 6 nodes a panel), RES-CC from library_e6_b3_density.json, DIS-CC from library_e6_b3_density.json, COH-CC-PION from library_e6_b3_density.json, DIS-CC-CHARM from library_e6_b3_density.json, QEL-CC-CHARM from library_e6_b2.json, IMD from library_e6_b2.json, MEC-CC from library_e6_b3_density.json, DFR-CC from library_e6_b3_density.json",
+   "groups": {
+    "QE": {
+     "events": 323398,
+     "ratio_sum": 1.00007746055745,
+     "chi2": 99.74850725049467,
+     "bins": 48,
+     "worst_pull": 4.894101326809614
+    },
+    "MEC": {
+     "events": 81502,
+     "ratio_sum": 1.0010723402286366,
+     "chi2": 66.93085641969617,
+     "bins": 48,
+     "worst_pull": 2.5435660285713273
+    },
+    "RES": {
+     "events": 382302,
+     "ratio_sum": 1.0017886588888552,
+     "chi2": 45.20178691372659,
+     "bins": 48,
+     "worst_pull": 3.1887323055393413
+    },
+    "DIS": {
+     "events": 149929,
+     "ratio_sum": 0.9991388384393853,
+     "chi2": 50.58895810699238,
+     "bins": 48,
+     "worst_pull": 3.3983610436738245
+    },
+    "COH": {
+     "events": 5585,
+     "ratio_sum": 0.993950779815241,
+     "chi2": 21.48030821097777,
+     "bins": 25,
+     "worst_pull": 3.0447537468836385
+    },
+    "DFR": {
+     "events": 1985,
+     "ratio_sum": 1.0173310124604136,
+     "chi2": 21.96899545737024,
+     "bins": 28,
+     "worst_pull": 1.8355373903325178
+    }
+   },
+   "total": {
+    "events": 944701,
+    "ratio_sum": 1.0007068484172033,
+    "chi2": 58.31797938385379,
+    "bins": 48,
+    "worst_pull": 2.6611747850748557
+   },
+   "library_bins": [
+    0.00888997,
+    0.0130055,
+    0.0154428,
+    0.0154242,
+    0.0130134,
+    0.00929347,
+    0.00883035,
+    0.00237131,
+    0.0115242,
+    0.00996055,
+    0.0123793,
+    0.0141061,
+    0.0148645,
+    0.0278167,
+    0.0203037,
+    0.0191429,
+    0.00498291,
+    0.0107531,
+    0.0172618,
+    0.0224255,
+    0.024692,
+    0.0235704,
+    0.034612,
+    0.0199284,
+    0.00182285,
+    0.00388998,
+    0.00675739,
+    0.00992409,
+    0.0128673,
+    0.0307438,
+    0.0294789,
+    0.0381922,
+    0.00204909,
+    0.00517179,
+    0.0060009,
+    0.0084042,
+    0.0233158,
+    0.0288097,
+    0.0537627,
+    0.040082,
+    0.00187119,
+    0.00490762,
+    0.00994379,
+    0.0157866,
+    0.0208549,
+    0.0486289,
+    0.0546028,
+    0.0575641
+   ],
+   "genie_bins": [
+    0.00873205,
+    0.0128425,
+    0.015632,
+    0.0155624,
+    0.0133113,
+    0.00924609,
+    0.00883561,
+    0.00245533,
+    0.0114359,
+    0.00981944,
+    0.0124273,
+    0.0140683,
+    0.0148365,
+    0.028112,
+    0.0201463,
+    0.019187,
+    0.00494644,
+    0.0107543,
+    0.0172909,
+    0.0224284,
+    0.0246032,
+    0.023705,
+    0.0346279,
+    0.0198789,
+    0.00181325,
+    0.00375925,
+    0.00685101,
+    0.0100303,
+    0.0130675,
+    0.0308912,
+    0.0296231,
+    0.0384813,
+    0.00202791,
+    0.00508483,
+    0.00597451,
+    0.00828392,
+    0.0231618,
+    0.0287051,
+    0.0536322,
+    0.0399622,
+    0.00184056,
+    0.00489089,
+    0.0098072,
+    0.0157779,
+    0.0206331,
+    0.0484306,
+    0.0546123,
+    0.0571721
+   ],
+   "genie_errors": [
+    9.06691e-05,
+    0.000109958,
+    0.000121313,
+    0.000121043,
+    0.000111947,
+    9.32997e-05,
+    9.12052e-05,
+    4.80791e-05,
+    0.000103762,
+    9.61489e-05,
+    0.000108166,
+    0.000115086,
+    0.000118186,
+    0.000162685,
+    0.000137721,
+    0.000134402,
+    6.82413e-05,
+    0.000100622,
+    0.000127588,
+    0.000145312,
+    0.000152194,
+    0.00014939,
+    0.000180557,
+    0.000136804,
+    4.13172e-05,
+    5.94911e-05,
+    8.03116e-05,
+    9.71759e-05,
+    0.000110917,
+    0.000170537,
+    0.000167,
+    0.000190338,
+    4.36943e-05,
+    6.91894e-05,
+    7.49985e-05,
+    8.83119e-05,
+    0.000147668,
+    0.000164392,
+    0.000224706,
+    0.000193966,
+    4.16271e-05,
+    6.78571e-05,
+    9.6089e-05,
+    0.000121878,
+    0.000139374,
+    0.000213531,
+    0.000226749,
+    0.000232003
+   ]
+  }
+ },
+ "qe_residual": {
+  "what": "QE bins of the plain average (spectrum_bins_raw) against GENIE, then in GENIE's event convention by vertex radius",
+  "event_convention_by_radius": {
+   "chi2": 99.74850725049467,
+   "bins": 48,
+   "ratio_sum": 1.00007746055745,
+   "worst_pull": 4.894101326809614,
+   "spline_reweighted_chi2": 92.90995965871517,
+   "total_chi2": 58.31797938385379,
+   "plain_qe_total_chi2": 77.42789274374945
+  },
+  "energy_rule": {
+   "3 nodes a panel": 229.75891473139103,
+   "6 nodes a panel": 143.491075792033,
+   "12 nodes a panel": 143.8035038209112
+  },
+  "nieves_fine_rule": {
+   "what": "QE with the Nieves rule of accuracy 1e-4 (3 nodes a panel) against the working rule's QE at 3 nodes",
+   "largest_change_over_largest_qe_bin": 0.0044558370330344665,
+   "seconds": 1448.3852951251902,
+   "genie_chi2": 248.97042360734105
+  },
+  "genie_spline_reweighted": {
+   "what": "GENIE's QE events weighted by the library's QE total over GENIE's QE spline at the event's energy",
+   "chi2": 136.20702856525594,
+   "bins": 48,
+   "ratio_sum": 0.999801925755403
+  },
+  "sampler_bound": {
+   "what": "A QE-only GENIE sample (CCQE list, the same flux and CH mixture, QELEventGenerator MaxXSec-SafetyFactor 4 instead of 1.6 by an XML overlay, 2 x 250000 events, seeds 20261221-22) against the QE events of the 1e6-event sample (bound 1.6) and against the library",
+   "tries_above_the_bound": 0,
+   "genie_bound_4_against_bound_1_6": {
+    "chi2": 45.84425714074712,
+    "bins": 48,
+    "sum_ratio": 0.9976979986752511,
+    "worst_pull": 2.4220705484109737
+   },
+   "note": "The QE-only sample has no charm QE (CCQE list): QEL-CC alone is compared with it below (the QE group, which adds the library's QEL-CC-CHARM, up to 19% of a bin, gave 110.9/48 against it and is not a like-for-like comparison).",
+   "conclusion": "The sampler's bound does not change GENIE's QE spectrum."
+  },
+  "energy_and_samples": {
+   "what": "QEL-CC in the event convention by vertex radius, 6 and 12 energy nodes a panel, against both GENIE samples, as generated and with GENIE's QE spline reweighted to the library's QE total (out/neutrino-observables/qe_final.py)",
+   "library_12_over_6": {
+    "largest_change_over_largest_bin": 0.001620937222418121,
+    "forward": [
+     1.0305624027048934,
+     0.9888131845981843,
+     0.9661136399445839,
+     0.9973829886931413
+    ]
+   },
+   "forward_low_momentum_bins": [
+    "[+0.86,+0.94] p 0.10-0.25",
+    "[+0.86,+0.94] p 0.25-0.40",
+    "[+0.94,+1.00] p 0.10-0.30",
+    "[+0.94,+1.00] p 0.30-0.50"
+   ],
+   "comparisons": {
+    "CC sample, bound 1.6, library 6 nodes": {
+     "chi2": 99.87391145223302,
+     "bins": 48,
+     "worst_pull": 4.943338008044452,
+     "forward_ratios": [
+      1.1141264217023328,
+      1.0600027491780364,
+      1.1368066827432315,
+      1.1110425106380353
+     ],
+     "forward_chi2": 11.729698205375648,
+     "other_chi2": 88.14421324685738
+    },
+    "CC sample, bound 1.6, library 12 nodes": {
+     "chi2": 101.21321126617093,
+     "bins": 48,
+     "worst_pull": 4.8859710422312785,
+     "forward_ratios": [
+      1.1481768020665613,
+      1.0481446940975647,
+      1.0982844421783913,
+      1.108134899825295
+     ],
+     "forward_chi2": 10.696983593554734,
+     "other_chi2": 90.51622767261618
+    },
+    "CC sample, bound 1.6, spline reweighted, library 6 nodes": {
+     "chi2": 92.90995965871517,
+     "bins": 48,
+     "worst_pull": 4.5702356359990315,
+     "forward_ratios": [
+      1.1015021281951622,
+      1.0598327962799505,
+      1.1345369787875896,
+      1.1170414676687257
+     ],
+     "forward_chi2": 12.148868390321187,
+     "other_chi2": 80.76109126839397
+    },
+    "CC sample, bound 1.6, spline reweighted, library 12 nodes": {
+     "chi2": 94.82392984718965,
+     "bins": 48,
+     "worst_pull": 4.5134717011164724,
+     "forward_ratios": [
+      1.1351666798173596,
+      1.0479766424311767,
+      1.0960916502282094,
+      1.1141181575176067
+     ],
+     "forward_chi2": 11.021802934991527,
+     "other_chi2": 83.8021269121981
+    },
+    "QE-only sample, bound 4, library 6 nodes": {
+     "chi2": 70.98925697385738,
+     "bins": 48,
+     "worst_pull": 2.523623203255429,
+     "forward_ratios": [
+      1.1747002301680842,
+      1.0558891287922039,
+      0.9832377119050253,
+      1.018755529649612
+     ],
+     "forward_chi2": 7.001569491228862,
+     "other_chi2": 63.987687482628516
+    },
+    "QE-only sample, bound 4, library 12 nodes": {
+     "chi2": 69.73728046840355,
+     "bins": 48,
+     "worst_pull": 2.754982345424769,
+     "forward_ratios": [
+      1.210601891660012,
+      1.0440770920236218,
+      0.9499193647793481,
+      1.0160894349095941
+     ],
+     "forward_chi2": 8.118705664836646,
+     "other_chi2": 61.618574803566915
+    },
+    "QE-only sample, bound 4, spline reweighted, library 6 nodes": {
+     "chi2": 64.92810346108891,
+     "bins": 48,
+     "worst_pull": 2.728435754532085,
+     "forward_ratios": [
+      1.1653363626623525,
+      1.0556534362260281,
+      0.979080740029868,
+      1.0244564789990034
+     ],
+     "forward_chi2": 6.792810923166311,
+     "other_chi2": 58.135292537922595
+    },
+    "QE-only sample, bound 4, spline reweighted, library 12 nodes": {
+     "chi2": 64.46948889866235,
+     "bins": 48,
+     "worst_pull": 2.9600956250772072,
+     "forward_ratios": [
+      1.200951841864695,
+      1.0438440361066754,
+      0.9459032575498927,
+      1.0217754648100783
+     ],
+     "forward_chi2": 7.821507154975708,
+     "other_chi2": 56.64798174368664
+    }
+   }
+  }
+ }
+}

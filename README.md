@@ -41,6 +41,24 @@ through `diff_xsec.tunes` with gradients: totals pass the four checks
 spectrum on free nucleons and C12, O16, Ar40, Fe56
 ([docs/SPECTRA.md](docs/SPECTRA.md)).
 
+**Status, 2026-12-02:** fit-ready observables ([docs/OBSERVABLES.md](docs/OBSERVABLES.md)):
+the Sealock C12 electron points in GENIE's event convention, fitted with 35
+controls through the tune interface (chi2 341.1 raw, 353.5 event, against
+528.8 for the older 36-control fit); flux-averaged neutrino bins on composite
+targets (`diff_xsec.observables.neutrino`), checked against a 1e6-event GENIE
+sample on CH (RES, DIS, COH, DFR within the sample's statistics, MEC chi2
+67/48; QE 70/48 against a 5e5-event QE sample after GENIE's per-radius QE
+event convention, the sampler's bound ruled out, 1 to 3% left in single bins).
+The realistic case (48 bins, 36 beam energies) takes 2 min a value and 10 min
+for a Jacobian over seven parameters on 15 cores (5 min a value at the fine
+rule), down from 16 min a value; the brief's targets are not yet met.
+Against MicroBooNE's inclusive numu CC data on argon (PRL 123, 131801; 42
+forward-folded bins), G18_10a gives chi2 104.6/42 with the true-momentum
+overflow left out, as the paper's 103.9 for the same tune evidently did, and
+142.6 with it folded; 7 min a value, 22 min a seven-parameter Jacobian. No fit:
+the covariance's 19% normalisation mode puts the chi2 minimum at 0.31 times
+the prediction (Peelle's puzzle).
+
 **Status, 2026-10-29:** standalone JAX/x64 **C12 QE+MEC+RES+DIS point spectra**
 are implemented. RES/DIS include the native LocalFGM histogram measure,
 remnant-mass binding, boosts, support and nuclear DIS correction. The nuclear

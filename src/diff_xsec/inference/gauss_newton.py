@@ -92,3 +92,31 @@ def solve(residual,jacobian,radius=2., *, metric=None,damping=0.,rcond=None):
 def direction(residual,jacobian,radius=2.):
     """Backward-compatible unscaled-metric direction used by earlier runners."""
     return solve(residual,jacobian,radius).step
+
+
+def solve_in_box(residual,jacobian,lower,upper,radius=2., *,damping=0.):
+    """Trust-region least-squares step ``d`` with ``lower <= d <= upper`` (bounds on the step, lower <= 0 <= upper).
+
+    The unbounded step is found first. Every coordinate it would carry past a bound is put on that bound, and the
+    others are solved again against the residual those moves leave, within what is left of the radius, until no
+    coordinate is past. Clipping the unbounded step instead keeps the other coordinates' share of a correlated
+    move whose partner was cut short, which can raise the objective; then only a much shorter step is accepted.
+    A coordinate with ``lower == upper == 0`` does not move. Identity metric.
+    """
+    r,j=_inputs(residual,jacobian,radius)
+    lower=np.asarray(lower,dtype=float);upper=np.asarray(upper,dtype=float)
+    if (lower.shape!=(j.shape[1],) or upper.shape!=lower.shape or np.isnan(lower).any() or np.isnan(upper).any() or
+        np.any(lower>0) or np.any(upper<0) or not np.isfinite(damping) or damping<0):
+        raise ValueError('Step bounds must bracket zero for every coordinate')
+    step=np.zeros(j.shape[1]);fixed=(lower==0)&(upper==0);used=float(damping);rank=0
+    for _ in range(j.shape[1]+1):
+        free=~fixed;left=radius*radius-float(step[fixed]@step[fixed])
+        if not free.any() or left<=0:break
+        inner=solve(r+j[:,fixed]@step[fixed],j[:,free],radius=np.sqrt(left),damping=damping)
+        trial=step.copy();trial[free]=inner.step;used=inner.damping;rank=inner.rank
+        low=free&(trial<lower);high=free&(trial>upper)
+        if not (low|high).any():
+            step=trial;break
+        step[low]=lower[low];step[high]=upper[high];fixed|=low|high
+    norm=float(np.linalg.norm(step))
+    return Step(step,used,rank+int(np.count_nonzero(fixed&(step!=0))),norm,predicted_reduction(r,j,step),bool(norm>=.99*radius))

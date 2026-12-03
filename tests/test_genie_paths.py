@@ -1,9 +1,8 @@
-"""GENIE tree lookup: explicit directory, DIFF_XSEC_GENIE_ROOT, the checkout's genie-ref/, then the development
-checkout; never $GENIE."""
+"""GENIE tree lookup: explicit directory, DIFF_XSEC_GENIE_ROOT, then the checkout's genie-ref/; never $GENIE."""
 from pathlib import Path
 
 from diff_xsec import genie_paths
-from diff_xsec.genie_paths import DEFAULT_GENIE_ROOT, genie_config_root, genie_data_root
+from diff_xsec.genie_paths import genie_config_root, genie_data_root
 
 VARIABLES = ("DIFF_XSEC_GENIE_CONFIG", "DIFF_XSEC_GENIE_DATA", "DIFF_XSEC_GENIE_ROOT")
 
@@ -17,8 +16,8 @@ def _clear(monkeypatch, tmp_path):
 def test_default(monkeypatch, tmp_path):
     _clear(monkeypatch, tmp_path)
     monkeypatch.setenv("GENIE", "/somewhere/else")
-    assert genie_config_root() == DEFAULT_GENIE_ROOT / "config"
-    assert genie_data_root() == DEFAULT_GENIE_ROOT / "data"
+    assert genie_config_root() == tmp_path / "absent" / "config"
+    assert genie_data_root() == tmp_path / "absent" / "data"
 
 
 def test_checkout_bundle(monkeypatch, tmp_path):

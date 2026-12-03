@@ -363,7 +363,7 @@ RES-EM and DIS-EM (GENIE has no MEC-EM there). GEM21_11b/c/d differ only in
 - GENIE's electron DIS coupling is alpha^2 pi^2 / (2 sin^4 theta_W Q^4), so
   DIS-EM scales as 1/sin^4 of `WeinbergAngle`. Reproduced as it is.
 - RES-EM with Pauli blocking raises `Unsupported`.
-- The carbon double-differential prototype (`examples/c12.py`) still runs.
+- The carbon double-differential prototype (`examples/components/c12.py`) still runs.
   Lepton spectra of every row, on all standard nuclei, are in
   [SPECTRA.md](SPECTRA.md).
 

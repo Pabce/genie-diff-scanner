@@ -10,7 +10,7 @@ data/local/
 build/
 
 # GENIE config/data unpacked from the data bundle (scripts/make_data_bundle.sh).
-/genie-ref/
+/genie-ref
 
-# Validation records: a separate git repository checked out here (docs/AUDIT_REPOSITORY.md).
+# Validation records: a separate git repository checked out here (docs/dev/AUDIT_REPOSITORY.md).
 /audit/

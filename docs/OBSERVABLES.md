@@ -1,17 +1,13 @@
 # Fit-ready observables
 
-Stage three (2026-12-01): predictions that can be compared with a published
-measurement and fitted, built on the tune interface (`diff_xsec.tunes`,
-[SPECTRA.md](SPECTRA.md)). User decisions, 2026-12-01:
+Predictions that can be compared with a published measurement and fitted,
+built on the tune interface (`diff_xsec.tunes`, [SPECTRA.md](SPECTRA.md)). For
+how to call them, see [PYTHON_API.md](PYTHON_API.md). This page explains how
+they are defined, and records the design decisions and checks behind them.
 
-- The first target is the Sealock C12 electron data (250 points, the earlier
-  G21 fits' benchmark), through GEM21_11a and the tune interface. A neutrino
-  measurement follows; its data release and flux need the user's approval to
-  download.
-- Observables follow **GENIE's event convention** for every channel, so that a
-  fitted tune reproduces GENIE's own simulation. The raw state average (the
-  scanner's convention, what `Channel.spectrum` returns today for RES and DIS)
-  stays available for validation.
+Observables follow **GENIE's event convention** for every channel, so that a
+fitted tune reproduces GENIE's own simulation. The raw state average (the
+scanner's convention for RES and DIS) stays available as `convention="raw"`.
 
 ## GENIE's event convention
 
@@ -197,7 +193,7 @@ more.
    priors. Only the 35-control event fit from the reference endpoint met its
    stopping rule (below); effective dof are the local-linear
    leverage allocation of `scripts/fit_quality.py` with active bounds held.
-   - The early prepared fit (docs/FAST_C12_FIT.md), like for like (its eight
+   - The early prepared fit (docs/dev/FAST_C12_FIT.md), like for like (its eight
      controls, start, objective, coordinate scales, Wcut domain 1.6866 to
      2.9 GeV and backtracking descent; raw convention): the tune interface
      takes the same step length with the same number of trials at each of the
@@ -516,12 +512,13 @@ release before use.
   p_T / p^2; the nucleon-averaged QE bins need (E', cos) regions, so their
   regions would have to be cut), the flux file and covariance.
 
-## MicroBooNE inclusive numu CC on argon (2026-12-02)
+## MicroBooNE inclusive numu CC on argon
 
-The user chose this dataset and approved the download. The arXiv:1905.09694v3
-ancillary files (cross section, covariance, migration matrix, BNB numu flux, and
-a supplement; about 300 KB) are in `data/local/microboone-2019`, ignored by git.
-Their SHA-256 hashes are in the summary.
+The data are the ancillary files of arXiv:1905.09694v3 (cross section,
+covariance, migration matrix, BNB numu flux and a supplement; about 300 KB).
+They are not redistributed here: download them from arXiv into
+`data/local/microboone-2019` (ignored by git). Their SHA-256 hashes are in the
+summary.
 `scripts/microboone_cc_inclusive.py` (value, check, jacobian modes) and
 `scripts/plot_microboone_cc_inclusive.py`; summary in
 `validation/microboone_cc_inclusive/summary.json`, plots in

@@ -2,7 +2,7 @@
 
 Source contract: GENIE b230cbdd, Physics/QuasiElastic/XSection/*FormFactor*.
 The formulas are independently expressed here; upstream authors/terms and exact
-source hashes are recorded in docs/ELASTIC_PORT.md and the native receipt.
+source hashes are recorded in docs/dev/ELASTIC_PORT.md and the native receipt.
 Parameters use the native resolved XML names. No XML, GENIE or ROOT is loaded.
 Model selectors, polynomial order and Q4limit are static configuration choices.
 """

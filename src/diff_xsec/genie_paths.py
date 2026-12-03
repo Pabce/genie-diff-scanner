@@ -10,8 +10,11 @@ Lookup order, per tree:
 1. ``DIFF_XSEC_GENIE_CONFIG`` or ``DIFF_XSEC_GENIE_DATA``, the directory itself;
 2. ``DIFF_XSEC_GENIE_ROOT``, a directory holding ``config/`` and ``data/``;
 3. ``genie-ref/`` at the top of this checkout, where the data bundle of
-   ``scripts/make_data_bundle.sh`` unpacks (ignored by git);
-4. the development machine's checkout, ``/Users/pbarham/opt/genie-dev``.
+   ``scripts/make_data_bundle.sh`` unpacks (ignored by git). A symbolic link
+   to a GENIE checkout at the pinned commit works too.
+
+When none of these exists the paths still point at ``genie-ref/``, so that the
+error a missing file raises names the place to put it.
 
 ``$GENIE`` is deliberately not consulted: on shared clusters it usually
 points at a different GENIE release, whose XML would silently change the
@@ -22,7 +25,6 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-DEFAULT_GENIE_ROOT = Path("/Users/pbarham/opt/genie-dev")
 CHECKOUT_GENIE_ROOT = Path(__file__).resolve().parents[2] / "genie-ref"
 
 
@@ -30,9 +32,7 @@ def _root():
     explicit = os.environ.get("DIFF_XSEC_GENIE_ROOT")
     if explicit:
         return Path(explicit)
-    if (CHECKOUT_GENIE_ROOT / "config").is_dir():
-        return CHECKOUT_GENIE_ROOT
-    return DEFAULT_GENIE_ROOT
+    return CHECKOUT_GENIE_ROOT
 
 
 def genie_config_root():

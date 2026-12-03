@@ -1,0 +1,21 @@
+# Checked DIS bins and fresh-density totals
+
+The common compiler exposes two integral observables for stationary ordinary DIS. Supply the complete integral manifest, a typed DIS interaction and a local copy of the hash-locked GRV98 LO asset. The direct `dis_xy_bin` takes `[energy_GeV, Q2_lower_GeV2, Q2_upper_GeV2, x_lower, x_upper]` and returns the bin integral in GeV⁻². An integral manifest can additionally intersect fixed `y` and `w_GeV` bounds using `bin_bounds`. The `dis_fresh_density_total` takes `[energy_GeV]` and integrates QPM over full stationary support. Use `compile_dis_integral(..., asset_root=...)` to resolve a relative asset path under a caller-supplied directory. The manifests require `hit_quark: null`.
+
+The direct QPM and Aivazis bins use their ordinary xy densities. The fresh QPM total uses the native fresh-path density with the internally set interaction bits. It disables the nuclear structure correction and enables the nested EM charm subtraction under skip-process. The adapter retains the target's struck-species multiplicity. It has no native adaptive integration or cached spline semantics, nuclear momentum distribution or tune sum. [Native total contract](DIS_NATIVE_TOTAL_CONTRACT.md)
+
+| Manifest | Checked anchor | Represented | Active |
+| --- | --- | ---: | ---: |
+| [Aivazis CC bin](../../config/dis-integral-charm-bin.json) | C12/p, νμ, 20 GeV, Q²=[.85,1.15], x=[.03,.2] | 3 | 3 |
+| [QPM CC bin](../../config/dis-integral-qpm-bin.json) | C12/p, νμ, same bin | 27 | 21 |
+| [Fresh QPM CC](../../config/dis-integral-fresh-cc.json) | C12/p, νμ, 10 GeV, full support | 27 | 21 |
+| [Fresh QPM NC](../../config/dis-integral-fresh-nc.json) | C12/p, νμ, 10 GeV, full support | 27 | 16 |
+| [Fresh QPM EM](../../config/dis-integral-fresh-em.json) | C12/p, e−, 10 GeV, full support | 27 | 19 |
+
+The QPM anchors use explicit independent structure and PDF-provider floors of 0.91 and 0.86 GeV². Default-floor profiles and configurations with a shared BYPDF consumer have separate identities and remain outside these checked anchors. Consumer aliases still bind to one coordinate where the same PDF factory is used. The complete runtime parameter map contains represented inactive controls. The derivative operators select only active coordinates, including the fresh EM charm leaves. For νμ CC on a struck proton, neither up-valence BY factor enters the contraction. NC uses the EM scale and has no active independent NC scale.
+
+The finite-bin coarse and fine `(Q² order, x order, log panels)` rules are `(4,4,3)` and `(6,6,3)`. Full support uses `(16,8,12)` and `(24,12,24)`. `evaluate` compares coarse and fine values at the retained 3×10⁻⁷ gate. Jacobian, JVP and VJP differentiate both rules with live XML dependence, including moved quadrature nodes and weights, and enforce the 5×10⁻⁵ parameter/value-scaled derivative budget. Passing these gates is an empirical numerical check. Earlier native finite differences cover all three Aivazis-bin coordinates, seven QPM-bin coordinates and all 27 represented coordinates for each full-support profile. The wider QPM-bin Jacobian carries live-rule and refinement evidence for its other active columns. [Finite-bin evidence](GENERAL_DIS_INTEGRALS.md) · [Full-support evidence](GENERAL_DIS_FULL_INTEGRALS.md)
+
+The checked geometry and root-completeness claims apply at the exact reviewed interactions, rows, nominal XML vectors and rules. Finite-difference steps do not define a qualified neighborhood. Arbitrary nearby inputs and independently coincident physical jump surfaces are outside that certificate. The raw fine-rule estimate remains available in `raw_prediction(...).values`. Off-anchor estimates carry `UNQUALIFIED`, while the raw derivative status stays unqualified even at a checked anchor until refinement. An analytically empty valid input can return `PHYSICAL_ZERO`. Malformed bounds or physics inputs report invalid, and failed checked refinement reports `NONCONVERGED`. Checked composition preserves these statuses.
+
+All 11 bounded adapter units passed, with no new native calls. The saved-only review recomputed 182 scalar finite-difference comparisons and verified the receipt hashes. [Qualification report](../../audit/continuous-campaign-2026-11-09/integral-adapter-tranche/dis/REPORT.md)

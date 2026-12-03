@@ -2,10 +2,10 @@
 # submit file, so copy this file and run.sh to an AFS directory and submit from there:
 #
 #     mkdir -p ~/diff-xsec-condor && cd ~/diff-xsec-condor
-#     cp /eos/user/p/pbarhama/diff-xsec/repo/scripts/lxplus/{condor.sub,run.sh} .
+#     cp /eos/user/${USER:0:1}/$USER/diff-xsec/repo/scripts/lxplus/{condor.sub,run.sh} .
 #     condor_submit condor.sub args="python scripts/smoke.py"
 #
-# run.sh finds the install under DIFF_XSEC_HOME (default /eos/user/p/pbarhama/diff-xsec, mounted on the batch
+# run.sh finds the install under DIFF_XSEC_HOME (default /eos/user/<initial>/<user>/diff-xsec, mounted on the batch
 # nodes): code, venv, GENIE tree and the XLA cache shared with lxplus. Arguments run from the repository root.
 # XLA uses every core it sees; request_cpus only sets the slot's share.
 executable     = run.sh

@@ -1,6 +1,6 @@
 # Source this on lxplus (or an HTCondor node) before using diff-xsec:
 #
-#     source /eos/user/p/pbarhama/diff-xsec/repo/scripts/lxplus/env.sh
+#     source /eos/user/${USER:0:1}/$USER/diff-xsec/repo/scripts/lxplus/env.sh
 #
 # It expects the layout made by scripts/lxplus/install.sh:
 #     $DIFF_XSEC_HOME/repo        this repository

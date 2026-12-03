@@ -3,16 +3,17 @@
 #
 #     scripts/lxplus/sync.sh [ssh-host] [remote-home]
 #
-# Defaults: host lxplus, remote home /eos/user/p/pbarhama/diff-xsec (the AFS work volume is full; EOS has room).
-# Sends the tracked files (audit/ is a separate repository, docs/AUDIT_REPOSITORY.md, and is never sent),
-# and data/local/ from the main checkout when present. GENIE comes from DIFF_XSEC_GENIE_ROOT, default the local
-# genie-dev checkout; its commit is written to genie-ref/GENIE_COMMIT.
+# Defaults: host lxplus, remote home /eos/user/<initial>/<user>/diff-xsec of the remote account (EOS has more room
+# than AFS).
+# Sends the tracked files (audit/ is a separate repository, docs/dev/AUDIT_REPOSITORY.md, and is never sent),
+# and data/local/ from the main checkout when present. GENIE comes from DIFF_XSEC_GENIE_ROOT, default this
+# checkout's genie-ref/ (the data bundle, or a link to a GENIE checkout); its commit is written to genie-ref/GENIE_COMMIT.
 set -euo pipefail
 
 host="${1:-lxplus}"
-remote="${2:-/eos/user/p/pbarhama/diff-xsec}"
+remote="${2:-$(ssh "$host" 'echo /eos/user/${USER:0:1}/$USER/diff-xsec')}"
 repo="$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
-genie="${DIFF_XSEC_GENIE_ROOT:-/Users/pbarham/opt/genie-dev}"
+genie="${DIFF_XSEC_GENIE_ROOT:-$repo/genie-ref}"
 list="$(mktemp)"
 trap 'rm -f "$list"' EXIT
 

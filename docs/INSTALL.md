@@ -1,11 +1,13 @@
-# Installing diff-xsec on Linux
+# Installing diff-xsec
 
-For a new user on their own machine (Ubuntu or any other Linux on x86_64 or
-arm64; macOS works the same way). For lxplus, see [LXPLUS.md](LXPLUS.md).
+On your own machine: Linux on x86_64 or arm64, or macOS. For lxplus, see
+[LXPLUS.md](LXPLUS.md).
 
 You need Python 3.12 or newer, git, about 1 GB of disk and at least 8 GB of
 memory. You also need the data bundle, `diff-xsec-data.tar.gz` (about
-130 MB), from whoever gave you access. It is built with
+130 MB): GENIE's configuration and data files at the commit the library was
+validated against. It is attached to each
+[release](https://github.com/Pabce/genie-diff-scanner/releases) and built with
 `scripts/make_data_bundle.sh`.
 
 ## 1. Get the code
@@ -15,22 +17,22 @@ git clone https://github.com/Pabce/genie-diff-scanner.git diff-xsec
 cd diff-xsec
 ```
 
-The repository is private: ask for access to `Pabce/genie-diff-scanner` first.
-It is about 20 MB. The validation records (`audit/`, 22 GB) are
+The repository is about 20 MB. The validation records (`audit/`, 22 GB) are
 a separate repository that the library and the tune tests do not need; see
-[AUDIT_REPOSITORY.md](AUDIT_REPOSITORY.md).
+[AUDIT_REPOSITORY.md](dev/AUDIT_REPOSITORY.md).
 
 ## 2. Unpack the data bundle
 
 At the top of the checkout:
 
 ```bash
-tar -xzf /path/to/diff-xsec-data.tar.gz
+curl -LO https://github.com/Pabce/genie-diff-scanner/releases/download/v0.1.0/diff-xsec-data.tar.gz
+tar -xzf diff-xsec-data.tar.gz
 ```
 
 This creates `genie-ref/` (GENIE's `config/` and `data/evgen/` at the pinned
-commit, recorded in `genie-ref/GENIE_COMMIT`), `data/local/` and
-`out/tune-census/`. All three are ignored by git. The library finds
+commit, recorded in `genie-ref/GENIE_COMMIT`) and `out/tune-census/` (reduced
+GENIE splines for the tune tests). Both are ignored by git. The library finds
 `genie-ref/` by itself. To keep GENIE elsewhere, set `DIFF_XSEC_GENIE_ROOT` to
 a directory holding `config/` and `data/`. `$GENIE` is never used, because a
 different GENIE release changes the physics.
@@ -43,7 +45,7 @@ Ubuntu 24.04 ships Python 3.12, so a plain venv works:
 sudo apt install python3-venv
 python3 -m venv .venv
 . .venv/bin/activate
-pip install -e '.[test]'
+pip install -e '.[test,examples]'
 ```
 
 Ubuntu 22.04 and older ship Python 3.10, which is too old. Use
@@ -52,12 +54,14 @@ the locked versions from `uv.lock`. It also works on 24.04:
 
 ```bash
 curl -LsSf https://astral.sh/uv/install.sh | sh     # once; then open a new shell
-uv sync --python 3.12 --extra test
+uv sync --python 3.12 --extra test --extra examples
 . .venv/bin/activate
 ```
 
 Install editable (both recipes above do). The tune channels read files
-relative to the checkout.
+relative to the checkout. The `examples` extra adds matplotlib for the
+example plots, and installing the package also installs the `diff-xsec-scan`
+command ([SCAN.md](SCAN.md)).
 
 ## 4. Check the installation
 

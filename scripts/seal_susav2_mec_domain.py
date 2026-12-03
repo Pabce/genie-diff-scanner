@@ -30,7 +30,7 @@ def main():
     expected=original.replace('(order!=2&&order!=4)','(order!=2&&order!=3&&order!=4)').replace('  else{nodes={.06943184420297371239','  else if(order==3){nodes={.11270166537925831148,.5,.88729833462074168852};weights={.27777777777777777778,.44444444444444444444,.27777777777777777778};}\n  else{nodes={.06943184420297371239')
     assert extended==expected
     out=BASE/'frozen-v1';out.mkdir(exist_ok=True)
-    names=['src/diff_xsec/models/mec_tensor_totals.py','docs/SUSAV2_MEC_DEFAULT_DOMAIN.md','tests/test_mec_tensor_totals.py']
+    names=['src/diff_xsec/models/mec_tensor_totals.py','docs/dev/SUSAV2_MEC_DEFAULT_DOMAIN.md','tests/test_mec_tensor_totals.py']
     names += ['reference/susav2_mec_default_domain.cxx','reference/susav2_mec_default_domain_gauss3.cxx']
     names += [str(p.relative_to(ROOT)) for p in (ROOT/'scripts').glob('*susav2_mec_domain*.py')]
     selected_sources={str(ROOT/n):sha(ROOT/n) for n in sorted(set(names))}

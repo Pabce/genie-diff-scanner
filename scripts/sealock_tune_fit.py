@@ -7,7 +7,7 @@ descent        The early prepared benchmark's fit, step for step (scripts/benchm
 gauss-newton   The controls of config/xml-fit-all-supported.json that the tune interface can fit, by projected
                Gauss-Newton with the trust-region controller, box bounds, Wcut cap and KNO arithmetic domain of
                scripts/run_all_xml_fit.py (diff_xsec.inference). PDF-Q2min is fitted on its branch above 0.8 GeV^2
-               and starts at 0.80001, the nominal prediction (docs/ALL_XML_FIT.md). A coordinate held at a bound
+               and starts at 0.80001, the nominal prediction (docs/dev/ALL_XML_FIT.md). A coordinate held at a bound
                by the gradient is left out of the step. A trial is a value; the Jacobian is computed once a
                trial is accepted. The prediction steps in Wcut (inference/wcut_intervals.py): a step is kept
                inside the smooth interval it starts in. Far from the minimum one that would leave it is tried
@@ -248,7 +248,7 @@ def fit_space(observable):
         else:
             free.append(item)
     spec = FitSpec.from_dict({"free": free})
-    # docs/ALL_XML_FIT.md: PDF-Q2min is fitted on its branch above 0.8 GeV^2, where 0.80001 gives the nominal prediction
+    # docs/dev/ALL_XML_FIT.md: PDF-Q2min is fitted on its branch above 0.8 GeV^2, where 0.80001 gives the nominal prediction
     bound = spec.bind(c12.replace(c12.Parameters(), "PDF-Q2min", PDF_FLOOR_START))
     names = tuple(item["name"] for item in free)
     centers, scales = np.asarray(bound.centers), np.array([c.scale for c in spec.free])

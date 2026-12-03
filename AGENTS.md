@@ -1,7 +1,7 @@
 # Working on diff-xsec
 
-Read README.md, docs/PROJECT_CONTEXT.md, docs/G21_DEPENDENCY_AUDIT.md and
-docs/IMPLEMENTATION_PLAN.md before implementing physics. Keep those and
+Read README.md, docs/dev/PROJECT_CONTEXT.md, docs/dev/G21_DEPENDENCY_AUDIT.md and
+docs/dev/IMPLEMENTATION_PLAN.md before implementing physics. Keep those and
 docs/VALIDATION.md consistent when scientific behavior or scope changes.
 
 ## Scope and ownership
@@ -95,10 +95,16 @@ section wins where older documents disagree.
   once drove memory use to about 120 GB. Differentiating a whole tune with
   respect to many parameters in one pass is the usual way to run out; go one
   parameter and one channel at a time.
+- The repository is read by outside collaborators. README.md, docs/*.md and
+  examples/README.md are the user documentation: keep them current with the
+  code, short and free of dated status notes. Design notes, port reports and
+  dated logs go in docs/dev/. The public entry points are `diff_xsec.tunes`,
+  `diff_xsec.observables.lepton`/`neutrino`, `diff_xsec.fit` and
+  `diff-xsec-scan`, whose options follow genie-xsec-scan's `xsec_scan`.
 - Keep validation output small: one summary file per check, committed under
   validation/. Scratch output goes in out/, which is ignored. Do not add to
   audit/: since 2026-12-03 it is a separate git repository checked out at
-  audit/ and ignored here (docs/AUDIT_REPOSITORY.md). Library code and the
+  audit/ and ignored here (docs/dev/AUDIT_REPOSITORY.md). Library code and the
   tune tests must not read it.
 - Check attribution and external-data terms before importing or publishing
   upstream implementations or tables. Current evidence stores hashes/metadata.

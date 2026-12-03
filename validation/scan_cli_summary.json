@@ -1,0 +1,52 @@
+{
+ "check": "diff-xsec-scan against xsec_scan on the scanner's own batch file (C12 figure-6 panels, GEM21_11a_00_000, EM list, components)",
+ "date": "2026-12-03",
+ "command": "diff-xsec-scan --batch-config genie-xsec-scan/config/c12_fig6_gem21.batch.ini --convention raw --output out/scan-check/fig6_raw.csv; python validation/compare_scan_csv.py out/scan-check/fig6_raw.csv <scanner csv>",
+ "scanner_csv": {
+  "path": "genie-xsec-scan/out/batch/c12_fig6_gem21_serial.csv",
+  "sha256": "6cc48d01d1c98ad9ee5c90d4bcc5fa10a02501cfe6b7544007cc7fd212994994",
+  "written": "2026-08-13",
+  "command": "command,./out/xsec_scan,--batch-config,config/c12_fig6_gem21.batch.ini,--jobs,1,--output,out/batch/c12_fig6_gem21_serial.csv"
+ },
+ "scanner_commit": "9c8c71ca9e940fe2d4316f9331ebd9eefbaa7aae",
+ "genie_commit": "b230cbdd6b35bedcd0725cd0962a9ff57d58d695",
+ "settings": "raw convention (the scanner's quantity for RES and DIS), accuracy 1e-3; the scanner folds RES and DIS over 512 deterministic nuclear states",
+ "points": 252,
+ "seconds": {
+  "diff_xsec_scan": 205,
+  "xsec_scan_serial": 9.4
+ },
+ "result": {
+  "total": {
+   "points": 252,
+   "max_abs_diff_over_peak": 0.003417998261313186,
+   "median_rel_above_5pct_of_peak": 1.0443000817610634e-11,
+   "max_rel_above_5pct_of_peak": 0.008235430371515135
+  },
+  "QEL-EM": {
+   "points": 252,
+   "max_abs_diff_over_peak": 1.5137291460795684e-11,
+   "median_rel_above_5pct_of_peak": 1.9198367233087777e-12,
+   "max_rel_above_5pct_of_peak": 1.9112529811632352e-11
+  },
+  "RES-EM": {
+   "points": 252,
+   "max_abs_diff_over_peak": 0.007051919692867076,
+   "median_rel_above_5pct_of_peak": 0.00552540852489781,
+   "max_rel_above_5pct_of_peak": 0.02291747080393358
+  },
+  "DIS-EM": {
+   "points": 252,
+   "max_abs_diff_over_peak": 0.03133640062148272,
+   "median_rel_above_5pct_of_peak": 0.0019582955019980053,
+   "max_rel_above_5pct_of_peak": 0.10275701703723632
+  },
+  "MEC-EM": {
+   "points": 252,
+   "max_abs_diff_over_peak": 9.34009665581731e-12,
+   "median_rel_above_5pct_of_peak": 1.5724967153255637e-12,
+   "max_rel_above_5pct_of_peak": 2.201473600842274e-11
+  }
+ },
+ "conclusion": "QE and MEC (direct SuSAv2 tensors) agree to 2e-11. RES and DIS agree within 0.7% and 3.1% of their peaks: the scanner's 512-state fold has sampling error of this size (docs/SPECTRA.md: it needs 65536 states or more for 0.5%). Total within 0.34% of its peak."
+}

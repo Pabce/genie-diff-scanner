@@ -2,7 +2,7 @@
 
 The tune channels read these three files at run time. They used to be read
 from `audit/`, which is now a separate repository (see
-`docs/AUDIT_REPOSITORY.md`); each is a byte-for-byte copy of the record named
+`docs/dev/AUDIT_REPOSITORY.md`); each is a byte-for-byte copy of the record named
 below, as of 2026-12-03.
 
 | file | audit record | sha256 |

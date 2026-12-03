@@ -61,7 +61,7 @@ def main():
     jvp_error=float(np.max(abs(tangent-saved_jac@direction))/den);vjp_error=float(np.max(abs(adjoint-saved_jac.T@cotangent))/den);assert jvp_error<2e-8 and vjp_error<2e-8
     lhs=float(tangent@cotangent);rhs=float(direction@adjoint);dot_error=abs(lhs-rhs)/max(float(np.sum(abs(direction*adjoint))),1e-300);assert dot_error<2e-10
     files={**nidentity,**runtime['files'],**loaded,**result['production_source_hashes']}
-    for p in [Path(__file__),ROOT/'scripts/qualify_photon_coherent_integrals_isolated.py',ROOT/'docs/PHOTON_COHERENT_INTEGRALS.md',pure/'candidate.json',pure/'identity.json',native/'summary.json',native/'identity.json',native/'native/identity.json',native/'validator-only-source-receipt-bridge.json',native/'measure-32-8-8.json',isolated/'receipt.json',isolated/'result.json',isolated/'fixture.json',BASE/'measure-condition-v2/decimal-result.json',BASE/'measure-condition-v2/result.json',BASE/'positive-invariant-source-v2/source.json']:
+    for p in [Path(__file__),ROOT/'scripts/qualify_photon_coherent_integrals_isolated.py',ROOT/'docs/dev/PHOTON_COHERENT_INTEGRALS.md',pure/'candidate.json',pure/'identity.json',native/'summary.json',native/'identity.json',native/'native/identity.json',native/'validator-only-source-receipt-bridge.json',native/'measure-32-8-8.json',isolated/'receipt.json',isolated/'result.json',isolated/'fixture.json',BASE/'measure-condition-v2/decimal-result.json',BASE/'measure-condition-v2/result.json',BASE/'positive-invariant-source-v2/source.json']:
         files[str(p)]=sha(p)
     for p in native.glob('*.npz'):files[str(p)]=sha(p)
     for p in cache.glob('*.json*'):files[str(p)]=sha(p)

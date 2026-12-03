@@ -1,7 +1,7 @@
 """Strict reader for GENIE's tabulated lab-frame tensor format.
 
 File layout and interpolation conventions: GENIE TabulatedLabFrameHadronTensor
-and BLI2DNonUnifObjectGrid. See docs/QE_C12.md for attribution and limitations.
+and BLI2DNonUnifObjectGrid. See docs/dev/QE_C12.md for attribution and limitations.
 """
 from dataclasses import dataclass
 import hashlib

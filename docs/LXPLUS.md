@@ -6,12 +6,13 @@ batch nodes, with LCG's Python 3.12.11 from CVMFS, jax 0.12.0.1 and numpy
 
 ## Layout
 
-Everything lives on EOS, `/eos/user/p/pbarhama/diff-xsec`: the AFS work
-volume is at its 100 GB quota and the AFS home has about 2 GB free.
+Everything lives on EOS, in `/eos/user/<initial>/<user>/diff-xsec`
+(`$DIFF_XSEC_HOME`), because AFS quotas are too small for the venv, the GENIE
+tree and the compilation cache.
 
 | path | what |
 |---|---|
-| `repo/` | this repository (without the separate `audit/` repository), `data/local/` and the reduced GENIE splines in `out/tune-census/` |
+| `repo/` | this repository (without the separate `audit/` repository), `data/local/` when present, and the reduced GENIE splines in `out/tune-census/` |
 | `genie-ref/` | `config/` and `data/evgen/` of the pinned GENIE checkout (360 MB); `GENIE_COMMIT` records the commit |
 | `venv/` | venv on `/cvmfs/sft.cern.ch/lcg/releases/Python/3.12.11-531c6/x86_64-el9-gcc13-opt`, package installed editable with `[test]` |
 | `jax-cache/<cpu>/` | persistent XLA compilation cache, one folder per CPU model and flag set |
@@ -32,7 +33,7 @@ into a fresh venv on EOS takes about 10 minutes; a refresh is quicker.
 On lxplus:
 
 ```bash
-source /eos/user/p/pbarhama/diff-xsec/repo/scripts/lxplus/env.sh
+source /eos/user/${USER:0:1}/$USER/diff-xsec/repo/scripts/lxplus/env.sh
 cd $DIFF_XSEC_HOME/repo
 python scripts/memguard.py --limit-gb 12 -- python scripts/smoke.py
 ```

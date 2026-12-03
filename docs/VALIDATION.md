@@ -95,25 +95,25 @@ For the same correlated carbon-12 antineutrino routes, the public Jacobian, JVP 
 
 The installed momentum-cutoff derivative on these correlated carbon routes also passes. At the stock cutoff of 0.7 GeV the positive-removal law accepts momenta up to 0.30319 GeV on the tested radial rules. Varying the cutoff near stock changes the relative tail normalization. Finite differences recomputed the native-bin probabilities at every radius. The installed slope exceeds the fine native slope by 0.997 ppm for AR23 and its G24 alias and 1.041 ppm for G24_20i_06_22c. Native radial refinement changed the slopes by 0.0214 and 0.0273 ppm of the nominal rate per GeV. The public transfer rule requires the displaced cutoff to stay above the accepted bins. [Native finite differences](../out/h67-correlated-carbon-cutoff-whole-v1/review.json) · [Installed Jacobian, JVP and VJP](../out/h67-installed-route-closeout-v9/review.json)
 
-**2026-11-15 correction and campaign:** [Heading 5 is reopened](PORT_HEADING_STATUS.md) after a native LocalFGM empty-histogram sampler counterexample. **7/22 original headings remain accepted.** Its sealed nonempty-histogram results remain valid in their documented domains. Full headings 6, 7 and 8 are in progress; heading 3 remains deferred for a real EvtLib asset. No new whole-tune qualification is claimed.
+**2026-11-15 correction and campaign:** [Heading 5 is reopened](dev/PORT_HEADING_STATUS.md) after a native LocalFGM empty-histogram sampler counterexample. **7/22 original headings remain accepted.** Its sealed nonempty-histogram results remain valid in their documented domains. Full headings 6, 7 and 8 are in progress; heading 3 remains deferred for a real EvtLib asset. No new whole-tune qualification is claimed.
 
-The in-progress [general NewQEL interface](NUCLEAR_GENERAL_QEL_PORT.md) distinguishes the conditional-success state law from explicit finite spectral histories. The newly identified SF2D retry exhaustion and unprovided-target zero reset are implemented and under qualification. It also preserves the accepted LocalFGM empty-histogram atom. The Pauli-CDF reduction, optional EffectiveSF component quadrature and resumable public operator execution remain under qualification. Complete source measures, support checks and separate value/derivative gates are retained.
+The in-progress [general NewQEL interface](dev/NUCLEAR_GENERAL_QEL_PORT.md) distinguishes the conditional-success state law from explicit finite spectral histories. The newly identified SF2D retry exhaustion and unprovided-target zero reset are implemented and under qualification. It also preserves the accepted LocalFGM empty-histogram atom. The Pauli-CDF reduction, optional EffectiveSF component quadrature and resumable public operator execution remain under qualification. Complete source measures, support checks and separate value/derivative gates are retained.
 
-**2026-11-02 GVLE flavor update:** [Four bounded free-H total profiles](TUNE_GVLE_FLAVORS_PORT.md) are accepted at 5, 20 and 80 MeV (+12, -12, +14, +16). The -14/-16 Default lists contain an IBD channel rejected by their selected native model; those inclusive totals remain unsupported. Full tune qualification remains open.
+**2026-11-02 GVLE flavor update:** [Four bounded free-H total profiles](dev/TUNE_GVLE_FLAVORS_PORT.md) are accepted at 5, 20 and 80 MeV (+12, -12, +14, +16). The -14/-16 Default lists contain an IBD channel rejected by their selected native model; those inclusive totals remain unsupported. Full tune qualification remains open.
 
-**2026-11-01 reviewed campaign update:** [Six bounded component profiles](REVIEWED_CAMPAIGNS_2026_11_01.md) have passed saved-evidence review. Complete tune qualification remains open; the C12 36-control regression and its gates are unchanged. The resumed tranche uses at most two Sol/Luna subagents.
+**2026-11-01 reviewed campaign update:** [Six bounded component profiles](dev/REVIEWED_CAMPAIGNS_2026_11_01.md) have passed saved-evidence review. Complete tune qualification remains open; the C12 36-control regression and its gates are unchanged. The resumed tranche uses at most two Sol/Luna subagents.
 
-The [active execution report](INCLUSIVE_PORT_EXECUTION.md) records shared contracts,
+The [active execution report](dev/INCLUSIVE_PORT_EXECUTION.md) records shared contracts,
 isolated native-oracle pilots and incremental family evidence. Each family's
 domain/receipts govern its qualification; none implies all-tune closure.
-The [common adapter contract](COMPILED_MODELS.md) adds per-component value and
+The [common adapter contract](dev/COMPILED_MODELS.md) adds per-component value and
 derivative refinement checks. Shared-parameter VJP checks occur before consumer
 summation; missing components and incompatible input-bin coordinates fail.
 [Independent review](../audit/full-port-execution-2026-10-31/review-compiled-models/REVIEW.md)
 and [integration evidence](../audit/full-port-execution-2026-10-31/compiled-models/integration.json)
 cover the initial adapters without expanding the family qualification domains.
 
-The [full inclusive-port plan](FULL_GENIE_PORT_PLAN.md) applies this contract
+The [full inclusive-port plan](dev/FULL_GENIE_PORT_PLAN.md) applies this contract
 per model/configuration/probe/target/observable and distinguishes forward,
 gradient, nuclear/projection, native-total and tune-composition qualification.
 New families need declared domains and accuracy budgets before promotion.
@@ -121,9 +121,9 @@ Existing C12 data-scaled thresholds remain unchanged; they are not universal
 tolerances for unrelated observables. Planning/inventory work is not validation.
 
 This document defines physics acceptance work. Completed evidence includes the
-runtime audit, analytic moving-boundary prototype, [C12 QE](QE_C12.md),
-[C12 MEC and QE regression](MEC_C12.md), [elementary RES/DIS](RES_DIS.md), and
-[nuclear RES/DIS plus complete C12 point spectra](NUCLEAR_RES_DIS.md).
+runtime audit, analytic moving-boundary prototype, [C12 QE](dev/QE_C12.md),
+[C12 MEC and QE regression](dev/MEC_C12.md), [elementary RES/DIS](dev/RES_DIS.md), and
+[nuclear RES/DIS plus complete C12 point spectra](dev/NUCLEAR_RES_DIS.md).
 QE/MEC each have 280 native points and three finite bins;
 RES/DIS have 468 native points, 33 control checks at two finite-difference steps,
 physical Wcut integration checks, and numerical derivative checks for all 76
@@ -258,7 +258,7 @@ failed partial outputs rather than starting over by default.
 
 ## Prepared fit checks
 
-The prepared specialization adds kernel/basis value and full RES-parameter gradient checks, direct-versus-prefix spline value/derivative checks, polynomial-clamp rejection, spline endpoint/zero-measure checks and support-domain rejection. Its fit gates each component and scaled derivative against independently refined quadrature in units of released random errors. This does not weaken the general observable acceptance tests. See [FAST_C12_FIT.md](FAST_C12_FIT.md).
+The prepared specialization adds kernel/basis value and full RES-parameter gradient checks, direct-versus-prefix spline value/derivative checks, polynomial-clamp rejection, spline endpoint/zero-measure checks and support-domain rejection. Its fit gates each component and scaled derivative against independently refined quadrature in units of released random errors. This does not weaken the general observable acceptance tests. See [FAST_C12_FIT.md](dev/FAST_C12_FIT.md).
 
 The XML/generic-fit milestone adds tests for consumer-qualified provenance,
 native layer consistency, duplicate declarations, vectors/matrices and direct
@@ -275,7 +275,7 @@ passed the eight affected focused checks. See [the snapshot](../audit/xml-parame
 
 Every comparison panel reports chi-square and labelled degrees of freedom. Under diagonal errors with no priors/active constraints, the current local-linear diagnostic uses `N_g - trace((J J^+)_gg)` so panel dof sum to `N - rank(J)`. Tests cover shared and degenerate controls, group-specific directions, basis changes, fixed/saturated models and invalid inputs. This diagnostic does not establish convergence.
 
-The [expanded XML descent](XML_DESCENT.md) checks every selected derivative at
+The [expanded XML descent](dev/XML_DESCENT.md) checks every selected derivative at
 three initial vectors, every five accepted steps and the endpoint. Both matched
 250-step runs pass refinement and whole-loss finite differences. At active
 bounds, finite differences use an inward second-order stencil; projected
@@ -283,7 +283,7 @@ descent is tested against a constrained quadratic. The plots remove active
 columns for a conditional fixed-active-set dof approximation, retaining the
 unconstrained diagnostic too. This is not exact constrained-fit dof or a p-value.
 
-The [moving-Wcut continuation](MOVING_WCUT_FIT.md) adds local Gaussian primitive
+The [moving-Wcut continuation](dev/MOVING_WCUT_FIT.md) adds local Gaussian primitive
 and boundary tests, spline knot-union integration, low-cut cancellation checks,
 two-level refinement of all eleven derivatives across nine cuts, constrained
 L-BFGS and explicit native cached-join branch handling. Its 28 focused checks
@@ -295,7 +295,7 @@ retained as a failure, with a one-coefficient control comparison, not counted
 as a passing tune validation. At a coupled physical constraint, dof use the
 Jacobian in its tangent space rather than simply dropping individual columns.
 
-The [GENIE-compatible fit](GENIE_COMPATIBLE_FIT.md) adds regression against the
+The [GENIE-compatible fit](dev/GENIE_COMPATIBLE_FIT.md) adds regression against the
 previous native-breaking endpoint, coupled projection/tangent checks, negative
 beta and full-W coverage, arithmetic failures beyond positive mean, and a true
 MEC-knot one-sided derivative test. Its 34 focused tests pass. Native oracle
@@ -305,7 +305,7 @@ checkpoint and endpoint pass independent scanner component comparisons.
 The earlier MEC central-FD failure is preserved, with the same checkpoint
 resumed using explicit interpolation regions. No native library is modified.
 
-The [all-supported-XML run](ALL_XML_FIT.md) checks all 36 scaled derivatives and
+The [all-supported-XML run](dev/ALL_XML_FIT.md) checks all 36 scaled derivatives and
 component values over 250 points at steps 0, 5 and 10. The initial order-12 RES
 check failed and is retained; orders 20/28 pass. Final refinement maxima are
 0.000433/0.000199 random-error units for values/derivatives. All-column feasible
@@ -317,7 +317,7 @@ points. A nonnominal R0 test verifies the direct CommonParam/NUCL override.
 Fifteen final focused tests pass; the audit retains the earlier full-suite test-
 fixture failure and its corrected rerun. No GENIE/scanner source is changed.
 
-The [optimized live run](ALL_XML_OPTIMIZATION.md) passes all 119 tests. Initial
+The [optimized live run](dev/ALL_XML_OPTIMIZATION.md) passes all 119 tests. Initial
 and endpoint feasible finite differences cover every one of the 36 columns at
 three points (maximum 2.31e-7 random-error units). Full-data refinement at steps
 0/5/10 has maximum value/gradient differences 0.000600/0.001957 (limit 0.02).
@@ -329,7 +329,7 @@ Timing receipts identify 250 fresh computed points per accepted gradient;
 cached replay is excluded from the reported physics timing. Actual PDF renders
 of all three comparison figures were inspected, including per-panel chi2/dof.
 
-The [local structural continuation](LOCAL_STRUCTURAL_OPTIMIZATION.md) passes
+The [local structural continuation](dev/LOCAL_STRUCTURAL_OPTIMIZATION.md) passes
 175 tests. All 36 finite-difference columns and three feasible directions pass
 at three points initially and at both ten-step endpoints. Maximum finite-
 difference/directional errors are 2.31e-7/9.26e-10 random-error units. Full 250-
@@ -347,7 +347,7 @@ not used for the reported fits. All 36 controls and native constraints remain
 intact; GENIE/scanner sources are unchanged.
 
 
-The [direct/optimizer continuation](DIRECT_OPTIMIZER_ROUND2.md) passes 226 tests.
+The [direct/optimizer continuation](dev/DIRECT_OPTIMIZER_ROUND2.md) passes 226 tests.
 The first profiled fit is explicitly unpromoted: an independent stronger DIS
 reference found a 0.0216847-sigma PDF-floor derivative discrepancy, exceeding
 0.02 although the original paired refinement passed. Its replacement uses
@@ -363,7 +363,7 @@ strong check, original trial and corrected test fixtures. Five final PDF
 renders retain chi2/dof and were inspected. Source and native runtime identities
 remain locked; no GENIE/scanner changes are made.
 
-The [longer Gauss–Newton fit](LONG_GAUSS_NEWTON.md) retains the unchanged
+The [longer Gauss–Newton fit](dev/LONG_GAUSS_NEWTON.md) retains the unchanged
 0.02-random-error-unit value/column and 5% whole-gradient gates. Original-rule
 step-15 refinement fails at 5.306%; stronger stages are requalified at their
 actual starting vectors. The final all-250-point stronger reference passes with
@@ -390,7 +390,7 @@ renders were inspected, retaining per-panel chi2/dof and the local-linear,
 active-constraint qualification. The final chi2=528.8371 is budget-limited and
 still improving; no convergence or statistical goodness-of-fit claim is made.
 
-The [third performance pass](PERFORMANCE_ROUND3.md) passes all 241 tests.
+The [third performance pass](dev/PERFORMANCE_ROUND3.md) passes all 241 tests.
 At identical late-fit quadrature, all-250 component values/36 scaled-coordinate
 columns match the preserved implementation within 8.26e-15/1.89e-14 error units;
 whole-gradient relative error is 1.36e-13. Matched ten-step histories agree
@@ -422,7 +422,7 @@ parity, physical-zero pruning, logarithmic-coordinate and nonzero Wcut-flux test
 The cheaper continuous-gradient experiment is separately identified: its fine
 physical-gradient comparison passes, but four coarse self-FD columns fail.
 Those failures are retained and prevent selection; production uses full discrete
-AD. [PERFORMANCE_ROUND4.md](PERFORMANCE_ROUND4.md) and its audit contain numerical
+AD. [PERFORMANCE_ROUND4.md](dev/PERFORMANCE_ROUND4.md) and its audit contain numerical
 settings, matched timing/fit receipts, raw/profile directions and native checks.
 No baseline check or GENIE constraint is relaxed.
 
@@ -452,61 +452,61 @@ within 1.11e-5. Full-Jacobian recombination is within 9.81e-15. Native KNO passe
 4,956 samples; both observed native cap prescriptions agree on 4,986 samples.
 Three scanner endpoint RES/DIS differences are at most 0.00960%/0.00307%.
 No gate or native compatibility constraint changes. See
-[PERFORMANCE_ROUND5.md](PERFORMANCE_ROUND5.md) and its audit for the receipts.
+[PERFORMANCE_ROUND5.md](dev/PERFORMANCE_ROUND5.md) and its audit for the receipts.
 
 All 253 tests pass. Five PDF renders were inspected, retaining conditional local
 chi2/dof diagnostics. Nominal plot values agree with the same-rule baseline
 within 7.13e-15 error units; timed active-node counts are identical.
 
 General QPM/BY structure functions and direct QPM/Aivazis densities are
-independently reviewed; see [DIS densities](GENERAL_DIS_CROSS_SECTIONS.md).
+independently reviewed; see [DIS densities](dev/GENERAL_DIS_CROSS_SECTIONS.md).
 All represented XML controls, PDF aliases, off-shell masses and standalone
-execution have bounded evidence. [Two CC finite bins](GENERAL_DIS_INTEGRALS.md)
+execution have bounded evidence. [Two CC finite bins](dev/GENERAL_DIS_INTEGRALS.md)
 also pass native-node, derivative and refinement checks. Broader full-support profiles, nuclear folds and tune closure remain active work. The original
 C12 implementation and its 36 controls are unchanged.
 
-The latest bounded additions include [live nuclear histogram quadrature](NUCLEAR_HISTOGRAM_QUADRATURE.md),
-[empirical MEC shape](EMPIRICAL_MEC_PORT.md), and MK angular/massless-current
-profiles in the [weak resonance report](WEAK_RES_PORT.md). Fixed-radius nuclear
+The latest bounded additions include [live nuclear histogram quadrature](dev/NUCLEAR_HISTOGRAM_QUADRATURE.md),
+[empirical MEC shape](dev/EMPIRICAL_MEC_PORT.md), and MK angular/massless-current
+profiles in the [weak resonance report](dev/WEAK_RES_PORT.md). Fixed-radius nuclear
 folds, empirical rate closure, MK full integrals and general DIS/AGKY/KNO
 qualification are active. Native DIS total-integrator failures remain separate
 from the pure integral's refinement. No full tune is qualified.
 
-The latest bounded qualifications add the [full-support CC DIS profile](GENERAL_DIS_FULL_INTEGRALS.md),
-[empirical weak MEC reweighting](EMPIRICAL_MEC_REWEIGHT_PORT.md), MK outgoing-lepton
-point projection, and [separately checked CEvNS integrals](CEVNS_INTEGRALS_PORT.md).
+The latest bounded qualifications add the [full-support CC DIS profile](dev/GENERAL_DIS_FULL_INTEGRALS.md),
+[empirical weak MEC reweighting](dev/EMPIRICAL_MEC_REWEIGHT_PORT.md), MK outgoing-lepton
+point projection, and [separately checked CEvNS integrals](dev/CEVNS_INTEGRALS_PORT.md).
 Native adaptive DIS totals, other profiles, nuclear folds and full-tune closure
 retain their separate open status.
 
-The [general DIS outgoing-lepton point projection](GENERAL_DIS_PROJECTION.md)
+The [general DIS outgoing-lepton point projection](dev/GENERAL_DIS_PROJECTION.md)
 now has120 native points, complete represented XML evidence and isolated execution.
-[Normal empirical NC MEC](EMPIRICAL_MEC_NC_PORT.md) is qualified with its
+[Normal empirical NC MEC](dev/EMPIRICAL_MEC_NC_PORT.md) is qualified with its
 selected nuclear Ahrens/QELXSec child and all10 XML controls. Empirical reweight
 panel repairs preserve accepted nominal values; the reproduced near-root numerical
-derivative case remains explicitly unqualified. The [DIS integration report](GENERAL_DIS_FULL_INTEGRALS.md)
+derivative case remains explicitly unqualified. The [DIS integration report](dev/GENERAL_DIS_FULL_INTEGRALS.md)
 records an exact-duplicate-cut derivative repair and its old-native-evidence bridge;
 full NC/EM acceptance remains pending. No full tune is qualified.
 
-The [portable LHAPDF grid profile](LHAGRID_PORT.md) now has37,240 native values,
+The [portable LHAPDF grid profile](dev/LHAGRID_PORT.md) now has37,240 native values,
 four regular-coordinate derivative stencils, eight focused tests and four isolated
 eager/JIT/JVP/VJP cases. It covers the exact external cteq6 member0 single-Q-subgrid
 logcubic/ForcePositive1 profile in-grid. HEDIS and full high-energy tune closure
 remain separate work.
 
-[General AGKY and KNO](GENERAL_AGKY_KNO.md) now have a sealed bounded package:
+[General AGKY and KNO](dev/GENERAL_AGKY_KNO.md) now have a sealed bounded package:
 all37 AGKY,66 uncached-KNO and39 cached-factor XML controls, finite-W histogram
 integrals, source/status bridges and38 isolated cases. The seal verifies733 native
 configurations and679,298 rows. Cached cross-section integrals and full tune
 composition remain open.
 
-[Full-support DIS NC and EM profiles](GENERAL_DIS_FULL_INTEGRALS.md) now pass
+[Full-support DIS NC and EM profiles](dev/GENERAL_DIS_FULL_INTEGRALS.md) now pass
 all27 XML coordinates at two derivative steps, independent refinement and isolated
 execution. Each seal verifies112 native receipts and runtime/configuration identity;
 large scientific caches remain local with versioned payload hashes. The exact
 E10 C12/proton, SF/PDF-floor0.91/0.86 profiles do not qualify default-floor tunes,
 native adaptive Integral results or nuclear folds.
 
-[Bardin radiative inverse muon decay](BARDIN_IMD_PORT.md) now has sealed
+[Bardin radiative inverse muon decay](dev/BARDIN_IMD_PORT.md) now has sealed
 converged and native-QK31 integral profiles: six fixtures and 36 kinematic finite
 differences per profile, plus 18 isolated cases. The native-QK31 density matches
 1,296 native points. The broad converged-profile boundary discrepancy and the
@@ -514,59 +514,59 @@ limited scalar native-adaptive comparison remain explicit; complete tune closure
 is still open.
 
 The latest bounded nuclear QE, stationary nuclear RES, MK-bin and diffraction
-seals are indexed in [the execution report](INCLUSIVE_PORT_EXECUTION.md). They add distinct value/derivative/operator evidence;
+seals are indexed in [the execution report](dev/INCLUSIVE_PORT_EXECUTION.md). They add distinct value/derivative/operator evidence;
 state averages and complete-tune qualification remain separate gates.
 
-[The narrow cached-KNO integral](GENERAL_AGKY_KNO.md) now has its own all66-XML seal, native
+[The narrow cached-KNO integral](dev/GENERAL_AGKY_KNO.md) now has its own all66-XML seal, native
 value/derivative refinement and isolated execution checks. Broader bins, full
 totals and tune/nuclear composition remain separate work.
 
-[HEDIS LO density](HEDIS_PORT.md) now has a bounded all17-XML continuous-profile seal,
+[HEDIS LO density](dev/HEDIS_PORT.md) now has a bounded all17-XML continuous-profile seal,
 six discrete value profiles and four isolated operator cases. The ledger also
 indexes stationary nuclear RS/BRS integrals and separate muon/tau diffraction
 totals. HEDIS integrals/NLO and complete-tune closure remain open.
 
-[Flux and target-number mixtures](FLUX_MIXTURE_OBSERVABLES.md) now have a reusable observable interface with live normalization, explicit units, unweighted required-child checks and a bounded H/C NuElectron native/analytic derivative certificate. CompiledSum mixtures, moving energy thresholds and complete tune qualification remain open.
+[Flux and target-number mixtures](dev/FLUX_MIXTURE_OBSERVABLES.md) now have a reusable observable interface with live normalization, explicit units, unweighted required-child checks and a bounded H/C NuElectron native/analytic derivative certificate. CompiledSum mixtures, moving energy thresholds and complete tune qualification remain open.
 
-[Ordinary dark-DIS finite bins](DARK_DIS_INTEGRALS_PORT.md) now have two independently reviewed stationary C12 selected-hit profiles: all28XML coordinates,112two-step checks,12/20rule refinement and isolated operators pass. Full totals, nuclear motion and complete tune qualification remain open.
+[Ordinary dark-DIS finite bins](dev/DARK_DIS_INTEGRALS_PORT.md) now have two independently reviewed stationary C12 selected-hit profiles: all28XML coordinates,112two-step checks,12/20rule refinement and isolated operators pass. Full totals, nuclear motion and complete tune qualification remain open.
 
-[Full-support coherent-photon projection](PHOTON_COHERENT_INTEGRALS.md) is independently accepted for C12,+14 at100TeV: value/log-energy derivative refinement,516096native density rows,two derivative steps and isolated operators pass. This qualifies the deterministic full-support density projection; owning native Integral and full tunes remain separate.
+[Full-support coherent-photon projection](dev/PHOTON_COHERENT_INTEGRALS.md) is independently accepted for C12,+14 at100TeV: value/log-energy derivative refinement,516096native density rows,two derivative steps and isolated operators pass. This qualifies the deterministic full-support density projection; owning native Integral and full tunes remain separate.
 
-The [general named SuSAv2 QE compiled adapter](COMPILED_SUSAV2_QE.md) is independently accepted for the saved C12/Ar40 point/bin profiles. Ten isolated operator profiles, three direct-value checks and38sealed native derivative comparisons pass with no native resampling. Numerical availability remains separate from native qualification; Default, general geometry and owning totals remain unqualified.
+The [general named SuSAv2 QE compiled adapter](dev/COMPILED_SUSAV2_QE.md) is independently accepted for the saved C12/Ar40 point/bin profiles. Ten isolated operator profiles, three direct-value checks and38sealed native derivative comparisons pass with no native resampling. Numerical availability remains separate from native qualification; Default, general geometry and owning totals remain unqualified.
 
-[Explicit component-sum flux observables](COMPONENT_FLUX_MIXTURES.md) now preserve every required channel before weights and sums. The bounded GVLE Default anti-nue H1 native-total flux profile passes all7XML and4experimental derivatives,29native configurations and5guarded operator modes; normalized single-target abundance cancels exactly. Moving energy thresholds and complete tune qualification remain open.
+[Explicit component-sum flux observables](dev/COMPONENT_FLUX_MIXTURES.md) now preserve every required channel before weights and sums. The bounded GVLE Default anti-nue H1 native-total flux profile passes all7XML and4experimental derivatives,29native configurations and5guarded operator modes; normalized single-target abundance cancels exactly. Moving energy thresholds and complete tune qualification remain open.
 
-The [baseline SuSAv2 MEC compiled adapter](COMPILED_MEC.md) is independently accepted for five saved point/bin profiles, with 20 tests and 54 two-step native derivative comparisons. No native science was repeated. Weak profiles require the explicit diagnostic tensor; the original weak asset, optional W maps, owning totals and full tunes remain unqualified.
+The [baseline SuSAv2 MEC compiled adapter](dev/COMPILED_MEC.md) is independently accepted for five saved point/bin profiles, with 20 tests and 54 two-step native derivative comparisons. No native science was repeated. Weak profiles require the explicit diagnostic tensor; the original weak asset, optional W maps, owning totals and full tunes remain unqualified.
 
-The opt-in [checked component sum](CHECKED_COMPONENT_SUMS.md) preserves actual child value and gradient statuses, including failures that a finite raw kernel could conceal. Twenty-five tests and the saved 59-energy GVLE H1 recipe pass; public values and operators remain bitwise identical on the valid recipe. This adds no physics or tune qualification. Legacy composition remains unchanged.
+The opt-in [checked component sum](dev/CHECKED_COMPONENT_SUMS.md) preserves actual child value and gradient statuses, including failures that a finite raw kernel could conceal. Twenty-five tests and the saved 59-energy GVLE H1 recipe pass; public values and operators remain bitwise identical on the valid recipe. This adds no physics or tune qualification. Legacy composition remains unchanged.
 
-The [full-support single-kaon reaction sum](STRANGE_KAON_REACTION_INTEGRALS.md) is independently accepted at C12, positive muon neutrino and E=2 GeV: NN, NP and PP are complete and disjoint for this selected process list. The sum is 1.209859172262931e-12 GeV^-2 per nucleus; all six XML derivatives, all-axis refinement and saved additive direct/JIT/Jacobian/JVP/VJP evidence pass. Actual child statuses/errors are preserved. This adds 98 native configurations to the unchanged accepted NN evidence; owning stochastic Integral, wider profiles and full tunes remain unqualified.
+The [full-support single-kaon reaction sum](dev/STRANGE_KAON_REACTION_INTEGRALS.md) is independently accepted at C12, positive muon neutrino and E=2 GeV: NN, NP and PP are complete and disjoint for this selected process list. The sum is 1.209859172262931e-12 GeV^-2 per nucleus; all six XML derivatives, all-axis refinement and saved additive direct/JIT/Jacobian/JVP/VJP evidence pass. Actual child statuses/errors are preserved. This adds 98 native configurations to the unchanged accepted NN evidence; owning stochastic Integral, wider profiles and full tunes remain unqualified.
 
-The [named SuSAv2 QE default-domain projection](SUSAV2_DEFAULT_DOMAIN.md) is independently accepted for Ar40 electrons at E=1 GeV: required proton/neutron contributions sum to 0.2732278122998032 GeV^-2 per nucleus. All 28 two-step native species-coordinate checks, ten isolated modes and independent full-domain measure reconstruction pass. The seventh XML coordinate, NSV-Q3Max=2 GeV, is locally inactive. Original tensors, source scaling and cut semantics are preserved; algorithm Default construction, stochastic owning Integral and full tunes remain separate.
+The [named SuSAv2 QE default-domain projection](dev/SUSAV2_DEFAULT_DOMAIN.md) is independently accepted for Ar40 electrons at E=1 GeV: required proton/neutron contributions sum to 0.2732278122998032 GeV^-2 per nucleus. All 28 two-step native species-coordinate checks, ten isolated modes and independent full-domain measure reconstruction pass. The seventh XML coordinate, NSV-Q3Max=2 GeV, is locally inactive. Original tensors, source scaling and cut semantics are preserved; algorithm Default construction, stochastic owning Integral and full tunes remain separate.
 
-The [complete matched nuclear QE radial value](NUCLEAR_QEL_RADIAL_PORT.md) is independently accepted for the explicit C12 muon-neutrino E=0.8 GeV fixture: all 1,564 radial nodes pass, with native/pure relative difference 1.45e-10. Separate full p64 and r8 pure refinements change the result by 2.95e-8 and 6.00e-10. Remaining angular-axis refinement, nuclear XML/FF gradients, owning Integral and full tunes are not promoted.
+The [complete matched nuclear QE radial value](dev/NUCLEAR_QEL_RADIAL_PORT.md) is independently accepted for the explicit C12 muon-neutrino E=0.8 GeV fixture: all 1,564 radial nodes pass, with native/pure relative difference 1.45e-10. Separate full p64 and r8 pure refinements change the result by 2.95e-8 and 6.00e-10. Remaining angular-axis refinement, nuclear XML/FF gradients, owning Integral and full tunes are not promoted.
 
-The [SuSAv2 MEC EM default-domain projection](SUSAV2_MEC_DEFAULT_DOMAIN.md) is independently accepted for Ar40 electrons at E=1 GeV: one inclusive response gives 0.043042090915534056 GeV^-2 per nucleus. All 14 native two-step XML checks, five isolated modes, independent guard-area and 64,897,458-row arithmetic checks pass. The original EM asset and native target scaling are preserved without pair duplication. Optional profiles, original weak-reader failure, stochastic owning Integral and full tunes remain separate.
+The [SuSAv2 MEC EM default-domain projection](dev/SUSAV2_MEC_DEFAULT_DOMAIN.md) is independently accepted for Ar40 electrons at E=1 GeV: one inclusive response gives 0.043042090915534056 GeV^-2 per nucleus. All 14 native two-step XML checks, five isolated modes, independent guard-area and 64,897,458-row arithmetic checks pass. The original EM asset and native target scaling are preserved without pair duplication. Optional profiles, original weak-reader failure, stochastic owning Integral and full tunes remain separate.
 
-The [bounded nuclear QE R0 derivative](NUCLEAR_QEL_R0_BOUNDARY.md) now passes for the separate active-cutoff R0=.7 fm C12 fixture. Full live-rule AD agrees with an independently reconstructed native boundary reference to 1.94e-7 relative. This uses the source-derived normalized-boundary identity, with the native radial expectation and exact endpoint; nominal R0=1.4 relative tail accuracy, generic nuclear gradients, joint five-axis convergence and full tunes remain unqualified.
+The [bounded nuclear QE R0 derivative](dev/NUCLEAR_QEL_R0_BOUNDARY.md) now passes for the separate active-cutoff R0=.7 fm C12 fixture. Full live-rule AD agrees with an independently reconstructed native boundary reference to 1.94e-7 relative. This uses the source-derived normalized-boundary identity, with the native radial expectation and exact endpoint; nominal R0=1.4 relative tail accuracy, generic nuclear gradients, joint five-axis convergence and full tunes remain unqualified.
 
-The [complete-support coherent AR total](COHERENT_AR_FULL_TOTAL_ACCEPTANCE.md) is independently accepted at C12, +14 NC, E=1 GeV: all 4,032 outgoing nodes, three value/energy-derivative refinements, two complete native energy stencils and 30 isolated panel operators pass. The native total is 1.002230793773668e-12 GeV^-2 per nucleus. This selected scalar-energy certificate has zero active owning physics XML controls; general constant-tree derivatives, native COHXSecAR Integral and full tunes remain unqualified.
+The [complete-support coherent AR total](dev/COHERENT_AR_FULL_TOTAL_ACCEPTANCE.md) is independently accepted at C12, +14 NC, E=1 GeV: all 4,032 outgoing nodes, three value/energy-derivative refinements, two complete native energy stencils and 30 isolated panel operators pass. The native total is 1.002230793773668e-12 GeV^-2 per nucleus. This selected scalar-energy certificate has zero active owning physics XML controls; general constant-tree derivatives, native COHXSecAR Integral and full tunes remain unqualified.
 
-The [compiled full-domain QE/MEC subset](COMPILED_TENSOR_TOTALS.md) is independently accepted for Ar40 electron EM at 1 GeV: three required rows, eight shared/owning XML coordinates, 20 actual isolated operators and 42 focused tests. Raw gradient qualification is retained; this subset does not qualify a complete tune or the stochastic owning Integral.
+The [compiled full-domain QE/MEC subset](dev/COMPILED_TENSOR_TOTALS.md) is independently accepted for Ar40 electron EM at 1 GeV: three required rows, eight shared/owning XML coordinates, 20 actual isolated operators and 42 focused tests. Raw gradient qualification is retained; this subset does not qualify a complete tune or the stochastic owning Integral.
 
-The [complete nuclear QE angular value refinement](NUCLEAR_QEL_RADIAL_ANGULAR.md) is independently accepted over all1564 radii at fixed r4/p32. The orientation/transfer/azimuth rule doubles to32/64/48; the complete value changes by 1.16e-12 relative. Joint finest-rule convergence and integrated gradient/tune qualification remain separate.
+The [complete nuclear QE angular value refinement](dev/NUCLEAR_QEL_RADIAL_ANGULAR.md) is independently accepted over all1564 radii at fixed r4/p32. The orientation/transfer/azimuth rule doubles to32/64/48; the complete value changes by 1.16e-12 relative. Joint finest-rule convergence and integrated gradient/tune qualification remain separate.
 
-The [bounded nuclear-control pilots](NUCLEAR_QEL_BOUNDED_CONTROLS.md) are complete: two full radial measure rules and five conditional derivative cases. The coarse r4 normalization derivative misses its gate, while r8 passes; complete folded nuclear gradients and moving-interface terms remain unqualified. Measured warm cost is 19.55 seconds per conditional radius.
+The [bounded nuclear-control pilots](dev/NUCLEAR_QEL_BOUNDED_CONTROLS.md) are complete: two full radial measure rules and five conditional derivative cases. The coarse r4 normalization derivative misses its gate, while r8 passes; complete folded nuclear gradients and moving-interface terms remain unqualified. Measured warm cost is 19.55 seconds per conditional radius.
 
-The [nominal R0 continuous-boundary reference](NUCLEAR_QEL_R0_NOMINAL_REFERENCE.md) is independently accepted at 1.85e-7 relative to the native-derived composition. The literal finite-rule r4/r8 AD limitations remain, both one-ulp geometry conventions are explicit, and no production derivative or full-tune qualification changed.
+The [nominal R0 continuous-boundary reference](dev/NUCLEAR_QEL_R0_NOMINAL_REFERENCE.md) is independently accepted at 1.85e-7 relative to the native-derived composition. The literal finite-rule r4/r8 AD limitations remain, both one-ulp geometry conventions are explicit, and no production derivative or full-tune qualification changed.
 
-The [dark-DIS owning-state value pilot](DARK_DIS_OWNING_VALUE_PILOT.md) matches native and pure kernels over 13416 full-support nodes for one selected C12 u-valence row. Order2 to 4 changes the total by 0.2338%, so convergence, the 16-row sum, gradients and full tunes remain open.
+The [dark-DIS owning-state value pilot](dev/DARK_DIS_OWNING_VALUE_PILOT.md) matches native and pure kernels over 13416 full-support nodes for one selected C12 u-valence row. Order2 to 4 changes the total by 0.2338%, so convergence, the 16-row sum, gradients and full tunes remain open.
 
-The [nuclear QE derivative campaigns](NUCLEAR_QEL_FF_ANCHOR.md) now include complete 42-coordinate momentum (B), angular (D) and radial (C64) refinements for the retained C12 fixture. All three individual gates pass. The [SRC/cutoff anchor](NUCLEAR_QEL_BOUNDED_CONTROLS.md) is complete at its base rule. Joint finest-rule convergence, generic nuclear-control refinements, native fullfold derivatives and full tunes remain open. The [four-campaign checkpoint](../audit/continuous-campaign-2026-11-02/four-campaign-completion-review/REPORT.md) is complete. The subsequent [single p64 removal diagnostic](../audit/continuous-campaign-2026-11-02/radial-M1-qphi-p64-execution-review/REPORT.md) also completed: the scaled momentum derivative gap remains 7.55986e-6 against a 1e-7 gate after q/phi refinement. The subsequent [response attribution](../audit/continuous-campaign-2026-11-02/radial-removal-attribution-review/REPORT.md) completed in 135.6 active seconds and localized the gap to explicit removal response below the fixed q0/Pauli join; the larger upper node/weight changes cancel. The subsequent [support-aligned tranche](../audit/continuous-campaign-2026-11-09/removal-support-tranche/REPORT.md) identifies that feature and passes all 24 cases: dense/nearby momentum refinement and dense two-step removal/radius finite differences. The dense scaled removal gap falls to 1.97e-12. The opt-in split preserves default behavior; full radial/native derivative and tune qualification remain open.
+The [nuclear QE derivative campaigns](dev/NUCLEAR_QEL_FF_ANCHOR.md) now include complete 42-coordinate momentum (B), angular (D) and radial (C64) refinements for the retained C12 fixture. All three individual gates pass. The [SRC/cutoff anchor](dev/NUCLEAR_QEL_BOUNDED_CONTROLS.md) is complete at its base rule. Joint finest-rule convergence, generic nuclear-control refinements, native fullfold derivatives and full tunes remain open. The [four-campaign checkpoint](../audit/continuous-campaign-2026-11-02/four-campaign-completion-review/REPORT.md) is complete. The subsequent [single p64 removal diagnostic](../audit/continuous-campaign-2026-11-02/radial-M1-qphi-p64-execution-review/REPORT.md) also completed: the scaled momentum derivative gap remains 7.55986e-6 against a 1e-7 gate after q/phi refinement. The subsequent [response attribution](../audit/continuous-campaign-2026-11-02/radial-removal-attribution-review/REPORT.md) completed in 135.6 active seconds and localized the gap to explicit removal response below the fixed q0/Pauli join; the larger upper node/weight changes cancel. The subsequent [support-aligned tranche](../audit/continuous-campaign-2026-11-09/removal-support-tranche/REPORT.md) identifies that feature and passes all 24 cases: dense/nearby momentum refinement and dense two-step removal/radius finite differences. The dense scaled removal gap falls to 1.97e-12. The opt-in split preserves default behavior; full radial/native derivative and tune qualification remain open.
 
-The [bounded nuclear forward-AD pilot](NUCLEAR_QEL_BOUNDED_CONTROLS.md#forward-differentiation-cost-pilot) matches the saved five-column reverse derivatives at two radii, with measured cost and raw markers retained. Three additional join-region bridges and full folded gradient/refinement work remain separate.
+The [bounded nuclear forward-AD pilot](dev/NUCLEAR_QEL_BOUNDED_CONTROLS.md#forward-differentiation-cost-pilot) matches the saved five-column reverse derivatives at two radii, with measured cost and raw markers retained. Three additional join-region bridges and full folded gradient/refinement work remain separate.
 
-The [selected dark-DIS value refinement](DARK_DIS_VALUE_REFINEMENT.md) now passes both empirical axis gates at q12/x12. The explicitly overlaid profile remains separate from native default XML aliases; gradients, the full channel sum and owning Integral/tune qualification remain open.
+The [selected dark-DIS value refinement](dev/DARK_DIS_VALUE_REFINEMENT.md) now passes both empirical axis gates at q12/x12. The explicitly overlaid profile remains separate from native default XML aliases; gradients, the full channel sum and owning Integral/tune qualification remain open.
 
 The subsequent [momentum measure diagnosis](../audit/continuous-campaign-2026-11-02/radial-momentum-source-review/REPORT.md)
 passes p32/p64 piecewise moments and removal tangents through degree 63 in
@@ -575,7 +575,7 @@ gap remained unresolved at that checkpoint; the two-order response/transport
 decomposition has since completed as described above. No nuclear-gradient or
 tune qualification changes.
 
-The [compiled free CCQE adapter](COMPILED_FREE_CCQE.md) now exposes the full COM density, transformed Q² density and explicit support-split total with all 42 XML coordinates and selected/full Jacobian/JVP/VJP. Ten focused tests, 14 existing-adapter regressions and three guarded standalone profiles pass. Saved native evidence is reused with checked source/cache identities; no native calculation was repeated. The unsplit native owning Integral, nuclear folds and complete tunes remain separate obligations.
+The [compiled free CCQE adapter](dev/COMPILED_FREE_CCQE.md) now exposes the full COM density, transformed Q² density and explicit support-split total with all 42 XML coordinates and selected/full Jacobian/JVP/VJP. Ten focused tests, 14 existing-adapter regressions and three guarded standalone profiles pass. Saved native evidence is reused with checked source/cache identities; no native calculation was repeated. The unsplit native owning Integral, nuclear folds and complete tunes remain separate obligations.
 
 The [selected dark-DIS Cut21 follow-up](../audit/continuous-campaign-2026-11-09/parallel-tranche/dark-cut21/REPORT.md) closes the fixed-profile PDF/clipping regularity proof and independent x refinement, with two native finite-difference steps across 386,880 owning-density rows. This qualifies the selected continuous-density derivative at the explicit overlay28 point. Raw finite-rule gradient status remains 7; the old coincident-cut finite rule, full28 operator, default26 map, full16-row sum and native adaptive total are not promoted.
 
@@ -583,16 +583,16 @@ The [30-case prejoin-radius continuation](../audit/continuous-campaign-2026-11-0
 
 ### Outgoing CCQE and two family adapters
 
-The [free CCQE outgoing extension](FREE_CCQE_OUTGOING.md) supplies the energy
+The [free CCQE outgoing extension](dev/FREE_CCQE_OUTGOING.md) supplies the energy
 spectrum and finite energy/angle integrals, including both massive-tau branches.
 Eighteen native finite-bin values and 336 two-step XML derivative comparisons
 pass in the declared profiles; all 42 selected/full operators are exposed.
 
-The [ordinary DIS adapter](COMPILED_DIS.md) supplies checked QPM/Aivazis direct
+The [ordinary DIS adapter](dev/COMPILED_DIS.md) supplies checked QPM/Aivazis direct
 and stationary outgoing densities, with explicit consumer/PDF aliases. Its 169
 reference rows and 4,326 saved derivative comparisons pass. Explicit hit-quark
 profiles are rejected until their activity masks are qualified. The
-[non-FM Berger–Sehgal adapter](COMPILED_COHERENT_BS.md) supplies checked densities
+[non-FM Berger–Sehgal adapter](dev/COMPILED_COHERENT_BS.md) supplies checked densities
 and support-split totals for both pion responses:264 density rows and four
 C12 total profiles pass with 1,372 active saved derivative comparisons.
 
@@ -603,15 +603,15 @@ four bounded GVLE profiles and zero globally qualified tunes are preserved.
 
 ### Checked DIS, original coherent-pion and diffraction integrals
 
-The [DIS integral adapters](COMPILED_DIS_INTEGRALS.md) expose two finite-bin and
+The [DIS integral adapters](dev/COMPILED_DIS_INTEGRALS.md) expose two finite-bin and
 three fresh-total-density C12/proton anchors with checked full/selected operators.
 All 182 saved native derivative comparisons pass; the QPM bin's native derivative
 evidence covers seven of its 21 active columns. Off-anchor estimates remain
 unqualified. These totals are distinct from native adaptive Integral.
 
-The [original Rein–Sehgal adapter](COMPILED_COHERENT_RS.md) covers checked xy
+The [original Rein–Sehgal adapter](dev/COMPILED_COHERENT_RS.md) covers checked xy
 densities and three deterministic total profiles, with 192 native density rows
-and 36 XML derivative comparisons. The [Rein diffraction adapter](COMPILED_DIFFRACTIVE.md)
+and 36 XML derivative comparisons. The [Rein diffraction adapter](dev/COMPILED_DIFFRACTIVE.md)
 adds current-state densities and five total profiles, including tau and independent
 phase/integrator caps: 192 point rows and 334 derivative comparisons pass.
 All scientific comparisons reuse verified evidence and unchanged physics kernels.
@@ -624,9 +624,9 @@ preserved; global nominal/full-XML tune counts remain zero.
 
 ## Remaining family interfaces (2026-11-09)
 
-The checked common interface now includes [massless HEDIS](COMPILED_HEDIS.md),
-[single-kaon production](COMPILED_STRANGE_KAON.md), and
-[Patton CEvNS](COMPILED_CEVNS.md). HEDIS keeps exact LO/NLO channel
+The checked common interface now includes [massless HEDIS](dev/COMPILED_HEDIS.md),
+[single-kaon production](dev/COMPILED_STRANGE_KAON.md), and
+[Patton CEvNS](dev/COMPILED_CEVNS.md). HEDIS keeps exact LO/NLO channel
 anchors and explicit external PDF identities; its 17 XML coordinates are
 separate from the five finite-bin kinematic coordinates. Single-kaon totals
 retain the three required reactions and explicit shared XML bindings. CEvNS
@@ -642,13 +642,13 @@ tunes remain unchanged.
 
 ## Weak resonance, photon and dark-electron interfaces (2026-11-09)
 
-[Weak resonance](COMPILED_WEAK_RES.md) now has 17 exact RS/BRS
+[Weak resonance](dev/COMPILED_WEAK_RES.md) now has 17 exact RS/BRS
 free-hit density and deterministic-total profiles. Fifteen profiles retain native
 XML stencils; the two tau densities retain native values and standalone AD.
-[Photon interfaces](COMPILED_PHOTON.md) cover PhotonRES densities and
+[Photon interfaces](dev/COMPILED_PHOTON.md) cover PhotonRES densities and
 two finite bins, plus PhotonCOH densities and one bounded C12 complete-support
 projection. PhotonCOH has no owning XML coordinates.
-[Dark-electron interfaces](COMPILED_DARK_ELECTRON.md) expose both velocity
+[Dark-electron interfaces](dev/COMPILED_DARK_ELECTRON.md) expose both velocity
 modes, signed densities, finite/native-YLim projections and fresh totals, keeping
 the native distinction between incoming free-electron bits and total-provider Z.
 
@@ -662,12 +662,12 @@ profiles and zero globally qualified nominal/full-XML tunes are unchanged.
 
 ## MK and dark-sector common interfaces (2026-11-09)
 
-The [free MK interface](COMPILED_RES_MK.md) exposes four density/projection
+The [free MK interface](dev/COMPILED_RES_MK.md) exposes four density/projection
 observables at 15 exact regular profiles, with 29 represented XML coordinates.
-The [ordinary dark-DIS interface](COMPILED_DARK_DIS.md) exposes densities
+The [ordinary dark-DIS interface](dev/COMPILED_DARK_DIS.md) exposes densities
 and two retained selected-hit W/Q² bins. Its nominal full-bin selection reports
 the Cut21 panel tie; maximal regular subsets remain available.
-The [dark-neutrino interface](COMPILED_DARK_NEUTRINO.md) exposes explicitly
+The [dark-neutrino interface](dev/COMPILED_DARK_NEUTRINO.md) exposes explicitly
 shared-mass densities and ordinary finite/full-range integrals with all eight
 XML coordinates represented. Literal native Default totals stay separate.
 
@@ -681,9 +681,9 @@ nominal/full-XML tunes are unchanged.
 
 ## Checked dark-elastic, Pais and Bardin interfaces (2026-11-09)
 
-The common compiler now binds [free Ahrens dark elastic](COMPILED_DARK_ELASTIC.md),
-[stationary Pais strange QE](COMPILED_STRANGE_PAIS.md), and
-[Bardin radiative IMD](COMPILED_BARDIN.md). Their bounded evidence includes
+The common compiler now binds [free Ahrens dark elastic](dev/COMPILED_DARK_ELASTIC.md),
+[stationary Pais strange QE](dev/COMPILED_STRANGE_PAIS.md), and
+[Bardin radiative IMD](dev/COMPILED_BARDIN.md). Their bounded evidence includes
 2,921 density rows, 12 ordinary integrals and 1,672 native XML derivative
 comparisons. The final nine-file integration suite passed 82 tests without
 skips. Bardin owns no continuous physics XML; its empty XML operators confer
@@ -699,24 +699,24 @@ four bounded GVLE profiles and zero global nominal/full-XML tunes are unchanged.
 
 ## Original headings 1, 15 and 16 closed (10 November 2026)
 
-The [full-heading closure record](HEADING_CLOSURE_1_15_16.md) independently closes the original runtime-inventory, CEvNS, and leptonic/IBD headings. This is 3 of the original 22 headings, with 19 remaining; earlier subproject batches are not counted as completed headings. The inventory accounts for all 86 pinned configurations and 23,102 native cases including helpers. CEvNS covers the full 3,351-ion catalogue and all source-defined branches. Leptonic/IBD includes checked observables, XML operators, native ownership/routing and the repaired Bardin integration decisions.
+The [full-heading closure record](dev/HEADING_CLOSURE_1_15_16.md) independently closes the original runtime-inventory, CEvNS, and leptonic/IBD headings. This is 3 of the original 22 headings, with 19 remaining; earlier subproject batches are not counted as completed headings. The inventory accounts for all 86 pinned configurations and 23,102 native cases including helpers. CEvNS covers the full 3,351-ion catalogue and all source-defined branches. Leptonic/IBD includes checked observables, XML operators, native ownership/routing and the repaired Bardin integration decisions.
 
 The final shared regression passed 47 tests, and all three requirement matrices have independent review. Exact ordered Bardin numerical parity is tied to the recorded Darwin arm64 CPU/x64 JAX runtime; guarded and converged profiles remain explicit. C12 and the four bounded GVLE profiles are preserved. Global nominal and full-XML tune qualification remain at zero; other physics, build/asset prerequisites, tune closure and performance obligations retain their original scope.
 
 ## Original heading 2 closed (10 November 2026)
 
-The [full XML catalogue](FULL_XML_CATALOGUE.md) has passed independent
+The [full XML catalogue](dev/FULL_XML_CATALOGUE.md) has passed independent
 review across all 86 configurations, 12,019 factory/helper configurations and
 18,950 XML declarations. It records consumer identities, native defaults and
 recursive resolution, dynamic coordinates, activity and construction dependencies.
 The completed original headings are **1, 2, 15 and 16: 4 of 22**, with 18
-remaining. The [current campaign](HEADING_CLOSURE_2_14_18.md) continues
+remaining. The [current campaign](dev/HEADING_CLOSURE_2_14_18.md) continues
 full headings 14 and 18. Catalogue closure does not add numerical physics or
 tune qualification; the C12 anchor and four bounded GVLE profiles are unchanged.
 
 ## Original headings 2, 14 and 18 closed (10 November 2026)
 
-The [full-heading closure record](HEADING_CLOSURE_2_14_18.md) accepts the
+The [full-heading closure record](dev/HEADING_CLOSURE_2_14_18.md) accepts the
 complete XML catalogue, coherent-pion/diffractive coverage, and high-energy
 lepton/photon/anomaly-gamma coverage after independent reviews. Coherent
 coverage includes RS, BS, finite-mass BS, Alvarez–Ruso and Rein diffraction,
@@ -724,7 +724,7 @@ complete physical support, direct source branches, XML operators, native
 ownership and routing. The exact public AR adaptive replay passed its unchanged
 combined convergence gate; its saved state graph was independently reconstructed.
 
-The [high-energy interfaces](HEADING18_HIGH_ENERGY.md) retain divergent
+The [high-energy interfaces](dev/HEADING18_HIGH_ENERGY.md) retain divergent
 PhotonRES support explicitly and distinguish physical JAX calculations from the
 pinned-platform literal PhotonCOH helper. Final-source migrations reuse saved
 native observations; retained failures and source/runtime exclusions remain visible.

@@ -1,7 +1,7 @@
 """G21 EM dipole resonance model, all 18 FKR resonances on p/n.
 
 Independently expressed squared helicity strengths and running-width line
-shapes; see docs/RES_DIS.md for source attribution and compatibility details.
+shapes; see docs/dev/RES_DIS.md for source attribution and compatibility details.
 Output is per struck nucleon in nb/(GeV^3), d2 sigma / dW dQ2.
 """
 from typing import NamedTuple

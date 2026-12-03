@@ -117,6 +117,9 @@ def resolve_tune(name, config_root=None):
     if len(parts) != 4:
         raise ValueError(f"Tune name must look like G18_10a_02_11a, got {name!r}")
     cmc = root / "_".join(parts[:2])
+    if not root.is_dir():
+        raise FileNotFoundError(f"No GENIE configuration tree at {root}: unpack the data bundle into genie-ref/ "
+                                f"or set DIFF_XSEC_GENIE_ROOT (docs/INSTALL.md)")
     if not cmc.is_dir():
         raise FileNotFoundError(f"No model configuration directory {cmc}")
     tuned = cmc / name

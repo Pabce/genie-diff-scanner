@@ -9,7 +9,9 @@ Lookup order, per tree:
 
 1. ``DIFF_XSEC_GENIE_CONFIG`` or ``DIFF_XSEC_GENIE_DATA``, the directory itself;
 2. ``DIFF_XSEC_GENIE_ROOT``, a directory holding ``config/`` and ``data/``;
-3. the development machine's checkout, ``/Users/pbarham/opt/genie-dev``.
+3. ``genie-ref/`` at the top of this checkout, where the data bundle of
+   ``scripts/make_data_bundle.sh`` unpacks (ignored by git);
+4. the development machine's checkout, ``/Users/pbarham/opt/genie-dev``.
 
 ``$GENIE`` is deliberately not consulted: on shared clusters it usually
 points at a different GENIE release, whose XML would silently change the
@@ -21,10 +23,16 @@ import os
 from pathlib import Path
 
 DEFAULT_GENIE_ROOT = Path("/Users/pbarham/opt/genie-dev")
+CHECKOUT_GENIE_ROOT = Path(__file__).resolve().parents[2] / "genie-ref"
 
 
 def _root():
-    return Path(os.environ.get("DIFF_XSEC_GENIE_ROOT", DEFAULT_GENIE_ROOT))
+    explicit = os.environ.get("DIFF_XSEC_GENIE_ROOT")
+    if explicit:
+        return Path(explicit)
+    if (CHECKOUT_GENIE_ROOT / "config").is_dir():
+        return CHECKOUT_GENIE_ROOT
+    return DEFAULT_GENIE_ROOT
 
 
 def genie_config_root():

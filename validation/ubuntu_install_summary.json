@@ -1,0 +1,81 @@
+{
+ "check": "docs/INSTALL.md followed as written, as a new user, in clean Ubuntu containers",
+ "date": "2026-12-03",
+ "host": "lxplus9116.cern.ch login node, x86_64, 16 cores, apptainer 1.5.5 (--containall --cleanenv, own HOME, disk-backed /tmp)",
+ "command": "bash scripts/ubuntu-check/check.sh lxplus (rerun end to end 12:13-12:30: 24.04 channels 78 passed in 506 s; 22.04 install 9 s, smoke 107/53 s; same results)",
+ "source": "tracked files without audit/ plus its three runtime files (what the sparse clone in docs/INSTALL.md gives), working tree on top of 92ada2c86",
+ "genie": {
+  "commit": "b230cbdd6b35bedcd0725cd0962a9ff57d58d695",
+  "dirty": false,
+  "found_at": "<checkout>/genie-ref, no environment variable"
+ },
+ "data_bundle_MB": 125,
+ "reference": "scripts/smoke.py on the development Mac (M5), same commit, genie-dev tree",
+ "runs": [
+  {
+   "system": "Ubuntu 24.04.5 LTS",
+   "install": "apt python3-venv; python3 -m venv; pip install -e .[test]",
+   "python": "3.12.3",
+   "jax": "0.12.0.1",
+   "numpy": "2.5.4",
+   "install_s": 27,
+   "smoke_s": {
+    "cold": 110,
+    "warm": 52
+   },
+   "smoke_peak_gb": 4.8,
+   "max_relative_difference_to_mac": {
+    "totals": 1.7e-13,
+    "jacobian": 3.7e-14
+   },
+   "pytest": [
+    {
+     "tests": "tests/test_genie_paths.py tests/test_tune_resolve.py",
+     "passed": 10
+    },
+    {
+     "tests": "tests/test_tune_channels.py",
+     "passed": 78,
+     "seconds": 522,
+     "peak_gb": 3.93,
+     "warnings": "204 JAX DeprecationWarning from models/coherent_bs.py:120-121 (jnp.shape of a list)"
+    }
+   ]
+  },
+  {
+   "system": "Ubuntu 22.04.5 LTS",
+   "install": "uv 0.13.12 (from PyPI); uv sync --python 3.12 --extra test (uv.lock)",
+   "python": "3.12.16 (uv-managed; system 3.10.12)",
+   "jax": "0.12.0.1",
+   "numpy": "2.5.4",
+   "install_s": 6,
+   "smoke_s": {
+    "cold": 110,
+    "warm": 51
+   },
+   "smoke_peak_gb": 4.8,
+   "max_relative_difference_to_mac": {
+    "totals": 1.7e-13,
+    "jacobian": 3.7e-14
+   },
+   "pytest": [
+    {
+     "tests": "tests/test_genie_paths.py tests/test_tune_resolve.py",
+     "passed": 10
+    }
+   ]
+  }
+ ],
+ "fixed_on_the_way": [
+  "scripts/memguard.py refused to start at 28% available memory: Linux default floor now 10% (macOS keeps 30%)",
+  "docs/INSTALL.md long test needs --timeout 3600 (memguard default 900 s)",
+  "9 tests hard-coded /Users/pbarham/opt/genie-dev; now diff_xsec.genie_paths",
+  "diff_xsec.genie_paths finds <checkout>/genie-ref from the data bundle"
+ ],
+ "not_covered": [
+  "arm64 Linux",
+  "other tune/observable test files",
+  "a real remote sparse clone (recipe tried against a local file:// remote only)",
+  "Ubuntu desktop GPU/CUDA"
+ ]
+}

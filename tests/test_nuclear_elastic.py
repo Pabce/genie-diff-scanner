@@ -2,6 +2,7 @@ import json
 from dataclasses import replace
 import hashlib
 from pathlib import Path
+from diff_xsec.genie_paths import genie_data_root
 
 import jax
 import jax.numpy as jnp
@@ -373,7 +374,7 @@ def test_actual_g21_hybrid_free_override_and_nuclear_default_choose_native_chart
 
     # Real selected tensor bytes and a nonzero native point from the named
     # child receipt keep the nuclear-default test independent of the free route.
-    asset = Path('/Users/pbarham/opt/genie-dev/data/evgen/hadron_tensors/crpa_susav2/SuSAv2_1000060120_QE_Full.dat')
+    asset = genie_data_root()/'evgen/hadron_tensors/crpa_susav2/SuSAv2_1000060120_QE_Full.dat'
     if not asset.is_file():
         return
     fixture = ROOT/'audit/full-port-execution-2026-10-31/qel-susav2-general/point-pilot-v1/named.json'

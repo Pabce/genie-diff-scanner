@@ -1,7 +1,8 @@
 """Installation smoke check: a G18_10a numu-C12 total (GeV^-2 per nucleus) and its derivative
 in two parameters.
 
-    scripts/lxplus/run.sh python scripts/lxplus/smoke.py
+    python scripts/memguard.py --limit-gb 8 -- python scripts/smoke.py      (any machine)
+    scripts/lxplus/run.sh python scripts/smoke.py                          (lxplus)
 
 Prints the GENIE tree in use, the per-channel totals at three energies, a two-column Jacobian of the summed
 total, and the build and evaluation times. A second run reuses the XLA compilation cache and is faster.

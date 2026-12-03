@@ -2,6 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
+from diff_xsec.genie_paths import genie_data_root
 import shutil
 
 import jax
@@ -14,7 +15,7 @@ from diff_xsec.models import bosted_christy, mec_nieves
 
 
 ROOT = Path(__file__).resolve().parents[1]
-GENIE = Path('/Users/pbarham/opt/genie-dev')
+GENIE_DATA = genie_data_root()
 AUDIT = ROOT/'audit/full-port-execution-2026-10-31'
 CARBON = Target(1000060120, 12, 6)
 
@@ -67,7 +68,7 @@ def test_kln_completed_point_matches_native_and_derivative_scale():
 
 
 def test_uncached_kno_replays_selected_native_child_and_normalization(tmp_path):
-    path = GENIE/'data/evgen/pdfs/GRV98lo_patched.LHgrid'
+    path = GENIE_DATA/'evgen/pdfs/GRV98lo_patched.LHgrid'
     if not path.is_file():
         pytest.skip('Pinned external GRV98 asset required')
     shutil.copyfile(path, tmp_path/path.name)
@@ -92,7 +93,7 @@ def test_uncached_kno_replays_selected_native_child_and_normalization(tmp_path):
 
 
 def test_nieves_common_strict_tensor_and_status_contract(tmp_path):
-    source = GENIE/'data/evgen/hadron_tensors/nieves'
+    source = GENIE_DATA/'evgen/hadron_tensors/nieves'
     kinds = ('FullAll', 'Fullpn')
     assets = []
     for kind in kinds:

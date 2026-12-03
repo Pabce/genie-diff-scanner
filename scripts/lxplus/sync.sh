@@ -4,7 +4,7 @@
 #     scripts/lxplus/sync.sh [ssh-host] [remote-home]
 #
 # Defaults: host lxplus, remote home /eos/user/p/pbarhama/diff-xsec (the AFS work volume is full; EOS has room).
-# Sends the tracked files except audit/ (22 GB), plus the three audit files the tune channels read at run time,
+# Sends the tracked files (audit/ is a separate repository, docs/AUDIT_REPOSITORY.md, and is never sent),
 # and data/local/ from the main checkout when present. GENIE comes from DIFF_XSEC_GENIE_ROOT, default the local
 # genie-dev checkout; its commit is written to genie-ref/GENIE_COMMIT.
 set -euo pipefail
@@ -19,10 +19,6 @@ trap 'rm -f "$list"' EXIT
 cd "$repo"
 {
     git ls-files --cached --others --exclude-standard | grep -v '^audit/'
-    # Runtime inputs of tunes/channels/small.py and coherent_rein_sehgal.py.
-    echo audit/full-port-execution-2026-10-31/coherent-rs/pilot-v3/fixture.json
-    echo audit/full-port-execution-2026-10-31/coherent-bs/source/pion-inputs.json
-    echo audit/full-port-execution-2026-10-31/diffractive/standalone-integrals-tau-v1/inputs.json
 } > "$list"
 
 ssh "$host" "mkdir -p '$remote/repo/data' '$remote/genie-ref/data'"

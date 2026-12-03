@@ -27,7 +27,7 @@ from . import small
 ALGORITHM = 'genie::ReinSehgalCOHPiPXSec'
 # The 60-point pion-nucleon total and inelastic cross sections compiled into
 # ReinSehgalCOHPiPXSec.cxx, as exported from GENIE for the library's own kernel tests.
-PION_TABLE = small.REPO/'audit/full-port-execution-2026-10-31/coherent-rs/pilot-v3/fixture.json'
+PION_TABLE = small.ASSETS/'coherent_rs_pion_table.json'
 Y_ORDERS = (6, 8, 12)        # Gauss-Legendre nodes per pion-momentum panel; x uses four more on 8 panels
 
 

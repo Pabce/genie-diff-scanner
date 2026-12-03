@@ -1,6 +1,7 @@
 """Sealed cached and uncached KNO bins replay through the common compiler."""
 import json
 from pathlib import Path
+from diff_xsec.genie_paths import genie_data_root
 
 import jax
 import numpy as np
@@ -15,7 +16,7 @@ AUDIT = ROOT/'audit/full-port-execution-2026-10-31/dis-general'
 
 @pytest.mark.parametrize('join_mode', ['cached', 'uncached'])
 def test_kno_common_bin_replays_native_value_and_distinct_cut_derivative(join_mode):
-    asset_root = Path('/Users/pbarham/opt/genie-dev/data/evgen/pdfs')
+    asset_root = genie_data_root()/'evgen/pdfs'
     if not (asset_root/'GRV98lo_patched.LHgrid').is_file():
         pytest.skip('Pinned external GRV98 grid required')
     pfile = ROOT/f'config/heading04-kno-{join_mode}-bin.json'

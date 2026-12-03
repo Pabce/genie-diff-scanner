@@ -11,7 +11,7 @@ volume is at its 100 GB quota and the AFS home has about 2 GB free.
 
 | path | what |
 |---|---|
-| `repo/` | this repository without `audit/` (22 GB), plus the three audit files the tune channels read at run time, `data/local/` and the reduced GENIE splines in `out/tune-census/` |
+| `repo/` | this repository (without the separate `audit/` repository), `data/local/` and the reduced GENIE splines in `out/tune-census/` |
 | `genie-ref/` | `config/` and `data/evgen/` of the pinned GENIE checkout (360 MB); `GENIE_COMMIT` records the commit |
 | `venv/` | venv on `/cvmfs/sft.cern.ch/lcg/releases/Python/3.12.11-531c6/x86_64-el9-gcc13-opt`, package installed editable with `[test]` |
 | `jax-cache/<cpu>/` | persistent XLA compilation cache, one folder per CPU model and flag set |
@@ -34,10 +34,10 @@ On lxplus:
 ```bash
 source /eos/user/p/pbarhama/diff-xsec/repo/scripts/lxplus/env.sh
 cd $DIFF_XSEC_HOME/repo
-python scripts/memguard.py --limit-gb 12 -- python scripts/lxplus/smoke.py
+python scripts/memguard.py --limit-gb 12 -- python scripts/smoke.py
 ```
 
-or in one step, `scripts/lxplus/run.sh python scripts/lxplus/smoke.py`.
+or in one step, `scripts/lxplus/run.sh python scripts/smoke.py`.
 Long fits belong on HTCondor, not on the shared login node;
 `scripts/lxplus/condor.sub` is an example (submit from an AFS directory).
 
@@ -77,7 +77,7 @@ Long fits belong on HTCondor, not on the shared login node;
 The first two runs used the earlier `/usr/bin/python3.12` venv; same jax and
 numpy wheels.
 
-`scripts/lxplus/smoke.py` (G18_10a numu C12: QEL-CC, MEC-CC and RES-CC
+`scripts/smoke.py` (G18_10a numu C12: QEL-CC, MEC-CC and RES-CC
 totals at 1, 2 and 5 GeV and their Jacobian in QEL-Ma and RES-Ma) agrees with
 the Mac to 2e-13 in values and 7e-14 in the Jacobian, on lxplus and on a batch
 node. Whole-script times:

@@ -1,6 +1,7 @@
 """Common native-density routes and the live KNO cached point contract."""
 import json
 from pathlib import Path
+from diff_xsec.genie_paths import genie_data_root
 
 import jax
 import numpy as np
@@ -13,7 +14,7 @@ from diff_xsec.models.qel_crpa_hybrid import CONFIGS
 
 ROOT = Path(__file__).resolve().parents[1]
 PRIOR = ROOT/'audit/full-port-execution-2026-10-31'
-GENIE = Path('/Users/pbarham/opt/genie-dev')
+GENIE_DATA = genie_data_root()
 
 
 @pytest.fixture(autouse=True)
@@ -75,7 +76,7 @@ def test_rs_em_common_ordinary_density_native_point_and_parameter_identity():
 @pytest.mark.parametrize('index', (0, 2, 8))
 def test_microscopic_qe_common_verified_point_and_required_missing_asset(index, tmp_path):
     f = read(PRIOR/'qel-crpa-hybrid/standalone-points-v1/inputs.json')['cases'][index]
-    root = GENIE/'data/evgen/hadron_tensors/crpa_susav2'
+    root = GENIE_DATA/'evgen/hadron_tensors/crpa_susav2'
     if not root.is_dir():
         pytest.skip('Native microscopic tensor bytes required')
     target, probe, hit, *row = f['row']
@@ -113,7 +114,7 @@ def test_microscopic_qe_common_verified_point_and_required_missing_asset(index, 
 
 
 def test_kno_cached_common_point_replays_factor_and_live_cache_column():
-    root = GENIE/'data/evgen/pdfs'
+    root = GENIE_DATA/'evgen/pdfs'
     if not (root/'GRV98lo_patched.LHgrid').is_file():
         pytest.skip('Pinned external GRV98 grid required')
     f = read(PRIOR/'dis-general/kno-standalone-v1/inputs.json')['cases'][12]

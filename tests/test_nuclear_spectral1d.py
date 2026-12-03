@@ -1,4 +1,5 @@
 from pathlib import Path
+from diff_xsec.genie_paths import genie_data_root
 import json
 import jax
 jax.config.update('jax_enable_x64',True)
@@ -9,7 +10,7 @@ from diff_xsec.models import nuclear_general as n,nuclear_spectral1d as s
 from diff_xsec.numerics import cubic
 from diff_xsec.numerics.moving_boundary import gauss_legendre
 ROOT=Path(__file__).resolve().parents[1]
-DATA=Path('/Users/pbarham/opt/genie-dev/data/evgen/nucl/spectral_functions')
+DATA=genie_data_root()/'evgen/nucl/spectral_functions'
 PROFILE='native_public_probability'
 
 def synthetic():

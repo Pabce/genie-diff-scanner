@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
 """Run a command under a memory cap and report its peak.
 
-    scripts/memguard.py [--limit-gb 6] [--min-free-pct 30] [--timeout 900] -- command args...
+    scripts/memguard.py [--limit-gb 6] [--min-free-pct N] [--timeout 900] -- command args...
 
 The command runs in its own process group. Twice a second the resident memory
 of the whole group is summed; if it exceeds the limit, or the machine's free
 memory percentage falls below the floor, the group is killed and the exit
 status is 137. The peak is printed to stderr at the end either way.
+
+The free-memory floor defaults to 30% on macOS, where it is memory_pressure's
+free percentage, and 10% on Linux, where it is MemAvailable over MemTotal: a
+shared login node or a desktop with a browser open often sits under 30%
+available while having ample room for one job.
 
 This machine has 48 GB. Run heavy jobs one at a time through this.
 """
@@ -52,7 +57,7 @@ def free_percent():
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--limit-gb", type=float, default=6.0)
-    ap.add_argument("--min-free-pct", type=float, default=30.0)
+    ap.add_argument("--min-free-pct", type=float, default=10.0 if os.path.exists("/proc/meminfo") else 30.0)
     ap.add_argument("--timeout", type=float, default=900.0, help="seconds of wall-clock")
     ap.add_argument("command", nargs=argparse.REMAINDER)
     args = ap.parse_args()

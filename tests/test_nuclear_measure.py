@@ -1,6 +1,7 @@
 """Contracts for live source-specific nuclear state integration."""
 from dataclasses import replace
 from pathlib import Path
+from diff_xsec.genie_paths import genie_data_root
 import json
 
 import jax
@@ -19,7 +20,7 @@ from diff_xsec.models import nuclear_radial as radial
 from diff_xsec.numerics.moving_boundary import gauss_legendre
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = Path('/Users/pbarham/opt/genie-dev/data/evgen/nucl/spectral_functions')
+DATA = genie_data_root()/'evgen/nucl/spectral_functions'
 
 
 @pytest.mark.parametrize('target',[n.Target(12,6),n.Target(56,26)])

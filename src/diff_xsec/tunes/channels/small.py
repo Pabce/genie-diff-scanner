@@ -51,9 +51,11 @@ from ...genie_paths import genie_data_root
 
 REPO = Path(__file__).resolve().parents[4]
 GENIE_DATA = genie_data_root()
-COHERENT_PION_INPUTS = REPO/'audit/full-port-execution-2026-10-31/coherent-bs/source/pion-inputs.json'
+# Runtime inputs shipped with the package; each is a byte copy of the audit record listed in assets/RUNTIME_INPUTS.md.
+ASSETS = Path(__file__).resolve().parents[2]/'assets'
+COHERENT_PION_INPUTS = ASSETS/'coherent_bs_pion_inputs.json'
 ION_MASSES = REPO/'config/cevns-heading15-target-catalogue.json'
-DIFFRACTIVE_INPUTS = REPO/'audit/full-port-execution-2026-10-31/diffractive/standalone-integrals-tau-v1/inputs.json'
+DIFFRACTIVE_INPUTS = ASSETS/'diffractive_rein_inputs.json'
 GRV98_GRID = GENIE_DATA/'evgen/pdfs/GRV98lo_patched.LHgrid'
 
 PROTON, NEUTRON = 2212, 2112

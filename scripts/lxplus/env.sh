@@ -24,7 +24,7 @@ export DIFF_XSEC_GENIE_ROOT="${DIFF_XSEC_GENIE_ROOT:-$DIFF_XSEC_HOME/genie-ref}"
 # compiled for the host's instruction set, so each CPU model and flag set gets its own cache folder.
 _cpu_key="$( (grep -m1 '^model name' /proc/cpuinfo; grep -m1 '^flags' /proc/cpuinfo) 2>/dev/null | md5sum | cut -c1-12)"
 export JAX_COMPILATION_CACHE_DIR="${JAX_COMPILATION_CACHE_DIR:-$DIFF_XSEC_HOME/jax-cache/$_cpu_key}"
-# Every program, not only those over JAX's 1 s default: measured 84 s against 94 s for a warm scripts/lxplus/smoke.py.
+# Every program, not only those over JAX's 1 s default: measured 84 s against 94 s for a warm scripts/smoke.py.
 export JAX_PERSISTENT_CACHE_MIN_COMPILE_TIME_SECS="${JAX_PERSISTENT_CACHE_MIN_COMPILE_TIME_SECS:-0}"
 export JAX_PERSISTENT_CACHE_MIN_ENTRY_SIZE_BYTES="${JAX_PERSISTENT_CACHE_MIN_ENTRY_SIZE_BYTES:-0}"
 mkdir -p "$JAX_COMPILATION_CACHE_DIR" 2>/dev/null

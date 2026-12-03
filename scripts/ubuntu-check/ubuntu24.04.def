@@ -1,0 +1,9 @@
+Bootstrap: docker
+From: ubuntu:24.04
+
+%post
+    export DEBIAN_FRONTEND=noninteractive
+    apt-get update -q
+    # What a desktop Ubuntu 24.04 has (python3, git, ps, curl), plus python3-venv, the package docs/INSTALL.md asks for.
+    apt-get install -y -q --no-install-recommends python3 python3-venv git procps curl ca-certificates tar gzip
+    rm -rf /var/lib/apt/lists/*

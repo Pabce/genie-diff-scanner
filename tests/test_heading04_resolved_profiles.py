@@ -2,6 +2,7 @@
 import json
 import shutil
 from pathlib import Path
+from diff_xsec.genie_paths import genie_data_root
 
 import jax
 import numpy as np
@@ -24,7 +25,7 @@ def x64():
 
 @pytest.fixture
 def grv_asset(tmp_path):
-    source = Path('/Users/pbarham/opt/genie-dev/data/evgen/pdfs/GRV98lo_patched.LHgrid')
+    source = genie_data_root()/'evgen/pdfs/GRV98lo_patched.LHgrid'
     if not source.is_file():
         pytest.skip('Pinned external GRV98 grid required')
     portable = tmp_path/source.name

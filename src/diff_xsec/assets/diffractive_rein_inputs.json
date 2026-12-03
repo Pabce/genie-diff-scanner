@@ -1,0 +1,114 @@
+{
+  "parameters": {
+    "DFR-Beta": 7.0,
+    "DFR-Ma": 1.1,
+    "phase::DFR-t-max": 0.35
+  },
+  "table": {
+    "log10_min": -0.975,
+    "log10_step": 0.05,
+    "low_momentum_scale": 0.1059,
+    "total": [
+      3.252,
+      6.504,
+      12.316,
+      18.314,
+      22.6,
+      31.435,
+      53.933,
+      84.872,
+      102.626,
+      87.084,
+      60.234,
+      39.922,
+      32.804,
+      28.935,
+      27.952,
+      29.439,
+      36.824,
+      31.814,
+      35.152,
+      50.062,
+      39.079,
+      35.741,
+      37.39,
+      35.575,
+      34.043,
+      34.363,
+      34.171,
+      32.99,
+      32.11,
+      31.316,
+      30.621,
+      29.918,
+      29.134,
+      28.461,
+      27.985,
+      27.208,
+      26.749,
+      27.111,
+      25.047,
+      26.357,
+      25.393,
+      25.777,
+      25.467,
+      25.305,
+      25.008,
+      24.814,
+      24.662,
+      24.481,
+      24.453,
+      24.336,
+      24.099,
+      24.098,
+      24.01,
+      23.908,
+      23.992,
+      24.058,
+      23.805,
+      23.808,
+      23.811,
+      23.815
+    ]
+  },
+  "constants": {
+    "gf": 1.16639e-05,
+    "millibarn": 2.5681894626911315,
+    "neutral_pion_mass": 0.1349766,
+    "pion_mass": 0.13957018,
+    "proton_mass": 0.938272081
+  },
+  "phase_constants": {
+    "em_q2_min": 0.02,
+    "lightest_charm_hadron_mass": 1.87,
+    "neutron_mass": 0.939565413,
+    "photon_test": 1e-06,
+    "pion_mass": 0.13957018,
+    "proton_mass": 0.938272081,
+    "small_number": 1e-06,
+    "weak_q2_min": 0.0001
+  },
+  "rule": [
+    96,
+    96
+  ],
+  "cases": [
+    {
+      "energy": 5.0,
+      "mass": 0.938272081,
+      "lepton_mass": 1.77686,
+      "current": "CC",
+      "value": 3.9281024025073814e-15,
+      "gradient": {
+        "DFR-Beta": -1.2585941258442826e-15,
+        "DFR-Ma": 4.314271022245064e-15,
+        "phase::DFR-t-max": 7.802258818894463e-14
+      }
+    }
+  ],
+  "evidence": {
+    "audit/full-port-execution-2026-10-31/diffractive/tau-support-panels-v3/order-64.json": "f7ce25a5121dfdcea08fea739d52a447cd64f7e0a1546749273bcb1137475eb2",
+    "audit/full-port-execution-2026-10-31/diffractive/tau-support-panels-v3/identity.json": "9316686c60fd020cf1e0f7e5b7a108458894eb5b1b84b471a42251d3adff25e5",
+    "audit/full-port-execution-2026-10-31/diffractive/points-v1/fixture.json": "ece03c1a94b15aabe8a3673f16808545def17a18d7020ab6330bd864093ba1e9"
+  }
+}

@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+# Pack the inputs a fresh checkout lacks into one tarball, for installing diff-xsec on another machine:
+#
+#     bash scripts/make_data_bundle.sh [out.tar.gz]        (default out/diff-xsec-data.tar.gz)
+#
+# Unpack it at the top of the checkout (tar -xzf diff-xsec-data.tar.gz). It holds
+#     genie-ref/config, genie-ref/data/evgen   the pinned GENIE tree; diff_xsec.genie_paths finds it there
+#     genie-ref/GENIE_COMMIT                   the GENIE commit it came from
+#     data/local/                              comparison data (git-ignored)
+#     out/tune-census/**/spline_*.json         reduced official GENIE splines used by the tune tests (git-ignored)
+#     BUNDLE_INFO                              diff-xsec commit and date
+# GENIE comes from DIFF_XSEC_GENIE_ROOT, default the local genie-dev checkout. data/local and out/ come from the
+# main checkout when this runs in a worktree. For collaborators only: data/local holds third-party data releases.
+set -euo pipefail
+
+repo="$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
+main="$(cd "$(git -C "$repo" rev-parse --path-format=absolute --git-common-dir)/.." && pwd)"
+genie="${DIFF_XSEC_GENIE_ROOT:-/Users/pbarham/opt/genie-dev}"
+out="${1:-$repo/out/diff-xsec-data.tar.gz}"
+stage="$(mktemp -d)"
+trap 'rm -rf "$stage"' EXIT
+
+[ -d "$genie/config" ] && [ -d "$genie/data/evgen" ] || { echo "make_data_bundle: no GENIE tree at $genie" >&2; exit 1; }
+mkdir -p "$stage/genie-ref/data" "$stage/data" "$stage/out"
+rsync -a "$genie/config" "$stage/genie-ref/"
+rsync -a "$genie/data/evgen" "$stage/genie-ref/data/"
+dirty="$(git -C "$genie" status --porcelain -- config data | head -c1)"
+echo "$(git -C "$genie" rev-parse HEAD)${dirty:+ (dirty)}" > "$stage/genie-ref/GENIE_COMMIT"
+
+for src in "$repo" "$main"; do
+    [ -d "$src/data/local" ] && { rsync -a "$src/data/local" "$stage/data/"; break; }
+done
+for src in "$repo" "$main"; do
+    if [ -d "$src/out/tune-census" ]; then
+        rsync -a --include='*/' --include='spline_*.json' --exclude='*' --prune-empty-dirs \
+            "$src/out/tune-census" "$stage/out/"
+        break
+    fi
+done
+printf 'diff-xsec %s\ncreated %s\nGENIE %s\n' "$(git -C "$repo" rev-parse HEAD)" "$(date -u +%FT%TZ)" \
+    "$(cat "$stage/genie-ref/GENIE_COMMIT")" > "$stage/BUNDLE_INFO"
+
+mkdir -p "$(dirname "$out")"
+# On macOS, keep resource forks and extended attributes out: GNU tar warns about them on Linux.
+flags=()
+tar --version 2>/dev/null | grep -q bsdtar && flags=(--no-mac-metadata --no-xattrs)
+COPYFILE_DISABLE=1 tar ${flags[@]+"${flags[@]}"} -C "$stage" -czf "$out" BUNDLE_INFO genie-ref data out
+echo "make_data_bundle: $out ($(du -h "$out" | cut -f1))"
+for part in genie-ref data/local out/tune-census; do
+    [ -e "$stage/$part" ] && echo "  $part: $(du -sh "$stage/$part" | cut -f1)" || echo "  $part: absent" >&2
+done

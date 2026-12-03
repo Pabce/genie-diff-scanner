@@ -78,6 +78,11 @@ known-tail policy; MEC and PDF loading are strict. No GitHub remote is configure
 
 ## Start here
 
+- [Installing on Linux](docs/INSTALL.md): clone (about 20 MB; `audit/` is a
+  separate repository, [AUDIT_REPOSITORY.md](docs/AUDIT_REPOSITORY.md)),
+  the data bundle (`scripts/make_data_bundle.sh`), Python 3.12 by venv or uv,
+  and a smoke check with expected values.
+
 - [Running on lxplus](docs/LXPLUS.md): EOS install, CVMFS Python, the pinned
   GENIE tree through `DIFF_XSEC_GENIE_ROOT`, an XLA compilation cache and an
   HTCondor wrapper. Tune and observable tests pass there; values match the Mac

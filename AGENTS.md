@@ -97,7 +97,9 @@ section wins where older documents disagree.
   parameter and one channel at a time.
 - Keep validation output small: one summary file per check, committed under
   validation/. Scratch output goes in out/, which is ignored. Do not add to
-  audit/.
+  audit/: since 2026-12-03 it is a separate git repository checked out at
+  audit/ and ignored here (docs/AUDIT_REPOSITORY.md). Library code and the
+  tune tests must not read it.
 - Check attribution and external-data terms before importing or publishing
   upstream implementations or tables. Current evidence stores hashes/metadata.
 - Use the relevant shared skill for any remote or inter-Mac operations. A Codex

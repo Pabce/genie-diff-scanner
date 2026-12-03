@@ -11,11 +11,12 @@ memory. You also need the data bundle, `diff-xsec-data.tar.gz` (about
 ## 1. Get the code
 
 ```bash
-git clone <repository URL> diff-xsec
+git clone https://github.com/Pabce/genie-diff-scanner.git diff-xsec
 cd diff-xsec
 ```
 
-The repository is about 20 MB. The validation records (`audit/`, 22 GB) are
+The repository is private: ask for access to `Pabce/genie-diff-scanner` first.
+It is about 20 MB. The validation records (`audit/`, 22 GB) are
 a separate repository that the library and the tune tests do not need; see
 [AUDIT_REPOSITORY.md](AUDIT_REPOSITORY.md).
 

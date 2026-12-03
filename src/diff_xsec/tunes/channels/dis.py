@@ -20,7 +20,6 @@ from __future__ import annotations
 
 import copy
 import json
-import os
 from functools import lru_cache
 from pathlib import Path
 
@@ -33,6 +32,7 @@ from ..resolve import split_algorithm
 from ...core import Current, Interaction, Target, compile_model
 from ...core.dis_integrals import DISIntegralNumerics, compile_dis_integral
 from ...models import dis_structure, inelastic_phase_space as phase
+from ...genie_paths import genie_data_root
 
 REPO = Path(__file__).resolve().parents[4]
 KNO_TEMPLATE = REPO / "config/heading04-kno-cached-bin.json"
@@ -48,7 +48,7 @@ NC_QUARKS = ((2, False), (2, True), (-2, True), (1, False), (1, True), (-1, True
 
 
 def _pdf_root():
-    return Path(os.environ.get("DIFF_XSEC_GENIE_DATA", "/Users/pbarham/opt/genie-dev/data")) / "evgen/pdfs"
+    return genie_data_root() / "evgen/pdfs"
 
 
 def _nucleons(target):

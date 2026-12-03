@@ -1,0 +1,21 @@
+# Example HTCondor submission for a diff-xsec job on lxplus batch. The standard schedds refuse /eos paths in a
+# submit file, so copy this file and run.sh to an AFS directory and submit from there:
+#
+#     mkdir -p ~/diff-xsec-condor && cd ~/diff-xsec-condor
+#     cp /eos/user/p/pbarhama/diff-xsec/repo/scripts/lxplus/{condor.sub,run.sh} .
+#     condor_submit condor.sub args="python scripts/lxplus/smoke.py"
+#
+# run.sh finds the install under DIFF_XSEC_HOME (default /eos/user/p/pbarhama/diff-xsec, mounted on the batch
+# nodes): code, venv, GENIE tree and the XLA cache shared with lxplus. Arguments run from the repository root.
+# XLA uses every core it sees; request_cpus only sets the slot's share.
+executable     = run.sh
+arguments      = $(args)
+output         = diff-xsec.$(ClusterId).$(ProcId).out
+error          = diff-xsec.$(ClusterId).$(ProcId).err
+log            = diff-xsec.$(ClusterId).log
+getenv         = False
+request_cpus   = 8
+request_memory = 16 GB
+environment    = "DIFF_XSEC_LIMIT_GB=14"
++JobFlavour    = "tomorrow"
+queue

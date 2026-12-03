@@ -12,7 +12,6 @@ are not built here.
 """
 from __future__ import annotations
 
-import os
 from functools import lru_cache
 from pathlib import Path
 
@@ -25,6 +24,7 @@ from ...models import free_weak, mec_empirical, mec_empirical_nc, mec_nieves, me
 from ...numerics.moving_boundary import gauss_legendre
 from ..api import Channel, Unsupported
 from ..resolve import split_algorithm
+from ...genie_paths import genie_data_root
 
 NIEVES = "genie::NievesSimoVacasMECPXSec2016"
 EMPIRICAL = "genie::EmpiricalMECPXSec2015"
@@ -35,7 +35,7 @@ CLUSTERS = ("nn", "pn", "pp")
 
 
 def _genie_data():
-    return Path(os.environ.get("DIFF_XSEC_GENIE_DATA", "/Users/pbarham/opt/genie-dev/data"))
+    return genie_data_root()
 
 
 def _public_key(tune, owner, key, value):

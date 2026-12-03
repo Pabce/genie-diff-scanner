@@ -15,7 +15,6 @@ Fermi-gas suppression factor at the local Fermi momentum of the centre.
 """
 from __future__ import annotations
 
-import os
 from functools import lru_cache
 from pathlib import Path
 
@@ -29,6 +28,7 @@ from ...models import nuclear_qel_com as com
 from ...numerics.moving_boundary import gauss_legendre
 from ..api import Channel, Unsupported
 from . import qe_lines
+from ...genie_paths import genie_data_root
 
 NEUTRINOS = (12, 14, 16)
 NUCLEON_MASS = {2212: free_weak.PROTON_MASS, 2112: free_weak.NEUTRON_MASS}
@@ -71,7 +71,7 @@ def _ion(pdg):
 @lru_cache(maxsize=None)
 def _ion_mass(pdg):
     """Nuclear mass in GeV from GENIE's particle table (what Target::Mass returns)."""
-    root = Path(os.environ.get("DIFF_XSEC_GENIE_DATA", "/Users/pbarham/opt/genie-dev/data"))
+    root = genie_data_root()
     table = root / "evgen/catalogues/pdg/genie_pdg_table.txt"
     with open(table) as lines:
         for line in lines:

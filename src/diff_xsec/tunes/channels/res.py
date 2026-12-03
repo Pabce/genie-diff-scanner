@@ -13,7 +13,6 @@ This module resolves the tune's XML, sums the pieces and compiles them.
 """
 from __future__ import annotations
 
-import os
 import xml.etree.ElementTree as ET
 from functools import lru_cache
 from pathlib import Path
@@ -25,10 +24,11 @@ from ..api import Channel, Unsupported
 from ..resolve import split_algorithm
 from ...models import nuclear_general, res_bskln as bs, res_em, res_nuclear, res_nuclear_integrals
 from ...models import res_weak as rs
+from ...genie_paths import genie_data_root
 
 ALGORITHM = "genie::BergerSehgalRESPXSec2014"
 REIN_SEHGAL = "genie::ReinSehgalRESPXSec"
-GENIE_DATA = Path(os.environ.get("DIFF_XSEC_GENIE_DATA", "/Users/pbarham/opt/genie-dev/data"))
+GENIE_DATA = genie_data_root()
 INTEGRATORS = ("genie::ReinSehgalRESXSecFast", "genie::ReinSehgalRESXSec")
 LIST_GENERATOR = "genie::RESInteractionListGenerator"
 PROTON, NEUTRON = 2212, 2112

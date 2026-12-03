@@ -25,7 +25,6 @@ so that energy matters on carbon too.
 """
 from __future__ import annotations
 
-import os
 import re
 import sys
 from functools import lru_cache
@@ -40,6 +39,7 @@ from ...numerics.moving_boundary import gauss_legendre
 from ..api import Channel, Unsupported
 from ..resolve import split_algorithm
 from .qe_ahrens_fermi_gas import fermi_momentum, fermi_table
+from ...genie_paths import genie_data_root
 
 SUSAV2_MEC = "genie::SuSAv2MECPXSec"
 CARBON = 1000060120
@@ -56,7 +56,7 @@ _UNDERFLOW = re.compile(rb"(?<![\w.+-])[-+]?(?:\d+\.?\d*|\.\d+)[eE]-\d{3,}(?![\w
 
 
 def genie_data():
-    return Path(os.environ.get("DIFF_XSEC_GENIE_DATA", "/Users/pbarham/opt/genie-dev/data"))
+    return genie_data_root()
 
 
 @lru_cache(maxsize=None)

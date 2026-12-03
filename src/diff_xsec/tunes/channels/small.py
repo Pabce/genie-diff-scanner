@@ -47,9 +47,10 @@ from ...models import diffractive_rein
 from ...models import diffractive_rein_split_integrals as diffractive_total
 from ...models.free_weak import weak_q2_limits
 from ...models.inelastic_phase_space import Constants as PhaseConstants
+from ...genie_paths import genie_data_root
 
 REPO = Path(__file__).resolve().parents[4]
-GENIE_DATA = Path(os.environ.get('DIFF_XSEC_GENIE_DATA', '/Users/pbarham/opt/genie-dev/data'))
+GENIE_DATA = genie_data_root()
 COHERENT_PION_INPUTS = REPO/'audit/full-port-execution-2026-10-31/coherent-bs/source/pion-inputs.json'
 ION_MASSES = REPO/'config/cevns-heading15-target-catalogue.json'
 DIFFRACTIVE_INPUTS = REPO/'audit/full-port-execution-2026-10-31/diffractive/standalone-integrals-tau-v1/inputs.json'

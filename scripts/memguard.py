@@ -29,6 +29,16 @@ def group_rss_gb(pgid):
 
 
 def free_percent():
+    if os.path.exists("/proc/meminfo"):  # Linux (lxplus, batch nodes): available over total
+        try:
+            info = {}
+            with open("/proc/meminfo") as lines:
+                for line in lines:
+                    key, value = line.split(":", 1)
+                    info[key] = float(value.split()[0])
+            return 100.0 * info["MemAvailable"] / info["MemTotal"]
+        except Exception:
+            return 100.0
     try:
         out = subprocess.run(["memory_pressure"], capture_output=True, text=True, timeout=5).stdout
         for line in out.splitlines():

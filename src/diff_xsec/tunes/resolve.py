@@ -14,13 +14,13 @@ Nothing here needs GENIE or ROOT at run time; it only reads the XML tree.
 """
 from __future__ import annotations
 
-import os
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
+from ..genie_paths import genie_config_root
 
-DEFAULT_CONFIG_ROOT = Path(os.environ.get("DIFF_XSEC_GENIE_CONFIG", "/Users/pbarham/opt/genie-dev/config"))
+DEFAULT_CONFIG_ROOT = genie_config_root()
 
 
 def _convert(kind, text, delim):

@@ -1,0 +1,17 @@
+{
+  "check": "diff-xsec on CERN lxplus and HTCondor batch, against the development Mac",
+  "date": "2026-12-03",
+  "genie": {"commit": "b230cbdd6b35bedcd0725cd0962a9ff57d58d695", "dirty": false, "tree": "/eos/user/p/pbarhama/diff-xsec/genie-ref"},
+  "environment": {"python": "LCG 3.12.11 /cvmfs/sft.cern.ch/lcg/releases/Python/3.12.11-531c6/x86_64-el9-gcc13-opt", "jax": "0.12.0.1", "numpy": "2.5.4", "os": "EL9.9"},
+  "pytest_lxplus9120": [
+    {"tests": "tests/test_tune_resolve.py tests/test_tune_channels.py", "python": "/usr/bin/python3.12", "passed": 54, "skipped": 31, "skip_reason": "spline references not yet synced", "seconds": 879, "peak_gb": 3.76},
+    {"tests": "tests/test_tune_channels.py::test_total_matches_official_spline tests/test_tune_g18_10a.py tests/test_observables_neutrino.py", "python": "/usr/bin/python3.12", "passed": 66, "skipped": 0, "seconds": 1892, "peak_gb": 6.66, "xla_cache": "cold"},
+    {"tests": "tests/test_genie_paths.py tests/test_tune_resolve.py", "python": "LCG 3.12.11", "passed": 9, "skipped": 0}
+  ],
+  "smoke": {
+    "command": "scripts/lxplus/run.sh python scripts/lxplus/smoke.py",
+    "case": "G18_10a_02_11a numu C12, QEL-CC MEC-CC RES-CC at 1, 2, 5 GeV, Jacobian in QEL-Ma and RES-Ma",
+    "max_relative_difference_to_mac": {"lxplus9120_totals": 1.9e-13, "lxplus9120_jacobian": 6.6e-14, "batch_b9p19p3059_totals": 1.7e-13, "batch_b9p19p3059_jacobian": 3.7e-14},
+    "seconds_total": {"mac_m5_no_cache": 43, "lxplus_cold_cache": 178, "lxplus_warm_cache_min1s": 94, "lxplus_warm_cache_min0s": 84, "batch_8cpu_cold_cache": 396}
+  }
+}

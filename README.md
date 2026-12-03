@@ -78,6 +78,11 @@ known-tail policy; MEC and PDF loading are strict. No GitHub remote is configure
 
 ## Start here
 
+- [Running on lxplus](docs/LXPLUS.md): EOS install, CVMFS Python, the pinned
+  GENIE tree through `DIFF_XSEC_GENIE_ROOT`, an XLA compilation cache and an
+  HTCondor wrapper. Tune and observable tests pass there; values match the Mac
+  to 2e-13.
+
 - [All-model inclusive port plan](docs/FULL_GENIE_PORT_PLAN.md): model inventory,
   shared contracts, parallel work packages, validation gates and tune closure.
 

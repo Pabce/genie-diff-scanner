@@ -38,7 +38,7 @@ reported on stderr and recorded in the CSV header, and they have no effect.
 | `--jacobian KEY,KEY,...` | add a column `d/dKEY` to every row: the derivative of that row's value |
 | `--convention event\|raw` | `event` (default): the lepton spectrum of GENIE's events; `raw`: plain average over nuclear states |
 | `--accuracy A` | target relative accuracy of the nuclear folds (default `1e-3`; `1e-2` is several times faster) |
-| `--list-parameters` | print every parameter of the tune for this probe and target, its nominal value, whether it is differentiable and which channels use it |
+| `--list-parameters` | print every parameter of the tune for this probe and target, its nominal value, whether it is differentiable and which channels use it ([PARAMETERS.md](PARAMETERS.md) has them for every supported tune) |
 
 Variables, with the scanner's aliases: `E`, `Eprime` (`Ep`, `E'`), `omega`
 (`q0`), `Tl`, `Q2`, `W`, `q3` (`absq`, `|q|`), `xB` (`x`), `y`, `costheta_l`

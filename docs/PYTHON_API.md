@@ -11,7 +11,8 @@ jax.config.update("jax_enable_x64", True)
 Parameters are named by their GENIE XML keys (`QEL-Ma`, `RES-Mv`, `Wcut`,
 `MEC-EM-XSecScale`, ...). A key that the channels of a tune resolve to the same
 value is one parameter. Any parameter you do not set stays at the tune's
-nominal value. To list a tune's parameters, run
+nominal value. [PARAMETERS.md](PARAMETERS.md) lists every parameter of each
+supported tune. For a given probe and target, run
 `diff-xsec-scan --tune T --probe P --target A --list-parameters`, or read
 `model.parameters` and `model.differentiable` below.
 

@@ -1,5 +1,15 @@
 # Examples
 
+## `fit_quickstart.py`: the shortest end-to-end fit
+
+Four GEM21_11a parameters fitted to one carbon spectrum (Sealock et al.,
+0.961 GeV, 37.5°) in about 20 seconds. The [README](../README.md#fit-a-tune-to-data-end-to-end)
+walks through it.
+
+```bash
+python scripts/memguard.py --limit-gb 8 -- python examples/fit_quickstart.py
+```
+
 ## `fit_c12.py`: fit GENIE parameters to carbon electron-scattering data
 
 This example fits the nine C12 inclusive spectra of arXiv:2009.07228, figures

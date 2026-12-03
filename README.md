@@ -1,13 +1,12 @@
-# diff-xsec
-
-Differentiable inclusive lepton–nucleus cross sections of GENIE tunes.
+# Differentiable GENIE cross sections for fitting tunes
 
 diff-xsec re-implements the inclusive cross-section models of the
 [GENIE](https://github.com/GENIE-MC/Generator) neutrino event generator in
 [JAX](https://github.com/jax-ml/jax), in double precision. It reads a tune's XML
 configuration directly and evaluates the tune's total cross sections and
-outgoing-lepton spectra. It also gives their exact derivatives with respect to
-every continuous parameter in that XML. Fitting tune parameters to data then
+outgoing-lepton spectra. Every continuous parameter in that XML can be set, and
+for most of them it also gives exact derivatives
+([the parameters](#tunable-parameters)). Fitting tune parameters to data then
 takes Jacobians from autodiff instead of finite differences of a generator or a
 scanner, and needs no GENIE or ROOT installation at run time.
 
@@ -111,16 +110,95 @@ prediction, jacobian = spectrum.value_and_jacobian(("RES-Mv", "MEC-EM-XSecScale"
 [docs/PYTHON_API.md](docs/PYTHON_API.md) describes the tune, observable and
 fit interfaces.
 
-### Fit carbon data
+### Fit a tune to data, end to end
+
+[`examples/fit_quickstart.py`](examples/fit_quickstart.py) fits four
+GEM21_11a parameters to one carbon spectrum (Sealock et al., E = 0.961 GeV,
+θ = 37.5°, 60 points):
+
+```python
+import csv
+import jax
+jax.config.update("jax_enable_x64", True)
+import numpy as np
+from diff_xsec.fit import levenberg_marquardt
+from diff_xsec.observables import lepton
+
+# 1. data: d2sigma/dOmega dE' in nb/(sr GeV), with its random error
+with open("examples/data/c12_inclusive_electron.csv") as stream:
+    rows = [r for r in csv.DictReader(line for line in stream if not line.startswith("#"))
+            if r["panel"] == "C12_E0p961_th37p5"]
+E, theta, omega, data, error = (np.array([r[k] for r in rows], float)
+                                for k in ("E_GeV", "theta_deg", "omega_GeV", "xsec_nb_sr_GeV", "error_nb_sr_GeV"))
+
+# 2. model: the tune's prediction at the same points, in the same units
+points = lepton.Points.from_energy_transfer(E, theta, omega)
+spectrum = lepton.PointSpectrum("GEM21_11a_00_000", 11, lepton.Target.nucleus(1000060120), points, accuracy=1e-2)
+
+# 3. fit: whitened residuals and their exact Jacobian
+names = ("QEL-EM-XSecScale", "MEC-EM-XSecScale", "RES-EM-XSecScale", "RES-Mv")
+x0 = [spectrum.parameters[k] for k in names]          # the tune's nominal values
+
+def value(x):
+    return (spectrum.value(dict(zip(names, x))).total - data) / error
+
+def value_and_jacobian(x):
+    prediction, jacobian = spectrum.value_and_jacobian(names, dict(zip(names, x)), together=True)
+    return (prediction.total - data) / error, jacobian.total / error[:, None]
+
+result = levenberg_marquardt(value, value_and_jacobian, x0, names=names,
+                             scales=[0.1, 0.1, 0.1, 0.084], lower=[0, 0, 0, 0.5], upper=[3, 3, 3, 1.5])
+result.x, result.errors, result.chi2
+```
+
+```text
+chi2 574.2 at nominal -> 115.7 (projected gradient below tolerance); chi2/nu = 115.7/56 = 2.07
+  QEL-EM-XSecScale   1 -> 0.8674 +- 0.0081
+  MEC-EM-XSecScale   1 -> 1.4410 +- 0.0281
+  RES-EM-XSecScale   1 -> 1.0023 +- 0.0799
+  RES-Mv             0.84 -> 0.8383 +- 0.0421
+```
+
+It takes 20 seconds and 2 GB. To fit something else, change the data, the
+points, the tune or `names`. Any parameter marked *yes* in
+[docs/PARAMETERS.md](docs/PARAMETERS.md) can go in `names`.
+
+For the full fit to all nine carbon spectra that genie-xsec-scan's
+`reproduce_c12_ee.py` draws (six parameters, about an hour, resumable, with
+the plots above), run:
 
 ```bash
 python scripts/memguard.py --limit-gb 12 --timeout 5400 -- python examples/fit_c12.py
 ```
 
-This fits the nine C12 spectra that genie-xsec-scan's `reproduce_c12_ee.py`
-draws. It writes the plots above and a `summary.json`; see
-[examples/README.md](examples/README.md) for the options and the expected
+[examples/README.md](examples/README.md) gives its options and the expected
 result.
+
+## Tunable parameters
+
+Every continuous parameter in a tune's XML can be set, and most of them can be
+fitted. [docs/PARAMETERS.md](docs/PARAMETERS.md) lists them for every
+supported tune, with nominal values, which channels read them and whether they
+have a derivative. For any tune, probe and target:
+
+```bash
+diff-xsec-scan --tune G18_10a_02_11a --probe 14 --target 1000060120 --list-parameters
+```
+
+The ones most often fitted:
+
+| Process | Neutrino tunes | Electron tunes (GEM21) |
+| --- | --- | --- |
+| QE | `QEL-Ma`, `QEL-CC-XSecScale`; z-expansion `QEL-Z_A1`…`QEL-Z_A4` (G18_10i/j, G24, AR23) | `QEL-EM-XSecScale` |
+| MEC | `MEC-CC-XSecScale` (G18_10, G21, G24, AR23); `EmpiricalMEC-*` (G18_01/02) | `MEC-EM-XSecScale` |
+| RES | `RES-Ma`, `RES-Mv`, `RES-Omega`, `RES-CC-XSecScale`; `RES-CA50`, `GVCAL-Cv*` (Berger–Sehgal) | `RES-Mv`, `RES-Omega`, `RES-EM-XSecScale` |
+| DIS | `DIS-CC-XSecScale`, Bodek–Yang `BY-*`, `DIS-HMultWgt-*` | `DIS-EM-XSecScale`, `BY-*` |
+| COH | `COH-Ma`, `COH-Ro` | – |
+| shared | `Wcut`, `CKM-*`, `CabibboAngle` | `Wcut`, `EM-Q2-min` |
+
+Some parameters, among them the KNO multiplicity parameters of the neutrino
+DIS models, `Charm-Mass` and `NSV-Q3Max`, can be set but have no derivative.
+Asking for their derivative raises an error.
 
 ## Conventions
 
@@ -144,7 +222,8 @@ result.
 | [INSTALL.md](docs/INSTALL.md), [LXPLUS.md](docs/LXPLUS.md) | installation, clusters |
 | [SCAN.md](docs/SCAN.md) | `diff-xsec-scan` and migrating from genie-xsec-scan |
 | [PYTHON_API.md](docs/PYTHON_API.md) | tunes, observables, fits, memory |
-| [examples/](examples/README.md) | the C12 fit and single-model examples |
+| [PARAMETERS.md](docs/PARAMETERS.md) | every parameter of every supported tune |
+| [examples/](examples/README.md) | the quick-start fit, the full C12 fit and single-model examples |
 | [TUNE_STATUS.md](docs/TUNE_STATUS.md) | which tunes and channels pass which checks |
 | [VALIDATION.md](docs/VALIDATION.md) | how values, integrals and derivatives are checked |
 | [SPECTRA.md](docs/SPECTRA.md), [OBSERVABLES.md](docs/OBSERVABLES.md) | lepton spectra, GENIE's event convention, fit-ready observables |
@@ -161,7 +240,7 @@ src/diff_xsec/
   core/, models/  the individual cross-section models
   numerics/       quadrature, moving boundaries, interpolation
   assets/         readers for GENIE data files, small packaged inputs
-examples/         fit_c12.py, data, expected figures; components/ for single models
+examples/         fit_quickstart.py, fit_c12.py, data, expected figures; components/ for single models
 tests/            pytest; tests/test_tune_*.py check whole tunes
 validation/       check scripts and their summary files
 scripts/          memguard.py, smoke.py, data bundle, lxplus; development drivers

@@ -18,21 +18,24 @@ to read at run time are now package assets; see
 Both histories were rewritten from the same repository state with
 `git filter-repo`:
 
-- this repository: `git filter-repo --invert-paths --path audit/`. Commits
-  that only touched `audit/` were dropped (386 of 797); every kept commit has
-  exactly the original tree without `audit/`, and its author, date and message
-  are unchanged.
+- this repository: `git filter-repo --invert-paths --path audit/`, keeping
+  the commits that only touched `audit/` as empty commits, so every original
+  commit has exactly one counterpart. This history was first pushed to
+  GitHub (`Pabce/genie-diff-scanner`) on 2026-12-02; on 2026-12-03 the
+  development checkout was switched to it and the full-history `.git` was
+  retired. Every commit has exactly the original tree without `audit/`, and
+  its author, date and message are unchanged.
 - `diff-xsec-audit`: `git filter-repo --path audit/ --path-rename audit/:`
   on `main`. Every kept commit has exactly the original `audit/` tree, now at
   the root.
 
 All commit hashes changed. `docs/history-rewrite-2026-12-03-commit-map.txt`
-maps each old commit of this repository to its new one (or to zeros if it
-was dropped). The audit repository holds its own map in the same place.
+maps each old commit of this repository to its new one. The audit
+repository holds its own map,
+`history-rewrite-2026-12-03-commit-map.txt` at its root, and its own
+`.gitignore` with the patterns that used to live here.
 Use the map to resolve a diff-xsec commit hash recorded in a validation
-summary, document or commit message written before the split. Commit
-messages were rewritten by `git filter-repo` where they quoted an
-abbreviated hash; files were not.
+summary, document or commit message written before the split.
 
 ## Getting the audit repository
 

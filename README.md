@@ -1,4 +1,4 @@
-# Differentiable GENIE cross sections for fitting tunes
+# Differentiable GENIE inclusive cross sections for fitting tunes
 
 diff-xsec re-implements the inclusive cross-section models of the
 [GENIE](https://github.com/GENIE-MC/Generator) neutrino event generator in

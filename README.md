@@ -33,7 +33,7 @@ implemented, for neutrinos and antineutrinos, or for electrons in GEM21. Each
 is checked on free nucleons, C12, O16, Ar40 and Fe56:
 
 - totals agree with GENIE's splines to 1%;
-- lepton spectra agree point by point with genie-xsec-scan, which calls
+- lepton spectra agree point by point with [genie-xsec-scan](https://github.com/Pabce/genie-xsec-scan), which calls
   GENIE's own kernels;
 - derivatives agree with finite differences.
 
@@ -73,7 +73,7 @@ covers CERN lxplus and HTCondor.
 
 ## Quick start
 
-### From the command line, as with genie-xsec-scan
+### From the command line, as with [genie-xsec-scan](https://github.com/Pabce/genie-xsec-scan)
 
 ```bash
 diff-xsec-scan --tune GEM21_11a_00_000 --probe 11 --target 1000060120 \
@@ -163,7 +163,7 @@ It takes 20 seconds and 2 GB. To fit something else, change the data, the
 points, the tune or `names`. Any parameter marked *yes* in
 [docs/PARAMETERS.md](docs/PARAMETERS.md) can go in `names`.
 
-For the full fit to all nine carbon spectra that genie-xsec-scan's
+For the full fit to all nine carbon spectra that [genie-xsec-scan](https://github.com/Pabce/genie-xsec-scan)'s
 `reproduce_c12_ee.py` draws (six parameters, about an hour, resumable, with
 the plots above), run:
 
@@ -220,7 +220,7 @@ Asking for their derivative raises an error.
 | | |
 | --- | --- |
 | [INSTALL.md](docs/INSTALL.md), [LXPLUS.md](docs/LXPLUS.md) | installation, clusters |
-| [SCAN.md](docs/SCAN.md) | `diff-xsec-scan` and migrating from genie-xsec-scan |
+| [SCAN.md](docs/SCAN.md) | `diff-xsec-scan` and migrating from [genie-xsec-scan](https://github.com/Pabce/genie-xsec-scan) |
 | [PYTHON_API.md](docs/PYTHON_API.md) | tunes, observables, fits, memory |
 | [PARAMETERS.md](docs/PARAMETERS.md) | every parameter of every supported tune |
 | [examples/](examples/README.md) | the quick-start fit, the full C12 fit and single-model examples |

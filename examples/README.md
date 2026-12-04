@@ -13,7 +13,7 @@ python scripts/memguard.py --limit-gb 8 -- python examples/fit_quickstart.py
 ## `fit_c12.py`: fit GENIE parameters to carbon electron-scattering data
 
 This example fits the nine C12 inclusive spectra of arXiv:2009.07228, figures
-6–8 (the settings genie-xsec-scan's `reproduce_c12_ee.py` draws), with
+6–8 (the settings [genie-xsec-scan](https://github.com/Pabce/genie-xsec-scan)'s `reproduce_c12_ee.py` draws), with
 GEM21_11a_00_000 in GENIE's event convention. The data are in
 [`data/c12_inclusive_electron.csv`](data/c12_inclusive_electron.csv), with
 their sources and citations.

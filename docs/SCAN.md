@@ -134,7 +134,7 @@ scanner's 512-state fold. The comparison script and its record are
 
 ## Translating the C12 helper
 
-`reproduce_c12_ee.py` in genie-xsec-scan draws the nine C12 settings of
+`reproduce_c12_ee.py` in [genie-xsec-scan](https://github.com/Pabce/genie-xsec-scan) draws the nine C12 settings of
 arXiv:2009.07228 figures 6–8. Here the same settings, with the data and a fit,
 are in [`examples/fit_c12.py`](../examples/fit_c12.py), which takes
 `--panel-set fig6|fig7|fig8|all`.

@@ -172,7 +172,10 @@ python scripts/memguard.py --limit-gb 12 --timeout 5400 -- python examples/fit_c
 ```
 
 [examples/README.md](examples/README.md) gives its options and the expected
-result.
+result. It also describes
+[`examples/fit_hydrogen.py`](examples/fit_hydrogen.py), which fits five
+resonance-region parameters to 1273 e-p points from Hall C E94-110 in about
+two seconds, since a free proton needs no nuclear fold.
 
 ## Tunable parameters
 
@@ -223,7 +226,7 @@ Asking for their derivative raises an error.
 | [SCAN.md](docs/SCAN.md) | `diff-xsec-scan` and migrating from [genie-xsec-scan](https://github.com/Pabce/genie-xsec-scan) |
 | [PYTHON_API.md](docs/PYTHON_API.md) | tunes, observables, fits, memory |
 | [PARAMETERS.md](docs/PARAMETERS.md) | every parameter of every supported tune |
-| [examples/](examples/README.md) | the quick-start fit, the full C12 fit and single-model examples |
+| [examples/](examples/README.md) | the quick-start fit, the full C12 fit, a hydrogen resonance-region fit and single-model examples |
 | [TUNE_STATUS.md](docs/TUNE_STATUS.md) | which tunes and channels pass which checks |
 | [VALIDATION.md](docs/VALIDATION.md) | how values, integrals and derivatives are checked |
 | [SPECTRA.md](docs/SPECTRA.md), [OBSERVABLES.md](docs/OBSERVABLES.md) | lepton spectra, GENIE's event convention, fit-ready observables |
@@ -240,7 +243,7 @@ src/diff_xsec/
   core/, models/  the individual cross-section models
   numerics/       quadrature, moving boundaries, interpolation
   assets/         readers for GENIE data files, small packaged inputs
-examples/         fit_quickstart.py, fit_c12.py, data, expected figures; components/ for single models
+examples/         fit_quickstart.py, fit_c12.py, fit_hydrogen.py, data, expected figures; components/ for single models
 tests/            pytest; tests/test_tune_*.py check whole tunes
 validation/       check scripts and their summary files
 scripts/          memguard.py, smoke.py, data bundle, lxplus; development drivers

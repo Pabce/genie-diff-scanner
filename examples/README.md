@@ -85,6 +85,71 @@ the fitted parameters (the leverage of the whitened Jacobian). The panels' ν_ef
 add up to the joint N − rank. The errors are the tabulated point errors, with
 no covariance and no priors.
 
+## `fit_hydrogen.py`: fit the resonance region on a free proton
+
+This example fits GEM21_11a_00_000, the electron version of G21_11a, to
+the Hall C E94-110 inclusive e-p cross sections (Liang et al.,
+arXiv:nucl-ex/0410027). There are 1273 points in 32 spectra, at E = 1.15 to
+5.5 GeV, Q² = 0.3 to 4.6 GeV² and W = 1.1 to 1.96 GeV. The data file comes
+from the [Hall C resonance-data archive](https://hallcweb.jlab.org/resdata/database/)
+and is not part of the repository. The script checks its SHA-256.
+
+```bash
+curl --create-dirs -o out/data/cs_94_sys.dat https://hallcweb.jlab.org/resdata/database/cs_94_sys.dat
+python scripts/memguard.py --limit-gb 4 -- python examples/fit_hydrogen.py
+```
+
+The fit uses RES and DIS only. Elastic e-p is a delta function at W = M and
+has no point density, and every point is at W ≥ 1.1 GeV. The default fit has
+five parameters: `RES-EM-XSecScale`, `RES-Mv`, `RES-Omega`,
+`DIS-EM-XSecScale`, and `NRB-EM-XSecScale` (which scales DIS below `Wcut`).
+`Wcut` is not fitted. RES stops at W = `Wcut`, so at fixed kinematics the
+prediction's derivative with respect to it is zero almost everywhere. The
+options are `--fit`, `--steps`, `--data`, `--outdir` (default
+`out/fit_hydrogen`), `--figures` and `--plot-only`. Runs resume as in
+`fit_c12.py`.
+
+### Expected output
+
+A free nucleon needs no nuclear fold. On an Apple M5 (CPU), the whole fit
+took 1.6 s:
+
+- 0.2 s to build the model;
+- 0.9 s for the first evaluation with the Jacobian, including compilation;
+- 0.02 s for each later evaluation;
+- 8 Levenberg–Marquardt steps to convergence.
+
+Peak memory was 0.4 GB.
+
+| | χ² | ν | χ²/ν |
+| --- | --- | --- | --- |
+| nominal GEM21_11a_00_000 | 564699 | 1273 | 444 |
+| fit | 41619 | 1268 | 32.8 |
+
+| Parameter | Nominal | Fit |
+| --- | --- | --- |
+| `RES-EM-XSecScale` | 1 | 0.998 ± 0.008 |
+| `RES-Mv` | 0.84 GeV | 0.879 ± 0.001 GeV |
+| `RES-Omega` | 1.05 | 2.41 ± 0.01 |
+| `DIS-EM-XSecScale` | 1 | 0.911 ± 0.001 |
+| `NRB-EM-XSecScale` | 1 | 0.832 ± 0.004 |
+
+The errors are from the curvature of χ², not rescaled by χ²/ν.
+`RES-EM-XSecScale` and `RES-Mv` are correlated at −0.94.
+
+At nominal, the tune overshoots the resonance region above Q² ≈ 1 GeV² by up
+to a factor of two. The fit corrects this mainly through `RES-Omega`, which
+makes the resonance form factors fall faster with Q². What remains comes from
+the shape of the model, which these parameters cannot change:
+
+- the step at W = `Wcut` = 1.7 GeV, where RES ends and DIS takes over in full;
+- the shape of the second and third resonance regions;
+- the lowest-Q² spectra.
+
+![Fitted hydrogen spectra](figures/hydrogen_fit_spectra.png)
+
+![Hydrogen fit: convergence, parameters, correlations](figures/hydrogen_fit_parameters.png)
+
 ## `components/`
 
 Earlier, single-model examples: free-nucleon CCQE and elastic scattering, IBD,

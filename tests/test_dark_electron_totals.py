@@ -4,8 +4,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import dark_electron_totals as model
-from diff_xsec.core import Target,Status
+from genie_diff_scanner.models import dark_electron_totals as model
+from genie_diff_scanner.core import Target,Status
 
 ROOT=Path(__file__).resolve().parents[1]
 F=json.loads((ROOT/'audit/full-port-execution-2026-10-31/dark-electron/integral-pilot-v1/Velocity0-inputs.json').read_text())

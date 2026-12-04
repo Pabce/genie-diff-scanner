@@ -5,7 +5,7 @@ from pathlib import Path
 import jax
 jax.config.update('jax_enable_x64',True)
 import numpy as np
-from diff_xsec.models import nuclear_effective as e
+from genie_diff_scanner.models import nuclear_effective as e
 ROOT=Path(__file__).resolve().parents[1];sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def write(path,value):
  tmp=path.with_suffix(path.suffix+'.tmp');tmp.write_text(json.dumps(value,indent=2)+'\n');tmp.replace(path)
@@ -17,7 +17,7 @@ def main():
  runtime=json.loads((ROOT/'audit/full-port-execution-2026-10-31/nuclear-radial/qualification-v3/runtime-images.json').read_text())['hashes']
  if any(sha(p)!=h for p,h in runtime.items()):ap.error('Native runtime changed')
  genie=Path('/Users/pbarham/opt/genie-dev');paths=[genie/'src/Physics/NuclearState/FermiMover.cxx',genie/'src/Physics/NuclearState/FermiMover.h',genie/'data/evgen/catalogues/pdg/genie_pdg_table.txt']+list((genie/'config').rglob('*.xml'))
- identity=dict(build=build,runtime=runtime,files={str(p):sha(p) for p in paths},module_sha256=sha(ROOT/'src/diff_xsec/models/nuclear_effective.py'),validator_sha256=sha(Path(__file__)))
+ identity=dict(build=build,runtime=runtime,files={str(p):sha(p) for p in paths},module_sha256=sha(ROOT/'src/genie_diff_scanner/models/nuclear_effective.py'),validator_sha256=sha(Path(__file__)))
  if out.exists():
   if json.loads((out/'identity.json').read_text())!=identity:ap.error('Use fresh output')
  else:out.mkdir(parents=True);write(out/'identity.json',identity)

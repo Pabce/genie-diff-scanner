@@ -3,7 +3,7 @@
 import argparse,hashlib,json,time
 from pathlib import Path
 import numpy as np
-from diff_xsec.inference import gauss_newton,trust_region,variable_projection
+from genie_diff_scanner.inference import gauss_newton,trust_region,variable_projection
 
 
 def save(path,value):

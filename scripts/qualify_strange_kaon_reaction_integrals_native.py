@@ -20,7 +20,7 @@ import shutil
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 from direct_native_campaign import DirectCampaign, configuration_snapshot
-from diff_xsec.inventory.native import verify_nominal_xml_precedence
+from genie_diff_scanner.inventory.native import verify_nominal_xml_precedence
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 
@@ -54,7 +54,7 @@ def main():
         import jax
         jax.config.update('jax_enable_x64',True)
         import numpy as np
-        from diff_xsec.models import strange_kaon as density,strange_kaon_reaction_integrals as model
+        from genie_diff_scanner.models import strange_kaon as density,strange_kaon_reaction_integrals as model
         fixture=json.loads((pure/'inputs.json').read_text());pi=json.loads((pure/'identity.json').read_text())
         assert all(sha(p)==h for p,h in pi['sources'].items())
         refinement=json.loads((pure/'comparison.json').read_text())

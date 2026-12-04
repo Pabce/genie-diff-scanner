@@ -9,8 +9,8 @@ import jax.numpy as jnp
 import numpy as np
 from jax.flatten_util import ravel_pytree
 from direct_native_campaign import DirectCampaign,sha
-from diff_xsec.inventory.native import atomic_json
-from diff_xsec.models import mec_nieves as m
+from genie_diff_scanner.inventory.native import atomic_json
+from genie_diff_scanner.models import mec_nieves as m
 
 ROOT=Path(__file__).resolve().parents[1];GENIE=Path('/Users/pbarham/opt/genie-dev')
 ASSETS=GENIE/'data/evgen/hadron_tensors/nieves'
@@ -141,6 +141,6 @@ def main():
         if args.derivatives:
             columns.append(derivative_check(native,args.out,fixtures,tensors));columns.append(derivative_check(native,args.out,fixtures,tensors,optional=True))
         atomic_json(args.out/'summary.json',dict(passed=True,baseline_points=len(fixtures),column_counts=columns,new_native=native.calls,reused_native=native.cached,seconds=time.monotonic()-start,
-                    source_hashes={str(p.relative_to(ROOT)):sha(p) for p in [Path(__file__),ROOT/'src/diff_xsec/models/mec_nieves.py',ROOT/'src/diff_xsec/models/tensor_valencia.py',ROOT/'src/diff_xsec/models/mec_controls.py',ROOT/'src/diff_xsec/models/tensor_weak.py']}))
+                    source_hashes={str(p.relative_to(ROOT)):sha(p) for p in [Path(__file__),ROOT/'src/genie_diff_scanner/models/mec_nieves.py',ROOT/'src/genie_diff_scanner/models/tensor_valencia.py',ROOT/'src/genie_diff_scanner/models/mec_controls.py',ROOT/'src/genie_diff_scanner/models/tensor_weak.py']}))
 
 if __name__=='__main__':main()

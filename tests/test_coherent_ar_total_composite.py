@@ -5,9 +5,9 @@ import jax.numpy as jnp
 import numpy as np
 import pytest
 from test_coherent_ar_integrals import options
-from diff_xsec.models import coherent_ar_total_composite as model,coherent_ar_projection as child
-from diff_xsec.numerics.moving_boundary import gauss_legendre
-from diff_xsec.core.contracts import Status
+from genie_diff_scanner.models import coherent_ar_total_composite as model,coherent_ar_projection as child
+from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
+from genie_diff_scanner.core.contracts import Status
 
 
 def test_padded_rule_skips_child_at_zero_weight_midpoints(monkeypatch):

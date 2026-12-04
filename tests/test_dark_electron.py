@@ -1,8 +1,8 @@
 import jax
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import dark_electron as m
-from diff_xsec.core import Target,Status
+from genie_diff_scanner.models import dark_electron as m
+from genie_diff_scanner.core import Target,Status
 
 P=dict(zip(m.KEYS,(.2,.7,1.3,.8,.9,1.1)))
 O=dict(dark_mass=.1,mediator_mass=.3,electron_mass=.00051099895,target=Target(1000060120,12,6))

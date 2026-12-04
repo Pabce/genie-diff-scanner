@@ -1,6 +1,6 @@
 # Original heading 4 · Common standalone interfaces
 
-The common entry point is `diff_xsec.core.compile_model`. A versioned
+The common entry point is `genie_diff_scanner.core.compile_model`. A versioned
 manifest supplies the resolved native algorithm, configuration, controls,
 providers and immutable assets. `Interaction` supplies the probe, current,
 target, struck species and channel. The requested observable selects one
@@ -59,7 +59,7 @@ and source identities. These receipts cover the common interfaces exercised.
 Original family physics, whole-tune acceptance and unsupported native-state
 claims retain their own gates.
 
-Development observers in `diff_xsec.reference.native_charts` describe
+Development observers in `genie_diff_scanner.reference.native_charts` describe
 native row fields, auxiliary state, phase tag, energy frame, units and source
 disposition. Their execution is independent of the standalone runtime.
 For example the native MK 2D request returns zero because that phase tag is

@@ -4,9 +4,9 @@ import jax
 import jax.numpy as jnp
 import numpy as np
 
-from diff_xsec.core.contracts import Status
-from diff_xsec.models import elastic_lab_transfer, nuclear_elastic, nuclear_general
-from diff_xsec.numerics.moving_boundary import gauss_legendre
+from genie_diff_scanner.core.contracts import Status
+from genie_diff_scanner.models import elastic_lab_transfer, nuclear_elastic, nuclear_general
+from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
 
 
 jax.config.update('jax_enable_x64', True)

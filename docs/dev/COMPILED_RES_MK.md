@@ -14,7 +14,7 @@ import json
 from pathlib import Path
 
 import jax
-from diff_xsec.core import Current, Interaction, Target, compile_model
+from genie_diff_scanner.core import Current, Interaction, Target, compile_model
 
 jax.config.update("jax_enable_x64", True)
 spec = json.loads(Path("config/compiled-mk-angular-ch2.json").read_text())

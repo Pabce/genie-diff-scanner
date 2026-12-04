@@ -6,8 +6,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import bosted_christy as r,bosted_christy_xsec as point,bosted_christy_projection as m
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.models import bosted_christy as r,bosted_christy_xsec as point,bosted_christy_projection as m
+from genie_diff_scanner.inventory.native import atomic_json
 from direct_native_campaign import DirectCampaign,sha,digest,configuration_snapshot
 from res_mk_validation_lock import heavy
 ROOT=Path(__file__).resolve().parents[1];GENIE=Path('/Users/pbarham/opt/genie-dev')
@@ -18,7 +18,7 @@ def main():
  fixture=json.loads((SEED/'fixture.json').read_text());rows=fixture['rows'];old=json.loads((SEED/'progress.json').read_text());keys=fixture['keys']
  paths=[GENIE/'src/Physics/Resonance/XSection/BostedChristyEMPXSec.cxx',GENIE/'src/Framework/Utils/KineUtils.cxx',ROOT/'reference/bosted_christy_projection.cxx',ROOT/'out/reference/bosted-christy-projection-build-command.json']
  native=DirectCampaign(out,ROOT/'out/reference/bosted_christy_projection',paths,genie=GENIE,timeout=120,native_profile='BostedChristyEMPXSec_Fit_free_stationary_actual_mass_Tlctl_projection')
- source={p:sha(ROOT/p) for p in ('src/diff_xsec/models/bosted_christy.py','src/diff_xsec/models/bosted_christy_xsec.py','src/diff_xsec/models/bosted_christy_projection.py','scripts/validate_bosted_christy_projection.py')}
+ source={p:sha(ROOT/p) for p in ('src/genie_diff_scanner/models/bosted_christy.py','src/genie_diff_scanner/models/bosted_christy_xsec.py','src/genie_diff_scanner/models/bosted_christy_projection.py','scripts/validate_bosted_christy_projection.py')}
  for p,h in fixture['source_hashes'].items():assert sha(ROOT/p)==h
  identity=json.loads((SEED/'identity.json').read_text());ih=digest(identity);assert configuration_snapshot(GENIE,'G21_11a_00_000')==identity['configuration_namespace']
  checked={}

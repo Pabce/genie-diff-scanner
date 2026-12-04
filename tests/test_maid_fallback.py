@@ -2,8 +2,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import maid_fallback as f,maid_xsec as m,res_rs_em as rs,res_weak
-from diff_xsec.core.contracts import Status
+from genie_diff_scanner.models import maid_fallback as f,maid_xsec as m,res_rs_em as rs,res_weak
+from genie_diff_scanner.core.contracts import Status
 P={'RES-EM-XSecScale':5.,'Wcut':3.,'PionMass':.13957,'EtaNMass':.547}
 H=dict(DeltaMass=1.232,DipoleMass2=.71,LuisWidthScale=1.,**{'AM@P33(1232)':300.,'AE@P33(1232)':-7.,'AS@P33(1232)':-5.,'BetaM@P33(1232)':0.,'BetaE@P33(1232)':0.,'BetaS@P33(1232)':0.,'GammaM@P33(1232)':0.,'GammaE@P33(1232)':0.,'GammaS@P33(1232)':0.,'DeltaS@P33(1232)':0.})
 R={k:1. for k in rs.PARAMETERS};R.update({'RES-Omega':1.05,'RES-Mv':.84,'Wcut':3.,'MaxNWidthForN0Res':6.,'MaxNWidthForGNRes':4.,'MaxNWidthForN2Res':2.})

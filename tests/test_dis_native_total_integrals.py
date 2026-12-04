@@ -6,8 +6,8 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 from numpy.polynomial import Polynomial as P
-from diff_xsec.core import Current
-from diff_xsec.models import dis_native_total_integrals as di
+from genie_diff_scanner.core import Current
+from genie_diff_scanner.models import dis_native_total_integrals as di
 
 
 def fixture():

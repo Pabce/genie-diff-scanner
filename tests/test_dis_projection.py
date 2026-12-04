@@ -3,7 +3,7 @@ jax.config.update("jax_enable_x64", True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.models import dis_projection as p
+from genie_diff_scanner.models import dis_projection as p
 
 @pytest.mark.parametrize('mi,ml',[(0.,0.),(0.,.105658),(0.,1.77686),(.000511,.000511),(.105658,.105658),(1.77686,1.77686)])
 def test_inverse_and_jacobian_with_massive_incident_probe(mi,ml):

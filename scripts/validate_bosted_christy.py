@@ -6,8 +6,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import bosted_christy as bc
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.models import bosted_christy as bc
+from genie_diff_scanner.inventory.native import atomic_json
 from direct_native_campaign import DirectCampaign,sha,digest
 from res_mk_validation_lock import heavy
 ROOT=Path(__file__).resolve().parents[1];GENIE=Path('/Users/pbarham/opt/genie-dev')
@@ -37,7 +37,7 @@ def main():
                 else:shutil.copy2(path,target)
             elif path.is_dir():shutil.copytree(path,target,dirs_exist_ok=True)
         atomic_json(out/'native-reuse.json',dict(source=str(seed),identity=native.identity_hash,processing_values_reused=False))
-    source={p:sha(ROOT/p) for p in ('src/diff_xsec/models/bosted_christy.py','scripts/validate_bosted_christy.py')}
+    source={p:sha(ROOT/p) for p in ('src/genie_diff_scanner/models/bosted_christy.py','scripts/validate_bosted_christy.py')}
     rows=[[1,1,2212,11,10.,w,q,0] for w in (1.1,1.232,1.5,1.7,2.5) for q in (.01,.3,2.,8.)]
     gates=dict(value_scaled=2e-11,xml_scaled_fd=2e-5)
     fd_fractions=(1.25e-5,3.125e-6)

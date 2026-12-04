@@ -7,9 +7,9 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 from direct_native_campaign import DirectCampaign,sha
-from diff_xsec.core import Current
-from diff_xsec.models import agky_kno as agky
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.core import Current
+from genie_diff_scanner.models import agky_kno as agky
+from genie_diff_scanner.inventory.native import atomic_json
 ROOT=Path(__file__).resolve().parents[1];GENIE=Path('/Users/pbarham/opt/genie-dev')
 
 
@@ -39,7 +39,7 @@ def main():
         if not (np.allclose(e,n,rtol=3e-12,atol=3e-15) and np.allclose(j,n,rtol=3e-12,atol=3e-15)):
             mismatches.append(dict(index=index,row=row,native=n.tolist(),eager=e.tolist(),jit=j.tolist(),native_bins=raw[index+1]['bins']))
     atomic_json(out/'summary.json',dict(passed=not mismatches,rows=rows,mismatches=mismatches,native_identity=native.identity_hash,
-        sources={str(p.relative_to(ROOT)):sha(p) for p in (Path(__file__),ROOT/'src/diff_xsec/models/agky_kno.py')},
+        sources={str(p.relative_to(ROOT)):sha(p) for p in (Path(__file__),ROOT/'src/genie_diff_scanner/models/agky_kno.py')},
         scope='Exact and adjacent float boundaries through cap-invariant nmax<=10'))
     print(f'AGKY boundary fixtures {len(rows)}; mismatches {len(mismatches)}',flush=True)
     assert not mismatches, f'Boundary mismatch retained in {out}'

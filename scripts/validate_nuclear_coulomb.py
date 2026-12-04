@@ -11,9 +11,9 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import nuclear_coulomb as c
-from diff_xsec.models.nuclear_general import Target,density
-from diff_xsec.numerics.moving_boundary import gauss_legendre
+from genie_diff_scanner.models import nuclear_coulomb as c
+from genie_diff_scanner.models.nuclear_general import Target,density
+from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
 from validate_nuclear_histogram_quadrature import slot,save
 ROOT=Path(__file__).resolve().parents[1];GENIE=Path('/Users/pbarham/opt/genie-dev')
 AUDIT=ROOT/'audit/full-port-execution-2026-10-31'
@@ -39,7 +39,7 @@ def main():
     external.update({str(GENIE/p):sha(GENIE/p) for p in ('src/Physics/QuasiElastic/XSection/NievesQELCCPXSec.cxx','src/Physics/QuasiElastic/XSection/NievesQELCCPXSec.h','src/Physics/NuclearState/NuclearUtils.cxx','src/Framework/Conventions/Constants.h','src/Framework/Conventions/Units.h')})
     assert all(sha(p)==v for p,v in external.items())
     verify_xml_namespace(GENIE/'config',external)
-    paths=[Path(__file__),build_path,ROOT/'src/diff_xsec/models/nuclear_coulomb.py',ROOT/'src/diff_xsec/models/nuclear_general.py',ROOT/'src/diff_xsec/numerics/moving_boundary.py',ROOT/'src/diff_xsec/core/contracts.py',ROOT/'uv.lock']
+    paths=[Path(__file__),build_path,ROOT/'src/genie_diff_scanner/models/nuclear_coulomb.py',ROOT/'src/genie_diff_scanner/models/nuclear_general.py',ROOT/'src/genie_diff_scanner/numerics/moving_boundary.py',ROOT/'src/genie_diff_scanner/core/contracts.py',ROOT/'uv.lock']
     cases=[(a,z,r) for a,z in ((4,2),(12,6),(40,18),(56,26),(208,82)) for r in (0.,.4,1.3,20.)]
     profiles=[('VertexGenerator',.7),('VertexGenerator',1.4),('Nieves',.7)]
     identity={'files':{str(p):sha(p) for p in paths},'external':external,'build':build,'cases':cases,'profiles':profiles,'jax':jax.__version__,'numpy':np.__version__,

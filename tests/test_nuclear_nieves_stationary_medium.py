@@ -3,9 +3,9 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.models import nuclear_nieves_stationary_medium as s,nuclear_nieves_stationary as base
-from diff_xsec.models import nuclear_qel_com as com,nuclear_general as n,nuclear_nieves_fermi as fermi
-from diff_xsec.core.contracts import Prediction,Status
+from genie_diff_scanner.models import nuclear_nieves_stationary_medium as s,nuclear_nieves_stationary as base
+from genie_diff_scanner.models import nuclear_qel_com as com,nuclear_general as n,nuclear_nieves_fermi as fermi
+from genie_diff_scanner.core.contracts import Prediction,Status
 
 def fixture():return s.State(.025,11.17,10.25,11.18,.22,.22,.23),com.Spec(n.Target(12,6,True),14,do_pauli=False)
 def child(*args,**kwargs):return Prediction(jnp.array([1.]),jnp.array([Status.OK]),jnp.array([Status.UNQUALIFIED]),jnp.array([jnp.nan]))

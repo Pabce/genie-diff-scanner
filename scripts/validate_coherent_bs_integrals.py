@@ -6,7 +6,7 @@ from direct_native_campaign import DirectCampaign,sha
 from validate_coherent_bs import NATIVE_SOURCES,inputs
 from validate_coherent_rs import reuse_native
 from validate_mec_empirical_reweight import Slot
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 ROOT=Path(__file__).resolve().parents[1];GENIE=Path('/Users/pbarham/opt/genie-dev')
 def campaign(out):
  paths=[ROOT/'reference/coherent_bs_integrals.cxx',ROOT/'reference/catalogue_json.h',ROOT/'out/reference/coherent-bs-integrals-build-command.json']+[GENIE/'src'/p for p in NATIVE_SOURCES]
@@ -14,14 +14,14 @@ def campaign(out):
 
 def main():
  ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--out',required=True,type=Path);ap.add_argument('--orders',type=int,nargs='+',default=[8,12,20]);ap.add_argument('--reuse',type=Path);args=ap.parse_args();out=args.out.resolve();out.mkdir(parents=True,exist_ok=True);start=time.monotonic()
- source_paths=[Path(__file__),ROOT/'scripts/validate_coherent_bs.py',ROOT/'reference/coherent_bs_integrals.cxx',ROOT/'src/diff_xsec/models/coherent_bs.py',ROOT/'src/diff_xsec/models/coherent_bs_integrals.py',ROOT/'src/diff_xsec/models/coherent_rs.py',ROOT/'audit/full-port-execution-2026-10-31/coherent-bs/source/pion-inputs.json'];sources={str(p.relative_to(ROOT)):sha(p) for p in source_paths};ip=out/'processing-identity.json';identity=dict(sources=sources,orders=args.orders,point_projection_gate=3e-10,value_refinement_gate=2e-6,gradient_refinement_gate=2e-5)
+ source_paths=[Path(__file__),ROOT/'scripts/validate_coherent_bs.py',ROOT/'reference/coherent_bs_integrals.cxx',ROOT/'src/genie_diff_scanner/models/coherent_bs.py',ROOT/'src/genie_diff_scanner/models/coherent_bs_integrals.py',ROOT/'src/genie_diff_scanner/models/coherent_rs.py',ROOT/'audit/full-port-execution-2026-10-31/coherent-bs/source/pion-inputs.json'];sources={str(p.relative_to(ROOT)):sha(p) for p in source_paths};ip=out/'processing-identity.json';identity=dict(sources=sources,orders=args.orders,point_projection_gate=3e-10,value_refinement_gate=2e-6,gradient_refinement_gate=2e-5)
  if ip.exists():assert json.loads(ip.read_text())==identity
  atomic_json(ip,identity);data=json.loads(source_paths[-1].read_text())
  with Slot():
   import jax
   jax.config.update('jax_enable_x64',True)
   import jax.numpy as jnp
-  from diff_xsec.models import coherent_bs_integrals as m
+  from genie_diff_scanner.models import coherent_bs_integrals as m
   native=campaign(out);reuse_native(native,args.reuse)
  cases=[]
  for rs in (False,True):

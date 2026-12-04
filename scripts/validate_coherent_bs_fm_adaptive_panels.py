@@ -5,7 +5,7 @@ import argparse, json, time
 from direct_native_campaign import DirectCampaign, sha
 from validate_coherent_bs_fm import NATIVE_SOURCES
 from validate_mec_empirical_reweight import Slot
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 
 ROOT = Path(__file__).resolve().parents[1]
 GENIE = Path('/Users/pbarham/opt/genie-dev')
@@ -26,7 +26,7 @@ def main():
     args = parser.parse_args(); out=args.out.resolve(); out.mkdir(parents=True,exist_ok=True)
     started=time.monotonic()
     paths=[Path(__file__),ROOT/'reference/coherent_bs_fm_adaptive_panels.cxx',ROOT/'scripts/validate_coherent_bs_fm.py']
-    paths += [ROOT/'src/diff_xsec/models'/p for p in ('coherent_bs_fm.py','coherent_bs_fm_integrals.py','coherent_bs.py','coherent_bs_integrals.py','coherent_rs.py','mec_map_roots.py')]
+    paths += [ROOT/'src/genie_diff_scanner/models'/p for p in ('coherent_bs_fm.py','coherent_bs_fm_integrals.py','coherent_bs.py','coherent_bs_integrals.py','coherent_rs.py','mec_map_roots.py')]
     sources={str(p):sha(p) for p in paths}
     identity=dict(sources=sources,pure_directories=[str(p.resolve()) for p in args.pure_dir],order=args.order,tolerance=args.tolerance,cap=args.cap,gate=2e-6)
     ip=out/'processing-identity.json'
@@ -38,7 +38,7 @@ def main():
         directory=directory.resolve(); pidentity=json.loads((directory/'processing-identity.json').read_text())
         pure_path=directory/f'rule-{args.order}.json';pure=json.loads(pure_path.read_text())
         for path,digest in pidentity['sources'].items():
-            if '/src/diff_xsec/models/' in path:assert sha(path)==digest
+            if '/src/genie_diff_scanner/models/' in path:assert sha(path)==digest
         output=out/f'case-{index}.json'
         if output.exists():
             report=json.loads(output.read_text());assert report['pure_sha256']==sha(pure_path)

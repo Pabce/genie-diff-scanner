@@ -11,7 +11,7 @@ import os
 from pathlib import Path
 import subprocess
 import time
-from diff_xsec.inventory.native import atomic_json, validate_native_environment, verify_nominal_xml_precedence
+from genie_diff_scanner.inventory.native import atomic_json, validate_native_environment, verify_nominal_xml_precedence
 
 
 def sha(path):

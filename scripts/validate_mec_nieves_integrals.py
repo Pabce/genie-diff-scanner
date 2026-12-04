@@ -9,9 +9,9 @@ import numpy as np
 from jax.flatten_util import ravel_pytree
 from validate_mec_nieves import ROOT,make_campaign,checked_native
 from direct_native_campaign import sha
-from diff_xsec.inventory.native import atomic_json
-from diff_xsec.models import mec_nieves as m,mec_nieves_integrals as integrals
-from diff_xsec.numerics.moving_boundary import gauss_legendre
+from genie_diff_scanner.inventory.native import atomic_json
+from genie_diff_scanner.models import mec_nieves as m,mec_nieves_integrals as integrals
+from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
 
 
 def load_fixture(fixture,shifter=True):
@@ -77,7 +77,7 @@ def main():
             try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB);break
             except BlockingIOError:print('Nieves integral waiting for shared compute lock',flush=True);time.sleep(10)
         start=time.monotonic();native=make_campaign(args.out)
-        source=[Path(__file__),ROOT/'src/diff_xsec/models/mec_nieves.py',ROOT/'src/diff_xsec/models/mec_nieves_integrals.py',ROOT/'src/diff_xsec/models/tensor_valencia.py']
+        source=[Path(__file__),ROOT/'src/genie_diff_scanner/models/mec_nieves.py',ROOT/'src/genie_diff_scanner/models/mec_nieves_integrals.py',ROOT/'src/genie_diff_scanner/models/tensor_valencia.py']
         before={str(p.relative_to(ROOT)):sha(p) for p in source}
         fixtures=json.loads((ROOT/'audit/full-port-execution-2026-10-31/mec-general/nieves-v2/fixtures.json').read_text())['cases']
         records=projections(native,args.out,fixtures)

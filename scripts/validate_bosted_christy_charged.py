@@ -8,7 +8,7 @@ import argparse
 import json
 import math
 from pathlib import Path
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 from direct_native_campaign import DirectCampaign, sha, digest
 from res_mk_validation_lock import heavy
 

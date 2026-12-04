@@ -66,8 +66,8 @@ def load(path):
 def run(args):
     import jax
     jax.config.update("jax_enable_x64", True)
-    from diff_xsec.fit import fit_quality, levenberg_marquardt
-    from diff_xsec.observables import lepton
+    from genie_diff_scanner.fit import fit_quality, levenberg_marquardt
+    from genie_diff_scanner.observables import lepton
 
     out = Path(args.outdir)
     out.mkdir(parents=True, exist_ok=True)
@@ -82,7 +82,7 @@ def run(args):
     for name in names:
         if name not in spectrum.differentiable:
             raise SystemExit(f"{name} is not a differentiable parameter of {args.tune} on hydrogen; "
-                             f"see diff-xsec-scan --tune {args.tune} --probe 11 --target {PROTON} --list-parameters")
+                             f"see genie-diff-scan --tune {args.tune} --probe 11 --target {PROTON} --list-parameters")
     nominal = np.array([spectrum.parameters[k] for k in names], float)
     scales, lower, upper = (np.array(v, float) for v in zip(*(
         DEFAULT_FIT.get(k, (0.1 * abs(v) or 0.1, -np.inf, np.inf)) for k, v in zip(names, nominal))))

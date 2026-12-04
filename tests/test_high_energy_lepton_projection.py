@@ -2,8 +2,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import high_energy_born as born,high_energy_lepton as density,high_energy_lepton_projection as model
-from diff_xsec.core.contracts import Target,Status
+from genie_diff_scanner.models import high_energy_born as born,high_energy_lepton as density,high_energy_lepton_projection as model
+from genie_diff_scanner.core.contracts import Target,Status
 
 C=born.Constants(1.16639e-5,80.385,91.1876,2.07002,2.48009)
 OPTIONS=dict(constants=C,electron_mass=.0005109989461,outgoing_mass=.13957039,target=Target(1000060120,12,6))

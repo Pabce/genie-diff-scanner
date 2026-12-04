@@ -2,8 +2,8 @@ import json
 from pathlib import Path
 import numpy as np
 import pytest
-from diff_xsec.inference.fit_spec import FitSpec, Coordinate
-from diff_xsec.inference.native_kno import NativeKNOConstraints, Policy
+from genie_diff_scanner.inference.fit_spec import FitSpec, Coordinate
+from genie_diff_scanner.inference.native_kno import NativeKNOConstraints, Policy
 
 
 def test_nominal_passes_and_old_nonfinite_endpoint_is_rejected():
@@ -70,7 +70,7 @@ def test_wcut_cannot_expose_uninitialized_legacy_multiplicity_cap():
 
 
 def test_unsafe_fixed_cut_is_rejected_without_changing_other_physics():
-    from diff_xsec.observables import c12
+    from genie_diff_scanner.observables import c12
     bound=FitSpec((Coordinate('RES-Mv'),)).bind(c12.replace(c12.Parameters(),'Wcut',2.61))
     guard=NativeKNOConstraints(bound)
     assert not guard.check(np.zeros(1))['passed']

@@ -4,7 +4,7 @@ Only the physical map is changed from the sealed point-vector construction.
 The physical masses and selected Eprime/cosine are explicit non-XML inputs.
 """
 import jax.numpy as jnp
-from diff_xsec.models import maid_rsbw_projection as m,maid_xsec as point,res_em
+from genie_diff_scanner.models import maid_rsbw_projection as m,maid_xsec as point,res_em
 from maid_rsbw_profile import consumer_metadata,manifest,resolved,line_inputs
 
 def function(meta,rows,native_rows,entries):

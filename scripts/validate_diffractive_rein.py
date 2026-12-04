@@ -8,9 +8,9 @@ import jax.numpy as jnp
 import numpy as np
 from direct_native_campaign import DirectCampaign,sha
 from validate_mec_empirical_reweight import Slot
-from diff_xsec.inventory.native import atomic_json
-from diff_xsec.models import diffractive_rein as m
-from diff_xsec.models.inelastic_phase_space import Constants as PhaseConstants
+from genie_diff_scanner.inventory.native import atomic_json
+from genie_diff_scanner.models import diffractive_rein as m
+from genie_diff_scanner.models.inelastic_phase_space import Constants as PhaseConstants
 ROOT=Path(__file__).resolve().parents[1];GENIE=Path('/Users/pbarham/opt/genie-dev')
 
 
@@ -33,7 +33,7 @@ def options(row,ref,header):
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--out',type=Path,required=True);args=ap.parse_args();out=args.out.resolve();out.mkdir(parents=True,exist_ok=True)
-    paths=[Path(__file__),ROOT/'src/diff_xsec/models/diffractive_rein.py',ROOT/'src/diff_xsec/models/inelastic_phase_space.py',ROOT/'reference/diffractive_rein.cxx']
+    paths=[Path(__file__),ROOT/'src/genie_diff_scanner/models/diffractive_rein.py',ROOT/'src/genie_diff_scanner/models/inelastic_phase_space.py',ROOT/'reference/diffractive_rein.cxx']
     sources={str(p.relative_to(ROOT)):sha(p) for p in paths};ip=out/'source-identity.json'
     if ip.exists():assert json.loads(ip.read_text())==sources,'Preserve earlier source/profile'
     atomic_json(ip,sources);(out/'validator-source.py').write_bytes(Path(__file__).read_bytes());start=time.monotonic()

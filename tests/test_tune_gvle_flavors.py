@@ -3,8 +3,8 @@ jax.config.update('jax_enable_x64', True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.models import tune_gvle_flavors as model, tune_gvle, ibd
-from diff_xsec.core.contracts import Status
+from genie_diff_scanner.models import tune_gvle_flavors as model, tune_gvle, ibd
+from genie_diff_scanner.core.contracts import Status
 
 
 def parameters():

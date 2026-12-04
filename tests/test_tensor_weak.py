@@ -2,8 +2,8 @@ import jax
 jax.config.update('jax_enable_x64', True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.assets.tensors import Tensor
-from diff_xsec.models.tensor_weak import kinematics, rosenbluth_contraction
+from genie_diff_scanner.assets.tensors import Tensor
+from genie_diff_scanner.models.tensor_weak import kinematics, rosenbluth_contraction
 
 
 def test_guard_and_contraction_incident_mass_conventions_differ():

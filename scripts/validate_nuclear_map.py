@@ -5,7 +5,7 @@ from pathlib import Path
 import jax
 jax.config.update('jax_enable_x64',True)
 import numpy as np
-from diff_xsec.models import nuclear_map as m,nuclear_general as n,nuclear_spectral as sf,nuclear_spectral1d as sf1d
+from genie_diff_scanner.models import nuclear_map as m,nuclear_general as n,nuclear_spectral as sf,nuclear_spectral1d as sf1d
 ROOT=Path(__file__).resolve().parents[1];GENIE=Path('/Users/pbarham/opt/genie-dev');sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def write(path,value):
  tmp=path.with_suffix(path.suffix+'.tmp');tmp.write_text(json.dumps(value,indent=2,allow_nan=False)+'\n');tmp.replace(path)
@@ -15,7 +15,7 @@ def main():
  if any(os.environ.get(k) for k in ('GXMLPATH','GENIE_REWEIGHT','GENIE_PDG_TABLE')):ap.error('Unset native overrides')
  out=args.output.resolve();binary=ROOT/'out/reference/nuclear_map';build=json.loads((ROOT/'out/reference/nuclear-map-build.json').read_text())
  if build['source_sha256']!=sha(ROOT/'reference/nuclear_map.cxx') or build['binary_sha256']!=sha(binary):ap.error('Rebuild native map reference')
- sources=[ROOT/f'src/diff_xsec/models/{name}.py' for name in ('nuclear_map','nuclear_general','nuclear_effective','nuclear_spectral','nuclear_spectral1d')]+[ROOT/'src/diff_xsec/numerics/cubic.py',Path(__file__),ROOT/'reference/catalogue_json.h']+[GENIE/f'src/Physics/NuclearState/{name}.{suffix}' for name in ('NuclearModelMap','NuclearModelI','LocalFGM','FGMBodekRitchie','EffectiveSF','SpectralFunc','SpectralFunc1d') for suffix in ('cxx','h')]
+ sources=[ROOT/f'src/genie_diff_scanner/models/{name}.py' for name in ('nuclear_map','nuclear_general','nuclear_effective','nuclear_spectral','nuclear_spectral1d')]+[ROOT/'src/genie_diff_scanner/numerics/cubic.py',Path(__file__),ROOT/'reference/catalogue_json.h']+[GENIE/f'src/Physics/NuclearState/{name}.{suffix}' for name in ('NuclearModelMap','NuclearModelI','LocalFGM','FGMBodekRitchie','EffectiveSF','SpectralFunc','SpectralFunc1d') for suffix in ('cxx','h')]
  data=GENIE/'data/evgen/nucl/spectral_functions';assetpaths=list(data.glob('*.data'))+[ROOT/f'audit/full-port-execution-2026-10-31/nuclear-spectral/qualification-v1/topology-{a}.json' for a in (12,56)]
  runtime=json.loads((ROOT/'audit/full-port-execution-2026-10-31/nuclear-effective/qualification-v3/derivative-base.receipt.json').read_text())['images']
  identity=dict(build=build,genie_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=GENIE,text=True).strip(),sources={str(p):sha(p) for p in sources},xml={str(p):sha(p) for p in (GENIE/'config').rglob('*.xml')},assets={str(p):sha(p) for p in assetpaths},runtime={p:sha(p) for p in runtime},jax=jax.__version__,x64=True,gates={'probability_relative':2e-11,'probability_absolute':1e-20,'fermi_absolute':2e-14})

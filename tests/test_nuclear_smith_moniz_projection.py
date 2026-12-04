@@ -4,9 +4,9 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.core.contracts import Prediction,Status
-from diff_xsec.models import nuclear_smith_moniz as smith,nuclear_smith_moniz_projection as projection
-from diff_xsec.models.nuclear_general import Target
+from genie_diff_scanner.core.contracts import Prediction,Status
+from genie_diff_scanner.models import nuclear_smith_moniz as smith,nuclear_smith_moniz_projection as projection
+from genie_diff_scanner.models.nuclear_general import Target
 ROOT=Path(__file__).resolve().parents[1]
 
 
@@ -73,7 +73,7 @@ def test_native_per_z_first_key_clamp_and_a6_selector():
 
 
 def test_grouped_form_factor_cut_has_one_sided_slopes_in_an_occupied_density():
-    from diff_xsec.core import Current, Interaction, Target as InteractionTarget, compile_model
+    from genie_diff_scanner.core import Current, Interaction, Target as InteractionTarget, compile_model
 
     folder = ROOT / 'audit/heading-closure-6-7-8-2026-11-15/heading07-smith-moniz-nieves'
     manifest = json.loads((folder / 'smith-moniz-heavy-grouped-public-v2/BBA03/manifest.json').read_text())

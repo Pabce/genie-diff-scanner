@@ -4,7 +4,7 @@ from pathlib import Path
 import argparse,json,math,threading,time
 from direct_native_campaign import DirectCampaign,sha
 from validate_coherent_ar_dependencies import Slot
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 ROOT=Path(__file__).resolve().parents[1];GENIE=Path('/Users/pbarham/opt/genie-dev');BASE=ROOT/'audit/full-port-execution-2026-10-31/qel-crpa-hybrid';ASSETS=GENIE/'data/evgen/hadron_tensors/crpa_susav2'
 CONFIGS=('CRPA','HF','CRPASuSAv2Hybrid','HFSuSAv2Hybrid','CRPAPW','HFPW','CRPAPWSuSAv2Hybrid','HFPWSuSAv2Hybrid','SuSAv2Blend')
 
@@ -24,7 +24,7 @@ def campaign(out):
 
 def main():
  ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--out',type=Path,required=True);ap.add_argument('--models',nargs='+',default=list(CONFIGS),choices=CONFIGS);args=ap.parse_args();out=args.out.resolve();out.mkdir(parents=True,exist_ok=True)
- paths=[Path(__file__),ROOT/'src/diff_xsec/models/qel_crpa_hybrid.py']+[ROOT/'src/diff_xsec'/p for p in ('models/qel_susav2_general.py','models/tensor_weak.py','models/nuclear_general.py','models/mec_controls.py','assets/tensors.py','core/contracts.py')]
+ paths=[Path(__file__),ROOT/'src/genie_diff_scanner/models/qel_crpa_hybrid.py']+[ROOT/'src/genie_diff_scanner'/p for p in ('models/qel_susav2_general.py','models/tensor_weak.py','models/nuclear_general.py','models/mec_controls.py','assets/tensors.py','core/contracts.py')]
  sources={str(p.resolve()):sha(p) for p in paths};identity=dict(sources=sources,models=args.models,rows=rows(),gate=3e-10,asset_policy='strict_original')
  ip=out/'processing-identity.json'
  if ip.exists():assert json.loads(ip.read_text())==identity
@@ -37,8 +37,8 @@ def main():
    native=campaign(out)
    import jax
    jax.config.update('jax_enable_x64',True)
-   from diff_xsec.models import qel_crpa_hybrid as m
-   from diff_xsec.models.nuclear_general import Target,load_fermi_table
+   from genie_diff_scanner.models import qel_crpa_hybrid as m
+   from genie_diff_scanner.models.nuclear_general import Target,load_fermi_table
   reports=[]
   for config in args.models:
    for label,overrides in [('named',{}),('optional',{'model:QvalueShifterAlg':'genie::QvalueShifter/Default','shifter:QvalueShiftDefault':.07,'shifter:QvalueShift@Pdg=1000180400':-.03})]:

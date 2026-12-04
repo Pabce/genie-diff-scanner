@@ -5,12 +5,12 @@ import argparse,json,threading,time
 from direct_native_campaign import DirectCampaign,sha
 from validate_qel_susav2_general import ROOT,BASE,GENIE,ASSETS
 from validate_coherent_ar_dependencies import Slot
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 
 def main():
  ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--out',required=True,type=Path);args=ap.parse_args();out=args.out.resolve();out.mkdir(exist_ok=True,parents=True)
  pilot=BASE/'point-pilot-v2';summary=json.loads((pilot/'summary.json').read_text());assert summary['passed']
- sources=summary['sources']|{str(p):sha(p) for p in (Path(__file__),ROOT/'src/diff_xsec/models/qel_susav2_integrals.py',ROOT/'src/diff_xsec/numerics/moving_boundary.py')};assert all(sha(p)==h for p,h in sources.items())
+ sources=summary['sources']|{str(p):sha(p) for p in (Path(__file__),ROOT/'src/genie_diff_scanner/models/qel_susav2_integrals.py',ROOT/'src/genie_diff_scanner/numerics/moving_boundary.py')};assert all(sha(p)==h for p,h in sources.items())
  profile=dict(sources=sources,orders=[4,8],native_tolerances=[1e-5,1e-6],native_cap=1000000,gate=3e-6,refinement_gate=3e-6)
  ip=out/'processing-identity.json'
  if ip.exists():assert json.loads(ip.read_text())==profile
@@ -26,9 +26,9 @@ def main():
    import jax
    jax.config.update('jax_enable_x64',True)
    import jax.numpy as jnp
-   from diff_xsec.models import qel_susav2_general as point,qel_susav2_integrals as model
-   from diff_xsec.models.nuclear_general import Target,load_fermi_table
-   from diff_xsec.numerics.moving_boundary import gauss_legendre
+   from genie_diff_scanner.models import qel_susav2_general as point,qel_susav2_integrals as model
+   from genie_diff_scanner.models.nuclear_general import Target,load_fermi_table
+   from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
   overrides={'model:QvalueShifterAlg':'genie::QvalueShifter/Default','shifter:QvalueShiftDefault':.07,'shifter:QvalueShift@Pdg=1000180400':-.03}
   definitions=[dict(name='weak',row=[1000180400,14,2112,1.,.12,.18,.45,.57]),dict(name='em-cut',row=[1000180400,11,2212,1.,.015,.055,.14,.29])]
   reports=[]

@@ -34,11 +34,11 @@ import pytest
 
 jax.config.update("jax_enable_x64", True)
 
-from diff_xsec.models import inelastic_fold  # noqa: E402
-from diff_xsec.models.tensor_em import GEV2_TO_NB  # noqa: E402
-from diff_xsec.tunes import build_channel as _build_channel, resolve_tune  # noqa: E402
-from diff_xsec.tunes.channels import dis  # noqa: E402
-from diff_xsec.tunes.resolve import DEFAULT_CONFIG_ROOT  # noqa: E402
+from genie_diff_scanner.models import inelastic_fold  # noqa: E402
+from genie_diff_scanner.models.tensor_em import GEV2_TO_NB  # noqa: E402
+from genie_diff_scanner.tunes import build_channel as _build_channel, resolve_tune  # noqa: E402
+from genie_diff_scanner.tunes.channels import dis  # noqa: E402
+from genie_diff_scanner.tunes.resolve import DEFAULT_CONFIG_ROOT  # noqa: E402
 
 
 def build_channel(*args, **kwargs):

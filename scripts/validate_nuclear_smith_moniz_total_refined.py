@@ -6,9 +6,9 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import nuclear_smith_moniz as sm,nuclear_smith_moniz_total as model,nuclear_smith_moniz_projection as projection
-from diff_xsec.models.nuclear_general import Target
-from diff_xsec.core.contracts import Status
+from genie_diff_scanner.models import nuclear_smith_moniz as sm,nuclear_smith_moniz_total as model,nuclear_smith_moniz_projection as projection
+from genie_diff_scanner.models.nuclear_general import Target
+from genie_diff_scanner.core.contracts import Status
 from validate_nuclear_histogram_quadrature import slot,save
 from validate_nuclear_smith_moniz import verify_xml_namespace
 ROOT=Path(__file__).resolve().parents[1];GENIE=Path('/Users/pbarham/opt/genie-dev');BASE=ROOT/'audit/full-port-execution-2026-10-31/nuclear-smith-moniz-total'
@@ -18,7 +18,7 @@ def main():
  ap=argparse.ArgumentParser();ap.add_argument('--output',type=Path,required=True);ap.add_argument('--resume',action='store_true');args=ap.parse_args();out=args.output.resolve()
  prior=read(BASE.parent/'nuclear-smith-moniz/pilot-v2/identity.json');external=prior['external'];assert all(sha(p)==h for p,h in external.items());verify_xml_namespace(GENIE/'config',external)
  build_path=ROOT/'out/reference/nuclear-smith-moniz-total-build.json';build=read(build_path);binary=ROOT/'out/reference/nuclear_smith_moniz_total';assert sha(binary)==build['binary_sha256'] and all(sha(p)==h for p,h in build['sources'].items())
- sources=[Path(__file__),build_path]+[ROOT/'src/diff_xsec/models'/p for p in ('nuclear_smith_moniz_total.py','nuclear_smith_moniz_total_geometry.py','nuclear_smith_moniz_inner_geometry.py','nuclear_smith_moniz_endpoint_geometry.py','nuclear_smith_moniz_threshold.py','nuclear_smith_moniz_q2.py','nuclear_smith_moniz_phase.py','nuclear_smith_moniz.py','nuclear_smith_moniz_projection.py','res_mk_panels.py','free_weak.py','elastic_form_factors.py','nuclear_general.py')]+[ROOT/'src/diff_xsec/numerics/moving_boundary.py',ROOT/'src/diff_xsec/core/contracts.py',ROOT/'scripts/validate_nuclear_smith_moniz.py',ROOT/'scripts/validate_nuclear_histogram_quadrature.py']
+ sources=[Path(__file__),build_path]+[ROOT/'src/genie_diff_scanner/models'/p for p in ('nuclear_smith_moniz_total.py','nuclear_smith_moniz_total_geometry.py','nuclear_smith_moniz_inner_geometry.py','nuclear_smith_moniz_endpoint_geometry.py','nuclear_smith_moniz_threshold.py','nuclear_smith_moniz_q2.py','nuclear_smith_moniz_phase.py','nuclear_smith_moniz.py','nuclear_smith_moniz_projection.py','res_mk_panels.py','free_weak.py','elastic_form_factors.py','nuclear_general.py')]+[ROOT/'src/genie_diff_scanner/numerics/moving_boundary.py',ROOT/'src/genie_diff_scanner/core/contracts.py',ROOT/'scripts/validate_nuclear_smith_moniz.py',ROOT/'scripts/validate_nuclear_histogram_quadrature.py']
  identity=dict(files={str(p):sha(p) for p in sources},external=external,build=build,cases=[[12,6,p,8.] for p in (14,-14)],rules=[dict(q=8,nu=16,native_q=64,native_nu=16),dict(q=16,nu=24,native_q=128,native_nu=24),dict(q=24,nu=32,native_q=256,native_nu=32)],momentum_order=96,node_gate=3e-10,refinement_gate=3e-7,agreement_gate=3e-7,scope='Developing endpoint-partitioned complete regular C12 E8 muon-sign total; pure equation Q2 boundaries vs linked native default Q2 utility; independently unsplit outer native rule; no gradient or default adaptive total claim')
  if out.exists():assert args.resume and read(out/'identity.json')==identity
  else:out.mkdir(parents=True);save(out/'identity.json',identity)

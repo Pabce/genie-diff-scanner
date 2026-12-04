@@ -9,9 +9,9 @@ from jax.flatten_util import ravel_pytree
 import numpy as np
 from direct_native_campaign import DirectCampaign,sha
 from validate_kno_dis import ROOT,GENIE,sources as uncached_sources,parameters
-from diff_xsec.core import Current
-from diff_xsec.inventory.native import atomic_json
-from diff_xsec.models import agky_kno,kno_cached
+from genie_diff_scanner.core import Current
+from genie_diff_scanner.inventory.native import atomic_json
+from genie_diff_scanner.models import agky_kno,kno_cached
 
 
 def source_files():
@@ -78,7 +78,7 @@ def main(lock):
         assert json.loads((native_output/'summary.json').read_text())['passed'],'Only completed native profiles may be reused'
     native=DirectCampaign(native_output,ROOT/'out/reference/kno_cached',source_files(),genie=GENIE,
         native_profile='ordinary_KNO_factory_cached; fresh_process_per_configuration; no_total')
-    paths=[Path(__file__),ROOT/'scripts/validate_kno_dis.py',ROOT/'src/diff_xsec/models/kno_cached.py',ROOT/'src/diff_xsec/models/agky_kno.py']
+    paths=[Path(__file__),ROOT/'scripts/validate_kno_dis.py',ROOT/'src/genie_diff_scanner/models/kno_cached.py',ROOT/'src/genie_diff_scanner/models/agky_kno.py']
     processing={str(p.relative_to(ROOT)):sha(p) for p in paths};rows=fixtures();fn=predictor(rows)
     profiles=[('nominal',{})]
     if not args.xml:

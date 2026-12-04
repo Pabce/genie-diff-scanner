@@ -13,7 +13,7 @@ ROOT=Path(__file__).resolve().parents[1];BASE=ROOT/'audit/full-port-execution-20
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest();read=lambda p:json.loads(Path(p).read_text())
 def evaluate(theta,identity,order):
  import jax.numpy as jnp
- from diff_xsec.models import nuclear_nieves_stationary_medium as m,nuclear_qel_com as com,nuclear_general as n
+ from genie_diff_scanner.models import nuclear_nieves_stationary_medium as m,nuclear_qel_com as com,nuclear_general as n
  keys=identity['keys'][:42];p=dict(zip(keys,theta[:42]));meta=identity['meta'];outcomes=[]
  for row in identity['rows']:
   state=m.State(*(jnp.asarray(row[k]) for k in ['removal_input','nucleus_mass','remnant_mass','isobar_mass','kf_initial','kf_final','pauli_kf']))
@@ -39,7 +39,7 @@ def main():
  if args.pure_worker is not None:return pure_worker(out,args.pure_worker)
  pilot=BASE/'pilot-v2';assert read(pilot/'summary.json')['passed'];prior=read(pilot/'identity.json');assert all(sha(p)==h for p,h in prior['files'].items()) and all(sha(p)==h for p,h in prior['external'].items());verify_xml_namespace(GENIE/'config',prior['external'])
  native_path=pilot/'profile-1/tolerance-1/native.jsonl';meta,*rows=map(json.loads,native_path.read_text().splitlines());assert len(rows)==2
- from diff_xsec.models import free_weak as w
+ from genie_diff_scanner.models import free_weak as w
  keys=tuple(w.cc_parameter_keys());params={k:float(v['value']) for group in ['registry','elastic_registry','axial_registry'] for k,v in meta[group].items() if k in keys};assert set(params)==set(keys)
  names=(*keys,'KF@1000060120:p','KF@1000060120:n','removal','energy','radius');nominal=np.array([params[k] for k in keys]+meta['table_entries']['1000060120']+[.025,2.,1.3]);scales=np.maximum(abs(nominal),1e-3);scales[-3]=.1
  build_path=ROOT/'out/reference/nuclear-nieves-stationary-medium-xml-build.json';build=read(build_path);binary=ROOT/'out/reference/nuclear_nieves_stationary_medium_xml';assert sha(binary)==build['binary_sha256'] and all(sha(p)==h for p,h in build['sources'].items())

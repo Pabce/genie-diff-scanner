@@ -3,9 +3,9 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import kno_pdf_crossings as model
-from diff_xsec.models.dis_structure import Constants
-from diff_xsec.assets.grv98 import Grid
+from genie_diff_scanner.models import kno_pdf_crossings as model
+from genie_diff_scanner.models.dis_structure import Constants
+from genie_diff_scanner.assets.grv98 import Grid
 
 
 def xi(a,b,m,w,q):

@@ -8,10 +8,10 @@ jax.config.update('jax_enable_x64', True)
 import numpy as np
 import pytest
 
-from diff_xsec.core.compiled import compile_model
-from diff_xsec.core.contracts import Current, Interaction, Target
-from diff_xsec.core.nuclear_input import resolve_nuclear
-from diff_xsec.models import nuclear_general, nuclear_map, nuclear_measure
+from genie_diff_scanner.core.compiled import compile_model
+from genie_diff_scanner.core.contracts import Current, Interaction, Target
+from genie_diff_scanner.core.nuclear_input import resolve_nuclear
+from genie_diff_scanner.models import nuclear_general, nuclear_map, nuclear_measure
 
 
 @pytest.fixture

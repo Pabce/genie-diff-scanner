@@ -18,10 +18,10 @@ jax.config.update('jax_enable_x64',True)
 import numpy as np
 from run_all_xml_fit import Evaluator,load_assets
 from validation_progress import progress
-from diff_xsec.observables import c12
-from diff_xsec.inference.fit_spec import FitSpec
-from diff_xsec.inference.native_kno import NativeKNOConstraints
-from diff_xsec.parameters.g21 import CONTROLS
+from genie_diff_scanner.observables import c12
+from genie_diff_scanner.inference.fit_spec import FitSpec
+from genie_diff_scanner.inference.native_kno import NativeKNOConstraints
+from genie_diff_scanner.parameters.g21 import CONTROLS
 
 ROOT=Path(__file__).resolve().parents[1]
 

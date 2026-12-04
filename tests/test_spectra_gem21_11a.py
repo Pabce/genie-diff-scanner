@@ -24,12 +24,12 @@ import pytest
 
 jax.config.update("jax_enable_x64", True)
 
-from diff_xsec.models import dis_join, inelastic_bound, inelastic_fold, nuclear_c12, res_em  # noqa: E402
-from diff_xsec.models.tensor_em import GEV2_TO_NB  # noqa: E402
-from diff_xsec.observables import inelastic_c12  # noqa: E402
-from diff_xsec.tunes import Unsupported, build_channel as _build_channel, build_tune, resolve_tune  # noqa: E402
-from diff_xsec.tunes.channels import dis_kno_em  # noqa: E402
-from diff_xsec.tunes.resolve import DEFAULT_CONFIG_ROOT  # noqa: E402
+from genie_diff_scanner.models import dis_join, inelastic_bound, inelastic_fold, nuclear_c12, res_em  # noqa: E402
+from genie_diff_scanner.models.tensor_em import GEV2_TO_NB  # noqa: E402
+from genie_diff_scanner.observables import inelastic_c12  # noqa: E402
+from genie_diff_scanner.tunes import Unsupported, build_channel as _build_channel, build_tune, resolve_tune  # noqa: E402
+from genie_diff_scanner.tunes.channels import dis_kno_em  # noqa: E402
+from genie_diff_scanner.tunes.resolve import DEFAULT_CONFIG_ROOT  # noqa: E402
 
 
 def build_channel(*args, **kwargs):
@@ -239,7 +239,7 @@ def test_general_fold_reproduces_the_carbon_prototype():
 def test_nuclear_species_follow_genie(tune):
     """Masses from GENIE's ion table, densities and histogram from LocalFGM; a
     nucleus above A = 20 has the Woods-Saxon density and no p = 0 atom to speak of."""
-    from diff_xsec.tunes.channels import fold_local_fgm
+    from genie_diff_scanner.tunes.channels import fold_local_fgm
     carbon, _ = fold_local_fgm.species(tune, "RES-EM", C12)
     iron, notes = fold_local_fgm.species(tune, "DIS-EM", FE56)
     assert (float(carbon[False].target_mass), float(carbon[False].remnant_mass), float(carbon[True].remnant_mass)) == (

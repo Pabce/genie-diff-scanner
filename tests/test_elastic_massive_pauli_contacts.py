@@ -5,7 +5,7 @@ import jax
 import numpy as np
 import pytest
 
-from diff_xsec.models.elastic_polynomial_binding_contacts import massive_radical_total_pauli_joins
+from genie_diff_scanner.models.elastic_polynomial_binding_contacts import massive_radical_total_pauli_joins
 
 
 @pytest.mark.parametrize(('offset','radical_mass'), [(11.1748631,10.2540193),(1.8756129-.025,.938272081)])

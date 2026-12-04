@@ -9,10 +9,10 @@ import numpy as np
 from run_all_xml_fit import load_assets
 from benchmark_xml_fit import save,digest
 from validation_progress import progress
-from diff_xsec.observables import c12,inelastic_c12 as fold
-from diff_xsec.observables.sparse_c12 import SparseFold
-from diff_xsec.observables.batched_c12 import BatchedFold
-from diff_xsec.inference.fit_spec import FitSpec
+from genie_diff_scanner.observables import c12,inelastic_c12 as fold
+from genie_diff_scanner.observables.sparse_c12 import SparseFold
+from genie_diff_scanner.observables.batched_c12 import BatchedFold
+from genie_diff_scanner.inference.fit_spec import FitSpec
 
 
 def main():
@@ -30,7 +30,7 @@ def main():
     ids=np.arange(a.start,a.start+a.count);points=np.c_[data['E_GeV'],data['E_GeV']-data['omega_GeV'],np.cos(np.deg2rad(data['theta_deg']))][ids]
     sigma=2*np.pi*data['error_random_nb_sr_GeV'][ids]
     sources=['observables/sparse_c12.py','observables/batched_c12.py','observables/angular_c12.py','observables/shared_c12.py','models/res_em.py','models/dis_em.py','models/dis_join.py','models/nuclear_c12.py','assets/grv98.py']
-    identity=dict(baseline=digest(a.baseline/'history.json'),indices=ids.tolist(),z=z.tolist(),workers=3,columns=len(z),repeats=a.repeats,rules={'res':[2,20,4,256],'dis':[2,2,4,256]},join_stride=8,pdf_mode='native',sources={str(p):digest(p) for p in [Path('src/diff_xsec')/s for s in sources]},driver=digest(__file__),assets=assets['assets'])
+    identity=dict(baseline=digest(a.baseline/'history.json'),indices=ids.tolist(),z=z.tolist(),workers=3,columns=len(z),repeats=a.repeats,rules={'res':[2,20,4,256],'dis':[2,2,4,256]},join_stride=8,pdf_mode='native',sources={str(p):digest(p) for p in [Path('src/genie_diff_scanner')/s for s in sources]},driver=digest(__file__),assets=assets['assets'])
     ip=a.out/'identity.json'
     if ip.exists() and json.loads(ip.read_text())!=identity:raise ValueError('Changed benchmark identity')
     save(ip,identity);jax.config.update('jax_compilation_cache_dir',str(a.out/'jax-cache'))

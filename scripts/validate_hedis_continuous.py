@@ -5,10 +5,10 @@ from pathlib import Path
 import jax
 jax.config.update('jax_enable_x64',True)
 import numpy as np
-from diff_xsec.assets import lhagrid
-from diff_xsec.models import hedis_lo as he,hedis_lo_xsec as density
-from diff_xsec.core import Target
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.assets import lhagrid
+from genie_diff_scanner.models import hedis_lo as he,hedis_lo_xsec as density
+from genie_diff_scanner.core import Target
+from genie_diff_scanner.inventory.native import atomic_json
 from direct_native_campaign import sha
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -37,7 +37,7 @@ def main():
         assert data.size==3*16*16
         expected.append(data.reshape(3,16,16).transpose(1,2,0))
     expected=np.array(expected)
-    sources={str(p):sha(p) for p in (Path(__file__),ROOT/'src/diff_xsec/models/hedis_lo.py',ROOT/'src/diff_xsec/assets/lhagrid.py',ROOT/'src/diff_xsec/models/hedis_lo_xsec.py',ROOT/'src/diff_xsec/models/inelastic_phase_space.py',native_dir/'summary.json')}
+    sources={str(p):sha(p) for p in (Path(__file__),ROOT/'src/genie_diff_scanner/models/hedis_lo.py',ROOT/'src/genie_diff_scanner/assets/lhagrid.py',ROOT/'src/genie_diff_scanner/models/hedis_lo_xsec.py',ROOT/'src/genie_diff_scanner/models/inelastic_phase_space.py',native_dir/'summary.json')}
     atomic_json(out/'identity.json',sources)
     build=jax.jit(lambda p:he.structure_tables(p,grid,channels,serialization='continuous'))
     print('Build pure continuous HEDIS120channel tables',flush=True)

@@ -154,7 +154,7 @@ this is an execution smoke check, not a throughput benchmark.
 
 ## Shared contracts (P01)
 
-`diff_xsec.core` provides immutable interaction, target, current, parameter, asset,
+`genie_diff_scanner.core` provides immutable interaction, target, current, parameter, asset,
 measure and capability metadata plus JAX-compatible numeric results. Parameter
 identity includes consumer, resolved source layer, key and vector element.
 Unsupported/unresolved/discrete derivative coordinates fail before AD. Varying an

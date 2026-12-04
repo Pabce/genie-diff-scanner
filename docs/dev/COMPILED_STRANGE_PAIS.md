@@ -10,8 +10,8 @@ pins the Fermi constant and PDG or BBA07 masses. This differential graph needs
 no data files. Its integrator selector is provenance for the owning algorithm.
 
 ```python
-from diff_xsec.core import Current, Interaction, Target, compile_model
-from diff_xsec.core.contracts import load_model_manifest
+from genie_diff_scanner.core import Current, Interaction, Target, compile_model
+from genie_diff_scanner.core.contracts import load_model_manifest
 
 spec = load_model_manifest("config/compiled-strange-pais-stationary.json")
 interaction = Interaction(

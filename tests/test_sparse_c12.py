@@ -6,12 +6,12 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.observables import c12,inelastic_c12 as f,prepared_c12 as dense
-from diff_xsec.observables.sparse_c12 import dis_node,SparseFold
-from diff_xsec.models import dis_join,res_em
-from diff_xsec.observables.shared_c12 import SharedParameters
-from diff_xsec.inference.fit_spec import FitSpec
-from diff_xsec.parameters.g21 import CONTROLS
+from genie_diff_scanner.observables import c12,inelastic_c12 as f,prepared_c12 as dense
+from genie_diff_scanner.observables.sparse_c12 import dis_node,SparseFold
+from genie_diff_scanner.models import dis_join,res_em
+from genie_diff_scanner.observables.shared_c12 import SharedParameters
+from genie_diff_scanner.inference.fit_spec import FitSpec
+from genie_diff_scanner.parameters.g21 import CONTROLS
 from test_res_dis import grid
 
 

@@ -10,8 +10,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import bosted_christy as r,bosted_christy_nuclear as m
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.models import bosted_christy as r,bosted_christy_nuclear as m
+from genie_diff_scanner.inventory.native import atomic_json
 from direct_native_campaign import DirectCampaign,sha,digest
 from res_mk_validation_lock import heavy
 ROOT=Path(__file__).resolve().parents[1];GENIE=Path('/Users/pbarham/opt/genie-dev')
@@ -27,7 +27,7 @@ def main():
  tablefile=ROOT/'audit/full-port-execution-2026-10-31/bosted-christy/nuclear-source-v1/table-extraction.json';data=json.loads(tablefile.read_text());assert sha(Path(data['source']))==data['source_sha256'];t=data['tables'];tables=m.SmearingTables(*(jnp.asarray(t[k]) for k in ('fyp','xxp','fyd','avpz','avp2','fydf','avp2f')))
  paths=[GENIE/'src/Physics/Resonance/XSection/BostedChristyEMPXSec.cxx',GENIE/'src/Physics/Resonance/XSection/BostedChristyEMPXSec.h',ROOT/'reference/bosted_christy_nuclear.cxx',ROOT/'out/reference/bosted-christy-nuclear-build-command.json']
  native=DirectCampaign(out,ROOT/'out/reference/bosted_christy_nuclear',paths,genie=GENIE,timeout=120,native_profile='BostedChristyEMPXSec_Fit_nuclear_deuterium_owning_helpers_only_no_XSec')
- source={p:sha(ROOT/p) for p in ('src/diff_xsec/models/bosted_christy.py','src/diff_xsec/models/bosted_christy_nuclear.py','scripts/qualify_bosted_christy_nuclear.py')};source[str(tablefile.relative_to(ROOT))]=sha(tablefile)
+ source={p:sha(ROOT/p) for p in ('src/genie_diff_scanner/models/bosted_christy.py','src/genie_diff_scanner/models/bosted_christy_nuclear.py','scripts/qualify_bosted_christy_nuclear.py')};source[str(tablefile.relative_to(ROOT))]=sha(tablefile)
  targets=(2,3,4,7,12,16,20,25,38,40,50,51,55,60,61,100)
  rows=[[a,max(a//2,1),2212,11,10.,1.3,.7,0] for a in targets]+[[12,6,2212,11,10.,1.13,.3,0],[12,6,2212,11,10.,1.7,2.,0]]
  controls={r.PREFIX+'UseMEC':1};fractions=(3.125e-6,7.8125e-7);gates=dict(value_scaled=2e-11,xml_scaled_fd=2e-5)

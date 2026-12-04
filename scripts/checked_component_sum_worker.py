@@ -51,9 +51,9 @@ import jax
 jax.config.update('jax_enable_x64', True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.core.compiled import Numerics
-from diff_xsec.core.checked_composition import compile_checked_sum
-from diff_xsec.observables.component_flux_mixture import compile_gvle_h1_native_sum
+from genie_diff_scanner.core.compiled import Numerics
+from genie_diff_scanner.core.checked_composition import compile_checked_sum
+from genie_diff_scanner.observables.component_flux_mixture import compile_gvle_h1_native_sum
 
 sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
 fixture = json.loads(FIXTURE.read_text())
@@ -182,7 +182,7 @@ def vjps():
 
 checkpoint('vjp', vjps)
 source_hashes = {str(Path(m.__file__).resolve()):sha(m.__file__) for key,m in tuple(sys.modules.items())
-                 if key.startswith('diff_xsec') and getattr(m, '__file__', None)}
+                 if key.startswith('genie_diff_scanner') and getattr(m, '__file__', None)}
 assert {str(Path(path).relative_to(ROOT)):h for path,h in source_hashes.items()} == fixture['source_sha256']
 dyld = ctypes.CDLL(None)
 dyld._dyld_image_count.restype = ctypes.c_uint32

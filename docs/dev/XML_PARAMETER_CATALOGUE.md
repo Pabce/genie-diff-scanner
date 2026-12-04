@@ -112,8 +112,8 @@ import json
 import jax
 jax.config.update('jax_enable_x64', True)
 import jax.numpy as jnp
-from diff_xsec.inference.fit_spec import FitSpec
-from diff_xsec.inference.preparation import prepare
+from genie_diff_scanner.inference.fit_spec import FitSpec
+from genie_diff_scanner.inference.preparation import prepare
 
 spec = FitSpec.from_dict(json.load(open('config/xml-fit-example.json')))
 bound = spec.bind(parameters)  # complete c12.Parameters, not an eight-vector

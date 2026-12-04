@@ -3,9 +3,9 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.models import mec_empirical as m
-from diff_xsec.core.contracts import Status,Target
-from diff_xsec.numerics.moving_boundary import gauss_legendre
+from genie_diff_scanner.models import mec_empirical as m
+from genie_diff_scanner.core.contracts import Status,Target
+from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
 
 P={'EmpiricalMEC-Mq2d':.4,'EmpiricalMEC-Mass':2.15,'EmpiricalMEC-Width':.05}
 AR=Target(1000180400,40,18)

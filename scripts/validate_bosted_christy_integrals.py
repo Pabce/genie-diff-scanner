@@ -6,8 +6,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import bosted_christy as r,bosted_christy_xsec as point,bosted_christy_integrals as m
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.models import bosted_christy as r,bosted_christy_xsec as point,bosted_christy_integrals as m
+from genie_diff_scanner.inventory.native import atomic_json
 from direct_native_campaign import DirectCampaign,sha,digest
 from res_mk_validation_lock import heavy
 ROOT=Path(__file__).resolve().parents[1];GENIE=Path('/Users/pbarham/opt/genie-dev')
@@ -17,7 +17,7 @@ def main():
  ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--output',type=Path,required=True);ap.add_argument('--pilot',action='store_true');args=ap.parse_args();out=args.output.resolve();out.mkdir(parents=True,exist_ok=True)
  paths=[GENIE/'src/Physics/Resonance/XSection/BostedChristyEMPXSec.cxx',GENIE/'src/Physics/Resonance/XSection/BostedChristyEMPXSec.h',ROOT/'reference/bosted_christy_integrals.cxx',ROOT/'out/reference/bosted-christy-integrals-build-command.json']
  native=DirectCampaign(out,ROOT/'out/reference/bosted_christy_integrals',paths,genie=GENIE,timeout=240,native_profile='BostedChristyEMPXSec_Fit_explicit_supported_box_native_XSec_not_Integral')
- source={p:sha(ROOT/p) for p in ('src/diff_xsec/models/bosted_christy.py','src/diff_xsec/models/bosted_christy_xsec.py','src/diff_xsec/models/bosted_christy_integrals.py','src/diff_xsec/models/res_mk_panels.py','scripts/validate_bosted_christy_integrals.py')}
+ source={p:sha(ROOT/p) for p in ('src/genie_diff_scanner/models/bosted_christy.py','src/genie_diff_scanner/models/bosted_christy_xsec.py','src/genie_diff_scanner/models/bosted_christy_integrals.py','src/genie_diff_scanner/models/res_mk_panels.py','scripts/validate_bosted_christy_integrals.py')}
  rules=((24,32),(40,48));gates=dict(native_rule=2e-10,independent_adaptive=2e-7,value_refinement=2e-7,gradient_refinement=2e-5,xml_fd=2e-5);fractions=(1.25e-5,3.125e-6)
  rows=lambda mode,a,b:[[z,2112 if z==0 else 2212,11 if z==0 else -11,10.,1.1,2.,.05,2.,mode,a,b] for z in (0,1)]
  signature=digest(dict(source=source,native=native.identity_hash,cuts=CUTS,rows=rows(0,*rules[-1]),rules=rules,gates=gates,fractions=fractions))

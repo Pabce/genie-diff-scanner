@@ -1,6 +1,6 @@
 # Explicit component flux and target-number observables
 
-`diff_xsec.observables.component_flux_mixture.compile_component_flux_mixture`
+`genie_diff_scanner.observables.component_flux_mixture.compile_component_flux_mixture`
 accepts explicit `CompiledModel` or `CompiledSum` children. Each required target
 recipe is supplied exactly once. Output rows have `(target, component)` labels;
 components are retained through all value and derivative checks. The API does

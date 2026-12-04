@@ -9,8 +9,8 @@ from pathlib import Path
 import jax
 import numpy as np
 from run_all_xml_fit import Evaluator,load_assets,refinement,ROOT,evaluator_options
-from diff_xsec.observables import c12
-from diff_xsec.inference.fit_spec import FitSpec
+from genie_diff_scanner.observables import c12
+from genie_diff_scanner.inference.fit_spec import FitSpec
 from benchmark_xml_fit import digest,save
 from validation_progress import progress
 

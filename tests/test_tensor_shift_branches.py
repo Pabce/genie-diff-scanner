@@ -1,7 +1,7 @@
 import numpy as np
-from diff_xsec.inference.fit_spec import FitSpec,Coordinate
-from diff_xsec.inference.smooth_branches import TensorShiftBranches
-from diff_xsec.inference.projected_descent import feasible_difference
+from genie_diff_scanner.inference.fit_spec import FitSpec,Coordinate
+from genie_diff_scanner.inference.smooth_branches import TensorShiftBranches
+from genie_diff_scanner.inference.projected_descent import feasible_difference
 
 
 def test_tensor_kink_uses_one_sided_gradient_without_smoothing():

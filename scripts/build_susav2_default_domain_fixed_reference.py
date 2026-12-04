@@ -3,7 +3,7 @@
 import argparse,json,subprocess
 from pathlib import Path
 from susav2_default_domain_common import ROOT,BASE,slot,sha,read
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 
 ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--review',type=Path,required=True);args=ap.parse_args()
 review=read(args.review)

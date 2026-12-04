@@ -32,7 +32,7 @@ def review(out):
     checkpoint_identities={digest(processing)}
     historical=out.parent/'validation-v2'
     migration=read(out/'native-reuse-source-bridge.json');historical_processing=read(historical/'processing-identity.json')
-    changed='src/diff_xsec/observables/component_flux_mixture.py'
+    changed='src/genie_diff_scanner/observables/component_flux_mixture.py'
     assert migration['changed_files']==[changed] and migration['from_processing_identity']==digest(historical_processing)
     assert migration['to_processing_identity']==digest(processing)
     assert {k:v for k,v in historical_processing.items() if k!=changed}=={k:v for k,v in processing.items() if k!=changed}
@@ -169,7 +169,7 @@ def review(out):
             if mode=='jvp':np.testing.assert_allclose(row['directional'],jac@fixture['direction'],rtol=2e-11,atol=1e-30)
         operator_metrics[mode]=dict(sha256=sha(path),component_rows=2,total_rows=1,coordinates=11)
     tests=read(out.parent/'targeted-tests-v3.json');assert tests['returncode']==0
-    assert tests['log_sha256']==sha(out.parent/'targeted-tests-v3.log') and tests['source_sha256']==processing['src/diff_xsec/observables/component_flux_mixture.py']
+    assert tests['log_sha256']==sha(out.parent/'targeted-tests-v3.log') and tests['source_sha256']==processing['src/genie_diff_scanner/observables/component_flux_mixture.py']
     for path,h in tests['tests'].items():assert sha(ROOT/path)==h
     end=read(out/'end-identity-check.json');assert end==dict(passed=True,native_identity=digest(identity),processing_identity=digest(processing))
     result=dict(passed=True,independent_numpy_reconstruction=True,production_kernels_imported=False,native_configurations=29,native_rows_per_configuration=len(energies),

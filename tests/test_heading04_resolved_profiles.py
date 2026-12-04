@@ -2,15 +2,15 @@
 import json
 import shutil
 from pathlib import Path
-from diff_xsec.genie_paths import genie_data_root
+from genie_diff_scanner.genie_paths import genie_data_root
 
 import jax
 import numpy as np
 import pytest
 
-from diff_xsec.assets import grv98
-from diff_xsec.core import Current, Interaction, Status, Target, compile_model, load_model_manifest
-from diff_xsec.models import charm_kovalenko, inelastic_phase_space, nuclear_smith_moniz
+from genie_diff_scanner.assets import grv98
+from genie_diff_scanner.core import Current, Interaction, Status, Target, compile_model, load_model_manifest
+from genie_diff_scanner.models import charm_kovalenko, inelastic_phase_space, nuclear_smith_moniz
 
 
 ROOT = Path(__file__).resolve().parents[1]

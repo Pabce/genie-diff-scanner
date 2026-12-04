@@ -2,8 +2,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import nuclear_smith_moniz_inner_geometry as g
-from diff_xsec.models import nuclear_smith_moniz_projection as p
+from genie_diff_scanner.models import nuclear_smith_moniz_inner_geometry as g
+from genie_diff_scanner.models import nuclear_smith_moniz_projection as p
 
 M=np.array([.939565413,.938272081,11.1748631,.1056583745,.221,.025])
 

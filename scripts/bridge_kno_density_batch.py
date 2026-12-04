@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 from validate_kno_cached import ROOT,GENIE,source_files
 from direct_native_campaign import DirectCampaign,sha
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 BASE=ROOT/'audit/full-port-execution-2026-10-31/dis-general'
 
 

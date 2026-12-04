@@ -1,6 +1,6 @@
 # Bounded GVLE free-H flavor expansion
 
-The new `diff_xsec.models.tune_gvle_flavors` recipe enumerates signed probes
+The new `genie_diff_scanner.models.tune_gvle_flavors` recipe enumerates signed probes
 ±12, ±14 and ±16 for GVLE18_01a_00_000, Default, H1 ion1000010010,
 at 0.005, 0.02 and 0.08 GeV. Units are GeV^-2 per H1, component-first.
 Only probes +12, -12, +14 and +16 can have qualified inclusive totals.

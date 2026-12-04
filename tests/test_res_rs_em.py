@@ -2,8 +2,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.core.contracts import Status
-from diff_xsec.models import res_rs_em as m,res_weak
+from genie_diff_scanner.core.contracts import Status
+from genie_diff_scanner.models import res_rs_em as m,res_weak
 
 P={key:1. for key in m.PARAMETERS}
 P.update({'RES-Omega':1.05,'RES-Mv':.84,'RES-Ma':1.12,'RES-Zeta':.76338,'Wcut':3.,'MaxNWidthForN0Res':6.,'MaxNWidthForGNRes':4.,'MaxNWidthForN2Res':2.})

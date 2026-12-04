@@ -1,4 +1,4 @@
-"""Write docs/PARAMETERS.md: the parameters of each supported tune, as diff-xsec-scan --list-parameters gives them.
+"""Write docs/PARAMETERS.md: the parameters of each supported tune, as genie-diff-scan --list-parameters gives them.
 
     python scripts/memguard.py --limit-gb 8 -- python scripts/make_parameter_reference.py
 """
@@ -7,8 +7,8 @@ from pathlib import Path
 import jax
 jax.config.update("jax_enable_x64", True)
 
-from diff_xsec.scan import Settings
-from diff_xsec.tunes import build_tune
+from genie_diff_scanner.scan import Settings
+from genie_diff_scanner.tunes import build_tune
 
 ROOT = Path(__file__).resolve().parents[1]
 # one representative of each row of the coverage table: (tune, probe, target, what the row covers)
@@ -25,7 +25,7 @@ TUNES = [
 HEADER = """# Tune parameters
 
 Every continuous parameter of each supported tune, as
-`diff-xsec-scan --tune T --probe P --target A --list-parameters` prints it
+`genie-diff-scan --tune T --probe P --target A --list-parameters` prints it
 (or `build_tune(T, P, A).parameters` and `.differentiable` in Python). Any of
 them can be set with `--param KEY=VALUE` or a `{KEY: value}` dictionary. Those
 marked *yes* can also be fitted: they have exact derivatives (`--jacobian`,

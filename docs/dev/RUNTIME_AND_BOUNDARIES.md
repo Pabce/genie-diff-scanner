@@ -146,9 +146,9 @@ beam energy on resume was rejected before running a case.
 ## Moving-boundary prototype
 
 The independently runnable implementation is
-[numerics/moving_boundary.py](../../src/diff_xsec/numerics/moving_boundary.py), with
+[numerics/moving_boundary.py](../../src/genie_diff_scanner/numerics/moving_boundary.py), with
 an explicitly analytic test model in
-[join_prototype.py](../../src/diff_xsec/numerics/join_prototype.py).
+[join_prototype.py](../../src/genie_diff_scanner/numerics/join_prototype.py).
 It is a Lorentzian plus suppressed exponential below a moving join and a full
 exponential above it. Its nine continuous inputs include three scales, mass,
 width, slope, boundary, suppression and total rate. These are test-model

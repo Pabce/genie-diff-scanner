@@ -2,8 +2,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import numpy as np
 import pytest
-from diff_xsec.models import strange_kaon as model
-from diff_xsec.core import Target
+from genie_diff_scanner.models import strange_kaon as model
+from genie_diff_scanner.core import Target
 C=model.Constants(1.16639e-5,.939565413,.938272081,.493677,.497611,1.197449,1.192642,1.115683,.547862,.134977,.13957)
 
 def setup(reaction='NN',**kw):
@@ -32,7 +32,7 @@ def test_explicit_xml_and_reaction_schema():
 
 
 def test_rounded_positive_kinetic_endpoint_keeps_native_nonfinite_status():
-    from diff_xsec.core import Status
+    from genie_diff_scanner.core import Status
     p={'CKM-Vus':.225,'PionDecayConstant':.093,'SU3-D':.8,'SU3-F':.46,'AnomMagnMoment-P':2.793,'AnomMagnMoment-N':-1.913}
     c,_,early,feasible=setup(lepton_kinetic=1e-20)
     assert c['alepvec']==0 and not early and not feasible

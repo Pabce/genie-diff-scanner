@@ -5,12 +5,12 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.assets.tensors import Tensor
-from diff_xsec.models import qe_c12 as qe, mec_c12 as mec
-from diff_xsec.models.tensor_em import OK, NONSMOOTH, INVALID, NONCONVERGED, GEV2_TO_NB
-from diff_xsec.observables import mec_bins
-from diff_xsec.observables.tensor_bins import Bin
-from diff_xsec.numerics.moving_boundary import gauss_legendre
+from genie_diff_scanner.assets.tensors import Tensor
+from genie_diff_scanner.models import qe_c12 as qe, mec_c12 as mec
+from genie_diff_scanner.models.tensor_em import OK, NONSMOOTH, INVALID, NONCONVERGED, GEV2_TO_NB
+from genie_diff_scanner.observables import mec_bins
+from genie_diff_scanner.observables.tensor_bins import Bin
+from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
 
 
 def synthetic_table(q0=(0.,.25,.5,2.),linear=False):

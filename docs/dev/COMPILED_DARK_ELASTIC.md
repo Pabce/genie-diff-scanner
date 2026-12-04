@@ -4,7 +4,7 @@ The common compiler exposes `genie::AhrensDMELPXSec` in `Velocity0` and `Velocit
 
 ```python
 import jax
-from diff_xsec.core import Current, Interaction, Target, compile_model, load_model_manifest
+from genie_diff_scanner.core import Current, Interaction, Target, compile_model, load_model_manifest
 
 jax.config.update("jax_enable_x64", True)
 spec = load_model_manifest("config/compiled-dark-elastic-velocity0-chiral-p-dm.json")

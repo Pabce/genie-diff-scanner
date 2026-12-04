@@ -3,8 +3,8 @@ import jax.numpy as jnp
 import numpy as np
 import pytest
 
-from diff_xsec.core.contracts import Status
-from diff_xsec.models import maid_helicity as m
+from genie_diff_scanner.core.contracts import Status
+from genie_diff_scanner.models import maid_helicity as m
 
 
 def test_polynomial_degree_and_independent_derivative():

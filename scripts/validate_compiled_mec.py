@@ -21,9 +21,9 @@ def verify_saved():
         for p,h in mapping.items():
             path=Path(p) if Path(p).is_absolute() else ROOT/p
             current=sha(path)
-            if current!=h and path==ROOT/'src/diff_xsec/models/nuclear_general.py':
+            if current!=h and path==ROOT/'src/genie_diff_scanner/models/nuclear_general.py':
                 commit='d995e5176d05202f845e48fcf38fd9298c96e22e'
-                historical=subprocess.check_output(['git','-C',str(ROOT),'show',commit+':src/diff_xsec/models/nuclear_general.py'])
+                historical=subprocess.check_output(['git','-C',str(ROOT),'show',commit+':src/genie_diff_scanner/models/nuclear_general.py'])
                 assert hashlib.sha256(historical).hexdigest()==h
                 old,new=ast.parse(historical),ast.parse(path.read_text())
                 names=('Target','load_fermi_table','table_fermi_momentum');nodes={}
@@ -85,7 +85,7 @@ def main():
     try:
         evidence=verify_saved();save(out/'saved-evidence.json',evidence);print('Verified saved MEC sources/runtime/assets and',len(evidence['native_cache']),'native cache receipts; no native runs',flush=True)
         cases=fixtures();worker=ROOT/'scripts/check_compiled_mec_isolated.py'
-        sources={str(p):sha(p) for p in [Path(__file__).resolve(),worker,ROOT/'src/diff_xsec/core/mec.py',ROOT/'src/diff_xsec/core/compiled.py',ROOT/'tests/test_compiled_mec.py']}
+        sources={str(p):sha(p) for p in [Path(__file__).resolve(),worker,ROOT/'src/genie_diff_scanner/core/mec.py',ROOT/'src/genie_diff_scanner/core/compiled.py',ROOT/'tests/test_compiled_mec.py']}
         for p in read(BASE/'qualification.json')['science_source_hashes']:sources[p]=sha(p)
         identity=dict(sources=sources,saved_evidence_sha256=sha(out/'saved-evidence.json'),fixture_names=[f['name'] for f in cases])
         ip=out/'identity.json'

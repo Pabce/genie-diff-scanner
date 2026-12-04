@@ -5,7 +5,7 @@ from pathlib import Path
 fixture_path=Path(sys.argv[1]).resolve();output=Path(sys.argv[2]).resolve();mode=sys.argv[3]
 assert mode in ('direct','jit','jac','jvp','vjp')
 ROOT=Path(__file__).resolve().parents[1]
-forbidden_roots=('/Users/pbarham/opt/genie-dev','/Users/pbarham/opt/genie-xsec-scan','/opt/homebrew/Cellar/root/','/opt/homebrew/opt/root/','/out/reference/','/out/reference-deps/','/out/external-sources/','/src/diff_xsec/assets/')
+forbidden_roots=('/Users/pbarham/opt/genie-dev','/Users/pbarham/opt/genie-xsec-scan','/opt/homebrew/Cellar/root/','/opt/homebrew/opt/root/','/out/reference/','/out/reference-deps/','/out/external-sources/','/src/genie_diff_scanner/assets/')
 attempts=[]
 def forbidden(path):return isinstance(path,(str,bytes)) and any(p in os.fsdecode(path) for p in forbidden_roots)
 def audit(event,args):
@@ -27,8 +27,8 @@ try:
     jax.config.update('jax_enable_x64',True)
     import jax.numpy as jnp
     import numpy as np
-    from diff_xsec.models import coherent_ar_total_composite as model,coherent_ar_current as current,coherent_ar_eikonal as optical,coherent_ar_nucleus as nucleus,coherent_ar_wrapper as wrapper,coherent_ar
-    from diff_xsec.numerics.moving_boundary import gauss_legendre
+    from genie_diff_scanner.models import coherent_ar_total_composite as model,coherent_ar_current as current,coherent_ar_eikonal as optical,coherent_ar_nucleus as nucleus,coherent_ar_wrapper as wrapper,coherent_ar
+    from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
     fixture=json.loads(fixture_path.read_text());h=fixture['header'];meta=fixture['metadata']
     options=dict(mass_number=12,charge=6,current='NC',probe_sign=1,target_mass=meta['target_mass'],lepton_mass=meta['lepton_mass'],direct_lepton_mass=meta['direct_lepton_mass'],pion_mass=meta['direct_pion_mass'],geometry=nucleus.native_geometry(12),constants=current.Constants(optical=optical.Constants(**h['constants']),**h['current_constants']),electroweak=coherent_ar.Electroweak(**h['electroweak']),wrapper_constants=wrapper.Constants(**h['wrapper_constants']),normalization_rule=gauss_legendre(128),polar_rule=gauss_legendre(fixture['polar_order']))
     er=model.panel_rule(fixture['energy_orders']);qr=gauss_legendre(fixture['transfer_order'])
@@ -47,7 +47,7 @@ try:
     native_images=[p for p in images if forbidden(p) or Path(p).name.startswith(('libGFw','libGPh'))]
     native_modules=[p for p in sys.modules if p.split('.')[0] in ('ROOT','cppyy','genie','pyroot')]
     assert not native_images and not native_modules and not attempts
-    sources={str(Path(m.__file__).relative_to(ROOT)):hashlib.sha256(Path(m.__file__).read_bytes()).hexdigest() for name,m in tuple(sys.modules.items()) if name.startswith('diff_xsec') and getattr(m,'__file__',None) and str(m.__file__).endswith('.py')}
+    sources={str(Path(m.__file__).relative_to(ROOT)):hashlib.sha256(Path(m.__file__).read_bytes()).hexdigest() for name,m in tuple(sys.modules.items()) if name.startswith('genie_diff_scanner') and getattr(m,'__file__',None) and str(m.__file__).endswith('.py')}
     result=dict(passed=True,mode=mode,panel=fixture.get('panel'),value=value,energy_derivative=gradient,native_relative=relative,seconds=time.monotonic()-started,python_isolated=bool(sys.flags.isolated),environment=dict(os.environ),native_images=native_images,native_modules=native_modules,forbidden_attempts=attempts,loaded_images=images,production_source_hashes=sources,fixture_sha256=hashlib.sha256(fixture_path.read_bytes()).hexdigest(),worker_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),qualified_total=False)
     temporary=output.with_suffix('.tmp');temporary.write_text(json.dumps(result,indent=2,allow_nan=False)+'\n');temporary.replace(output)
     print('Isolated AR total operator checkpoint',mode,result['seconds'],'s',flush=True)

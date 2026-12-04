@@ -9,8 +9,8 @@ import numpy as np
 from validate_coherent_rs import campaign,inputs,reuse_native
 from validate_mec_empirical_reweight import Slot
 from direct_native_campaign import sha
-from diff_xsec.inventory.native import atomic_json
-from diff_xsec.models import coherent_rs as m
+from genie_diff_scanner.inventory.native import atomic_json
+from genie_diff_scanner.models import coherent_rs as m
 from archive_mec_native import compact
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -32,7 +32,7 @@ def main():
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--pilot',type=Path,required=True);ap.add_argument('--out',type=Path,required=True);ap.add_argument('--reuse',type=Path);args=ap.parse_args();out=args.out.resolve();out.mkdir(parents=True,exist_ok=True)
     pilot=json.loads((args.pilot/'summary.json').read_text());assert pilot['passed']
     fixture=json.loads((args.pilot/'fixture.json').read_text());header=fixture['header'];p,table,c=inputs(header)
-    files=[Path(__file__),ROOT/'scripts/validate_coherent_rs.py',ROOT/'src/diff_xsec/models/coherent_rs.py',ROOT/'reference/coherent_rs.cxx',args.pilot/'summary.json',args.pilot/'fixture.json']
+    files=[Path(__file__),ROOT/'scripts/validate_coherent_rs.py',ROOT/'src/genie_diff_scanner/models/coherent_rs.py',ROOT/'reference/coherent_rs.cxx',args.pilot/'summary.json',args.pilot/'fixture.json']
     sources={str(path.resolve()):sha(path) for path in files};processing=dict(sources=sources,steps={key:([5e-5,1.25e-5] if key=='COH-Ro' else [2e-4,5e-5]) for key in m.PARAMETER_KEYS},gate=2e-6,rule=dict(y_order=12,x_order=16,x_panels=8),scope='Original RS 3 active XML coordinates, each three point and three full xy integral outputs')
     ip=out/'processing-identity.json'
     if ip.exists():assert json.loads(ip.read_text())==processing

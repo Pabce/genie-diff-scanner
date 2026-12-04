@@ -10,10 +10,10 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.observables import c12,inelastic_c12 as fold,prepared_c12 as fast
+from genie_diff_scanner.observables import c12,inelastic_c12 as fold,prepared_c12 as fast
 from validation_progress import progress
 from fit_quality import report as fit_quality_report
-from diff_xsec.numerics import spline_quadrature
+from genie_diff_scanner.numerics import spline_quadrature
 
 NOMINAL=np.array([1.,1.,1.,.84,1.05,1.7,1.,1.])
 SCALES=np.array([.1,.1,.1,.084,.105,.17,.1,.5])
@@ -88,7 +88,7 @@ def main():
         for key in identity:
             if key in ('orders','source'):continue
             if seed[key]!=identity[key]:raise ValueError('Reuse identity mismatch: '+key)
-        consumer='src/diff_xsec/numerics/spline_quadrature.py'
+        consumer='src/genie_diff_scanner/numerics/spline_quadrature.py'
         if {k:v for k,v in seed['source'].items() if k!=consumer}!={k:v for k,v in identity['source'].items() if k!=consumer}:
             raise ValueError('Preparation source mismatch')
     plans=[];prep_seconds=[];prep_start=time.perf_counter()

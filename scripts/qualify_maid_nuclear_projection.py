@@ -8,7 +8,7 @@ from pathlib import Path
 import argparse,gzip,json,hashlib
 import numpy as np
 from direct_native_campaign import sha,digest
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 from res_mk_validation_lock import heavy
 ROOT=Path(__file__).resolve().parents[1];BASE=ROOT/'audit/full-port-execution-2026-10-31/maid'
 PROFILE='Default'

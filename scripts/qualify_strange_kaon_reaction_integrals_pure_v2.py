@@ -32,8 +32,8 @@ def worker(directory, order):
     jax.config.update('jax_enable_x64', True)
     import jax.numpy as jnp
     import numpy as np
-    from diff_xsec.models import strange_kaon as density, strange_kaon_reaction_integrals as model
-    from diff_xsec.core import Target
+    from genie_diff_scanner.models import strange_kaon as density, strange_kaon_reaction_integrals as model
+    from genie_diff_scanner.core import Target
     fixture = json.loads((directory/'inputs.json').read_text())
     constants = density.Constants(*fixture['constants'])
     opts = dict(reaction=fixture['reaction'], target=Target(1000060120,12,6), probe_pdg=14,
@@ -126,7 +126,7 @@ def main():
         fixture=dict(reaction=args.reaction,parameters=f['parameters'],constants=f['native'][0]['constants'],
             hit_mass=f['native'][1]['hit_mass'],lepton_mass=f['native'][1]['lepton_mass'],
             profile=f'{args.reaction} C12 +14 E2 GeV FULL outgoing support',source=str(fixture_source),source_sha256=sha(fixture_source))
-        sources=[Path(__file__),ROOT/'tests/test_strange_kaon_reaction_integrals.py',*[ROOT/'src/diff_xsec/models'/f'{x}.py' for x in ('strange_kaon_reaction_integrals','strange_kaon_azimuth','strange_kaon_projection','strange_kaon','strange_kaon_matrix')]]
+        sources=[Path(__file__),ROOT/'tests/test_strange_kaon_reaction_integrals.py',*[ROOT/'src/genie_diff_scanner/models'/f'{x}.py' for x in ('strange_kaon_reaction_integrals','strange_kaon_azimuth','strange_kaon_projection','strange_kaon','strange_kaon_matrix')]]
         identity=dict(sources={str(p):sha(p) for p in sources},inputs=fixture,
             gates=dict(value_refinement=2e-7,scaled_six_jacobian_refinement=3e-6,
                        native_value=2e-7,native_two_step_five_point_FD=3e-6),

@@ -4,8 +4,8 @@ jax.config.update('jax_enable_x64', True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.core import load_model_manifest
-from diff_xsec.core.elastic import compile_free_elastic
+from genie_diff_scanner.core import load_model_manifest
+from genie_diff_scanner.core.elastic import compile_free_elastic
 
 MANIFEST = Path(__file__).parents[1]/'config/free-elastic-bba07.json'
 
@@ -59,8 +59,8 @@ def test_qualified_factory_rejects_implicit_float32():
     import subprocess
     import sys
     code = ("import jax; jax.config.update('jax_enable_x64', False); "
-            "from diff_xsec.core import load_model_manifest; "
-            "from diff_xsec.core.elastic import compile_free_elastic; "
+            "from genie_diff_scanner.core import load_model_manifest; "
+            "from genie_diff_scanner.core.elastic import compile_free_elastic; "
             f"compile_free_elastic(load_model_manifest({str(MANIFEST)!r}))")
     result = subprocess.run([sys.executable, '-c', code], capture_output=True, text=True)
     assert result.returncode != 0 and 'requires JAX x64' in result.stderr

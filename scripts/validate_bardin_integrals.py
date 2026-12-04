@@ -15,14 +15,14 @@ try:
   import jax.numpy as jnp
   import numpy as np
   from direct_native_campaign import DirectCampaign,sha
-  from diff_xsec.inventory.native import atomic_json
-  from diff_xsec.models import bardin_imd as b,bardin_integrals as bi
+  from genie_diff_scanner.inventory.native import atomic_json
+  from genie_diff_scanner.models import bardin_imd as b,bardin_integrals as bi
   ap=argparse.ArgumentParser();ap.add_argument('--output',required=True,type=Path);ap.add_argument('--reuse-pure',type=Path)
   ap.add_argument('--source-bridge',type=Path);ap.add_argument('--li2-profile',choices=('converged','native_qk31'),default='converged')
   args=ap.parse_args();out=args.output.resolve();out.mkdir(parents=True,exist_ok=True)
   base=ROOT/'audit/full-port-execution-2026-10-31/bardin';audit=json.loads((base/'source-v1/findings.json').read_text());seed=json.loads((base/'native-diagnostic-v1/density-native.json').read_text());c=b.Constants(**seed['metadata']['constants']);fm=seed['values'][0]['final_mass']
   native=DirectCampaign(out,ROOT/'out/reference/bardin',[Path(p) for p in audit['source_hashes']]+[ROOT/'reference/bardin.cxx',ROOT/'out/reference/bardin-build-command.json'],genie=Path('/Users/pbarham/opt/genie-dev'),native_profile='ordinary_Bardin_factory; exact_compiled_Li2_observer_and_direct_IMD_y')
-  sources={str(p.relative_to(ROOT)):sha(p) for p in [Path(__file__),ROOT/'src/diff_xsec/models/bardin_imd.py',ROOT/'src/diff_xsec/models/bardin_integrals.py',ROOT/'src/diff_xsec/models/bardin_quadrature.py']}
+  sources={str(p.relative_to(ROOT)):sha(p) for p in [Path(__file__),ROOT/'src/genie_diff_scanner/models/bardin_imd.py',ROOT/'src/genie_diff_scanner/models/bardin_integrals.py',ROOT/'src/genie_diff_scanner/models/bardin_quadrature.py']}
   identity_path=out/'processing.json'
   if identity_path.exists():assert json.loads(identity_path.read_text())==sources
   atomic_json(identity_path,sources)
@@ -32,10 +32,10 @@ try:
    if args.source_bridge:
     bridge=json.loads(args.source_bridge.read_text());assert bridge['passed'] and bridge['all_converged_values_gradients_bit_exact']
     assert bridge['old_sources']==old_identity
-    for path in ('src/diff_xsec/models/bardin_imd.py','src/diff_xsec/models/bardin_integrals.py','src/diff_xsec/models/bardin_quadrature.py'):assert bridge['sources'][path]==sources[path]
+    for path in ('src/genie_diff_scanner/models/bardin_imd.py','src/genie_diff_scanner/models/bardin_integrals.py','src/genie_diff_scanner/models/bardin_quadrature.py'):assert bridge['sources'][path]==sources[path]
     atomic_json(out/'source-bridge.json',dict(path=str(args.source_bridge.resolve()),sha256=sha(args.source_bridge)))
    else:
-    for path in ('src/diff_xsec/models/bardin_imd.py','src/diff_xsec/models/bardin_integrals.py'):assert old_identity[path]==sources[path]
+    for path in ('src/genie_diff_scanner/models/bardin_imd.py','src/genie_diff_scanner/models/bardin_integrals.py'):assert old_identity[path]==sources[path]
   profile=dict(li2_profile=args.li2_profile,li2_order=128,native_mesh_split=args.li2_profile=='native_qk31',fd_policy='threshold-distance/quarter-endpoint-distance-v1')
   profile_path=out/'numerical-profile.json'
   if profile_path.exists():assert json.loads(profile_path.read_text())==profile

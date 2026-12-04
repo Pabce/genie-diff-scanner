@@ -22,10 +22,10 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 from direct_native_campaign import DirectCampaign,sha,digest,configuration_snapshot
-from diff_xsec.inventory.native import atomic_json
-from diff_xsec.core import Numerics
-from diff_xsec.models import ibd,tune_gvle
-from diff_xsec.observables.component_flux_mixture import compile_component_flux_mixture,compile_gvle_h1_native_sum
+from genie_diff_scanner.inventory.native import atomic_json
+from genie_diff_scanner.core import Numerics
+from genie_diff_scanner.models import ibd,tune_gvle
+from genie_diff_scanner.observables.component_flux_mixture import compile_component_flux_mixture,compile_gvle_h1_native_sum
 
 ROOT=Path(__file__).resolve().parents[1];GENIE=Path('/Users/pbarham/opt/genie-dev')
 KNOTS=[.005,.02,.08];HEIGHTS=[1.,2.,.5];ABUNDANCE=3.
@@ -89,11 +89,11 @@ def main(out):
               'Framework/Conventions/Constants.h','Framework/Conventions/Controls.h','Framework/Utils/KineUtils.cxx'):
         sources.append(GENIE/'src'/p)
     processing=[Path(__file__),ROOT/'scripts/component_flux_mixture_worker.py',ROOT/'scripts/direct_native_campaign.py',
-        ROOT/'src/diff_xsec/observables/component_flux_mixture.py',ROOT/'src/diff_xsec/observables/flux_mixture.py',
-        ROOT/'src/diff_xsec/core/composition.py',ROOT/'src/diff_xsec/core/compiled.py',ROOT/'src/diff_xsec/core/contracts.py',
-        ROOT/'src/diff_xsec/models/ibd.py',ROOT/'src/diff_xsec/models/leptonic.py',ROOT/'src/diff_xsec/models/free_weak.py',ROOT/'src/diff_xsec/models/tune_gvle.py']
+        ROOT/'src/genie_diff_scanner/observables/component_flux_mixture.py',ROOT/'src/genie_diff_scanner/observables/flux_mixture.py',
+        ROOT/'src/genie_diff_scanner/core/composition.py',ROOT/'src/genie_diff_scanner/core/compiled.py',ROOT/'src/genie_diff_scanner/core/contracts.py',
+        ROOT/'src/genie_diff_scanner/models/ibd.py',ROOT/'src/genie_diff_scanner/models/leptonic.py',ROOT/'src/genie_diff_scanner/models/free_weak.py',ROOT/'src/genie_diff_scanner/models/tune_gvle.py']
     production_paths=['__init__.py','observables/__init__.py','core/__init__.py','models/__init__.py','models/anomaly_gamma.py','models/elastic_form_factors.py','numerics/__init__.py','numerics/cubic.py']
-    processing.extend(ROOT/'src/diff_xsec'/p for p in production_paths)
+    processing.extend(ROOT/'src/genie_diff_scanner'/p for p in production_paths)
     identity={str(p.relative_to(ROOT)):sha(p) for p in processing};identity_path=out/'processing-identity.json'
     checkpoint_identities={digest(identity)}
     bridge_path=out/'bookkeeping-repair-bridge.json'
@@ -147,7 +147,7 @@ def main(out):
     obj=build(fixture,8);p=parameters(obj,fixture);vector=jnp.asarray([p[k] for k in obj.parameter_names]);fixture['parameters']=[[k,p[k]] for k in obj.parameter_names]
     fixture['direction']=(np.arange(1,len(vector)+1)*np.array([1,-1]*6)[:len(vector)]/len(vector)).tolist()
     fixture['processing_identity']=digest(identity);fixture['processing_sources']={p:h for p,h in identity.items() if p.startswith('src/')}
-    fixture['processing_sources'].pop('src/diff_xsec/models/tune_gvle.py')
+    fixture['processing_sources'].pop('src/genie_diff_scanner/models/tune_gvle.py')
     atomic_json(out/'fixture.json',fixture)
     def unpack(rows,perturb=None):
         assert rows[0]['interactions']==meta['interactions']

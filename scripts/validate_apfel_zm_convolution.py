@@ -15,7 +15,7 @@ import jax
 jax.config.update('jax_enable_x64', True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import apfel_grid as grid, apfel_zm_convolution as conv
+from genie_diff_scanner.models import apfel_grid as grid, apfel_zm_convolution as conv
 
 ROOT = Path(__file__).resolve().parents[1]
 PILOT = ROOT/'audit/full-port-execution-2026-10-31/hedis/apfel-zm-convolution-split-diagnostic-v1'

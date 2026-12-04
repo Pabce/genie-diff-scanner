@@ -6,7 +6,7 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.models import nuclear_map as m,nuclear_general as n
+from genie_diff_scanner.models import nuclear_map as m,nuclear_general as n
 ROOT=Path(__file__).resolve().parents[1]
 
 def alg(name,config='Default'):return dict(name='genie::'+name,config=config)

@@ -6,8 +6,8 @@ batch nodes, with LCG's Python 3.12.11 from CVMFS, jax 0.12.0.1 and numpy
 
 ## Layout
 
-Everything lives on EOS, in `/eos/user/<initial>/<user>/diff-xsec`
-(`$DIFF_XSEC_HOME`), because AFS quotas are too small for the venv, the GENIE
+Everything lives on EOS, in `/eos/user/<initial>/<user>/genie-diff-scanner`
+(`$GENIE_DIFF_SCANNER_HOME`), because AFS quotas are too small for the venv, the GENIE
 tree and the compilation cache.
 
 | path | what |
@@ -33,8 +33,8 @@ into a fresh venv on EOS takes about 10 minutes; a refresh is quicker.
 On lxplus:
 
 ```bash
-source /eos/user/${USER:0:1}/$USER/diff-xsec/repo/scripts/lxplus/env.sh
-cd $DIFF_XSEC_HOME/repo
+source /eos/user/${USER:0:1}/$USER/genie-diff-scanner/repo/scripts/lxplus/env.sh
+cd $GENIE_DIFF_SCANNER_HOME/repo
 python scripts/memguard.py --limit-gb 12 -- python scripts/smoke.py
 ```
 
@@ -45,9 +45,9 @@ Long fits belong on HTCondor, not on the shared login node;
 ## What changed for lxplus
 
 - GENIE paths. The tune channels read GENIE's XML and data from the Mac's
-  genie-dev checkout. They now go through `diff_xsec.genie_paths`:
-  `DIFF_XSEC_GENIE_CONFIG` / `DIFF_XSEC_GENIE_DATA`, else
-  `DIFF_XSEC_GENIE_ROOT/{config,data}`, else genie-dev. `$GENIE` is not used:
+  genie-dev checkout. They now go through `genie_diff_scanner.genie_paths`:
+  `GENIE_DIFF_SCANNER_GENIE_CONFIG` / `GENIE_DIFF_SCANNER_GENIE_DATA`, else
+  `GENIE_DIFF_SCANNER_GENIE_ROOT/{config,data}`, else genie-dev. `$GENIE` is not used:
   lxplus's `$GENIE` is an older, locally modified release, whose XML would
   change the physics silently. Without these paths the tune tests skip
   rather than fail.

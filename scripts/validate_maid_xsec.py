@@ -5,8 +5,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import maid_xsec as m
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.models import maid_xsec as m
+from genie_diff_scanner.inventory.native import atomic_json
 from direct_native_campaign import DirectCampaign,sha,digest
 from res_mk_validation_lock import heavy
 from validate_maid_helicity import RESONANCES
@@ -28,7 +28,7 @@ def main():
               ROOT/'reference/maid_xsec.cxx',ROOT/'out/reference/maid-xsec-build-command.json']
     native=DirectCampaign(out,ROOT/'out/reference/maid_xsec',paths,genie=GENIE,tune='G21_11m_00_000',
         native_profile='MAID_named_MAIDW2_free_density_no_RS_fallback_or_cap')
-    source={p:sha(ROOT/p) for p in ('src/diff_xsec/models/maid_xsec.py','src/diff_xsec/models/maid_helicity.py','scripts/validate_maid_xsec.py')}
+    source={p:sha(ROOT/p) for p in ('src/genie_diff_scanner/models/maid_xsec.py','src/genie_diff_scanner/models/maid_helicity.py','scripts/validate_maid_xsec.py')}
     rows=[[hit,probe,res,4.,w,q] for hit in (2212,2112) for probe in (11,-11,13,-13,15,-15)
           for res in RESONANCES for w,q in ((1.2,.1),(1.55,.7),(1.9,.3))]
     rows += [[hit,11,'P33(1232)',e,w,q] for hit in (2212,2112)

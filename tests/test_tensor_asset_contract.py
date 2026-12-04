@@ -1,10 +1,10 @@
 """Pinned native loader defects cannot masquerade as nominal tensor support."""
 from pathlib import Path
-from diff_xsec.genie_paths import genie_data_root
+from genie_diff_scanner.genie_paths import genie_data_root
 import jax
 import numpy as np
 import pytest
-from diff_xsec.assets.tensors import read_tensor, read_tensor_bytes
+from genie_diff_scanner.assets.tensors import read_tensor, read_tensor_bytes
 
 DATA = genie_data_root()/'evgen/hadron_tensors/crpa_susav2'
 

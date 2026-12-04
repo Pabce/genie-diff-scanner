@@ -6,8 +6,8 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.models import nuclear_qel_angular_integral as ai,nuclear_qel_angles as a,nuclear_qel_com as q,nuclear_general as n,free_weak as w,free_weak_com as free
-from diff_xsec.core.contracts import Status
+from genie_diff_scanner.models import nuclear_qel_angular_integral as ai,nuclear_qel_angles as a,nuclear_qel_com as q,nuclear_general as n,free_weak as w,free_weak_com as free
+from genie_diff_scanner.core.contracts import Status
 ROOT=Path(__file__).resolve().parents[1]
 def fixture():
  rows=[json.loads(l) for l in (ROOT/'audit/full-port-execution-2026-10-31/nuclear-qel-com/points-v3/pauli-1.jsonl').read_text().splitlines()];meta=rows[0];p={k:float(v['value']) for name in ('elastic_registry','axial_registry','registry') for k,v in meta[name].items() if k in w.cc_parameter_keys()};r=next(r for r in rows[1:] if r['probe']==14 and r['binding_mode']=='UseNuclearModel' and r['momentum'][0]>.1)

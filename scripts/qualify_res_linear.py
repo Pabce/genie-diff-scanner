@@ -5,7 +5,7 @@ from pathlib import Path
 from direct_native_campaign import sha
 from validate_coherent_ar_dependencies import Slot
 from validate_res_linear import campaign,parameters,constants,check_overrides,ROOT
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 
 
 def manifest(p):
@@ -26,7 +26,7 @@ def unpack(vector,items):
 
 def function(rows,items,c,counts,current):
     import jax.numpy as jnp
-    from diff_xsec.models import res_linear as m
+    from genie_diff_scanner.models import res_linear as m
     groups=[]
     for key in dict.fromkeys(tuple(row[:4]) for row in rows):
         idx=[i for i,row in enumerate(rows) if tuple(row[:4])==key]
@@ -43,7 +43,7 @@ def function(rows,items,c,counts,current):
 
 def mesh_signature(p,c,counts):
     """Count cells and pion-interface panel membership, not frozen values."""
-    from diff_xsec.models import res_weak as rs,res_em
+    from genie_diff_scanner.models import res_weak as rs,res_em
     import math
     assert rs.normalization_counts(p,c)==tuple(counts)
     threshold=(c.proton_mass+c.neutron_mass)/2+c.neutral_pion_mass
@@ -55,7 +55,7 @@ def main():
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--out',required=True,type=Path);args=ap.parse_args()
     out=args.out.resolve();out.mkdir(parents=True,exist_ok=True)
     paths=[Path(__file__),ROOT/'scripts/validate_res_linear.py',ROOT/'scripts/direct_native_campaign.py',ROOT/'scripts/validate_coherent_ar_dependencies.py']
-    paths += [ROOT/'src/diff_xsec'/p for p in ('models/res_linear.py','models/res_weak.py','models/res_bskln.py','models/res_em.py',
+    paths += [ROOT/'src/genie_diff_scanner'/p for p in ('models/res_linear.py','models/res_weak.py','models/res_bskln.py','models/res_em.py',
         'models/res_weak_helicity.py','models/free_weak.py','models/native_dispatch.py','core/contracts.py','numerics/cubic.py')]
     profile=dict(sources={str(p):sha(p) for p in paths},value_gate=3e-10,fd_gate=3e-5,
         width_fractions=[2.5e-6,6.25e-7],other_fractions=[1e-4,2.5e-5],coefficient_profile=[.7,1.3],normalise=True,
@@ -68,7 +68,7 @@ def main():
         jax.config.update('jax_enable_x64',True)
         import jax.numpy as jnp
         import numpy as np
-        from diff_xsec.models import res_weak as rs,res_linear as m
+        from genie_diff_scanner.models import res_weak as rs,res_linear as m
         native=campaign(out)
     base_overrides={'parent:Normalise':1,'parent:LinearCoefficients-0':.7,'parent:LinearCoefficients-1':1.3}
     completed=[]

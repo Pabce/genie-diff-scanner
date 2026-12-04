@@ -3,9 +3,9 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 from scipy.integrate import quad
-from diff_xsec.core.contracts import Prediction,Status
-from diff_xsec.models import nuclear_smith_moniz_total as model,nuclear_smith_moniz as sm
-from diff_xsec.models.nuclear_general import Target
+from genie_diff_scanner.core.contracts import Prediction,Status
+from genie_diff_scanner.models import nuclear_smith_moniz_total as model,nuclear_smith_moniz as sm
+from genie_diff_scanner.models.nuclear_general import Target
 from test_nuclear_smith_moniz_q2 import independent
 from test_nuclear_smith_moniz_total_geometry import independent_roots
 
@@ -99,8 +99,8 @@ def test_common_lab_bin_amplitude_and_removal_operators_against_native_stencils(
 
     import pytest
 
-    from diff_xsec.core.compiled import Numerics,compile_model
-    from diff_xsec.core.contracts import Current,Interaction,Target as InteractionTarget
+    from genie_diff_scanner.core.compiled import Numerics,compile_model
+    from genie_diff_scanner.core.contracts import Current,Interaction,Target as InteractionTarget
 
     root=Path(__file__).resolve().parents[1]
     base=root/'audit/heading-closure-6-7-8-2026-11-15/heading07-smith-moniz-nieves'
@@ -148,9 +148,9 @@ def test_checked_zexp_medium_columns_use_adaptive_native_geometry_stencils():
     import json
     from pathlib import Path
 
-    from diff_xsec.core.compiled import Numerics, compile_model
-    from diff_xsec.core.contracts import Current, Interaction, Target
-    from diff_xsec.models import nuclear_smith_moniz as model
+    from genie_diff_scanner.core.compiled import Numerics, compile_model
+    from genie_diff_scanner.core.contracts import Current, Interaction, Target
+    from genie_diff_scanner.models import nuclear_smith_moniz as model
 
     root = Path(__file__).resolve().parents[1]
     audit = root/'audit/heading-closure-6-7-8-2026-11-15/heading07-smith-moniz-nieves'
@@ -191,7 +191,7 @@ def test_checked_zexp_medium_columns_use_adaptive_native_geometry_stencils():
 
 
 def test_exact_heavy_opening_preserves_zero_and_marks_gradient_boundary(monkeypatch):
-    from diff_xsec.models.nuclear_smith_moniz_threshold import threshold
+    from genie_diff_scanner.models.nuclear_smith_moniz_threshold import threshold
 
     monkeypatch.setattr(model.projection, 'density', child)
 

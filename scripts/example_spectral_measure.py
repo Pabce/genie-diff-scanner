@@ -3,8 +3,8 @@
 import argparse,json
 import jax
 jax.config.update('jax_enable_x64',True)
-from diff_xsec.models import nuclear_general as n,nuclear_spectral as s
-from diff_xsec.numerics.moving_boundary import gauss_legendre
+from genie_diff_scanner.models import nuclear_general as n,nuclear_spectral as s
+from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
 p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('--asset',required=True);p.add_argument('--connectivity',required=True);p.add_argument('--a',type=int,required=True);p.add_argument('--z',type=int,required=True);p.add_argument('--momentum',type=float,default=.2);p.add_argument('--removal',type=float,default=.04)
 a=p.parse_args();grid=s.load(a.asset,a.connectivity,n.Target(a.a,a.z))

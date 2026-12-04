@@ -2,7 +2,7 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import res_mk_resonance as resonance
+from genie_diff_scanner.models import res_mk_resonance as resonance
 
 
 def test_spin_half_wigner_selection_and_azimuthal_harmonic_content():

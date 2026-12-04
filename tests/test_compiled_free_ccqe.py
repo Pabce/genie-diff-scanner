@@ -10,9 +10,9 @@ import jax.numpy as jnp
 import numpy as np
 import pytest
 
-from diff_xsec.core.compiled import compile_model, Numerics
-from diff_xsec.core.contracts import Current, Interaction, Target, Status
-from diff_xsec.models import free_weak_com as com
+from genie_diff_scanner.core.compiled import compile_model, Numerics
+from genie_diff_scanner.core.contracts import Current, Interaction, Target, Status
+from genie_diff_scanner.models import free_weak_com as com
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = json.loads((ROOT / 'config/free-ccqe-com.json').read_text())
@@ -130,8 +130,8 @@ def test_manifest_interaction_and_operator_rejections():
 
 
 def test_component_sum_preserves_boundary_status_and_operators():
-    from diff_xsec.core.composition import compile_sum
-    from diff_xsec.core.checked_composition import CheckedCompiledSum
+    from genie_diff_scanner.core.composition import compile_sum
+    from genie_diff_scanner.core.checked_composition import CheckedCompiledSum
     model = compile('dSigma_dQ2', free_parameters=('QEL-Ma',))
     recipe = compile_sum({'qe': model}, required_components=('qe',),
                          free_parameters=(('qe', 'QEL-Ma'),))

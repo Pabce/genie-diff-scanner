@@ -5,8 +5,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import maid_integrals as m,maid_xsec as point
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.models import maid_integrals as m,maid_xsec as point
+from genie_diff_scanner.inventory.native import atomic_json
 from direct_native_campaign import DirectCampaign,sha,digest
 from res_mk_validation_lock import heavy
 from maid_density_profile import manifest,resolved
@@ -38,7 +38,7 @@ def main():
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--output',type=Path,required=True);args=ap.parse_args();out=args.output.resolve();out.mkdir(parents=True,exist_ok=True)
     pilot=BASE/'integral-pilot-v2';progress=json.loads((pilot/'progress.json').read_text());assert {0,1}.issubset({c['index'] for c in progress['cases']})
     guard=BASE/'integral-pseudothreshold-guard-v1';bridge=json.loads((guard/'result.json').read_text());assert bridge['state']=='passed_guard_only_source_native_and_test_bridge'
-    assert bridge['model_sha256']==sha(ROOT/'src/diff_xsec/models/maid_integrals.py') and bridge['reference_sha256']==sha(ROOT/'reference/maid_integrals.cxx')
+    assert bridge['model_sha256']==sha(ROOT/'src/genie_diff_scanner/models/maid_integrals.py') and bridge['reference_sha256']==sha(ROOT/'reference/maid_integrals.cxx')
     prior=guard/'native'
     identity=json.loads((prior/'identity.json').read_text());paths=[Path(p) for p in identity['files'] if p!=str(ROOT/'out/reference/maid_integrals')]
     native=DirectCampaign(out,ROOT/'out/reference/maid_integrals',paths,genie=GENIE,tune='G21_11m_00_000',native_profile=identity['native_profile']);assert native.identity==identity

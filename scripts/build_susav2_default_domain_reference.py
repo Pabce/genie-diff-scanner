@@ -3,7 +3,7 @@
 import json,subprocess
 from pathlib import Path
 from susav2_default_domain_common import ROOT,BASE,slot,sha
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 
 out=BASE/'observer-v1';out.mkdir(parents=True,exist_ok=True)
 original=ROOT/'reference/qel_susav2_total_domain_checked.cxx'

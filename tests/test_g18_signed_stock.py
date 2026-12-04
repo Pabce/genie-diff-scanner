@@ -8,9 +8,9 @@ import jax.numpy as jnp
 import numpy as np
 import pytest
 
-from diff_xsec.core import Current, Interaction, Target, compile_model
-from diff_xsec.core.contracts import Status
-from diff_xsec.models import nuclear_general as nuclear
+from genie_diff_scanner.core import Current, Interaction, Target, compile_model
+from genie_diff_scanner.core.contracts import Status
+from genie_diff_scanner.models import nuclear_general as nuclear
 
 jax.config.update('jax_enable_x64', True)
 SIGN = Interaction(-14, Current.CC, Target(1000060120, 12, 6), 'QEL', 2212)
@@ -22,7 +22,7 @@ POINT = [[1.]]
 
 @pytest.fixture(scope='module')
 def stock():
-    manifest = json.loads(files('diff_xsec.assets').joinpath('nieves_g18_signed_manifest.json').read_text())
+    manifest = json.loads(files('genie_diff_scanner.assets').joinpath('nieves_g18_signed_manifest.json').read_text())
     selected = (INACTIVE[0], SCALE, ANGLE, *INACTIVE[1:], 'CoulombScale')
     model = compile_model(manifest, interaction=SIGN, observable='nieves_owning_total', free_parameters=selected)
     assert model.piece_sizes == (544, 816)
@@ -128,11 +128,11 @@ def test_paired_rate_disagreement(stock):
 
 
 def test_resolved_removal_law(stock):
-    from diff_xsec.core.nuclear_input import resolve_nuclear
-    from diff_xsec.models.nuclear_measure import conditional_rule
+    from genie_diff_scanner.core.nuclear_input import resolve_nuclear
+    from genie_diff_scanner.models.nuclear_measure import conditional_rule
 
     _, p = stock
-    assets = files('diff_xsec.assets')
+    assets = files('genie_diff_scanner.assets')
     manifest = json.loads(assets.joinpath('nieves_g18_signed_manifest.json').read_text())
     resolved = resolve_nuclear(manifest['nuclear_inputs'], target=nuclear.Target(12, 6), base_dir=assets)
 
@@ -151,7 +151,7 @@ def test_resolved_removal_law(stock):
 
 
 def test_dispatch_guards(stock):
-    manifest = json.loads(files('diff_xsec.assets').joinpath('nieves_g18_signed_manifest.json').read_text())
+    manifest = json.loads(files('genie_diff_scanner.assets').joinpath('nieves_g18_signed_manifest.json').read_text())
     def compile(doc, interaction=SIGN, selected=()):
         return compile_model(doc, interaction=interaction, observable='nieves_owning_total',
                              free_parameters=selected)
@@ -166,13 +166,13 @@ def test_dispatch_guards(stock):
 
 @pytest.mark.parametrize('failure', [Status.INVALID_INPUT, Status.NONCONVERGED])
 def test_node_failure_propagates(monkeypatch, failure):
-    from diff_xsec.core.contracts import Prediction
-    from diff_xsec.models import nuclear_nieves_local_coulomb
+    from genie_diff_scanner.core.contracts import Prediction
+    from genie_diff_scanner.models import nuclear_nieves_local_coulomb
 
     def failed(*args, **kwargs):
         return Prediction(jnp.array([1.]), jnp.array([failure]), jnp.array([failure]), jnp.array([0.]))
     monkeypatch.setattr(nuclear_nieves_local_coulomb, 'moving_response', failed)
-    manifest = json.loads(files('diff_xsec.assets').joinpath('nieves_g18_signed_manifest.json').read_text())
+    manifest = json.loads(files('genie_diff_scanner.assets').joinpath('nieves_g18_signed_manifest.json').read_text())
     owner = compile_model(manifest, interaction=SIGN, observable='nieves_owning_total', free_parameters=(ANGLE,))
     def reduced(p, x, rule, start, stop):
         rate, cols, status, gradient, mass = owner.piece_kernel(p, x, rule, 0, 1)
@@ -185,7 +185,7 @@ def test_node_failure_propagates(monkeypatch, failure):
 
 @pytest.mark.parametrize('index', [0, 542])
 def test_stock_tensor_columns(index):
-    manifest = json.loads(files('diff_xsec.assets').joinpath('nieves_g18_signed_manifest.json').read_text())
+    manifest = json.loads(files('genie_diff_scanner.assets').joinpath('nieves_g18_signed_manifest.json').read_text())
     selected = ('QEL-Ma', 'CoulombScale', 'BBA07-Gep-a1', 'nuclear::RFG-NucRemovalE@Pdg=1000060120')
     model = compile_model(manifest, interaction=SIGN, observable='nieves_owning_total',
                           free_parameters=selected)
@@ -216,7 +216,7 @@ def test_stock_tensor_columns(index):
 @pytest.mark.parametrize('key,expected', [('nuclear::SRC-Fraction', Status.UNDEFINED_DERIVATIVE),
                                           ('nuclear::LFG-MomentumMax', Status.UNQUALIFIED)])
 def test_nominal_source_edge_status(key, expected):
-    manifest = json.loads(files('diff_xsec.assets').joinpath('nieves_g18_signed_manifest.json').read_text())
+    manifest = json.loads(files('genie_diff_scanner.assets').joinpath('nieves_g18_signed_manifest.json').read_text())
     model = compile_model(manifest, interaction=SIGN, observable='nieves_owning_total', free_parameters=(key,))
     def packet(p, x, rule, start, stop):
         return jnp.ones(1), jnp.zeros((1,0)), jnp.zeros(1,int), jnp.zeros(1,int), jnp.ones(1)
@@ -230,7 +230,7 @@ def test_nominal_source_edge_status(key, expected):
 
 @pytest.mark.parametrize('index', [0, 542])
 def test_radius_weight_and_potential(index):
-    manifest = json.loads(files('diff_xsec.assets').joinpath('nieves_g18_signed_manifest.json').read_text())
+    manifest = json.loads(files('genie_diff_scanner.assets').joinpath('nieves_g18_signed_manifest.json').read_text())
     model = compile_model(manifest, interaction=SIGN, observable='nieves_owning_total', free_parameters=('NUCL-R0',))
     rate = compile_model(manifest, interaction=SIGN, observable='nieves_owning_total', free_parameters=())
     def evaluate(owner, displacement):
@@ -258,7 +258,7 @@ def test_unresolved_column_preserves_converged_rate(stock):
 
 
 def test_contact_rule_rate_is_independent_of_selected_columns():
-    manifest = json.loads(files('diff_xsec.assets').joinpath('nieves_g18_signed_manifest.json').read_text())
+    manifest = json.loads(files('genie_diff_scanner.assets').joinpath('nieves_g18_signed_manifest.json').read_text())
     manifest['stock_radius_contact_rule'] = True
     def compile_owner(selected):
         return compile_model(manifest, interaction=SIGN, observable='nieves_owning_total',

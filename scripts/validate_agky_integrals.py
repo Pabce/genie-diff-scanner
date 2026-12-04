@@ -6,9 +6,9 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.core import Current
-from diff_xsec.models import agky_kno as agky,agky_integrals as ai
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.core import Current
+from genie_diff_scanner.models import agky_kno as agky,agky_integrals as ai
+from genie_diff_scanner.inventory.native import atomic_json
 from direct_native_campaign import DirectCampaign,sha,digest
 from archive_direct_raw import archive_completed
 from validate_agky_kno import ROOT,GENIE
@@ -19,7 +19,7 @@ def main(lock):
     sources=[ROOT/'reference/agky_kno.cxx',ROOT/'reference/catalogue_json.h',ROOT/'out/reference/agky_kno-build-command.json',ROOT/'scripts/direct_native_campaign.py']
     sources += [GENIE/'src'/n for n in ('Physics/Hadronization/AGKYLowW2019.cxx','Physics/Hadronization/AGKYLowW2019.h','Framework/Utils/KineUtils.cxx','Framework/Conventions/Constants.h')]
     native=DirectCampaign(out,ROOT/'out/reference/agky_kno',sources,genie=GENIE,native_profile='AGKY_private_MultiplicityProb_via_member_pointer; ordinary_factory; no_event_generation; cap_invariant_domain_only')
-    processing={str(p.relative_to(ROOT)):sha(p) for p in (Path(__file__),ROOT/'scripts/archive_direct_raw.py',ROOT/'src/diff_xsec/models/agky_kno.py',ROOT/'src/diff_xsec/models/agky_integrals.py')}
+    processing={str(p.relative_to(ROOT)):sha(p) for p in (Path(__file__),ROOT/'scripts/archive_direct_raw.py',ROOT/'src/genie_diff_scanner/models/agky_kno.py',ROOT/'src/genie_diff_scanner/models/agky_integrals.py')}
     raw=native('AGKY',[[2212,12,1,1.6,0,1,0]]);p={k:float(raw[0]['registry'][k]['value']) for k in agky.KEYS}
     profiles=[(hit,sign*(11 if c==0 else 12),c) for c in range(3) for hit in (2212,2112) for sign in (1,-1)]
     bounds=(1.1,2.25)

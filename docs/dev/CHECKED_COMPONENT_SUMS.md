@@ -1,6 +1,6 @@
 # Checked component sums
 
-`diff_xsec.core.checked_composition.compile_checked_sum` is an opt-in checked
+`genie_diff_scanner.core.checked_composition.compile_checked_sum` is an opt-in checked
 wrapper for explicitly declared compiled-family recipes. It retains each actual
 child `Prediction` before summing values or derivatives. Legacy
 `core/composition.py`, `core/compiled.py` and accepted model kernels are unchanged.
@@ -9,7 +9,7 @@ No native interaction-list or tune closure follows from declaring a recipe.
 ## Contract
 
 ```python
-from diff_xsec.core.checked_composition import compile_checked_sum
+from genie_diff_scanner.core.checked_composition import compile_checked_sum
 
 model = compile_checked_sum(
     {"proton": proton_component, "neutron": neutron_component},

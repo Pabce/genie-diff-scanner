@@ -1,7 +1,7 @@
 """The XML resolver must reproduce GENIE's file and parameter precedence."""
 import pytest
 
-from diff_xsec.tunes.resolve import DEFAULT_CONFIG_ROOT, resolve_tune
+from genie_diff_scanner.tunes.resolve import DEFAULT_CONFIG_ROOT, resolve_tune
 
 pytestmark = pytest.mark.skipif(not DEFAULT_CONFIG_ROOT.is_dir(), reason="GENIE config tree not available")
 

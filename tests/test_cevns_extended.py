@@ -7,10 +7,10 @@ import jax
 import numpy as np
 import pytest
 
-from diff_xsec.core import Current, Interaction, Status, Target, compile_model, load_model_manifest
-from diff_xsec.core.cevns import UPPER
-from diff_xsec.core.cevns_extended import CEvNSExtendedNumerics, make_cevns_manifest
-from diff_xsec.models.cevns_extended import recoil
+from genie_diff_scanner.core import Current, Interaction, Status, Target, compile_model, load_model_manifest
+from genie_diff_scanner.core.cevns import UPPER
+from genie_diff_scanner.core.cevns_extended import CEvNSExtendedNumerics, make_cevns_manifest
+from genie_diff_scanner.models.cevns_extended import recoil
 
 jax.config.update('jax_enable_x64', True)
 ROOT=Path(__file__).resolve().parents[1]
@@ -119,8 +119,8 @@ def test_manifest_loader_and_metadata_ownership(tmp_path):
 
 def test_adaptive_decision_boundary_and_actual_route():
     import jax.numpy as jnp
-    from diff_xsec.core.cevns_dispatch import compile_cevns_dispatch
-    from diff_xsec.models.cevns_native_numerics import _panel, adaptive_gk31
+    from genie_diff_scanner.core.cevns_dispatch import compile_cevns_dispatch
+    from genie_diff_scanner.models.cevns_native_numerics import _panel, adaptive_gk31
 
     def integrand(x):
         return 1.+jnp.exp(-300*(x-.21)**2)

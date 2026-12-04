@@ -5,9 +5,9 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.models import mec_empirical_nc as nc,free_weak
-from diff_xsec.core.contracts import Target,Status
-from diff_xsec.numerics.moving_boundary import gauss_legendre
+from genie_diff_scanner.models import mec_empirical_nc as nc,free_weak
+from genie_diff_scanner.core.contracts import Target,Status
+from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
 
 FIXTURE=json.loads((Path(__file__).parents[1]/'audit/full-port-execution-2026-10-31/mec-general/empirical-nc-pilot-v1/empirical-normal-fixture.json').read_text())
 P=jax.tree.map(lambda x:jnp.asarray(x,dtype=jnp.float64),FIXTURE['parameters'])

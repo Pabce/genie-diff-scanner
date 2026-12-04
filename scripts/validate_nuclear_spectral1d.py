@@ -6,8 +6,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import nuclear_general as n,nuclear_spectral1d as s
-from diff_xsec.numerics.moving_boundary import gauss_legendre
+from genie_diff_scanner.models import nuclear_general as n,nuclear_spectral1d as s
+from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
 ROOT=Path(__file__).resolve().parents[1];GENIE=Path('/Users/pbarham/opt/genie-dev');sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 PROFILE='native_public_probability'
 def write(path,value):
@@ -30,7 +30,7 @@ def main():
  out=args.output.resolve();binary=ROOT/'out/reference/nuclear_spectral1d';build=json.loads((ROOT/'out/reference/nuclear-spectral1d-build.json').read_text())
  if build['source_sha256']!=sha(ROOT/'reference/nuclear_spectral1d.cxx') or build['binary_sha256']!=sha(binary):ap.error('Rebuild native SF1d reference')
  paths={z:[GENIE/f'data/evgen/nucl/spectral_functions/benhar-sf1d{v}-{name}.data' for v in ('k','w')] for z,name in ((6,'12c'),(26,'56fe'))}
- sources=[ROOT/'src/diff_xsec/models/nuclear_spectral1d.py',ROOT/'src/diff_xsec/models/nuclear_general.py',ROOT/'src/diff_xsec/numerics/cubic.py',ROOT/'src/diff_xsec/numerics/moving_boundary.py',Path(__file__),ROOT/'reference/catalogue_json.h',GENIE/'src/Physics/NuclearState/SpectralFunc1d.cxx',GENIE/'src/Physics/NuclearState/SpectralFunc1d.h',GENIE/'src/Physics/NuclearState/NuclearModelI.cxx',GENIE/'src/Framework/Numerical/Spline.cxx',GENIE/'src/Framework/Numerical/Spline.h',GENIE/'src/Framework/Numerical/MathUtils.cxx']
+ sources=[ROOT/'src/genie_diff_scanner/models/nuclear_spectral1d.py',ROOT/'src/genie_diff_scanner/models/nuclear_general.py',ROOT/'src/genie_diff_scanner/numerics/cubic.py',ROOT/'src/genie_diff_scanner/numerics/moving_boundary.py',Path(__file__),ROOT/'reference/catalogue_json.h',GENIE/'src/Physics/NuclearState/SpectralFunc1d.cxx',GENIE/'src/Physics/NuclearState/SpectralFunc1d.h',GENIE/'src/Physics/NuclearState/NuclearModelI.cxx',GENIE/'src/Framework/Numerical/Spline.cxx',GENIE/'src/Framework/Numerical/Spline.h',GENIE/'src/Framework/Numerical/MathUtils.cxx']
  runtime=json.loads((ROOT/'audit/full-port-execution-2026-10-31/nuclear-effective/qualification-v3/derivative-base.receipt.json').read_text())['images']
  identity=dict(build=build,genie_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=GENIE,text=True).strip(),sources={str(p):sha(p) for p in sources},xml={str(p):sha(p) for p in (GENIE/'config').rglob('*.xml')},assets={str(p):sha(p) for pair in paths.values() for p in pair},runtime={p:sha(p) for p in runtime},jax=jax.__version__,x64=True,profile=PROFILE,gates={'points_abs':2e-12,'moments_rtol':2e-10,'moments_atol':2e-13,'fd_scaled':2e-7})
  if identity['genie_commit']!='b230cbdd6b35bedcd0725cd0962a9ff57d58d695':ap.error('Unexpected GENIE source')

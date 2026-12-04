@@ -2,8 +2,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.core import Current
-from diff_xsec.models import agky_integrals,agky_kno
+from genie_diff_scanner.core import Current
+from genie_diff_scanner.models import agky_integrals,agky_kno
 
 P={k:1. for k in agky_kno.KEYS}
 P.update(Wcut=1.7)

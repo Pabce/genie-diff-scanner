@@ -15,13 +15,13 @@ try:
   import jax.numpy as jnp
   import numpy as np
   from direct_native_campaign import DirectCampaign,sha
-  from diff_xsec.inventory.native import atomic_json
-  from diff_xsec.models import bardin_imd as b
+  from genie_diff_scanner.inventory.native import atomic_json
+  from genie_diff_scanner.models import bardin_imd as b
   ap=argparse.ArgumentParser();ap.add_argument('--output',required=True,type=Path);args=ap.parse_args();out=args.output.resolve();out.mkdir(parents=True,exist_ok=True)
   base=ROOT/'audit/full-port-execution-2026-10-31/bardin';audit=json.loads((base/'source-v1/findings.json').read_text());seed=json.loads((base/'native-diagnostic-v1/density-native.json').read_text())
   c=b.Constants(**seed['metadata']['constants']);fm=seed['values'][0]['final_mass'];me,mm,gf,alpha=c
   native=DirectCampaign(out,ROOT/'out/reference/bardin',[Path(p) for p in audit['source_hashes']]+[ROOT/'reference/bardin.cxx',ROOT/'out/reference/bardin-build-command.json'],genie=Path('/Users/pbarham/opt/genie-dev'),native_profile='ordinary_Bardin_factory; exact_compiled_Li2_observer_and_direct_IMD_y')
-  sources={str(p.relative_to(ROOT)):sha(p) for p in [Path(__file__),ROOT/'src/diff_xsec/models/bardin_imd.py']}
+  sources={str(p.relative_to(ROOT)):sha(p) for p in [Path(__file__),ROOT/'src/genie_diff_scanner/models/bardin_imd.py']}
   gates=dict(value_scaled=2e-8,gradient_scaled=2e-5,rule_refinement_scaled=1e-9)
   atomic_json(out/'budgets.json',gates)
   threshold=.5*(mm*mm-me*me)/me

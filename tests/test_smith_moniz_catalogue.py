@@ -3,8 +3,8 @@ import hashlib
 
 import pytest
 
-from diff_xsec.core import Current, Interaction, Target
-from diff_xsec.core.smith_moniz import _resolve_masses
+from genie_diff_scanner.core import Current, Interaction, Target
+from genie_diff_scanner.core.smith_moniz import _resolve_masses
 
 
 def test_smith_moniz_asset_checks_residual_even_for_point_density(tmp_path):

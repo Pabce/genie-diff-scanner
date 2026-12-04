@@ -6,8 +6,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import nuclear_nieves_fermi as model
-from diff_xsec.models.nuclear_general import Target
+from genie_diff_scanner.models import nuclear_nieves_fermi as model
+from genie_diff_scanner.models.nuclear_general import Target
 from validate_nuclear_histogram_quadrature import slot,save
 from validate_nuclear_smith_moniz import verify_xml_namespace
 ROOT=Path(__file__).resolve().parents[1];GENIE=Path('/Users/pbarham/opt/genie-dev');BASE=ROOT/'audit/full-port-execution-2026-10-31/nuclear-nieves-fermi'
@@ -19,7 +19,7 @@ def main():
  ap=argparse.ArgumentParser();ap.add_argument('--output',type=Path,required=True);ap.add_argument('--resume',action='store_true');args=ap.parse_args();out=args.output.resolve()
  external=read(BASE.parent/'nuclear-nieves/coulomb-pilot-v1/identity.json')['external'];assert all(sha(p)==h for p,h in external.items());verify_xml_namespace(GENIE/'config',external)
  build_path=ROOT/'out/reference/nuclear-nieves-fermi-build.json';build=read(build_path);binary=ROOT/'out/reference/nuclear_nieves_fermi';assert sha(binary)==build['binary_sha256'] and all(sha(p)==h for p,h in build['sources'].items())
- files=[Path(__file__),build_path]+[ROOT/'src/diff_xsec/models'/p for p in ('nuclear_nieves_fermi.py','nuclear_general.py','nuclear_nieves_rpa.py','nuclear_nieves_tensor.py')]+[ROOT/'scripts/validate_nuclear_smith_moniz.py',ROOT/'scripts/validate_nuclear_histogram_quadrature.py']
+ files=[Path(__file__),build_path]+[ROOT/'src/genie_diff_scanner/models'/p for p in ('nuclear_nieves_fermi.py','nuclear_general.py','nuclear_nieves_rpa.py','nuclear_nieves_tensor.py')]+[ROOT/'scripts/validate_nuclear_smith_moniz.py',ROOT/'scripts/validate_nuclear_histogram_quadrature.py']
  cases=[[a,z,sign,r,q,dq,.939] for a,z in ((12,6),(14,7),(40,18),(208,82)) for sign in (1,-1) for r in (0.,1.3,5.) for q,dq in ((.06,.35),(.2,.6),(.45,1.))]
  identity=dict(files={str(p):sha(p) for p in files},external=external,build=build,cases=cases,profiles=[['LFG','Default'],['LFG','SuSA'],['BR','Default'],['BR','SuSA']],gate=3e-10,scope='Actual empty-target provider density/table polarization dependency only; no binding, Pauli, cross section, average or gradient qualification')
  if out.exists():assert args.resume and read(out/'identity.json')==identity

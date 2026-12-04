@@ -4,10 +4,10 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.models import coherent_ar_projection as model,coherent_ar_current as current
-from diff_xsec.models import coherent_ar_eikonal as optical,coherent_ar_nucleus as nucleus,coherent_ar_wrapper as wrapper,coherent_ar
-from diff_xsec.numerics.moving_boundary import gauss_legendre
-from diff_xsec.core.contracts import Status
+from genie_diff_scanner.models import coherent_ar_projection as model,coherent_ar_current as current
+from genie_diff_scanner.models import coherent_ar_eikonal as optical,coherent_ar_nucleus as nucleus,coherent_ar_wrapper as wrapper,coherent_ar
+from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
+from genie_diff_scanner.core.contracts import Status
 
 def fixture(monkeypatch):
     c=current.Constants(optical.Constants(.19733,4.75811456443521,.7072932650889372,

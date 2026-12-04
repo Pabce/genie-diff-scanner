@@ -5,8 +5,8 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.models import nuclear_spectral as spectral,nuclear_qel_history as owner
-from diff_xsec.models import nuclear_qel_general as general,nuclear_sampler_history as history
+from genie_diff_scanner.models import nuclear_spectral as spectral,nuclear_qel_history as owner
+from genie_diff_scanner.models import nuclear_qel_general as general,nuclear_sampler_history as history
 
 
 @pytest.mark.parametrize('throws',[1,8,31])

@@ -1,6 +1,6 @@
 import numpy as np
 import pytest
-from diff_xsec.inference.variable_projection import solve
+from genie_diff_scanner.inference.variable_projection import solve
 
 
 def finite_difference(fn,x,h=1e-6):

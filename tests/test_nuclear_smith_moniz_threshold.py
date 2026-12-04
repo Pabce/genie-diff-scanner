@@ -2,8 +2,8 @@ import jax
 jax.config.update('jax_enable_x64', True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import nuclear_smith_moniz as sm
-from diff_xsec.models import nuclear_smith_moniz_threshold as t
+from genie_diff_scanner.models import nuclear_smith_moniz as sm
+from genie_diff_scanner.models import nuclear_smith_moniz_threshold as t
 
 C12 = np.array([.939565413, .938272081, 11.1748631, .1056583745, .221, .02, 10.2540193])
 PB = np.array([.939565413, .938272081, 193.6871218, .1056583745, .248, .031, 192.7549242])
@@ -86,7 +86,7 @@ def test_batched_jit_reverse_preserves_all_threshold_branches():
 
 
 def test_native_exothermic_negative_start_yields_zero_threshold_and_live_upper_Q2():
-    from diff_xsec.models import nuclear_smith_moniz_q2
+    from genie_diff_scanner.models import nuclear_smith_moniz_q2
     x = jnp.asarray([.939565413,.938272081,3.7500865,.0005109989461,
                      .055,-.001630013511556844,2.8089211])
     value = evaluate(x)
@@ -107,7 +107,7 @@ def test_positive_near_zero_threshold_accepts_negative_unclipped_opening_q2():
     np.testing.assert_allclose(result.value,2.9380011799996744e-05,rtol=3e-11)
     q0,_=t._cm(x,result.value)
     assert -x[3]**2<q0<0.
-    from diff_xsec.models import nuclear_smith_moniz_q2
+    from genie_diff_scanner.models import nuclear_smith_moniz_q2
     bounds=nuclear_smith_moniz_q2.q2_bounds(sm.Medium(*x[:6]),x[6],result.value+1e-9)
     assert bounds.valid and bounds.empty and bounds.low==0.
     np.testing.assert_allclose(bounds.high,-2.3103326417410416e-7,rtol=2e-7)

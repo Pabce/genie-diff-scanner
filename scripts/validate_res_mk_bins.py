@@ -6,8 +6,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import res_mk as mk,res_mk_bins as bins
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.models import res_mk as mk,res_mk_bins as bins
+from genie_diff_scanner.inventory.native import atomic_json
 from direct_native_campaign import DirectCampaign,sha,digest
 from validate_res_mk import source_closure,inputs,ROOT,GENIE
 from validate_res_mk_quadrature import heavy
@@ -18,7 +18,7 @@ def main():
  sources=source_closure()+[ROOT/'reference/res_mk_bins.cxx',ROOT/'out/reference/res-mk-bins-build-command.json',GENIE/'src/Physics/Resonance/EventGen/SPPEventGenerator.cxx']
  native=DirectCampaign(out,ROOT/'out/reference/res_mk_bins',sources,genie=GENIE,timeout=180,native_profile='supported_MK_density_rectangular_outgoing_lepton_bin_mean_mass_both_massive_branches')
  cases=[dict(channel=2,probe=14,energy=5.,bin=[4.,4.3,.985,.999]),dict(channel=4,probe=14,energy=5.,bin=[4.,4.3,.985,.999]),dict(channel=2,probe=16,energy=5.,bin=[1.8,4.5,.998,.9995])]
- source={str(f.relative_to(ROOT)):sha(f) for f in [Path(__file__),*[ROOT/'src/diff_xsec/models'/('res_mk'+suffix+'.py') for suffix in ('','_bins','_projection_geometry','_panels')]]};signature=digest(dict(source=source,native_identity=native.identity_hash,cases=cases,overrides={'MK-WMax':1.55}))
+ source={str(f.relative_to(ROOT)):sha(f) for f in [Path(__file__),*[ROOT/'src/genie_diff_scanner/models'/('res_mk'+suffix+'.py') for suffix in ('','_bins','_projection_geometry','_panels')]]};signature=digest(dict(source=source,native_identity=native.identity_hash,cases=cases,overrides={'MK-WMax':1.55}))
  cp=out/'progress.json';saved=json.loads(cp.read_text()) if cp.exists() else dict(signature=signature,rules={})
  if saved['signature']!=signature:raise ValueError('Source or input identity changed; preserve this pilot and choose a fresh output')
  for order in orders:

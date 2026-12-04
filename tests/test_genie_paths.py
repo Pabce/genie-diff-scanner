@@ -1,10 +1,10 @@
-"""GENIE tree lookup: explicit directory, DIFF_XSEC_GENIE_ROOT, then the checkout's genie-ref/; never $GENIE."""
+"""GENIE tree lookup: explicit directory, GENIE_DIFF_SCANNER_GENIE_ROOT, then the checkout's genie-ref/; never $GENIE."""
 from pathlib import Path
 
-from diff_xsec import genie_paths
-from diff_xsec.genie_paths import genie_config_root, genie_data_root
+from genie_diff_scanner import genie_paths
+from genie_diff_scanner.genie_paths import genie_config_root, genie_data_root
 
-VARIABLES = ("DIFF_XSEC_GENIE_CONFIG", "DIFF_XSEC_GENIE_DATA", "DIFF_XSEC_GENIE_ROOT")
+VARIABLES = ("GENIE_DIFF_SCANNER_GENIE_CONFIG", "GENIE_DIFF_SCANNER_GENIE_DATA", "GENIE_DIFF_SCANNER_GENIE_ROOT")
 
 
 def _clear(monkeypatch, tmp_path):
@@ -31,9 +31,9 @@ def test_checkout_bundle(monkeypatch, tmp_path):
 
 def test_root_then_explicit(monkeypatch, tmp_path):
     _clear(monkeypatch, tmp_path)
-    monkeypatch.setenv("DIFF_XSEC_GENIE_ROOT", "/eos/genie-ref")
+    monkeypatch.setenv("GENIE_DIFF_SCANNER_GENIE_ROOT", "/eos/genie-ref")
     assert genie_config_root() == Path("/eos/genie-ref/config")
     assert genie_data_root() == Path("/eos/genie-ref/data")
-    monkeypatch.setenv("DIFF_XSEC_GENIE_DATA", "/other/data")
+    monkeypatch.setenv("GENIE_DIFF_SCANNER_GENIE_DATA", "/other/data")
     assert genie_data_root() == Path("/other/data")
     assert genie_config_root() == Path("/eos/genie-ref/config")

@@ -13,10 +13,10 @@ import jax
 jax.config.update('jax_enable_x64', True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.assets import lhagrid
-from diff_xsec.models import hedis_lo as he, hedis_lo_xsec as xs, hedis_lo_integrals as integ
-from diff_xsec.core import Target
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.assets import lhagrid
+from genie_diff_scanner.models import hedis_lo as he, hedis_lo_xsec as xs, hedis_lo_integrals as integ
+from genie_diff_scanner.core import Target
+from genie_diff_scanner.inventory.native import atomic_json
 from direct_native_campaign import DirectCampaign, sha, digest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -52,7 +52,7 @@ def main(lock):
     bounds = dict(w_bounds=(1.8, 6.), q2_bounds=(20., 400.))
     scales = {k: (abs(parameters[k]) if k == 'XGrid-Min' else max(abs(parameters[k]), .1)) for k in keys}
     sources = {str(Path(m.__file__).resolve()): sha(m.__file__) for name, m in sys.modules.items()
-               if name.startswith('diff_xsec') and getattr(m, '__file__', '').endswith('.py')}
+               if name.startswith('genie_diff_scanner') and getattr(m, '__file__', '').endswith('.py')}
     sources[str(Path(__file__).resolve())] = sha(__file__)
     identity = dict(sources=sources, native_identity=native.identity_hash, parameters=parameters, keys=keys,
                     channels=channels, bounds=bounds, energy=1e4, orders=[12, 20], profiles=[{**p, 'target':asdict(p['target'])} for p in profiles],

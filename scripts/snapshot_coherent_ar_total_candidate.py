@@ -3,12 +3,12 @@
 from pathlib import Path
 import argparse,json,subprocess
 from direct_native_campaign import sha
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 ROOT=Path(__file__).resolve().parents[1];BASE=ROOT/'audit/full-port-execution-2026-10-31/coherent-ar/full-total-continuation-v1'
 read=lambda p:json.loads(Path(p).read_text())
 def main():
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--name',required=True);args=ap.parse_args();assert args.name.replace('-','').isalnum()
-    source_names=['src/diff_xsec/models/coherent_ar_total_panels.py','src/diff_xsec/models/coherent_ar_total_composite.py','tests/test_coherent_ar_total_panels.py','tests/test_coherent_ar_total_composite.py','reference/coherent_ar_total_chart.cxx','reference/coherent_ar_projection_grouped.cxx','docs/dev/COHERENT_AR_TOTAL_CONTINUATION.md']
+    source_names=['src/genie_diff_scanner/models/coherent_ar_total_panels.py','src/genie_diff_scanner/models/coherent_ar_total_composite.py','tests/test_coherent_ar_total_panels.py','tests/test_coherent_ar_total_composite.py','reference/coherent_ar_total_chart.cxx','reference/coherent_ar_projection_grouped.cxx','docs/dev/COHERENT_AR_TOTAL_CONTINUATION.md']
     source_names += ['scripts/'+n for n in ['diagnose_coherent_ar_total_axes.py','pilot_coherent_ar_total_panels.py','build_coherent_ar_total_chart_reference.py','check_coherent_ar_total_chart.py','refine_coherent_ar_total_panels.py','coherent_ar_total_isolated_worker.py','run_coherent_ar_total_isolated.py','build_coherent_ar_projection_grouped_reference.py','check_coherent_ar_projection_grouped.py','refine_coherent_ar_total_panels_grouped.py','audit_coherent_ar_total_controls.py','run_coherent_ar_total_native_fd.py','prepare_coherent_ar_total_fixtures.py','run_coherent_ar_total_operators.py','coherent_ar_total_isolated_refinement_worker.py','run_coherent_ar_total_refinement_isolated.py','run_coherent_ar_total_rule_refinement.py','run_coherent_ar_total_transfer96_refinement.py','readback_coherent_ar_total_value.py','watch_coherent_ar_total_running.py','snapshot_coherent_ar_total_candidate.py']]
     value=read(BASE/'value-convergence.json');assert value['passed']
     artifacts={BASE/'value-convergence.json',BASE/'focused-tests-observed.json',BASE/'source-controls-cache/audit.json',BASE/'independent-native-chart/summary.json',BASE/'grouped-observer-check/summary.json',BASE/'selected-fixtures/selection.json',BASE/'pure-rule-energy-v1/summary.json',BASE/'pure-rule-transfer-v1/summary.json'}

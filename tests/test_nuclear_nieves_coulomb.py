@@ -4,9 +4,9 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import nuclear_nieves_coulomb as model,nuclear_nieves_medium as medium,nuclear_nieves as plain,nuclear_qel_com as com,nuclear_general as nuclear,free_weak,nuclear_coulomb
-from diff_xsec.numerics.moving_boundary import gauss_legendre
-from diff_xsec.core.contracts import Status
+from genie_diff_scanner.models import nuclear_nieves_coulomb as model,nuclear_nieves_medium as medium,nuclear_nieves as plain,nuclear_qel_com as com,nuclear_general as nuclear,free_weak,nuclear_coulomb
+from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
+from genie_diff_scanner.core.contracts import Status
 
 
 def fixture(mode='UseNuclearModel'):

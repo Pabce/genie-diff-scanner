@@ -36,7 +36,7 @@ def main():
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--pilot', action='store_true')
     args = parser.parse_args(); out = args.out.resolve(); out.mkdir(parents=True, exist_ok=True)
-    files = [Path(__file__), ROOT/'src/diff_xsec/models/apfel_zm_operators.py',
+    files = [Path(__file__), ROOT/'src/genie_diff_scanner/models/apfel_zm_operators.py',
              ROOT/'reference/apfel_zm_operators.f', BINARY,
              PREFIX/'lib/libAPFEL.a', ROOT/'tests/test_apfel_zm_operators.py',
              ROOT/'audit/full-port-execution-2026-10-31/hedis-operators/build-v1/result.json',
@@ -70,7 +70,7 @@ def main():
             jax.config.update('jax_enable_x64', True)
             import jax.numpy as jnp
             import numpy as np
-            from diff_xsec.models import apfel_zm_operators as m
+            from genie_diff_scanner.models import apfel_zm_operators as m
             values = (.974, .225, .0037, .224, .973, .041, .0088, .04, .999,
                       .23126, 80.379, 91.1876, 0.)
             nominal = dict(zip(m.PARAMETER_KEYS, values))

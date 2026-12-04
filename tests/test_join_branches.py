@@ -1,6 +1,6 @@
 import numpy as np
-from diff_xsec.inference.fit_spec import FitSpec,Coordinate
-from diff_xsec.inference.join_branches import JoinBranches
+from genie_diff_scanner.inference.fit_spec import FitSpec,Coordinate
+from genie_diff_scanner.inference.join_branches import JoinBranches
 
 
 def test_native_multiplicity_knot_event_and_feasible_stencil():

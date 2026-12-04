@@ -3,7 +3,7 @@
 The selected `DirectAS-RSOriginal` profile is qualified for an Ar40 proton
 with an electron and an Fe56 neutron with a positron, at E=4 GeV, for
 `P33(1232)`. The pure JAX
-[`maid_nuclear_integrals.regular_total`](../../src/diff_xsec/models/maid_nuclear_integrals.py)
+[`maid_nuclear_integrals.regular_total`](../../src/genie_diff_scanner/models/maid_nuclear_integrals.py)
 integrates the owning density in dW dQ² and returns GeV⁻² per nucleus. The
 stationary physical hit and one static Z/N species factor are explicit.
 

@@ -5,10 +5,10 @@ import jax
 import numpy as np
 import pytest
 
-from diff_xsec.core import Current, Interaction, Numerics, Status, Target, compile_model
-from diff_xsec.core.mec import EM_HASH
-from diff_xsec.models import mec_general
-from diff_xsec.reference.native_charts import read_rows
+from genie_diff_scanner.core import Current, Interaction, Numerics, Status, Target, compile_model
+from genie_diff_scanner.core.mec import EM_HASH
+from genie_diff_scanner.models import mec_general
+from genie_diff_scanner.reference.native_charts import read_rows
 from test_heading04_extra_routes import GENIE, PRIOR, ROOT, read
 
 

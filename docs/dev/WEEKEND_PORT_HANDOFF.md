@@ -1,6 +1,6 @@
 # Weekend implementation handoff
 
-Paste the instruction block below into a new thread with `diff-xsec` attached,
+Paste the instruction block below into a new thread with `genie-diff-scanner` attached,
 using the desired Ultra reasoning setting. The model setting is selected in
 the client; this document does not change or claim to have changed it.
 
@@ -32,7 +32,7 @@ table construction cannot be silently frozen or assigned a zero derivative.
 Keep GENIE and genie-xsec-scan read-only. The GENIE reference is initially
 /Users/pbarham/opt/genie-dev at b230cbdd6b35bedcd0725cd0962a9ff57d58d695 plus relevant
 working-file/runtime/asset hashes; verify the live state before using it. Put new
-native development adapters in diff-xsec/reference. Production predictions and
+native development adapters in genie-diff-scanner/reference. Production predictions and
 derivatives must run without GENIE/ROOT callbacks. Do not port sampling defects
 as physics, invent missing formulas, silently smooth cuts, or modify GENIE to
 make a comparison pass. Retain existing compatibility restrictions, applying
@@ -69,7 +69,7 @@ blockers and the exact next task. Link artifacts; no need for a new long fit.
 
 ## Starting receipts
 
-- Planning baseline: `diff-xsec` commit `9b2c480`; later planning commits are
+- Planning baseline: `genie-diff-scanner` commit `9b2c480`; later planning commits are
   documentation/inventory only. Verify the actual HEAD in the new thread.
 - Existing physics baseline: [round-five report](PERFORMANCE_ROUND5.md), with
   253 passing tests in its saved receipt. That is a historical validated baseline,
@@ -78,7 +78,7 @@ blockers and the exact next task. Link artifacts; no need for a new long fit.
   Fresh full prediction/Jacobian median 2.399 s on the measured six-worker setup;
   benchmark new workloads rather than extrapolating this number.
 - Generic configuration exporter: `scripts/export_parameter_catalogue.py`,
-  `reference/export_genie_catalogue.cxx`, `src/diff_xsec/parameters/catalogue.py`.
+  `reference/export_genie_catalogue.cxx`, `src/genie_diff_scanner/parameters/catalogue.py`.
   It resolves configuration; concrete runtime activity still needs the new oracle.
 - Native development adapters and existing checks: `reference/`,
   `scripts/validate_*.py`, `scripts/check_all_xml_*.py`, and the `audit/` receipts.

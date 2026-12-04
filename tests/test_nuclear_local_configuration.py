@@ -4,10 +4,10 @@ jax.config.update('jax_enable_x64', True)
 import jax.numpy as jnp
 import pytest
 
-from diff_xsec.core.contracts import Current, Interaction, Measure, Parameter, Target
-from diff_xsec.core.nuclear_input import resolve_nuclear
-from diff_xsec.core.prediction_adapter import compile_prediction, scalar_prediction
-from diff_xsec.models import nuclear_general as nuclear, nuclear_map, nuclear_measure
+from genie_diff_scanner.core.contracts import Current, Interaction, Measure, Parameter, Target
+from genie_diff_scanner.core.nuclear_input import resolve_nuclear
+from genie_diff_scanner.core.prediction_adapter import compile_prediction, scalar_prediction
+from genie_diff_scanner.models import nuclear_general as nuclear, nuclear_map, nuclear_measure
 from test_nuclear_input import fixture, node
 
 
@@ -74,7 +74,7 @@ def test_live_sigma_is_checked_even_without_a_selected_derivative_or_mb(tmp_path
 
 
 def test_legacy_localfgm_compiled_entrypoint_checks_dormant_override():
-    from diff_xsec.core import compile_model
+    from genie_diff_scanner.core import compile_model
     from test_heading04_localfgm import OBSERVABLE, _profile
 
     manifest = _profile()

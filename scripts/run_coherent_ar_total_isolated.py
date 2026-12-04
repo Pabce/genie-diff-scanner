@@ -4,7 +4,7 @@ from pathlib import Path
 import argparse,json,os,signal,subprocess,sys,time
 from direct_native_campaign import sha
 from validate_coherent_ar_dependencies import Slot
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 ROOT=Path(__file__).resolve().parents[1];BASE=ROOT/'audit/full-port-execution-2026-10-31/coherent-ar'
 read=lambda p:json.loads(Path(p).read_text())
 def main():
@@ -18,8 +18,8 @@ def main():
     if fp.exists():assert read(fp)==fixture
     else:atomic_json(fp,fixture)
     worker=ROOT/'scripts/coherent_ar_total_isolated_worker.py'
-    closure=list((ROOT/'src/diff_xsec/models').glob('coherent_ar*.py'))
-    closure += [ROOT/'src/diff_xsec'/p for p in ('__init__.py','models/__init__.py','core/__init__.py','core/contracts.py','core/compiled.py','core/composition.py','numerics/__init__.py','numerics/moving_boundary.py')]
+    closure=list((ROOT/'src/genie_diff_scanner/models').glob('coherent_ar*.py'))
+    closure += [ROOT/'src/genie_diff_scanner'/p for p in ('__init__.py','models/__init__.py','core/__init__.py','core/contracts.py','core/compiled.py','core/composition.py','numerics/__init__.py','numerics/moving_boundary.py')]
     sources={str(p):sha(p) for p in closure if p.exists()}
     environment={'HOME':os.environ['HOME'],'PATH':'/usr/bin:/bin','LANG':'C.UTF-8','JAX_PLATFORMS':'cpu'}
     identity=dict(sources=sources,worker_sha256=sha(worker),controller_sha256=sha(Path(__file__)),fixture_sha256=sha(fp),mode=args.mode,timeout=args.timeout,environment=environment)

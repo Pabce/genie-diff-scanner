@@ -8,10 +8,10 @@ import jax.numpy as jnp
 import numpy as np
 import pytest
 
-from diff_xsec.core.compiled import compile_model
-from diff_xsec.core.composition import compile_sum
-from diff_xsec.core.contracts import Current, Interaction, Status, Target
-from diff_xsec.core import photon
+from genie_diff_scanner.core.compiled import compile_model
+from genie_diff_scanner.core.composition import compile_sum
+from genie_diff_scanner.core.contracts import Current, Interaction, Status, Target
+from genie_diff_scanner.core import photon
 
 jax.config.update('jax_enable_x64', True)
 ROOT = Path(__file__).resolve().parents[1]

@@ -64,7 +64,7 @@ class Spectra:
     def __init__(self, tune, data, convention, accuracies):
         import jax
         jax.config.update("jax_enable_x64", True)
-        from diff_xsec.observables import lepton
+        from genie_diff_scanner.observables import lepton
         self.parts, self.accuracy = [], {}
         for panel in dict.fromkeys(data["panel"]):
             index = np.flatnonzero(data["panel"] == panel)
@@ -126,7 +126,7 @@ def fit_settings(args, spectrum):
     start, scale, low, high = [], [], [], []
     for name in names:
         if name not in spectrum.parameters:
-            raise SystemExit(f"{name} is not a parameter of {args.tune} on C12; see diff-xsec-scan --list-parameters")
+            raise SystemExit(f"{name} is not a parameter of {args.tune} on C12; see genie-diff-scan --list-parameters")
         if name not in spectrum.differentiable:
             raise SystemExit(f"{name} has no declared derivative")
         nominal = spectrum.parameters[name]
@@ -136,7 +136,7 @@ def fit_settings(args, spectrum):
 
 
 def run_fit(args):
-    from diff_xsec.fit import fit_quality, levenberg_marquardt
+    from genie_diff_scanner.fit import fit_quality, levenberg_marquardt
 
     out = Path(args.outdir)
     out.mkdir(parents=True, exist_ok=True)

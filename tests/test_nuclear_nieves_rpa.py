@@ -4,7 +4,7 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import nuclear_nieves_rpa as r
+from genie_diff_scanner.models import nuclear_nieves_rpa as r
 
 
 def test_native_delta_complex_branch_fixtures_eager_and_jit():

@@ -6,7 +6,7 @@ from direct_native_campaign import DirectCampaign,sha
 from validate_coherent_ar_dependencies import Slot
 from validate_res_linear import ROOT,GENIE,parameters,constants,check_overrides
 from qualify_res_linear import manifest,unpack
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 
 
 def campaign(out):
@@ -26,7 +26,7 @@ def campaign(out):
 def main():
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--out',type=Path,required=True);args=ap.parse_args();out=args.out.resolve();out.mkdir(parents=True,exist_ok=True)
     paths=[Path(__file__),ROOT/'scripts/qualify_res_linear.py',ROOT/'scripts/validate_res_linear.py',ROOT/'scripts/direct_native_campaign.py',ROOT/'scripts/validate_coherent_ar_dependencies.py']
-    paths += [ROOT/'src/diff_xsec'/p for p in ('models/res_linear_integrals.py','models/res_linear.py','models/res_weak.py','models/res_bskln.py','models/res_weak_helicity.py','models/res_em.py','models/free_weak.py','models/native_dispatch.py','core/contracts.py','numerics/cubic.py')]
+    paths += [ROOT/'src/genie_diff_scanner'/p for p in ('models/res_linear_integrals.py','models/res_linear.py','models/res_weak.py','models/res_bskln.py','models/res_weak_helicity.py','models/res_em.py','models/free_weak.py','models/native_dispatch.py','core/contracts.py','numerics/cubic.py')]
     profile=dict(sources={str(p):sha(p) for p in paths},rules=[[32,48],[48,80]],native_tolerances=[1e-8,1e-10],native_cap=1000000,
         value_gate=2e-6,refinement_value_gate=2e-7,refinement_gradient_gate=3e-6,
         scope='Six recorded E3 free muon CC/NC RESXSec fresh totals, normalized coefficients .7/1.3, distinct Wcut1.60/1.65; pilot only')
@@ -38,7 +38,7 @@ def main():
         jax.config.update('jax_enable_x64',True)
         import jax.numpy as jnp
         import numpy as np
-        from diff_xsec.models import res_linear_integrals as model,res_linear as composition,res_weak as rs
+        from genie_diff_scanner.models import res_linear_integrals as model,res_linear as composition,res_weak as rs
         native=campaign(out)
     common={'parent:Normalise':1,'parent:LinearCoefficients-0':.7,'parent:LinearCoefficients-1':1.3,'rs:Wcut':1.60,'brs:Wcut':1.65,'integrator:gsl-max-eval':profile['native_cap']}
     rows=[[r,cc,hit,probe,3.,1.23,.2,1] for cc,hit,probe in ((0,2112,14),(1,2212,-14)) for r in (0,1,15)]

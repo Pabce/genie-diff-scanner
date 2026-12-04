@@ -1,8 +1,8 @@
 import jax
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.core.contracts import Status
-from diff_xsec.models import maid_xsec as m
+from genie_diff_scanner.core.contracts import Status
+from genie_diff_scanner.models import maid_xsec as m
 
 
 def fixture():

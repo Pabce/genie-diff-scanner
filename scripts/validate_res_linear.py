@@ -4,7 +4,7 @@ import argparse,json
 from pathlib import Path
 from direct_native_campaign import DirectCampaign,sha
 from validate_coherent_ar_dependencies import Slot
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 
 ROOT=Path(__file__).resolve().parents[1]
 GENIE=Path('/Users/pbarham/opt/genie-dev')
@@ -31,7 +31,7 @@ def campaign(out):
 
 def parameters(header,current):
     """Build all active leaves from actual registries, never infer equality."""
-    from diff_xsec.models import res_linear as model,res_weak as rs,res_bskln as brs
+    from genie_diff_scanner.models import res_linear as model,res_weak as rs,res_bskln as brs
     shared={k:float(header['effective_shared_widths'][k]) for k in rs.WIDTH_KEYS}
     angle={}
     if current=='NC':
@@ -51,7 +51,7 @@ def parameters(header,current):
 
 
 def constants(header):
-    from diff_xsec.models import res_weak as rs
+    from genie_diff_scanner.models import res_weak as rs
     return rs.Constants(**header['constants'],masses=tuple(r['mass'] for r in header['resonances']),
                         widths=tuple(r['width'] for r in header['resonances']))
 
@@ -70,7 +70,7 @@ def check_overrides(header,overrides):
 def predict(header,rows):
     import jax.numpy as jnp
     import numpy as np
-    from diff_xsec.models import res_linear as model,res_weak as rs
+    from genie_diff_scanner.models import res_linear as model,res_weak as rs
     c=constants(header);pars={current:parameters(header,current) for current in ('CC','NC')}
     counts=rs.normalization_counts(model.child_parameters(pars['CC'],current='CC')[0],c)
     actual=np.empty(len(rows));status=np.empty(len(rows),dtype=int)
@@ -89,7 +89,7 @@ def main():
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--out',required=True,type=Path);args=ap.parse_args()
     out=args.out.resolve();out.mkdir(parents=True,exist_ok=True)
     files=[Path(__file__),ROOT/'scripts/direct_native_campaign.py',ROOT/'scripts/validate_coherent_ar_dependencies.py']
-    files += [ROOT/'src/diff_xsec'/p for p in ('models/res_linear.py','models/res_weak.py','models/res_bskln.py',
+    files += [ROOT/'src/genie_diff_scanner'/p for p in ('models/res_linear.py','models/res_weak.py','models/res_bskln.py',
         'models/res_em.py','models/res_weak_helicity.py','models/free_weak.py','models/native_dispatch.py',
         'core/contracts.py','numerics/cubic.py')]
     profile=dict(sources={str(p):sha(p) for p in files},value_relative_gate=3e-10,absolute_floor=1e-28,

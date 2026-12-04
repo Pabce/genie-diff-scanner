@@ -9,7 +9,7 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import numpy as np
 from direct_native_campaign import DirectCampaign,sha,digest
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 from res_mk_validation_lock import heavy
 from maid_rs_density_profile import resolved
 from validate_maid_rs_nuclear import ROOT,GENIE,SOURCES

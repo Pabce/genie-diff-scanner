@@ -4,8 +4,8 @@ from dataclasses import replace
 import numpy as np
 import pytest
 
-from diff_xsec.core.coherent_current import NATIVE_WEAK_MIX
-from diff_xsec.core.diffractive import EM_FLOOR, DiffractiveNumerics, compile_diffractive
+from genie_diff_scanner.core.coherent_current import NATIVE_WEAK_MIX
+from genie_diff_scanner.core.diffractive import EM_FLOOR, DiffractiveNumerics, compile_diffractive
 from test_coherent_diffractive_heading14 import (
     H1, Current, Interaction, Status, Target, compile_coherent_ar,
     compile_coherent_bs, compile_coherent_bs_fm, compile_coherent_rs, load, parameters,
@@ -56,7 +56,7 @@ def test_ar_weak_mix_structural_zero(observable,good,bad):
 
 
 def test_inactive_equal_dfr_caps_keep_zero_derivative():
-    from diff_xsec.core.diffractive import CAP, ICAP
+    from genie_diff_scanner.core.diffractive import CAP, ICAP
     spec=load('diffractive-rein-independent-heading14')
     op=compile_diffractive(spec,interaction=Interaction(14,Current.CC,H1,'DFR',2212),
                            observable='current_state_total',numerics=DiffractiveNumerics(order=4,fine_order=6),

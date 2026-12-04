@@ -6,8 +6,8 @@ import jax
 import numpy as np
 import pytest
 
-from diff_xsec.core import Current, Interaction, Numerics, Status, Target, compile_model, compile_sum
-from diff_xsec.core.local_fgm import OBSERVABLE
+from genie_diff_scanner.core import Current, Interaction, Numerics, Status, Target, compile_model, compile_sum
+from genie_diff_scanner.core.local_fgm import OBSERVABLE
 
 
 ROOT = Path(__file__).resolve().parents[1]

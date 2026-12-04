@@ -7,7 +7,7 @@ from validate_coherent_bs_fm_gauss import campaign
 from validate_coherent_bs_fm import inputs
 from validate_coherent_rs import reuse_native
 from validate_mec_empirical_reweight import Slot
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -21,7 +21,7 @@ def main():
     files=[Path(__file__),ROOT/'scripts/validate_coherent_bs_fm_gauss.py',ROOT/'scripts/validate_coherent_bs_fm.py',
            ROOT/'reference/coherent_bs_fm_gauss.cxx',projection/'summary.json',
            ROOT/'audit/full-port-execution-2026-10-31/coherent-bs/source/pion-inputs.json']
-    files += [ROOT/'src/diff_xsec/models'/p for p in ('coherent_bs_fm.py','coherent_bs_fm_integrals.py','coherent_bs.py','coherent_bs_integrals.py','coherent_rs.py','mec_map_roots.py')]
+    files += [ROOT/'src/genie_diff_scanner/models'/p for p in ('coherent_bs_fm.py','coherent_bs_fm_integrals.py','coherent_bs.py','coherent_bs_integrals.py','coherent_rs.py','mec_map_roots.py')]
     files += [Path(c['pure_path']) for c in cases]
     sources={str(p):sha(p) for p in files}
     processing=dict(sources=sources,fractions=[2e-4,5e-5],value_gate=3e-10,fd_gate=2e-5,
@@ -34,7 +34,7 @@ def main():
         jax.config.update('jax_enable_x64',True)
         import jax.numpy as jnp
         import numpy as np
-        from diff_xsec.models import coherent_bs_fm_integrals as model
+        from genie_diff_scanner.models import coherent_bs_fm_integrals as model
         native=campaign(out);reuse_native(native,projection)
     checks=[];inactive=[]
     for rs in (False,True):

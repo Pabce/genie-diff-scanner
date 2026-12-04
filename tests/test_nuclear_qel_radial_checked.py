@@ -4,8 +4,8 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.core.contracts import Prediction,Status
-from diff_xsec.models import nuclear_qel_radial as raw,nuclear_qel_radial_checked as checked
+from genie_diff_scanner.core.contracts import Prediction,Status
+from genie_diff_scanner.models import nuclear_qel_radial as raw,nuclear_qel_radial_checked as checked
 
 COARSE=checked.Rule(2,4,8,12,12)
 FINE=checked.Rule(4,4,8,12,12)

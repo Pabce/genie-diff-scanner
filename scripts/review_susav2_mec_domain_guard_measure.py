@@ -5,7 +5,7 @@ import math
 from scipy.integrate import quad
 from scipy.optimize import brentq
 from susav2_mec_domain_common import ROOT,BASE,read,sha
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 
 out=BASE/'guard-measure-v1';out.mkdir(parents=True,exist_ok=True);reports=[];files={str(Path(__file__).resolve()):sha(Path(__file__).resolve())}
 for name in ('inclusive',):

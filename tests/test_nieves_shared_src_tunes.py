@@ -3,7 +3,7 @@ import jax
 import numpy as np
 import pytest
 
-from diff_xsec.core import Current, Interaction, Target, compile_model
+from genie_diff_scanner.core import Current, Interaction, Target, compile_model
 
 jax.config.update('jax_enable_x64', True)
 

@@ -16,7 +16,7 @@ import time
 import pytest
 import jax
 import numpy
-from diff_xsec.reference.oracle import atomic_json, canonical, digest_file
+from genie_diff_scanner.reference.oracle import atomic_json, canonical, digest_file
 
 ROOT = Path(__file__).resolve().parents[1]
 

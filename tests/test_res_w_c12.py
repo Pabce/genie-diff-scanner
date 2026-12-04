@@ -6,9 +6,9 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.models import res_em
-from diff_xsec.observables import angular_c12 as angular,inelastic_c12 as f,c12,res_w_c12 as rw
-from diff_xsec.inference.fit_spec import FitSpec
+from genie_diff_scanner.models import res_em
+from genie_diff_scanner.observables import angular_c12 as angular,inelastic_c12 as f,c12,res_w_c12 as rw
+from genie_diff_scanner.inference.fit_spec import FitSpec
 
 
 def bound36():

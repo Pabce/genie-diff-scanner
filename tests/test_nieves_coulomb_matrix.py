@@ -6,11 +6,11 @@ import jax.numpy as jnp
 import numpy as np
 import pytest
 
-from diff_xsec.core.compiled import Numerics
-from diff_xsec.core.contracts import Current,Interaction,Measure,Parameter,Status,Target
-from diff_xsec.core.prediction_adapter import compile_prediction,scalar_prediction
-from diff_xsec.core.nieves_local_coulomb_operators import CoulombCorrectionPiece,with_local_coulomb_correction
-from diff_xsec.core.nieves_coulomb_matrix import with_coulomb_response_columns
+from genie_diff_scanner.core.compiled import Numerics
+from genie_diff_scanner.core.contracts import Current,Interaction,Measure,Parameter,Status,Target
+from genie_diff_scanner.core.prediction_adapter import compile_prediction,scalar_prediction
+from genie_diff_scanner.core.nieves_local_coulomb_operators import CoulombCorrectionPiece,with_local_coulomb_correction
+from genie_diff_scanner.core.nieves_coulomb_matrix import with_coulomb_response_columns
 
 S='QEL-CC-XSecScale'
 P={'CoulombScale':1.5,'w':.02,'q':.03,'Ma':1.,S:2.}
@@ -195,7 +195,7 @@ def test_scale_only_empty_response_basis_is_a_valid_analytic_path():
 
 def test_typed_json_replay_preserves_int32_status_and_empty_columns():
     import json
-    from diff_xsec.core.nieves_coulomb_matrix import serialize_packet,deserialize_packet
+    from genie_diff_scanner.core.nieves_coulomb_matrix import serialize_packet,deserialize_packet
     for coordinates,free in ((('w','q','CoulombScale','Ma'),None),((),(S,))):
         model=fixture(coordinates=coordinates,free=free)
         original=model.correction_kernel
@@ -221,7 +221,7 @@ def test_typed_json_replay_preserves_int32_status_and_empty_columns():
 
 def test_untyped_json_dtype_drift_or_bad_typed_bytes_are_rejected():
     import json
-    from diff_xsec.core.nieves_coulomb_matrix import serialize_packet,deserialize_packet
+    from genie_diff_scanner.core.nieves_coulomb_matrix import serialize_packet,deserialize_packet
     model=fixture()
     def untyped(key,evaluate,p,x):
         packet=evaluate()
@@ -251,7 +251,7 @@ def test_persisted_replay_requires_verified_source_and_runtime_identity():
 
 
 def test_required_parent_failures_and_signed_physical_zero():
-    from diff_xsec.models.nieves_coulomb_bins import required_status, signed_status
+    from genie_diff_scanner.models.nieves_coulomb_bins import required_status, signed_status
     for failure in (Status.UNQUALIFIED, Status.NONCONVERGED, Status.INVALID_INPUT):
         assert signed_status(jnp.nan, required_status([Status.OK, failure]), True) == failure
     assert required_status([Status.INVALID_INPUT, Status.NONCONVERGED]) == Status.INVALID_INPUT
@@ -261,7 +261,7 @@ def test_required_parent_failures_and_signed_physical_zero():
 
 
 def test_radial_partition_rejects_missing_or_overlapping_bins():
-    from diff_xsec.core.nieves_coulomb_response import radial_panels
+    from genie_diff_scanner.core.nieves_coulomb_response import radial_panels
     for edges in ([], [[.2,.2],[]], [[float('nan')],[]], [[-.1],[]], [[1.],[]]):
         with pytest.raises(ValueError):
             radial_panels(edges,2)

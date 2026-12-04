@@ -4,8 +4,8 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.models import nuclear_spectral as spectral
-from diff_xsec.numerics.moving_boundary import gauss_legendre
+from genie_diff_scanner.models import nuclear_spectral as spectral
+from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
 
 
 def grid():

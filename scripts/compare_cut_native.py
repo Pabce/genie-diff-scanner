@@ -9,7 +9,7 @@ jax.config.update('jax_enable_x64', True)
 import jax.numpy as jnp
 import numpy as np
 
-from diff_xsec.observables import cut_density_c12 as cut
+from genie_diff_scanner.observables import cut_density_c12 as cut
 from benchmark_xml_fit import digest, save
 from check_cut_fit import load
 from validation_progress import progress
@@ -27,7 +27,7 @@ def main():
     native_identity = json.loads((args.reference/'identity.json').read_text())
     if native_identity['data'] != identity['data']:
         raise ValueError('Native and differentiable data identities differ')
-    from diff_xsec.observables.c12 import Parameters
+    from genie_diff_scanner.observables.c12 import Parameters
     p = Parameters()
     evaluate = jax.jit(cut.values)
     reports = []
@@ -60,7 +60,7 @@ def main():
         preparation_identity_sha256=digest(args.preparation/'identity.json'),
         native_identity_sha256=digest(args.reference/'identity.json'),
         driver_sha256=digest(__file__),
-        consumer_sha256=digest(Path(__file__).resolve().parents[1]/'src/diff_xsec/numerics/cut_measure.py')))
+        consumer_sha256=digest(Path(__file__).resolve().parents[1]/'src/genie_diff_scanner/numerics/cut_measure.py')))
     if not all(r['passed'] for r in reports):
         raise RuntimeError('Native component comparison failed')
 

@@ -5,12 +5,12 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import maid_integrals as m,maid_xsec as point
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.models import maid_integrals as m,maid_xsec as point
+from genie_diff_scanner.inventory.native import atomic_json
 from direct_native_campaign import DirectCampaign,sha,digest
 from res_mk_validation_lock import heavy
 ROOT=Path(__file__).resolve().parents[1];GENIE=Path('/Users/pbarham/opt/genie-dev')
-SOURCES=('src/diff_xsec/models/maid_integrals.py','src/diff_xsec/models/maid_xsec.py','src/diff_xsec/models/maid_rs_xsec.py','src/diff_xsec/models/maid_helicity.py','src/diff_xsec/models/maid_rs_helicity.py','src/diff_xsec/models/res_mk_panels.py','scripts/validate_maid_integrals_refined.py')
+SOURCES=('src/genie_diff_scanner/models/maid_integrals.py','src/genie_diff_scanner/models/maid_xsec.py','src/genie_diff_scanner/models/maid_rs_xsec.py','src/genie_diff_scanner/models/maid_helicity.py','src/genie_diff_scanner/models/maid_rs_helicity.py','src/genie_diff_scanner/models/res_mk_panels.py','scripts/validate_maid_integrals_refined.py')
 
 
 def function(meta,row,lepton_mass,orders):

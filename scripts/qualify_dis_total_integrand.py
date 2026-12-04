@@ -9,10 +9,10 @@ from jax.flatten_util import ravel_pytree
 import numpy as np
 from validate_dis_general import ROOT,GENIE,source_files,parameters,options
 from direct_native_campaign import DirectCampaign,sha
-from diff_xsec.inventory.native import atomic_json
-from diff_xsec.assets.grv98 import load,prepare
-from diff_xsec.core import Target,Current
-from diff_xsec.models import dis_native_total as total,charm_dis
+from genie_diff_scanner.inventory.native import atomic_json
+from genie_diff_scanner.assets.grv98 import load,prepare
+from genie_diff_scanner.core import Target,Current
+from genie_diff_scanner.models import dis_native_total as total,charm_dis
 
 
 def predictor(grid,rows,raw):
@@ -68,7 +68,7 @@ def main():
  sources += [ROOT/'reference/dis_total_contract.cxx',ROOT/'out/reference/dis_total_contract-build-command.json',ROOT/'scripts/direct_native_campaign.py']
  sources += [GENIE/'src'/s for s in ('Physics/XSectionIntegration/GSLXSecFunc.cxx','Framework/Utils/XSecSplineList.cxx')]
  native=DirectCampaign(out,ROOT/'out/reference/dis_total_contract',sources,genie=GENIE,native_profile='fresh_process_explicit_skip_process_and_no_nuclear_bits; optional_fresh_DISXSec_total')
- paths=[Path(__file__),ROOT/'src/diff_xsec/models/dis_native_total.py',ROOT/'src/diff_xsec/models/dis_general.py',ROOT/'src/diff_xsec/models/charm_dis.py']
+ paths=[Path(__file__),ROOT/'src/genie_diff_scanner/models/dis_native_total.py',ROOT/'src/genie_diff_scanner/models/dis_general.py',ROOT/'src/genie_diff_scanner/models/charm_dis.py']
  processing={str(p.relative_to(ROOT)):sha(p) for p in paths}
  grid=prepare(load(GENIE/'data/evgen/pdfs/GRV98lo_patched.LHgrid'))
  branches=[(1000060120,2212,11,0),(1000260560,2112,-11,0),(1000180400,2112,13,0),(1000822080,2212,-15,0),(1000060120,2212,14,1),(1000060120,2112,-14,1),(1000060120,2212,14,2),(1000060120,2112,-14,2)]

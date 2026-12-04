@@ -6,8 +6,8 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.core import CompiledModel, Numerics, Measure, Interaction, Current, Target, compile_model
-from diff_xsec.observables.flux_mixture import compile_flux_mixture
+from genie_diff_scanner.core import CompiledModel, Numerics, Measure, Interaction, Current, Target, compile_model
+from genie_diff_scanner.observables.flux_mixture import compile_flux_mixture
 
 
 def polynomial(scale=1.,coarse=None):

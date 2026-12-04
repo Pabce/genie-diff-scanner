@@ -2,8 +2,8 @@
 import jax
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.core import Target,Current
-from diff_xsec.models import charm_slow as slow
+from genie_diff_scanner.core import Target,Current
+from genie_diff_scanner.models import charm_slow as slow
 from validate_dis_general import options
 
 def predictor(grid,rows,raw):

@@ -2,7 +2,7 @@ import jax
 import jax.numpy as jnp
 import numpy as np
 
-from diff_xsec.models.elastic_quadratic_binding_contacts import momentum_joins, pauli_momentum_join
+from genie_diff_scanner.models.elastic_quadratic_binding_contacts import momentum_joins, pauli_momentum_join
 
 
 def test_quadratic_binding_two_contacts_and_implicit_derivatives():

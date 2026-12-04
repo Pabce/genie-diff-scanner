@@ -4,9 +4,9 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import nuclear_qel_radial as fold,nuclear_qel_local as inner
-from diff_xsec.models import nuclear_general as n,nuclear_radial as radial,nuclear_qel_com as q
-from diff_xsec.core.contracts import Prediction,Status
+from genie_diff_scanner.models import nuclear_qel_radial as fold,nuclear_qel_local as inner
+from genie_diff_scanner.models import nuclear_general as n,nuclear_radial as radial,nuclear_qel_com as q
+from genie_diff_scanner.core.contracts import Prediction,Status
 
 
 def fixture():

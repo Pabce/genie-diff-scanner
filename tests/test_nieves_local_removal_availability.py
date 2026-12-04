@@ -7,8 +7,8 @@ import jax
 jax.config.update('jax_enable_x64', True)
 import jax.numpy as jnp
 import pytest
-from diff_xsec.core.compiled import compile_model
-from diff_xsec.core.contracts import Current, Interaction, Target
+from genie_diff_scanner.core.compiled import compile_model
+from genie_diff_scanner.core.contracts import Current, Interaction, Target
 
 
 def test_local_constant_removal_requires_refined_rule_and_positive_binding():

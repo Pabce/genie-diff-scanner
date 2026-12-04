@@ -30,8 +30,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import strange_kaon as density,strange_kaon_integrals as model
-from diff_xsec.core import Target,Status
+from genie_diff_scanner.models import strange_kaon as density,strange_kaon_integrals as model
+from genie_diff_scanner.core import Target,Status
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def save(path,value):
     tmp=Path(str(path)+'.tmp');tmp.write_text(json.dumps(value,indent=2,allow_nan=False)+'\n');tmp.replace(path)
@@ -60,7 +60,7 @@ images=[process._dyld_get_image_name(i).decode() for i in range(process._dyld_im
 native_images=[p for p in images if forbidden(p) or Path(p).name.startswith(('libGFw','libGPh'))]
 native_modules=[p for p in sys.modules if p.split('.')[0] in ('ROOT','cppyy','genie','pyroot','lhapdf','apfel')]
 assert not attempts and not native_images and not native_modules
-sources={str(Path(module.__file__).resolve()):sha(module.__file__) for name,module in tuple(sys.modules.items()) if name.startswith('diff_xsec') and getattr(module,'__file__',None) and str(module.__file__).endswith('.py')}
+sources={str(Path(module.__file__).resolve()):sha(module.__file__) for name,module in tuple(sys.modules.items()) if name.startswith('genie_diff_scanner') and getattr(module,'__file__',None) and str(module.__file__).endswith('.py')}
 save(HERE/'result.json',dict(passed=True,python_isolated=True,fresh_home=str(Path.home()),fresh_cwd=str(Path.cwd()),
     value_error=value_error,full_jacobian_error=jac_error,jvp_error=jvp_error,full_vjp_error=vjp_error,
     conditioned_dot_error=dot_error,operators_sha256=sha(HERE/'operators.npz'),input_sha256=sha(HERE/'inputs.json'),

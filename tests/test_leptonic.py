@@ -4,12 +4,12 @@ import jax.numpy as jnp
 import numpy as np
 import pytest
 
-from diff_xsec.core.contracts import Current, Status, Target
-from diff_xsec.models.leptonic import (ELECTRON_MASS, nu_electron_dy,
+from genie_diff_scanner.core.contracts import Current, Status, Target
+from genie_diff_scanner.models.leptonic import (ELECTRON_MASS, nu_electron_dy,
     nu_electron_y_support, nu_electron_integral, nu_electron_full_support_total,
     nu_electron_native_total, nu_electron_recoil_bin, nu_electron_recoil_measure,
     nu_electron_prediction, target_electrons)
-from diff_xsec.models.leptonic import (imd_annihilation_dy, imd_annihilation_y_support,
+from genie_diff_scanner.models.leptonic import (imd_annihilation_dy, imd_annihilation_y_support,
     imd_annihilation_threshold, imd_annihilation_full_support_total, imd_annihilation_native_total,
     imd_annihilation_integral)
 

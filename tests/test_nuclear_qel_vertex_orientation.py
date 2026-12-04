@@ -4,9 +4,9 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import numpy as np
 import jax.numpy as jnp
-from diff_xsec.models import nuclear_qel_vertex_orientation as orientation
-from diff_xsec.models import nuclear_qel_com as com,nuclear_general as nuclear
-from diff_xsec.models import nuclear_vertex_cdf as cdf
+from genie_diff_scanner.models import nuclear_qel_vertex_orientation as orientation
+from genie_diff_scanner.models import nuclear_qel_com as com,nuclear_general as nuclear
+from genie_diff_scanner.models import nuclear_vertex_cdf as cdf
 
 
 def test_pauli_cdf_direction_joins_preserve_uniform_moments_and_live_mass():

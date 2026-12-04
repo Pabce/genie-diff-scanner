@@ -5,9 +5,9 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.models import nuclear_qel_history as owner,nuclear_qel_general as general
-from diff_xsec.models import nuclear_spectral1d_sampler as sampler,nuclear_qel_invariants as angular
-from diff_xsec.core.contracts import Prediction,Status
+from genie_diff_scanner.models import nuclear_qel_history as owner,nuclear_qel_general as general
+from genie_diff_scanner.models import nuclear_spectral1d_sampler as sampler,nuclear_qel_invariants as angular
+from genie_diff_scanner.core.contracts import Prediction,Status
 from test_nuclear_qel_local import fixture
 
 

@@ -1,6 +1,6 @@
 # Stationary nuclear MAID outgoing point density
 
-[`maid_nuclear_projection.outgoing_density`](../../src/diff_xsec/models/maid_nuclear_projection.py)
+[`maid_nuclear_projection.outgoing_density`](../../src/genie_diff_scanner/models/maid_nuclear_projection.py)
 applies the native hit-species count once to the stationary physical-mass
 outgoing density. The measure is d²σ/(dE′ dcosθ), GeV⁻³ per nucleus; divide by
 2π for a density per steradian. This profile has no Pauli effect, nuclear

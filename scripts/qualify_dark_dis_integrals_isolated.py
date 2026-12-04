@@ -5,7 +5,7 @@ from dataclasses import asdict
 from pathlib import Path
 import numpy as np
 from direct_native_campaign import sha
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 from validate_dark_dis_integrals import profile,slot,ROOT
 
 def main():

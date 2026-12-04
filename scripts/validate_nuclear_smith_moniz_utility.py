@@ -5,8 +5,8 @@ from pathlib import Path
 import jax
 jax.config.update('jax_enable_x64',True)
 import numpy as np
-from diff_xsec.models import nuclear_smith_moniz as sm,nuclear_smith_moniz_projection as projection
-from diff_xsec.models.nuclear_general import Target
+from genie_diff_scanner.models import nuclear_smith_moniz as sm,nuclear_smith_moniz_projection as projection
+from genie_diff_scanner.models.nuclear_general import Target
 from validate_nuclear_histogram_quadrature import slot,save
 ROOT=Path(__file__).resolve().parents[1];BASE=ROOT/'audit/full-port-execution-2026-10-31/nuclear-smith-moniz';GENIE=Path('/Users/pbarham/opt/genie-dev')
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest();read=lambda p:json.loads(Path(p).read_text())
@@ -44,7 +44,7 @@ def main():
  cases=[[a,z,probe,8.,.5,.3,.13,3] for a,z in ((4,2),(12,6),(13,6),(16,8),(40,18),(56,26),(208,82)) for probe in (14,-14)]
  profiles=[{'name':f'{table}-param{param}','table':table,'param':param,'overrides':{}} for table in ('Default','SuSA') for param in (False,True)]
  profiles += [{'name':'same-Z-negative-clamp','table':'Default','param':False,'overrides':{'RFG-NucRemovalE@Pdg=1000060120':-.02,'RFG-NucRemovalE@Pdg=1000060130':.04}}, {'name':'live-C12-table-cells','table':'SuSA','param':False,'overrides':{'KF@1000060120:p':.245,'KF@1000060120:n':.239}}]
- paths=[Path(__file__),build_path,ROOT/'src/diff_xsec/models/nuclear_smith_moniz.py',ROOT/'src/diff_xsec/models/nuclear_smith_moniz_projection.py',ROOT/'src/diff_xsec/models/nuclear_general.py',ROOT/'src/diff_xsec/models/free_weak.py',ROOT/'src/diff_xsec/models/elastic_form_factors.py',ROOT/'src/diff_xsec/core/contracts.py']
+ paths=[Path(__file__),build_path,ROOT/'src/genie_diff_scanner/models/nuclear_smith_moniz.py',ROOT/'src/genie_diff_scanner/models/nuclear_smith_moniz_projection.py',ROOT/'src/genie_diff_scanner/models/nuclear_general.py',ROOT/'src/genie_diff_scanner/models/free_weak.py',ROOT/'src/genie_diff_scanner/models/elastic_form_factors.py',ROOT/'src/genie_diff_scanner/core/contracts.py']
  identity={'files':{str(p):sha(p) for p in paths},'build':build,'external':original['external'],'cases':cases,'profiles':profiles,'value_gate':2e-11,'utility_relative_gate':3e-14,'scope':'Seven nuclear targets, both CC species, two actual named tables/parametrization selectors, native per-Z clamp and explicit C12 table cells; value/domain pilot only'}
  if out.exists():assert args.resume and read(out/'identity.json')==identity
  else:out.mkdir(parents=True);save(out/'identity.json',identity)

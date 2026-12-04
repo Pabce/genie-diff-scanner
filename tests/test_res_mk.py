@@ -5,7 +5,7 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.models import res_mk as mk
+from genie_diff_scanner.models import res_mk as mk
 ROOT=Path(__file__).resolve().parents[1]
 FIX=ROOT/'audit/full-port-execution-2026-10-31/weak-res/mk-angular-xml-v1/native-fixture.json'
 DATA=json.loads(FIX.read_text());CONSTANTS=mk.Constants(**DATA['constants']);BR=DATA['branching']

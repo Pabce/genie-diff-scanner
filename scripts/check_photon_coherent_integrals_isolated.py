@@ -26,9 +26,9 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.core import Target
-from diff_xsec.models import photon_coherent as density,photon_coherent_integrals as model
-from diff_xsec.models.high_energy_born import Constants as BornConstants
+from genie_diff_scanner.core import Target
+from genie_diff_scanner.models import photon_coherent as density,photon_coherent_integrals as model
+from genie_diff_scanner.models.high_energy_born import Constants as BornConstants
 f=json.loads(fixture_path.read_text());c=density.Constants(BornConstants(*f['born_constants']),*f['other_constants']);v=jnp.asarray(f['vector']);scales=np.asarray(f['scales']);bounds=jnp.asarray(f['bounds']);expected=np.asarray(f['expected']);jac=np.asarray(f['jacobian']);order=tuple(f['orders']);target=Target(1000060120,12,6)
 def fn(v):
     b=bounds if f['profile']=='full' else v[1:].reshape(3,2)
@@ -42,5 +42,5 @@ assert jvp_error<2e-8 and vjp_error<2e-8
 process=ctypes.CDLL(None);process._dyld_image_count.restype=ctypes.c_uint32;process._dyld_get_image_name.argtypes=[ctypes.c_uint32];process._dyld_get_image_name.restype=ctypes.c_char_p
 images=[process._dyld_get_image_name(i).decode() for i in range(process._dyld_image_count())];assert not any(forbidden(p) or Path(p).name.startswith(('libGFw','libGPh')) for p in images)
 modules=[n for n in sys.modules if n.split('.')[0] in ('ROOT','cppyy','genie','pyroot','lhapdf','apfel')];assert not modules and not attempts
-result=dict(passed=True,eager=eager.tolist(),compiled=compiled.tolist(),direction=np.asarray(direction).tolist(),cotangent=np.asarray(cotangent).tolist(),jvp=np.asarray(tangent).tolist(),vjp=np.asarray(adjoint).tolist(),saved_jacobian=jac.tolist(),jvp_scaled=jvp_error,vjp_scaled=vjp_error,loaded_images=images,native_modules=modules,forbidden_attempts=attempts,reference_reads=[p for p in reads if forbidden(p) or ('/audit/' in p and Path(p).resolve()!=fixture_path)],explicit_fixture_sha256=hashlib.sha256(fixture_path.read_bytes()).hexdigest(),production_source_hashes={str(Path(m.__file__).resolve()):hashlib.sha256(Path(m.__file__).read_bytes()).hexdigest() for n,m in tuple(sys.modules.items()) if n.startswith('diff_xsec') and getattr(m,'__file__','').endswith('.py')})
+result=dict(passed=True,eager=eager.tolist(),compiled=compiled.tolist(),direction=np.asarray(direction).tolist(),cotangent=np.asarray(cotangent).tolist(),jvp=np.asarray(tangent).tolist(),vjp=np.asarray(adjoint).tolist(),saved_jacobian=jac.tolist(),jvp_scaled=jvp_error,vjp_scaled=vjp_error,loaded_images=images,native_modules=modules,forbidden_attempts=attempts,reference_reads=[p for p in reads if forbidden(p) or ('/audit/' in p and Path(p).resolve()!=fixture_path)],explicit_fixture_sha256=hashlib.sha256(fixture_path.read_bytes()).hexdigest(),production_source_hashes={str(Path(m.__file__).resolve()):hashlib.sha256(Path(m.__file__).read_bytes()).hexdigest() for n,m in tuple(sys.modules.items()) if n.startswith('genie_diff_scanner') and getattr(m,'__file__','').endswith('.py')})
 assert not result['reference_reads'];output.write_text(json.dumps(result,indent=2,allow_nan=False)+'\n');print('Isolated operators passed',flush=True)

@@ -6,8 +6,8 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.core import Current,Status
-from diff_xsec.models import agky_kno as agky,agky_integrals
+from genie_diff_scanner.core import Current,Status
+from genie_diff_scanner.models import agky_kno as agky,agky_integrals
 
 
 def parameters():

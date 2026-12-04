@@ -2,7 +2,7 @@
 from dataclasses import FrozenInstanceError, replace
 import hashlib
 import pytest
-from diff_xsec.assets.manifest import AssetManifest, AssetRecord, ConstructionInput, AssetConstructionChanged
+from genie_diff_scanner.assets.manifest import AssetManifest, AssetRecord, ConstructionInput, AssetConstructionChanged
 
 
 def fixture_manifest(tmp_path, *, role='nominal', inputs=()):

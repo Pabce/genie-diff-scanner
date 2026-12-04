@@ -9,14 +9,14 @@ from jax.flatten_util import ravel_pytree
 import numpy as np
 from validate_dis_general import ROOT,GENIE,source_files,parameters,predictor,pilot_rows,phase_check
 from direct_native_campaign import DirectCampaign,sha
-from diff_xsec.inventory.native import atomic_json
-from diff_xsec.assets.grv98 import load,prepare
+from genie_diff_scanner.inventory.native import atomic_json
+from genie_diff_scanner.assets.grv98 import load,prepare
 
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--output',type=Path,required=True);args=ap.parse_args()
     out=args.output.resolve();out.mkdir(parents=True,exist_ok=True);native=DirectCampaign(out,ROOT/'out/reference/dis_general',source_files(),genie=GENIE)
-    paths=[Path(__file__),ROOT/'scripts/validate_dis_general.py',ROOT/'src/diff_xsec/models/dis_general.py',ROOT/'src/diff_xsec/models/charm_dis.py',ROOT/'src/diff_xsec/models/inelastic_phase_space.py',ROOT/'src/diff_xsec/models/dis_structure.py']
+    paths=[Path(__file__),ROOT/'scripts/validate_dis_general.py',ROOT/'src/genie_diff_scanner/models/dis_general.py',ROOT/'src/genie_diff_scanner/models/charm_dis.py',ROOT/'src/genie_diff_scanner/models/inelastic_phase_space.py',ROOT/'src/genie_diff_scanner/models/dis_structure.py']
     processing={str(p.relative_to(ROOT)):sha(p) for p in paths}
     grid=prepare(load(GENIE/'data/evgen/pdfs/GRV98lo_patched.LHgrid'));summaries=[]
     profiles=[('CHARM-GRV','CHARM',{}),('CHARM-BYPDF','CHARM',{'charm:PDF-Set':'BYPDF','pdf:PDF-Q2min':.91}),

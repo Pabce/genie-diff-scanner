@@ -4,11 +4,11 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.models import coherent_ar_integrals as model,coherent_ar_projection as child
-from diff_xsec.models import coherent_ar_current as current,coherent_ar_eikonal as optical
-from diff_xsec.models import coherent_ar_nucleus as nucleus,coherent_ar_wrapper as wrapper,coherent_ar
-from diff_xsec.numerics.moving_boundary import gauss_legendre
-from diff_xsec.core.contracts import Status
+from genie_diff_scanner.models import coherent_ar_integrals as model,coherent_ar_projection as child
+from genie_diff_scanner.models import coherent_ar_current as current,coherent_ar_eikonal as optical
+from genie_diff_scanner.models import coherent_ar_nucleus as nucleus,coherent_ar_wrapper as wrapper,coherent_ar
+from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
+from genie_diff_scanner.core.contracts import Status
 
 
 def options():

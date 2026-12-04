@@ -6,11 +6,11 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.inference.fit_spec import FitSpec
-from diff_xsec.inference.projected_descent import scaled_bounds,projected_step,projected_gradient,feasible_difference
-from diff_xsec.inference import lbfgs
-from diff_xsec.inference.native_kno import NativeKNOConstraints as Constraints
-from diff_xsec.inference.smooth_branches import SmoothBranches
+from genie_diff_scanner.inference.fit_spec import FitSpec
+from genie_diff_scanner.inference.projected_descent import scaled_bounds,projected_step,projected_gradient,feasible_difference
+from genie_diff_scanner.inference import lbfgs
+from genie_diff_scanner.inference.native_kno import NativeKNOConstraints as Constraints
+from genie_diff_scanner.inference.smooth_branches import SmoothBranches
 from check_cut_fit import load,functions
 from benchmark_xml_fit import digest,save
 from fit_quality import report as quality_report

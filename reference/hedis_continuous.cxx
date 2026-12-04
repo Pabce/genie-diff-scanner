@@ -44,7 +44,7 @@ int main(int argc,char**argv)try {
  fs::path output=fs::weakly_canonical(argv[3]);
  const fs::path root="/Users/pbarham/opt/diff-xsec";
  auto relative=output.lexically_relative(root/"audit");
- if(relative.empty()||relative.string().rfind("..",0)==0||fs::exists(output))throw std::runtime_error("Fresh output below diff-xsec/audit required");
+ if(relative.empty()||relative.string().rfind("..",0)==0||fs::exists(output))throw std::runtime_error("Fresh output below genie-diff-scanner/audit required");
  // DirectCampaign attempt names include the content-addressed request key.
  auto tablebase=root/"out/hedis-cache"/output.parent_path().filename();
  fs::create_directories(tablebase);setenv("HEDIS_SF_DATA_PATH",tablebase.c_str(),1);

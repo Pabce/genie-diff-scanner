@@ -13,10 +13,10 @@ import numpy as np
 from run_all_xml_fit import load_assets
 from benchmark_xml_fit import digest,save
 from validation_progress import progress
-from diff_xsec.observables import c12,inelastic_c12 as fold,res_cumulative as rc
-from diff_xsec.observables.sparse_c12 import SparseFold
-from diff_xsec.inference.fit_spec import FitSpec
-from diff_xsec.inference.native_kno import NativeKNOConstraints
+from genie_diff_scanner.observables import c12,inelastic_c12 as fold,res_cumulative as rc
+from genie_diff_scanner.observables.sparse_c12 import SparseFold
+from genie_diff_scanner.inference.fit_spec import FitSpec
+from genie_diff_scanner.inference.native_kno import NativeKNOConstraints
 
 
 def main():
@@ -31,7 +31,7 @@ def main():
     bound=FitSpec.from_dict(identity['spec']).bind(c12.replace(c12.Parameters(),'PDF-Q2min',.80001));guard=NativeKNOConstraints(bound)
     z=np.asarray(history[-1]['z']);points=np.stack([data['E_GeV'],data['E_GeV']-data['omega_GeV'],np.cos(np.deg2rad(data['theta_deg']))],axis=1)
     settings=(rc.Settings(8,3,8,6),rc.Settings(16,4,12,8));limit=.005
-    ident=dict(baseline=digest(a.baseline/'identity.json'),history=digest(a.baseline/'history.json'),data=assets['data'],assets=assets['assets'],indices=a.indices,sources=rc._source_identity(),reference_source=digest(Path(__file__).parents[1]/'src/diff_xsec/observables/sparse_c12.py'),driver=digest(__file__),settings=[rc.asdict(x) for x in settings],reference_rule=[3,28,6,256],reference_angular='legacy',reference_derivatives='jacobian',limit=limit)
+    ident=dict(baseline=digest(a.baseline/'identity.json'),history=digest(a.baseline/'history.json'),data=assets['data'],assets=assets['assets'],indices=a.indices,sources=rc._source_identity(),reference_source=digest(Path(__file__).parents[1]/'src/genie_diff_scanner/observables/sparse_c12.py'),driver=digest(__file__),settings=[rc.asdict(x) for x in settings],reference_rule=[3,28,6,256],reference_angular='legacy',reference_derivatives='jacobian',limit=limit)
     ip=a.out/'identity.json'
     if ip.exists() and json.loads(ip.read_text())!=ident:raise ValueError('RES qualification identity changed')
     save(ip,ident);jax.config.update('jax_compilation_cache_dir',str(a.out/'jax-cache'))

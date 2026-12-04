@@ -6,9 +6,9 @@ mode="$1"; level="$2"
 out="/inputs/results/ubuntu$VERSION_ID-$mode"; mkdir -p "$out"
 log() { echo "student: $(date +%T) $*"; }
 log "$PRETTY_NAME, system $(python3 --version), mode $mode, level $level, cores $(nproc)"
-cd "$HOME"; rm -rf diff-xsec .cache; mkdir diff-xsec; cd diff-xsec
-tar -xzf /inputs/diff-xsec-tree.tar.gz
-tar -xzf /inputs/diff-xsec-data.tar.gz          # step 2
+cd "$HOME"; rm -rf genie-diff-scanner .cache; mkdir genie-diff-scanner; cd genie-diff-scanner
+tar -xzf /inputs/genie-diff-scanner-tree.tar.gz
+tar -xzf /inputs/genie-diff-scanner-data.tar.gz          # step 2
 log "checkout $(du -sh . | cut -f1); GENIE $(cat genie-ref/GENIE_COMMIT)"
 t0=$SECONDS
 if [ "$mode" = venv ]; then                       # step 3, Ubuntu 24.04
@@ -24,7 +24,7 @@ else                                              # step 3, uv (uv itself from P
     . .venv/bin/activate
 fi
 log "installed in $((SECONDS - t0)) s: $(python --version), $(python -c 'import jax,numpy;print("jax",jax.__version__,"numpy",numpy.__version__)')"
-export JAX_COMPILATION_CACHE_DIR="$HOME/.cache/diff-xsec-jax" JAX_PERSISTENT_CACHE_MIN_COMPILE_TIME_SECS=0   # step 5
+export JAX_COMPILATION_CACHE_DIR="$HOME/.cache/genie-diff-scanner-jax" JAX_PERSISTENT_CACHE_MIN_COMPILE_TIME_SECS=0   # step 5
 for run in cold warm; do
     t0=$SECONDS
     python scripts/memguard.py --limit-gb 8 -- python scripts/smoke.py > "$out/smoke-$run.json" 2> "$out/smoke-$run.err"

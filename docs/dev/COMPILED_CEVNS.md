@@ -64,9 +64,9 @@ Extended manifests keep the native-default and converged profiles explicit.
 
 ```python
 import jax
-from diff_xsec.core import Current, Interaction, Target, compile_model
-from diff_xsec.core.cevns_extended import make_cevns_manifest
-from diff_xsec.core.cevns_dispatch import compile_cevns_dispatch
+from genie_diff_scanner.core import Current, Interaction, Target, compile_model
+from genie_diff_scanner.core.cevns_extended import make_cevns_manifest
+from genie_diff_scanner.core.cevns_dispatch import compile_cevns_dispatch
 
 jax.config.update("jax_enable_x64", True)
 target = Target(1000010020, 2, 1)

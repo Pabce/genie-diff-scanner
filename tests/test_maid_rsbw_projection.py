@@ -3,8 +3,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.core.contracts import Status
-from diff_xsec.models import maid_rsbw_projection as projection, maid_rsbw, maid_xsec
+from genie_diff_scanner.core.contracts import Status
+from genie_diff_scanner.models import maid_rsbw_projection as projection, maid_rsbw, maid_xsec
 
 
 def arguments():

@@ -4,7 +4,7 @@ import argparse,gzip,hashlib,json,os,time
 from pathlib import Path
 from validate_dark_dis_integrals import slot,ROOT
 from direct_native_campaign import sha
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--base',type=Path,required=True);ap.add_argument('--output',type=Path,required=True);a=ap.parse_args();base=a.base.resolve();out=a.output.resolve();out.mkdir(parents=True,exist_ok=True)

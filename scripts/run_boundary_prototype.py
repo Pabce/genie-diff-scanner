@@ -12,8 +12,8 @@ jax.config.update('jax_enable_x64', True)
 import jax.numpy as jnp
 import jaxlib
 import numpy as np
-from diff_xsec.numerics.join_prototype import Parameters, bin_value_and_grad, low_shape, high_shape
-from diff_xsec.numerics.moving_boundary import gauss_legendre
+from genie_diff_scanner.numerics.join_prototype import Parameters, bin_value_and_grad, low_shape, high_shape
+from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
 
 
 def exact_integral(p, lo, hi):

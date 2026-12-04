@@ -10,13 +10,13 @@ from direct_native_campaign import sha
 from validate_qel_crpa_hybrid import ROOT,GENIE,ASSETS,CONFIGS,campaign,rows
 from qualify_qel_susav2_xml_integrals import override_key
 from validate_coherent_ar_dependencies import Slot
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 
 def read(p):return json.loads(Path(p).read_text())
 def main():
  ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--out',type=Path,required=True);ap.add_argument('--models',nargs='+',choices=CONFIGS,default=list(CONFIGS));ap.add_argument('--linear',action='store_true');args=ap.parse_args();out=args.out.resolve();out.mkdir(parents=True,exist_ok=True)
  if args.linear:assert all('Hybrid' in name for name in args.models)
- sources={str(p.resolve()):sha(p) for p in [Path(__file__),ROOT/'scripts/validate_qel_crpa_hybrid.py',ROOT/'scripts/qualify_qel_susav2_xml_integrals.py',ROOT/'src/diff_xsec/models/qel_crpa_hybrid.py',ROOT/'src/diff_xsec/models/qel_susav2_general.py',ROOT/'src/diff_xsec/models/tensor_weak.py',ROOT/'src/diff_xsec/models/mec_controls.py',ROOT/'src/diff_xsec/models/nuclear_general.py',ROOT/'src/diff_xsec/assets/tensors.py']}
+ sources={str(p.resolve()):sha(p) for p in [Path(__file__),ROOT/'scripts/validate_qel_crpa_hybrid.py',ROOT/'scripts/qualify_qel_susav2_xml_integrals.py',ROOT/'src/genie_diff_scanner/models/qel_crpa_hybrid.py',ROOT/'src/genie_diff_scanner/models/qel_susav2_general.py',ROOT/'src/genie_diff_scanner/models/tensor_weak.py',ROOT/'src/genie_diff_scanner/models/mec_controls.py',ROOT/'src/genie_diff_scanner/models/nuclear_general.py',ROOT/'src/genie_diff_scanner/assets/tensors.py']}
  selected=[rows()[i] for i in (0,4,6,10,12,16,20,22)];identity=dict(sources=sources,rows=selected,models=args.models,linear=args.linear,steps=[2e-5,1e-5],value_gate=3e-10,fd_gate=3e-6)
  path=out/'processing-identity.json'
  if path.exists():assert read(path)==identity
@@ -31,8 +31,8 @@ def main():
    jax.config.update('jax_enable_x64',True)
    import jax.numpy as jnp
    import numpy as np
-   from diff_xsec.models import qel_crpa_hybrid as m
-   from diff_xsec.models.nuclear_general import Target,load_fermi_table
+   from genie_diff_scanner.models import qel_crpa_hybrid as m
+   from genie_diff_scanner.models.nuclear_general import Target,load_fermi_table
   summaries=[]
   for config in args.models:
    directory=out/config;directory.mkdir(exist_ok=True)

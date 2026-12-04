@@ -6,11 +6,11 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import nuclear_c12,inelastic_bound,dis_join,res_em
-from diff_xsec.models.inelastic_parameters import replace
-from diff_xsec.observables import inelastic_c12 as fold
-from diff_xsec.assets.grv98 import load
-from diff_xsec.numerics.moving_boundary import gauss_legendre
+from genie_diff_scanner.models import nuclear_c12,inelastic_bound,dis_join,res_em
+from genie_diff_scanner.models.inelastic_parameters import replace
+from genie_diff_scanner.observables import inelastic_c12 as fold
+from genie_diff_scanner.assets.grv98 import load
+from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
 from validation_progress import progress
 ROOT=Path(__file__).resolve().parents[1]
 jax.config.update('jax_compilation_cache_dir',str(ROOT/'out/jax-cache'))
@@ -183,7 +183,7 @@ def main():
         native_reports=json.loads((out/'native-gradient-checks.json').read_text()) if (out/'native-gradient-checks.json').exists() else []
         for mode in ['scanner_cached','direct']:
             for key in ['RES-Mv','RES-Omega','BY-A','NRB-EM-XSecScale']:
-                from diff_xsec.models.inelastic_parameters import get
+                from genie_diff_scanner.models.inelastic_parameters import get
                 center=float(get(p,key));h=1e-4*max(center,.1);ref=[]
                 for sign in [-1,1]:
                     rows=[[*point,65536,192,1024]]

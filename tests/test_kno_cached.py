@@ -4,8 +4,8 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 from scipy.interpolate import CubicSpline
-from diff_xsec.core import Current
-from diff_xsec.models import kno_cached,dis_join
+from genie_diff_scanner.core import Current
+from genie_diff_scanner.models import kno_cached,dis_join
 from test_agky_kno import parameters
 
 

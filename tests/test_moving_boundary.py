@@ -4,10 +4,10 @@ jax.config.update('jax_enable_x64', True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.numerics.moving_boundary import (
+from genie_diff_scanner.numerics.moving_boundary import (
     gauss_legendre, interval_integral, split_integral, OK, TOPOLOGY_BOUNDARY, INVALID_DOMAIN,
 )
-from diff_xsec.numerics.join_prototype import (
+from genie_diff_scanner.numerics.join_prototype import (
     Parameters, joined_integral, normalized_bin, bin_value_and_grad, low_shape, high_shape,
 )
 

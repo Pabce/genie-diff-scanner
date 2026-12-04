@@ -4,11 +4,11 @@ jax.config.update('jax_enable_x64', True)
 import jax.numpy as jnp
 import numpy as np
 
-from diff_xsec.core.contracts import Status
-from diff_xsec.models import nuclear_coulomb
-from diff_xsec.models import nuclear_measure
-from diff_xsec.models import nuclear_nieves_local_coulomb as local
-from diff_xsec.models import nuclear_nieves_total as total
+from genie_diff_scanner.core.contracts import Status
+from genie_diff_scanner.models import nuclear_coulomb
+from genie_diff_scanner.models import nuclear_measure
+from genie_diff_scanner.models import nuclear_nieves_local_coulomb as local
+from genie_diff_scanner.models import nuclear_nieves_total as total
 
 
 def test_coulomb_correction_parts_share_global_vertex_weights(monkeypatch):

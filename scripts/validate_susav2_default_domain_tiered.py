@@ -7,7 +7,7 @@ import numpy as np
 from susav2_default_domain_common import ROOT,GENIE,BASE,read,sha,verify,slot
 from direct_native_campaign import DirectCampaign,digest
 from qualify_qel_susav2_xml_integrals import override_key as point_override
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 
 def override_key(key):return 'integrator:'+key if key=='NSV-Q3Max' else point_override(key)
 

@@ -32,8 +32,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.core import Numerics
-from diff_xsec.observables.component_flux_mixture import compile_component_flux_mixture,compile_gvle_h1_native_sum
+from genie_diff_scanner.core import Numerics
+from genie_diff_scanner.observables.component_flux_mixture import compile_component_flux_mixture,compile_gvle_h1_native_sum
 fixture=json.loads(FIXTURE.read_text())
 def freeze(v):return tuple(freeze(x) for x in v) if isinstance(v,list) else v
 parameters={freeze(k):v for k,v in fixture['parameters']};direction=jnp.asarray(fixture['direction']);cases={}
@@ -76,7 +76,7 @@ for exposure in (False,True):
     if not exposure:np.testing.assert_array_equal(jac[:,-1],0.)
     cases['exposure' if exposure else 'normalized']=row
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
-source_hashes={str(Path(m.__file__).resolve()):sha(m.__file__) for k,m in tuple(sys.modules.items()) if k.startswith('diff_xsec') and getattr(m,'__file__',None)}
+source_hashes={str(Path(m.__file__).resolve()):sha(m.__file__) for k,m in tuple(sys.modules.items()) if k.startswith('genie_diff_scanner') and getattr(m,'__file__',None)}
 assert {str(Path(path).relative_to(ROOT)):h for path,h in source_hashes.items()}==fixture['processing_sources']
 dyld=ctypes.CDLL(None);dyld._dyld_image_count.restype=ctypes.c_uint32
 dyld._dyld_get_image_name.argtypes=[ctypes.c_uint32];dyld._dyld_get_image_name.restype=ctypes.c_char_p

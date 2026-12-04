@@ -3,7 +3,7 @@ import hashlib
 import jax
 import numpy as np
 import pytest
-from diff_xsec.assets import hedis_sf
+from genie_diff_scanner.assets import hedis_sf
 
 
 def load(payload, **kwargs):

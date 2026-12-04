@@ -2,7 +2,7 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import bardin_quadrature as q
+from genie_diff_scanner.models import bardin_quadrature as q
 
 
 def test_native_numeric_domain_endpoints_preserve_value_but_not_two_sided_derivative():

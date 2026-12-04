@@ -5,10 +5,10 @@ import jax.numpy as jnp
 import numpy as np
 import pytest
 from dataclasses import replace
-from diff_xsec.core.compiled import Numerics
-from diff_xsec.core.contracts import Current,Interaction,Measure,Parameter,Target
-from diff_xsec.core.prediction_adapter import compile_prediction,scalar_prediction
-from diff_xsec.core.nieves_local_vertex_operators import with_local_vertex_columns
+from genie_diff_scanner.core.compiled import Numerics
+from genie_diff_scanner.core.contracts import Current,Interaction,Measure,Parameter,Target
+from genie_diff_scanner.core.prediction_adapter import compile_prediction,scalar_prediction
+from genie_diff_scanner.core.nieves_local_vertex_operators import with_local_vertex_columns
 
 P={'r':2.,'QEL-CC-XSecScale':3.,'a':1.,'b':2.,'c':3.,'d':4.,'e':5.,'cut':10.}
 POINTS=[[1.],[2.]]

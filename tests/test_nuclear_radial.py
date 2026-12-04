@@ -4,8 +4,8 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.models import nuclear_general as n,nuclear_radial as r
-from diff_xsec.numerics.moving_boundary import gauss_legendre
+from genie_diff_scanner.models import nuclear_general as n,nuclear_radial as r
+from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
 
 P=n.LocalParameters(.5005,.40037,.2)
 RP=r.RadialParameters(.55,.0317)

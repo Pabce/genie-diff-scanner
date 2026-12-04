@@ -4,8 +4,8 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.models import nuclear_general as n,nuclear_effective as effective
-from diff_xsec.models import nuclear_measure as measure
+from genie_diff_scanner.models import nuclear_general as n,nuclear_effective as effective
+from genie_diff_scanner.models import nuclear_measure as measure
 
 P=effective.Parameters(1.0005,.65037,2.12,.7366,12.94,10.62,197.,9.94,4.36e-5,.0125,.808,1.18)
 SPEC=effective.Spec(n.HistogramSpec.at(P.pmax))

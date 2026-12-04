@@ -4,8 +4,8 @@ jax.config.update('jax_enable_x64', True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.models import apfel_zm_operators as m
-from diff_xsec.core.contracts import Status
+from genie_diff_scanner.models import apfel_zm_operators as m
+from genie_diff_scanner.core.contracts import Status
 
 
 def parameters():

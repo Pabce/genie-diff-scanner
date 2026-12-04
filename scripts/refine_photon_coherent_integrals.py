@@ -10,10 +10,10 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import photon_coherent_integrals as m,photon_coherent as d
-from diff_xsec.models.high_energy_born import Constants as B
-from diff_xsec.core import Target
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.models import photon_coherent_integrals as m,photon_coherent as d
+from genie_diff_scanner.models.high_energy_born import Constants as B
+from genie_diff_scanner.core import Target
+from genie_diff_scanner.inventory.native import atomic_json
 from validate_photon_coherent_integrals import slot
 from direct_native_campaign import sha
 ROOT=Path(__file__).resolve().parents[1]
@@ -26,7 +26,7 @@ def main():
     config=json.loads(json.dumps(config));cp=out/'config.json'
     if cp.exists():assert json.loads(cp.read_text())==config
     else:atomic_json(cp,config)
-    paths=[Path(__file__),ROOT/'scripts/validate_photon_coherent_integrals.py',ROOT/'src/diff_xsec/models/photon_coherent_integrals.py',ROOT/'src/diff_xsec/models/photon_coherent_stable.py',ROOT/'src/diff_xsec/models/photon_coherent.py',ROOT/'src/diff_xsec/models/photon_born.py',ROOT/'src/diff_xsec/models/high_energy_born.py',ROOT/'tests/test_photon_coherent_integrals.py',ROOT/'tests/test_photon_coherent_stable.py',ROOT/'scripts/check_photon_coherent_integrals_isolated.py',meta_path,cp]
+    paths=[Path(__file__),ROOT/'scripts/validate_photon_coherent_integrals.py',ROOT/'src/genie_diff_scanner/models/photon_coherent_integrals.py',ROOT/'src/genie_diff_scanner/models/photon_coherent_stable.py',ROOT/'src/genie_diff_scanner/models/photon_coherent.py',ROOT/'src/genie_diff_scanner/models/photon_born.py',ROOT/'src/genie_diff_scanner/models/high_energy_born.py',ROOT/'tests/test_photon_coherent_integrals.py',ROOT/'tests/test_photon_coherent_stable.py',ROOT/'scripts/check_photon_coherent_integrals_isolated.py',meta_path,cp]
     identity={str(p):sha(p) for p in paths};ip=out/'identity.json'
     if ip.exists():assert json.loads(ip.read_text())==identity
     else:atomic_json(ip,identity)

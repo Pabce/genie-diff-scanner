@@ -3,9 +3,9 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.core.contracts import Status
-from diff_xsec.models import bosted_christy as r,bosted_christy_nuclear_integrals as m
-from diff_xsec.models.bosted_christy_xsec import Result
+from genie_diff_scanner.core.contracts import Status
+from genie_diff_scanner.models import bosted_christy as r,bosted_christy_nuclear_integrals as m
+from genie_diff_scanner.models.bosted_christy_xsec import Result
 from test_bosted_christy_nuclear_xsec import fixture
 
 

@@ -5,12 +5,12 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import res_rs_em as m,res_weak
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.models import res_rs_em as m,res_weak
+from genie_diff_scanner.inventory.native import atomic_json
 from direct_native_campaign import DirectCampaign,sha,digest
 from res_mk_validation_lock import heavy
 ROOT=Path(__file__).resolve().parents[1];GENIE=Path('/Users/pbarham/opt/genie-dev')
-SOURCES=('src/diff_xsec/models/res_rs_em.py','src/diff_xsec/models/res_em.py','src/diff_xsec/models/res_weak.py','src/diff_xsec/models/maid_xsec.py','scripts/validate_res_rs_em.py')
+SOURCES=('src/genie_diff_scanner/models/res_rs_em.py','src/genie_diff_scanner/models/res_em.py','src/genie_diff_scanner/models/res_weak.py','src/genie_diff_scanner/models/maid_xsec.py','scripts/validate_res_rs_em.py')
 
 
 def inputs(meta):

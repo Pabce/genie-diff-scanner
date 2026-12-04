@@ -3,8 +3,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import coherent_ar_wrapper as m,coherent_ar
-from diff_xsec.core.contracts import Status
+from genie_diff_scanner.models import coherent_ar_wrapper as m,coherent_ar
+from genie_diff_scanner.core.contracts import Status
 
 C=m.Constants(.938918747,.13957,.1349768,1e-8,2.568e27)
 

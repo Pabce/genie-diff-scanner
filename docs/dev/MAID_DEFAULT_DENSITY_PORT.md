@@ -1,6 +1,6 @@
 # Ordinary Default MAID resonance density
 
-[`maid_xsec.density`](../../src/diff_xsec/models/maid_xsec.py) preserves the pinned
+[`maid_xsec.density`](../../src/genie_diff_scanner/models/maid_xsec.py) preserves the pinned
 GENIE `MAIDRESPXSec` response, running width, support and Hand-flux formula.
 The measure is d²σ/(dW dQ²), GeV⁻⁵ per hit nucleon. This certificate selects
 ordinary `Default` proton/neutron helicity providers, MAIDW2, no RS fallback

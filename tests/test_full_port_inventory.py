@@ -4,9 +4,9 @@ from pathlib import Path
 
 import pytest
 
-from diff_xsec.inventory.ledger import (read_candidates, tune_candidates,
+from genie_diff_scanner.inventory.ledger import (read_candidates, tune_candidates,
                                        verify_planning_identity, sha256)
-from diff_xsec.inventory.native import atomic_json, checked_checkpoint, validate_native_environment, verify_nominal_xml_precedence
+from genie_diff_scanner.inventory.native import atomic_json, checked_checkpoint, validate_native_environment, verify_nominal_xml_precedence
 
 
 def test_native_tune_name_controls_parent_directory():

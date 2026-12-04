@@ -10,7 +10,7 @@ import argparse,json,threading,time
 from direct_native_campaign import DirectCampaign,sha
 from validate_qel_susav2_general import ROOT,BASE,GENIE,ASSETS
 from validate_coherent_ar_dependencies import Slot
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 
 def read(path):return json.loads(Path(path).read_text())
 def override_key(key):
@@ -38,9 +38,9 @@ def main():
    jax.config.update('jax_enable_x64',True)
    import jax.numpy as jnp
    import numpy as np
-   from diff_xsec.models import qel_susav2_general as point,qel_susav2_integrals as model
-   from diff_xsec.models.nuclear_general import Target,load_fermi_table
-   from diff_xsec.numerics.moving_boundary import gauss_legendre
+   from genie_diff_scanner.models import qel_susav2_general as point,qel_susav2_integrals as model
+   from genie_diff_scanner.models.nuclear_general import Target,load_fermi_table
+   from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
   cases=[read(pilot/f'{name}-pure-8.json') for name in ('weak','em-cut')];native_nominal=[read(pilot/f'{name}-native-1e-07.json') for name in ('weak','em-cut')]
   keys=sorted(set().union(*(set(c['parameters']) for c in cases)));values={k:v for c in cases for k,v in c['parameters'].items()};x=np.array([values[k] for k in keys],dtype=float);scales=np.maximum(abs(x),.01)
   atomic_json(out/'fixture.json',dict(keys=keys,values=x.tolist(),scales=scales.tolist(),cases=cases))

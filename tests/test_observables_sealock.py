@@ -1,4 +1,4 @@
-"""The electron point observable (diff_xsec.observables.lepton) on the Sealock C12 kinematics, GEM21_11a.
+"""The electron point observable (genie_diff_scanner.observables.lepton) on the Sealock C12 kinematics, GEM21_11a.
 
 - units and normalisation: nb/(sr GeV) per nucleus is the tune's d2sigma/dE' dcos times GEV2_TO_NB / (2 pi);
   per nucleon is that over A;
@@ -24,10 +24,10 @@ import pytest
 
 jax.config.update("jax_enable_x64", True)
 
-from diff_xsec.models.tensor_em import GEV2_TO_NB  # noqa: E402
-from diff_xsec.observables import lepton  # noqa: E402
-from diff_xsec.tunes import build_tune  # noqa: E402
-from diff_xsec.tunes.channels import res_berger_sehgal_em  # noqa: E402
+from genie_diff_scanner.models.tensor_em import GEV2_TO_NB  # noqa: E402
+from genie_diff_scanner.observables import lepton  # noqa: E402
+from genie_diff_scanner.tunes import build_tune  # noqa: E402
+from genie_diff_scanner.tunes.channels import res_berger_sehgal_em  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SUMMARY = json.loads((ROOT / "validation/sealock/observable_summary.json").read_text())
@@ -195,9 +195,9 @@ def test_window_of_w_panels(monkeypatch):
 def test_grouped_rule_on_a_species_it_does_not_cover():
     """The grouped fold needs a radius-averaged histogram. On one radius of the correlated local Fermi gas, whose
     accepted momenta end inside a bin, the same rule folds as the full rule with one node per momentum panel."""
-    from diff_xsec.models import inelastic_fold
-    from diff_xsec.tunes import resolve_tune
-    from diff_xsec.tunes.channels import fold_local_fgm
+    from genie_diff_scanner.models import inelastic_fold
+    from genie_diff_scanner.tunes import resolve_tune
+    from genie_diff_scanner.tunes.channels import fold_local_fgm
     nuclear, _ = fold_local_fgm.species(resolve_tune("AR23_20i_00_000"), "RES-CC", C12)
     shells = nuclear[False]
     assert isinstance(shells, inelastic_fold.Shells)

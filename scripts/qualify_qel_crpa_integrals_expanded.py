@@ -6,7 +6,7 @@ import numpy as np
 from direct_native_campaign import DirectCampaign,sha
 from validate_coherent_ar_dependencies import Slot
 from qualify_qel_susav2_xml_integrals import override_key
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 ROOT=Path(__file__).resolve().parents[1];GENIE=Path('/Users/pbarham/opt/genie-dev');read=lambda p:json.loads(Path(p).read_text())
 def main():
  ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--pilot',type=Path,required=True);ap.add_argument('--out',type=Path,required=True);args=ap.parse_args();pilot=args.pilot.resolve();out=args.out.resolve();out.mkdir(parents=True,exist_ok=True);summary=read(pilot/'summary.json');assert summary['passed'];pid=read(pilot/'processing-identity.json');assert all(sha(p)==h for p,h in pid['sources'].items())

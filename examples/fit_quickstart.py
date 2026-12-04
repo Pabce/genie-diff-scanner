@@ -12,8 +12,8 @@ import jax
 jax.config.update("jax_enable_x64", True)
 import numpy as np
 
-from diff_xsec.fit import levenberg_marquardt
-from diff_xsec.observables import lepton
+from genie_diff_scanner.fit import levenberg_marquardt
+from genie_diff_scanner.observables import lepton
 
 # 1. Data: d2sigma/dOmega dE' in nb/(sr GeV) and its random error
 path = Path(__file__).parent / "data" / "c12_inclusive_electron.csv"

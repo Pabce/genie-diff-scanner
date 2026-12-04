@@ -6,11 +6,11 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.assets.grv98 import load, diagonal_crossings
-from diff_xsec.models import res_em,dis_em
-from diff_xsec.models.inelastic_parameters import BINDINGS,get,replace
-from diff_xsec.observables.inelastic_w import Parameters,integral
-from diff_xsec.numerics.moving_boundary import gauss_legendre
+from genie_diff_scanner.assets.grv98 import load, diagonal_crossings
+from genie_diff_scanner.models import res_em,dis_em
+from genie_diff_scanner.models.inelastic_parameters import BINDINGS,get,replace
+from genie_diff_scanner.observables.inelastic_w import Parameters,integral
+from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
 ROOT=Path(__file__).resolve().parents[1]
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
@@ -182,7 +182,7 @@ def main():
     # differentiation with finite differences of independently re-evaluated
     # integrals, at a smooth PDF floor and with value/gradient refinement.
     from jax.flatten_util import ravel_pytree
-    from diff_xsec.observables.inelastic_w import checked_integral
+    from genie_diff_scanner.observables.inelastic_w import checked_integral
     pg=replace(p,'PDF-Q2min',.9)
     print('Checking all explicit integral inputs and quadrature refinement',flush=True)
     checked=jax.jit(checked_integral)(grid,pg,e,q,False,lo,hi,gauss_legendre(32),gauss_legendre(64),gauss_legendre(128),gauss_legendre(256))

@@ -5,11 +5,11 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 
-from diff_xsec.core.contracts import Status
-from diff_xsec.models import nuclear_nieves_history as history
-from diff_xsec.models import nuclear_nieves_total as total, nuclear_qel_com as com
-from diff_xsec.models import nuclear_general, nuclear_measure
-from diff_xsec.models import nuclear_spectral1d as sf1d, nuclear_spectral1d_sampler as sampler
+from genie_diff_scanner.core.contracts import Status
+from genie_diff_scanner.models import nuclear_nieves_history as history
+from genie_diff_scanner.models import nuclear_nieves_total as total, nuclear_qel_com as com
+from genie_diff_scanner.models import nuclear_general, nuclear_measure
+from genie_diff_scanner.models import nuclear_spectral1d as sf1d, nuclear_spectral1d_sampler as sampler
 from test_nuclear_spectral1d import synthetic
 
 
@@ -59,8 +59,8 @@ def test_finite_owner_uses_stale_state_at_new_vertices_and_resets_only_momentum(
 
 
 def test_sf2d_history_distinguishes_rejection_exhaustion_from_native_target_reset(monkeypatch):
-    from diff_xsec.models import nuclear_spectral
-    from diff_xsec.models import nuclear_sampler_history as stages
+    from genie_diff_scanner.models import nuclear_spectral
+    from genie_diff_scanner.models import nuclear_sampler_history as stages
 
     target=nuclear_general.Target(12,6,True)
     initial=com.State(jnp.zeros(3),.03,11.17,10.24,11.19,0.,0.,0.)
@@ -105,7 +105,7 @@ def test_sf2d_history_distinguishes_rejection_exhaustion_from_native_target_rese
 
 
 def test_nieves_missing_spectral_target_rebuilds_only_the_zero_reset_state(monkeypatch):
-    from diff_xsec.models import nuclear_map
+    from genie_diff_scanner.models import nuclear_map
 
     target=nuclear_general.Target(40,18,True)
     spec=com.Spec(target,14,'UseNuclearModel',False)

@@ -11,14 +11,14 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.observables import c12,inelastic_c12 as fold
-from diff_xsec.observables.sparse_c12 import SparseFold
-from diff_xsec.observables.shared_c12 import SharedParameters
-from diff_xsec.inference.fit_spec import FitSpec
-from diff_xsec.inference.native_kno import NativeKNOConstraints
-from diff_xsec.inference.smooth_branches import SmoothBranches
-from diff_xsec.inference import lbfgs,gauss_newton,trust_region
-from diff_xsec.numerics.refinement import objective_difference
+from genie_diff_scanner.observables import c12,inelastic_c12 as fold
+from genie_diff_scanner.observables.sparse_c12 import SparseFold
+from genie_diff_scanner.observables.shared_c12 import SharedParameters
+from genie_diff_scanner.inference.fit_spec import FitSpec
+from genie_diff_scanner.inference.native_kno import NativeKNOConstraints
+from genie_diff_scanner.inference.smooth_branches import SmoothBranches
+from genie_diff_scanner.inference import lbfgs,gauss_newton,trust_region
+from genie_diff_scanner.numerics.refinement import objective_difference
 from benchmark_xml_fit import digest,save
 from validation_progress import progress
 from fit_quality import report as quality_report
@@ -78,38 +78,38 @@ class Evaluator:
         fold_options=fold_options or {}
         self.folds={name:[SparseFold(model,bound,fold.rules(*r),chunk=16384,component=comp,shared_factory=self.shared_factory,join_stride=join_strides[name],**fold_options) for comp,r in zip(('res','dis'),rs)] for name,rs in rules.items()}
         if batch_size>1:
-            from diff_xsec.observables.batched_c12 import BatchedFold
+            from genie_diff_scanner.observables.batched_c12 import BatchedFold
             self.folds={name:[BatchedFold(f,batch_size) for f in fs] for name,fs in self.folds.items()}
         if res_w_rules:
             if res_preparation:raise ValueError('Choose direct W-outer or prepared RES')
-            from diff_xsec.observables.res_w_c12 import RESWFold,Rules
+            from genie_diff_scanner.observables.res_w_c12 import RESWFold,Rules
             for level,rule in res_w_rules.items():
                 self.folds[level][0]=RESWFold(model,bound,Rules(**rule),shared_factory=self.shared_factory)
         self.prepared_res={}
         self.adaptive_dis={}
         if res_preparation is not None:
             check_res_manifest(res_preparation,self.points)
-            from diff_xsec.observables.res_cumulative import load,CumulativeFold
-            from diff_xsec.observables.qualified_res import QualifiedRES
-            from diff_xsec.observables.adaptive_c12 import AdaptiveFold,LocalRule
+            from genie_diff_scanner.observables.res_cumulative import load,CumulativeFold
+            from genie_diff_scanner.observables.qualified_res import QualifiedRES
+            from genie_diff_scanner.observables.adaptive_c12 import AdaptiveFold,LocalRule
             fallback=AdaptiveFold.build(model,bound,'res',rules=[LocalRule(2,20,4),LocalRule(3,28,6),LocalRule(4,40,8)],normalization=normalization,shared_factory=self.shared_factory)
             for i,point in enumerate(self.points):
                 plans=[CumulativeFold(bound,load(Path(res_preparation)/level/f'point-{i:03d}'),normalization=normalization) for level in ('lower','upper')]
                 self.prepared_res[i]=QualifiedRES(*plans,2*np.pi*data['error_random_nb_sr_GeV'][i],fallback=fallback)
                 if (i+1)%25==0:print(f'Loaded qualified RES primitives: {i+1}/{len(self.points)}',flush=True)
         if dis_x_rules is not None:
-            from diff_xsec.observables.dis_x_c12 import DisXFold,Rules
+            from genie_diff_scanner.observables.dis_x_c12 import DisXFold,Rules
             for level,rule in dis_x_rules.items():
                 settings=dict(rule);implementation=settings.pop('implementation','staged')
                 if implementation=='fused':
-                    from diff_xsec.observables.dis_x_fused import FusedDisXFold,Rules as FusedRules
+                    from genie_diff_scanner.observables.dis_x_fused import FusedDisXFold,Rules as FusedRules
                     self.folds[level][1]=FusedDisXFold(model,bound,FusedRules(**settings),shared_factory=self.shared_factory)
                 elif implementation=='staged':
                     self.folds[level][1]=DisXFold(model,bound,Rules(**settings),shared_factory=self.shared_factory)
                 else:raise ValueError('Unknown x-outer DIS implementation: '+implementation)
         if adaptive_dis:
             if dis_x_rules:raise ValueError('Choose adaptive direct DIS or experimental x-ordered DIS')
-            from diff_xsec.observables.adaptive_c12 import AdaptiveFold,AdaptiveComponent
+            from genie_diff_scanner.observables.adaptive_c12 import AdaptiveFold,AdaptiveComponent
             adaptive=AdaptiveFold.build(model,bound,'dis',normalization=normalization,shared_factory=self.shared_factory,**fold_options)
             self.adaptive_dis={i:AdaptiveComponent(adaptive,2*np.pi*data['error_random_nb_sr_GeV'][i]) for i in range(len(data))}
         def tensors(z):
@@ -348,7 +348,7 @@ def main():
             state=trust_region.State.from_dict(checkpoint['assessment']['state'])
     profiler=None;profile_jac=None;profile_receipt=None
     if a.profile_normalizations:
-        from diff_xsec.inference.profiled_c12 import ProfiledEvaluator
+        from genie_diff_scanner.inference.profiled_c12 import ProfiledEvaluator
         profiler=ProfiledEvaluator(evaluator)
     def record(step,seconds,trials,alpha,**extra):
         check=constraints.check(z)

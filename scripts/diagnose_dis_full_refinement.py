@@ -5,10 +5,10 @@ from pathlib import Path
 import jax
 jax.config.update('jax_enable_x64',True)
 import numpy as np
-from diff_xsec.assets.grv98 import load,prepare
-from diff_xsec.core import Current,Target
-from diff_xsec.models import dis_native_total_integrals as di
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.assets.grv98 import load,prepare
+from genie_diff_scanner.core import Current,Target
+from genie_diff_scanner.models import dis_native_total_integrals as di
+from genie_diff_scanner.inventory.native import atomic_json
 from validate_dis_general import ROOT,GENIE,parameters,options
 from direct_native_campaign import sha,digest
 
@@ -22,7 +22,7 @@ def main():
  receipt=candidates[0];r=json.loads(receipt.read_text());payload=receipt.with_suffix('.json.gz');assert sha(payload)==r['output_sha256'];raw=json.loads(gzip.decompress(payload.read_bytes()))
  p=parameters(raw[0],'QPM');opts=dict(target=Target(1000060120,12,6),hit_pdg=2212,probe_pdg=14,current=Current.CC,mass=.938272081,nucleon_mass=.938272081,lepton_mass=raw[1]['lepton_mass'],**options(raw[0],'QPM'));opts['phase_space']=opts['phase_space']._replace(em_q2_min=raw[1]['em_q2_min'])
  grid=prepare(load(GENIE/'data/evgen/pdfs/GRV98lo_patched.LHgrid'))
- paths=[Path(__file__)]+[ROOT/'src/diff_xsec/models'/n for n in ('dis_native_total_integrals.py','dis_native_total.py','dis_integrals.py','dis_general.py','charm_dis.py','dis_structure.py','inelastic_phase_space.py')]
+ paths=[Path(__file__)]+[ROOT/'src/genie_diff_scanner/models'/n for n in ('dis_native_total_integrals.py','dis_native_total.py','dis_integrals.py','dis_general.py','charm_dis.py','dis_structure.py','inelastic_phase_space.py')]
  identity=dict(sources={str(f.relative_to(ROOT)):sha(f) for f in paths},source_receipt=sha(receipt),parameters=p,options=repr(opts));ih=digest(identity)
  ip=out/'identity.json'
  if ip.exists():assert json.loads(ip.read_text())==identity

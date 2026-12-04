@@ -7,10 +7,10 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 from direct_native_campaign import DirectCampaign,sha
-from diff_xsec.inventory.native import atomic_json
-from diff_xsec.assets.grv98 import load,prepare
-from diff_xsec.core import Target,Current
-from diff_xsec.models import dis_general as dg,charm_dis as cd,dis_structure as ds,inelastic_phase_space as ps
+from genie_diff_scanner.inventory.native import atomic_json
+from genie_diff_scanner.assets.grv98 import load,prepare
+from genie_diff_scanner.core import Target,Current
+from genie_diff_scanner.models import dis_general as dg,charm_dis as cd,dis_structure as ds,inelastic_phase_space as ps
 from validate_dis_structure import source_files as structure_sources
 ROOT=Path(__file__).resolve().parents[1];GENIE=Path(os.environ.get('GENIE','/Users/pbarham/opt/genie-dev'))
 
@@ -106,7 +106,7 @@ def main():
         np.testing.assert_allclose(actual,expected,rtol=5e-10,atol=1e-28)
         item=dict(model=model,points=len(rows),maximum_scaled_error=float(np.max(abs(actual-expected)/np.maximum(abs(expected),1e-25))),phase_max_absolute_error=phase_error)
         summaries.append(item);atomic_json(out/'progress.json',summaries);print(json.dumps(item),flush=True)
-    sources=[Path(__file__),ROOT/'src/diff_xsec/models/dis_general.py',ROOT/'src/diff_xsec/models/charm_dis.py',ROOT/'src/diff_xsec/models/inelastic_phase_space.py',ROOT/'src/diff_xsec/models/dis_structure.py']
+    sources=[Path(__file__),ROOT/'src/genie_diff_scanner/models/dis_general.py',ROOT/'src/genie_diff_scanner/models/charm_dis.py',ROOT/'src/genie_diff_scanner/models/inelastic_phase_space.py',ROOT/'src/genie_diff_scanner/models/dis_structure.py']
     atomic_json(out/'summary.json',dict(passed=True,profiles=summaries,native_identity=native.identity_hash,production_identity={str(p.relative_to(ROOT)):sha(p) for p in sources},scope='Initial differential/support pilot only; XML derivatives, full domain matrix and integrals pending'))
     print('Native DIS/charm pilot complete',flush=True)
 

@@ -7,7 +7,7 @@ from validate_coherent_ar_dependencies import Slot
 from validate_res_linear import ROOT,parameters,constants,check_overrides
 from validate_res_linear_integrals import campaign
 from qualify_res_linear import manifest,unpack,mesh_signature
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 
 
 def main():
@@ -28,7 +28,7 @@ def main():
         jax.config.update('jax_enable_x64',True)
         import jax.numpy as jnp
         import numpy as np
-        from diff_xsec.models import res_linear_integrals as model,res_linear as composition,res_weak as rs
+        from genie_diff_scanner.models import res_linear_integrals as model,res_linear as composition,res_weak as rs
         native=campaign(out)
     common={'parent:Normalise':1,'parent:LinearCoefficients-0':.7,'parent:LinearCoefficients-1':1.3,'rs:Wcut':1.60,'brs:Wcut':1.65,
             'integrator:gsl-max-eval':identity['native_cap'],'integrator:gsl-relative-tolerance':identity['native_relative_tolerance']}

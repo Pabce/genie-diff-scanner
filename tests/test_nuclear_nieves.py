@@ -4,8 +4,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import nuclear_nieves as n, nuclear_qel_com as c, nuclear_general as g, free_weak as w
-from diff_xsec.core.contracts import Status
+from genie_diff_scanner.models import nuclear_nieves as n, nuclear_qel_com as c, nuclear_general as g, free_weak as w
+from genie_diff_scanner.core.contracts import Status
 
 
 def inputs(probe=14,mode='UseNuclearModel'):

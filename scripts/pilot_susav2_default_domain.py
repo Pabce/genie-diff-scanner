@@ -3,7 +3,7 @@
 from pathlib import Path
 import argparse,gzip,json,time,signal
 from susav2_default_domain_common import ROOT,GENIE,BASE,read,sha,verify,slot,source_identity,function
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 
 def fixtures(out):
     old=ROOT/'audit/full-port-execution-2026-10-31/qel-susav2-general/point-pilot-v2'

@@ -8,13 +8,13 @@ import jax
 import numpy as np
 import pytest
 
-from diff_xsec.core.compiled import compile_model
-from diff_xsec.core.coherent_rs import (
+from genie_diff_scanner.core.compiled import compile_model
+from genie_diff_scanner.core.coherent_rs import (
     ASSET_SHA256, CONSTANTS, POINT_OBSERVABLE, TOTAL_OBSERVABLE, CoherentRSNumerics,
 )
-from diff_xsec.core.composition import compile_sum
-from diff_xsec.core.contracts import Current, Interaction, Status, Target
-from diff_xsec.models.coherent_rs import PARAMETER_KEYS
+from genie_diff_scanner.core.composition import compile_sum
+from genie_diff_scanner.core.contracts import Current, Interaction, Status, Target
+from genie_diff_scanner.models.coherent_rs import PARAMETER_KEYS
 
 jax.config.update('jax_enable_x64', True)
 ROOT = Path(__file__).resolve().parents[1]

@@ -7,9 +7,9 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import numpy as np
 import pytest
-from diff_xsec.core import Current,Interaction,Target,Status,compile_model
-from diff_xsec.core.bardin import POINT,BIN,RANGE,BardinNumerics
-from diff_xsec.core.composition import compile_sum
+from genie_diff_scanner.core import Current,Interaction,Target,Status,compile_model
+from genie_diff_scanner.core.bardin import POINT,BIN,RANGE,BardinNumerics
+from genie_diff_scanner.core.composition import compile_sum
 ROOT=Path(__file__).resolve().parents[1]
 
 def model(obs=POINT,label='native_qk31',target=1000010010,**kw):
@@ -83,8 +83,8 @@ def test_target_scaling_and_explicit_literal_total_rejection():
  with pytest.raises(NotImplementedError):model(label='native_qk31-free-electron')
 
 def test_manifest_identity_immutability_and_structure():
- from diff_xsec.core.contracts import load_model_manifest
- from diff_xsec.core.bardin import digest
+ from genie_diff_scanner.core.contracts import load_model_manifest
+ from genie_diff_scanner.core.bardin import digest
  m,s=model();x=[interior(s)];before=np.array(m.evaluate({},x).total)
  frozen=load_model_manifest(ROOT/'config/compiled-bardin-native_qk31.json');assert digest(s)==digest(frozen)
  compiled=compile_model(frozen,interaction=m.interaction,observable=POINT)

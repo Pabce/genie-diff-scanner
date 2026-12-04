@@ -2,10 +2,10 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import pytest
-from diff_xsec.models import qel_crpa_hybrid as m
-from diff_xsec.models.nuclear_general import Target
-from diff_xsec.assets.tensors import Tensor
-from diff_xsec.core.contracts import Status
+from genie_diff_scanner.models import qel_crpa_hybrid as m
+from genie_diff_scanner.models.nuclear_general import Target
+from genie_diff_scanner.assets.tensors import Tensor
+from genie_diff_scanner.core.contracts import Status
 
 
 def tensor(value):return Tensor(jnp.array([0.,2.]),jnp.array([0.,2.]),jnp.full((2,2,5),float(value)))
@@ -74,8 +74,8 @@ def test_negative_blend_width_is_live_zero_width_explicitly_unsupported(monkeypa
 
 
 def test_compiled_microscopic_shared_proton_cell_is_inactive(monkeypatch):
-    from diff_xsec.core import Current, Interaction, Target as CoreTarget, compile_model
-    from diff_xsec.core import microscopic_qe
+    from genie_diff_scanner.core import Current, Interaction, Target as CoreTarget, compile_model
+    from genie_diff_scanner.core import microscopic_qe
 
     ion, reference = 1000080170, 1000080160
     profile = m.Profile(Target(17,8),14,2112,'CRPA',kf_target_pdg=reference,

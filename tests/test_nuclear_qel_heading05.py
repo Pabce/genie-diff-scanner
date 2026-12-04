@@ -6,21 +6,21 @@ import jax.numpy as jnp
 import numpy as np
 import pytest
 
-from diff_xsec.core.contracts import Prediction, Status
-from diff_xsec.models import free_weak as weak
-from diff_xsec.models import nuclear_general as n
-from diff_xsec.models import nuclear_local_mb as mb
-from diff_xsec.models import nuclear_qel_bba07 as bba
-from diff_xsec.models import nuclear_qel_com as com
-from diff_xsec.models import nuclear_qel_high_energy as high
-from diff_xsec.models import nuclear_qel_invariants as angular
-from diff_xsec.models import nuclear_qel_local as local
-from diff_xsec.models import nuclear_qel_radial as fold
-from diff_xsec.models import nuclear_qel_radial_boundary as boundary
-from diff_xsec.models import nuclear_qel_total as total
-from diff_xsec.models import nuclear_qel_total_operators as operators
-from diff_xsec.models.nuclear_qel_boundaries import Boundary
-from diff_xsec.models import nuclear_radial as radial
+from genie_diff_scanner.core.contracts import Prediction, Status
+from genie_diff_scanner.models import free_weak as weak
+from genie_diff_scanner.models import nuclear_general as n
+from genie_diff_scanner.models import nuclear_local_mb as mb
+from genie_diff_scanner.models import nuclear_qel_bba07 as bba
+from genie_diff_scanner.models import nuclear_qel_com as com
+from genie_diff_scanner.models import nuclear_qel_high_energy as high
+from genie_diff_scanner.models import nuclear_qel_invariants as angular
+from genie_diff_scanner.models import nuclear_qel_local as local
+from genie_diff_scanner.models import nuclear_qel_radial as fold
+from genie_diff_scanner.models import nuclear_qel_radial_boundary as boundary
+from genie_diff_scanner.models import nuclear_qel_total as total
+from genie_diff_scanner.models import nuclear_qel_total_operators as operators
+from genie_diff_scanner.models.nuclear_qel_boundaries import Boundary
+from genie_diff_scanner.models import nuclear_radial as radial
 
 jax.config.update('jax_enable_x64', True)
 

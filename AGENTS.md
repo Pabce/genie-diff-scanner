@@ -1,4 +1,4 @@
-# Working on diff-xsec
+# Working on genie-diff-scanner
 
 Read README.md, docs/dev/PROJECT_CONTEXT.md, docs/dev/G21_DEPENDENCY_AUDIT.md and
 docs/dev/IMPLEMENTATION_PLAN.md before implementing physics. Keep those and
@@ -98,9 +98,9 @@ section wins where older documents disagree.
 - The repository is read by outside collaborators. README.md, docs/*.md and
   examples/README.md are the user documentation: keep them current with the
   code, short and free of dated status notes. Design notes, port reports and
-  dated logs go in docs/dev/. The public entry points are `diff_xsec.tunes`,
-  `diff_xsec.observables.lepton`/`neutrino`, `diff_xsec.fit` and
-  `diff-xsec-scan`, whose options follow genie-xsec-scan's `xsec_scan`.
+  dated logs go in docs/dev/. The public entry points are `genie_diff_scanner.tunes`,
+  `genie_diff_scanner.observables.lepton`/`neutrino`, `genie_diff_scanner.fit` and
+  `genie-diff-scan`, whose options follow genie-xsec-scan's `xsec_scan`.
 - Keep validation output small: one summary file per check, committed under
   validation/. Scratch output goes in out/, which is ignored. Do not add to
   audit/: since 2026-12-03 it is a separate git repository checked out at

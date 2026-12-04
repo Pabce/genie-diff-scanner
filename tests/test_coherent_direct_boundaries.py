@@ -4,7 +4,7 @@ from dataclasses import replace
 import numpy as np
 import pytest
 
-from diff_xsec.core.diffractive import CAP, ICAP, EM_FLOOR, DiffractiveNumerics, compile_diffractive
+from genie_diff_scanner.core.diffractive import CAP, ICAP, EM_FLOOR, DiffractiveNumerics, compile_diffractive
 from test_coherent_diffractive_heading14 import H1, Current, Interaction, Status, load, parameters
 
 

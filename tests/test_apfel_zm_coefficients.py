@@ -2,7 +2,7 @@ import jax
 jax.config.update('jax_enable_x64', True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import apfel_zm_coefficients as c
+from genie_diff_scanner.models import apfel_zm_coefficients as c
 
 
 def test_distribution_relations_and_local_boundary_derivative():

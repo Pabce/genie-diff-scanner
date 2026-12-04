@@ -6,7 +6,7 @@ from dataclasses import asdict
 import jax
 import numpy as np
 from run_all_xml_fit import load_assets,ROOT
-from diff_xsec.observables import c12,res_cumulative as res
+from genie_diff_scanner.observables import c12,res_cumulative as res
 from benchmark_xml_fit import digest,save
 from validation_progress import progress
 

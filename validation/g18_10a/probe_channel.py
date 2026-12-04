@@ -17,7 +17,7 @@ jax.config.update("jax_enable_x64", True)
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "validation" / "g18_10a"))
 from assemble_census import CHANNELS  # noqa: E402
-from diff_xsec.tunes import build_channel, resolve_tune  # noqa: E402
+from genie_diff_scanner.tunes import build_channel, resolve_tune  # noqa: E402
 
 LABEL = {"COH-CC-PION": "COH-CC", "COH-NC-PION": "COH-NC"}
 

@@ -7,10 +7,10 @@ import jax.numpy as jnp
 import numpy as np
 import pytest
 
-from diff_xsec.core.compiled import Numerics
-from diff_xsec.core.contracts import Current, Interaction, Measure, Parameter, Status, Target
-from diff_xsec.core.prediction_adapter import compile_prediction, scalar_prediction
-from diff_xsec.core.nieves_local_coulomb_operators import (
+from genie_diff_scanner.core.compiled import Numerics
+from genie_diff_scanner.core.contracts import Current, Interaction, Measure, Parameter, Status, Target
+from genie_diff_scanner.core.prediction_adapter import compile_prediction, scalar_prediction
+from genie_diff_scanner.core.nieves_local_coulomb_operators import (
     CoulombCorrectionPiece, with_local_coulomb_correction,
 )
 

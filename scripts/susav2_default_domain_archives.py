@@ -2,7 +2,7 @@
 from pathlib import Path
 import gzip,hashlib
 from susav2_default_domain_common import BASE,read,sha
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 
 INDEX=BASE/'observed-node-archives.json'
 

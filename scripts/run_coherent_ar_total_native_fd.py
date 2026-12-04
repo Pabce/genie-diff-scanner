@@ -7,7 +7,7 @@ per call. Group keys never span the perturbed incident energies.
 from pathlib import Path
 import argparse,json,subprocess,sys
 from direct_native_campaign import sha
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 ROOT=Path(__file__).resolve().parents[1];BASE=ROOT/'audit/full-port-execution-2026-10-31/coherent-ar/full-total-continuation-v1'
 read=lambda p:json.loads(Path(p).read_text())
 def main():

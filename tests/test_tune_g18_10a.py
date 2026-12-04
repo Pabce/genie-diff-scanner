@@ -16,8 +16,8 @@ import pytest
 
 jax.config.update("jax_enable_x64", True)
 
-from diff_xsec.tunes import build_tune  # noqa: E402
-from diff_xsec.tunes.resolve import DEFAULT_CONFIG_ROOT  # noqa: E402
+from genie_diff_scanner.tunes import build_tune  # noqa: E402
+from genie_diff_scanner.tunes.resolve import DEFAULT_CONFIG_ROOT  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 REFERENCE = ROOT / "out/tune-census/g18_10a/spline_nuclei.json"

@@ -1,15 +1,15 @@
 """Common native-density routes and the live KNO cached point contract."""
 import json
 from pathlib import Path
-from diff_xsec.genie_paths import genie_data_root
+from genie_diff_scanner.genie_paths import genie_data_root
 
 import jax
 import numpy as np
 import pytest
 
-from diff_xsec.core import Current, Interaction, Status, Target, compile_model, load_model_manifest
-from diff_xsec.models import free_weak
-from diff_xsec.models.qel_crpa_hybrid import CONFIGS
+from genie_diff_scanner.core import Current, Interaction, Status, Target, compile_model, load_model_manifest
+from genie_diff_scanner.models import free_weak
+from genie_diff_scanner.models.qel_crpa_hybrid import CONFIGS
 
 
 ROOT = Path(__file__).resolve().parents[1]

@@ -24,9 +24,9 @@ jax.config.update('jax_enable_x64', True)
 import jax.numpy as jnp
 import numpy as np
 from jax.flatten_util import ravel_pytree
-from diff_xsec.models import mec_general as m
-from diff_xsec.models.nuclear_general import load_fermi_table
-from diff_xsec.inventory.native import atomic_json, validate_native_environment, verify_nominal_xml_precedence
+from genie_diff_scanner.models import mec_general as m
+from genie_diff_scanner.models.nuclear_general import load_fermi_table
+from genie_diff_scanner.inventory.native import atomic_json, validate_native_environment, verify_nominal_xml_precedence
 
 ROOT=Path(__file__).resolve().parents[1]
 GENIE=Path('/Users/pbarham/opt/genie-dev')
@@ -246,7 +246,7 @@ def derivatives(campaign,fixtures,assets):
 
 
 def projections(campaign,fixtures,assets):
-    from diff_xsec.numerics.moving_boundary import gauss_legendre
+    from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
     records=[]
     for probe in (11,14):
         f=next(f for f in fixtures if f['native']['target']==1000180400 and f['native']['probe']==probe)
@@ -303,7 +303,7 @@ def projections(campaign,fixtures,assets):
 
 
 def control_shapes(campaign,fixtures,assets):
-    from diff_xsec.models.mec_controls import mec_scale
+    from genie_diff_scanner.models.mec_controls import mec_scale
     base=next(f for f in fixtures if f['native']['target']==1000180400 and f['native']['probe']==11)
     row=base['native'];records=[]
     for size in (2,3,4,16):
@@ -349,7 +349,7 @@ def main():
             try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB);break
             except BlockingIOError:print('MEC waiting for shared compute lock',flush=True);time.sleep(10)
         start=time.monotonic();campaign=Campaign(args.out)
-        scientific=[ROOT/p for p in ['src/diff_xsec/models/mec_general.py','src/diff_xsec/models/mec_controls.py','src/diff_xsec/models/tensor_weak.py','src/diff_xsec/numerics/cubic.py','src/diff_xsec/assets/tensors.py','src/diff_xsec/models/nuclear_general.py','src/diff_xsec/core/contracts.py','scripts/validate_mec_general.py','reference/mec_general.cxx']]
+        scientific=[ROOT/p for p in ['src/genie_diff_scanner/models/mec_general.py','src/genie_diff_scanner/models/mec_controls.py','src/genie_diff_scanner/models/tensor_weak.py','src/genie_diff_scanner/numerics/cubic.py','src/genie_diff_scanner/assets/tensors.py','src/genie_diff_scanner/models/nuclear_general.py','src/genie_diff_scanner/core/contracts.py','scripts/validate_mec_general.py','reference/mec_general.cxx']]
         source_before={str(p):sha(p) for p in scientific}
         fixtures,assets=baseline(campaign)
         columns=derivatives(campaign,fixtures,assets) if args.derivatives else ()

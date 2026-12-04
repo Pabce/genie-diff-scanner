@@ -4,7 +4,7 @@ This bookkeeping does not promote the conditional branch or any derivative.
 Availability-changing ordinary provider coordinates retain their exclusions.
 """
 import jax.numpy as jnp
-from diff_xsec.models import maid_fallback as m,maid_xsec,res_rs_em,res_weak
+from genie_diff_scanner.models import maid_fallback as m,maid_xsec,res_rs_em,res_weak
 from maid_density_profile import manifest as parent_manifest,resolved as parent_resolved
 
 

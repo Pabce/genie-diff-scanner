@@ -7,12 +7,12 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.assets.tensors import Tensor
-from diff_xsec.core.compiled import Numerics
-from diff_xsec.core.contracts import Current,Interaction,Target,Measure,Prediction,Status,complete_total
-from diff_xsec.core.mec import (compile_susav2_mec,EM_HASH,DIAGNOSTIC_WEAK_HASH,
+from genie_diff_scanner.assets.tensors import Tensor
+from genie_diff_scanner.core.compiled import Numerics
+from genie_diff_scanner.core.contracts import Current,Interaction,Target,Measure,Prediction,Status,complete_total
+from genie_diff_scanner.core.mec import (compile_susav2_mec,EM_HASH,DIAGNOSTIC_WEAK_HASH,
     ORIGINAL_WEAK_HASH,WEAK_DIAGNOSTIC,POINT_OBSERVABLE,BIN_OBSERVABLE)
-from diff_xsec.models import mec_general as child
+from genie_diff_scanner.models import mec_general as child
 
 
 def declaration(target=1000060120,probe=11,shifter=None):

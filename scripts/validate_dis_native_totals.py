@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 from validate_dis_general import ROOT,GENIE,source_files
 from direct_native_campaign import DirectCampaign,sha
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 
 
 def main():

@@ -1,12 +1,12 @@
-"""Smooth intervals of Wcut for a fit (diff_xsec.inference.wcut_intervals): the list of Wcut values where GENIE's
+"""Smooth intervals of Wcut for a fit (genie_diff_scanner.inference.wcut_intervals): the list of Wcut values where GENIE's
 cached low-W spline makes the prediction step, the projection of a step into the current interval, and the points
 of the neighbouring interval a driver evaluates when it is stopped at an end. No physics is evaluated."""
 import numpy as np
 import pytest
 
-from diff_xsec.inference.fit_spec import FitSpec
-from diff_xsec.inference.wcut_intervals import WcutIntervals
-from diff_xsec.observables import c12
+from genie_diff_scanner.inference.fit_spec import FitSpec
+from genie_diff_scanner.inference.wcut_intervals import WcutIntervals
+from genie_diff_scanner.observables import c12
 
 SCALE = 0.17
 

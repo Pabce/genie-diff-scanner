@@ -5,9 +5,9 @@ from pathlib import Path
 import jax
 jax.config.update('jax_enable_x64',True)
 import numpy as np
-from diff_xsec.models import nuclear_smith_moniz as sm
-from diff_xsec.models.nuclear_general import Target,load_fermi_table
-from diff_xsec.models import nuclear_smith_moniz_projection as projection
+from genie_diff_scanner.models import nuclear_smith_moniz as sm
+from genie_diff_scanner.models.nuclear_general import Target,load_fermi_table
+from genie_diff_scanner.models import nuclear_smith_moniz_projection as projection
 from validate_nuclear_histogram_quadrature import slot,save
 ROOT=Path(__file__).resolve().parents[1];GENIE=Path('/Users/pbarham/opt/genie-dev');AUDIT=ROOT/'audit/full-port-execution-2026-10-31'
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
@@ -48,7 +48,7 @@ def main():
  verify_xml_namespace(GENIE/'config',external)
  cases=[[12,6,probe,8.,.5,.3,.13,2] for probe in (12,-12,14,-14,16,-16)]
  cases += [[12,6,14,.8,.1,.08,.1,2],[12,6,14,8.,.5,.3,.4,2]]
- sources=[ROOT/'src/diff_xsec/models/nuclear_smith_moniz_projection.py',ROOT/'src/diff_xsec/numerics/moving_boundary.py',Path(__file__),build_path,ROOT/'src/diff_xsec/models/nuclear_smith_moniz.py',ROOT/'src/diff_xsec/models/free_weak.py',ROOT/'src/diff_xsec/models/elastic_form_factors.py',ROOT/'src/diff_xsec/models/nuclear_general.py',ROOT/'src/diff_xsec/core/contracts.py',ROOT/'uv.lock']
+ sources=[ROOT/'src/genie_diff_scanner/models/nuclear_smith_moniz_projection.py',ROOT/'src/genie_diff_scanner/numerics/moving_boundary.py',Path(__file__),build_path,ROOT/'src/genie_diff_scanner/models/nuclear_smith_moniz.py',ROOT/'src/genie_diff_scanner/models/free_weak.py',ROOT/'src/genie_diff_scanner/models/elastic_form_factors.py',ROOT/'src/genie_diff_scanner/models/nuclear_general.py',ROOT/'src/genie_diff_scanner/core/contracts.py',ROOT/'uv.lock']
  profiles=[('nominal',{}),('scale',{'QEL-CC-XSecScale':1.17}),('vud',{'CKM-Vud':.95})]
  identity={'files':{str(p):sha(p) for p in sources},'external':external,'cases':cases,'profiles':profiles,'jax':jax.__version__,'build':build,'gate':2e-11,
   'scope':'Initial C12 Smith-Moniz96-node momentum projection BBA07/Dipole, explicit table-mode utility with offset.025, eight points; no integrated/nuclear-utility/XML derivative acceptance'}

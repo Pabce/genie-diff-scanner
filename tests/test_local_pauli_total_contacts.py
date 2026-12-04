@@ -2,7 +2,7 @@
 import jax
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models.elastic_outgoing import ground_remnant_pauli_total_momentum_joins as contacts
+from genie_diff_scanner.models.elastic_outgoing import ground_remnant_pauli_total_momentum_joins as contacts
 jax.config.update('jax_enable_x64',True)
 
 
@@ -35,7 +35,7 @@ def test_live_fermi_contact_forward_reverse_and_two_steps():
 
 def test_on_shell_pauli_faces_and_linear_backward_limit():
     from scipy.optimize import brentq
-    from diff_xsec.models.elastic_outgoing import on_shell_pauli_total_momentum_joins
+    from genie_diff_scanner.models.elastic_outgoing import on_shell_pauli_total_momentum_joins
 
     mi=mf=.939565413
     kf=.21
@@ -57,8 +57,8 @@ def test_on_shell_pauli_faces_and_linear_backward_limit():
 
 def test_constant_removal_replacement_uses_the_resolved_target_source():
     from types import SimpleNamespace
-    from diff_xsec.models import nuclear_elastic_fold as fold, nuclear_general as nuclear
-    from diff_xsec.models import nuclear_map as mapping
+    from genie_diff_scanner.models import nuclear_elastic_fold as fold, nuclear_general as nuclear
+    from genie_diff_scanner.models import nuclear_map as mapping
 
     registry = {
         'FermiMomentumTable': 'SuSA',
@@ -87,8 +87,8 @@ def test_constant_removal_replacement_uses_the_resolved_target_source():
 
 
 def test_massless_local_pauli_totals_reach_each_binding_response():
-    from diff_xsec.models import nuclear_elastic, nuclear_elastic_fold as fold
-    from diff_xsec.models import nuclear_general as nuclear, nuclear_map as mapping
+    from genie_diff_scanner.models import nuclear_elastic, nuclear_elastic_fold as fold
+    from genie_diff_scanner.models import nuclear_general as nuclear, nuclear_map as mapping
 
     target = nuclear.Target(12, 6, True)
     selected = mapping.Selection(mapping.Algorithm('genie::LocalFGM', 'Default'), 'NuclearModel')
@@ -112,9 +112,9 @@ def test_massless_local_pauli_totals_reach_each_binding_response():
 
 
 def test_rounded_open_transfer_node_preserves_value_and_true_boundaries():
-    from diff_xsec.core.contracts import Status
-    from diff_xsec.models import elastic_outgoing, nuclear_elastic, nuclear_general
-    from diff_xsec.numerics.moving_boundary import gauss_legendre
+    from genie_diff_scanner.core.contracts import Status
+    from genie_diff_scanner.models import elastic_outgoing, nuclear_elastic, nuclear_general
+    from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
 
     radius, kf = 2.494922277251332, .19445584163706642
     p, hit_energy, cosine = .21271143850950347, .933050832300821, -.8873371013511092

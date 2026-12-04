@@ -28,7 +28,7 @@ import numpy as np
 
 jax.config.update("jax_enable_x64", True)
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-from diff_xsec.tunes import build_channel, resolve_tune  # noqa: E402
+from genie_diff_scanner.tunes import build_channel, resolve_tune  # noqa: E402
 
 C12, PROTON = 1000060120, 1000010010
 CASES = {  # generator: (probe, target, energies)

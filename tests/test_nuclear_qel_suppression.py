@@ -4,8 +4,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models.nuclear_qel_suppression import rqefg
-from diff_xsec.core.contracts import Status
+from genie_diff_scanner.models.nuclear_qel_suppression import rqefg
+from genie_diff_scanner.core.contracts import Status
 
 
 def test_native_branch_values_and_vectorization():

@@ -3,10 +3,10 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.numerics import genie_spline as spline
-from diff_xsec.models import photon_res as model
-from diff_xsec.models.high_energy_born import Constants
-from diff_xsec.core import Target,Status
+from genie_diff_scanner.numerics import genie_spline as spline
+from genie_diff_scanner.models import photon_res as model
+from genie_diff_scanner.models.high_energy_born import Constants
+from genie_diff_scanner.core import Target,Status
 
 C=Constants(1.16639e-5,80.385,91.1876,2.085,2.4952)
 P={'Xsec-Wmin':2.,'Q2Grid-Min':1.,'XGrid-Min':1e-9}

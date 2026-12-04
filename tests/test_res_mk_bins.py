@@ -5,7 +5,7 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.models import res_mk as mk,res_mk_bins as bins
+from genie_diff_scanner.models import res_mk as mk,res_mk_bins as bins
 
 ROOT=Path(__file__).resolve().parents[1]
 BASE=ROOT/'audit/full-port-execution-2026-10-31/weak-res'

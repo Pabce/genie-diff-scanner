@@ -2,7 +2,7 @@
 carry past a bound sit on it and the others are solved again, instead of clipping the unbounded step."""
 import numpy as np
 
-from diff_xsec.inference import gauss_newton
+from genie_diff_scanner.inference import gauss_newton
 
 
 def _problem():

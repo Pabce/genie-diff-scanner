@@ -7,15 +7,15 @@ import jax.numpy as jnp
 import numpy as np
 import pytest
 
-from diff_xsec.models import coherent_bs as inputs
-from diff_xsec.models import coherent_bs_fm_integrals as m
-from diff_xsec.models.coherent_rs import limits
-from diff_xsec.core.contracts import Status
+from genie_diff_scanner.models import coherent_bs as inputs
+from genie_diff_scanner.models import coherent_bs_fm_integrals as m
+from genie_diff_scanner.models.coherent_rs import limits
+from genie_diff_scanner.core.contracts import Status
 
 
 def fixture():
     root = Path(__file__).resolve().parents[1]
-    data = json.loads((root/'src/diff_xsec/assets/coherent_bs_pion_inputs.json').read_text())
+    data = json.loads((root/'src/genie_diff_scanner/assets/coherent_bs_pion_inputs.json').read_text())
     fit = inputs.PionNucleonFit(**{k: jnp.asarray(v, dtype=jnp.float64) for k, v in data['fit'].items()})
     table = inputs.PionNucleusTable(**{k: jnp.asarray(v, dtype=jnp.float64) for k, v in data['nucleus_table'].items()})
     c = inputs.Constants(1.16639e-5, .938272081, .9389187473, .13957018,

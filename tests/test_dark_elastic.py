@@ -2,8 +2,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import dark_elastic as model
-from diff_xsec.core import Status
+from genie_diff_scanner.models import dark_elastic as model
+from genie_diff_scanner.core import Status
 
 P=dict(zip(model.KEYS,(.2,.7,1.3,.8,.4,1.2,.9,.3,.6,1.1,1.03,.84,1.441,.1349766,.547862,2.793,-1.913,.827,-.38,-.0427)))
 OPTS=dict(hit_pdg=2212,probe_pdg=2000010000,dark_mass=.1,mediator_mass=.3,hit_mass=.938272081)

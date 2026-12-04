@@ -2,7 +2,7 @@
 
 Stage two of the tune-first programme (2026-12-01): every channel of a closed
 tune row gives its outgoing-lepton spectrum at a fixed beam energy, with
-gradients, through `diff_xsec.tunes`. Totals are stage one and stay as they
+gradients, through `genie_diff_scanner.tunes`. Totals are stage one and stay as they
 are (TUNE_STATUS.md).
 
 ## Observable

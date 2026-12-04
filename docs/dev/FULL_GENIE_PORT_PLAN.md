@@ -21,7 +21,7 @@ ordering the work does not reduce the completion scope.
 
 The initial reference is the local `genie-dev` checkout at
 `b230cbdd6b35bedcd0725cd0962a9ff57d58d695`, with relevant working-file hashes,
-resolved runtime/build features and external assets. The existing `diff-xsec`
+resolved runtime/build features and external assets. The existing `genie-diff-scanner`
 baseline is `9b2c480d899dad1e4f33f09862b412df739e2c3d`. Scope is not an unbounded
 claim about every historical or future GENIE release. Other releases get explicit
 manifest comparisons and compatibility profiles; never silently update the oracle.
@@ -224,7 +224,7 @@ physics work until the entire static catalogue is manually annotated.
 
 ## 6. Reference and validation strategy
 
-Extend the existing adapters under `diff-xsec/reference`, linked to the pinned
+Extend the existing adapters under `genie-diff-scanner/reference`, linked to the pinned
 GENIE build. The scanner is a valuable independent nuclear/EM oracle where it
 supports the requested branch; it is not assumed to support every new model.
 New inclusive projections require direct native kernel integration or a small

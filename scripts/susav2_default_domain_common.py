@@ -14,7 +14,7 @@ def sha(path):
         return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 def source_identity():
-    paths = sorted((ROOT/'src/diff_xsec').rglob('*.py'))
+    paths = sorted((ROOT/'src/genie_diff_scanner').rglob('*.py'))
     paths += [Path(__file__), ROOT/'scripts/pilot_susav2_default_domain.py']
     return {str(p):sha(p) for p in paths}
 
@@ -44,8 +44,8 @@ def slot(label):
 def load_case(fixture):
     import jax
     jax.config.update('jax_enable_x64',True)
-    from diff_xsec.models import qel_susav2_general as point
-    from diff_xsec.models.nuclear_general import Target
+    from genie_diff_scanner.models import qel_susav2_general as point
+    from genie_diff_scanner.models.nuclear_general import Target
     p=fixture['profile']
     profile=point.Profile(Target(40,18),11,p['hit_pdg'],p['table_name'],p['kf_target_pdg'],p['kf_reference_pdg'])
     asset=point.load_tensor(fixture['asset']['path'],profile,expected_sha256=fixture['asset']['sha256'],policy=fixture['asset']['policy'])
@@ -53,8 +53,8 @@ def load_case(fixture):
 
 def function(fixture,order):
     import jax.numpy as jnp
-    from diff_xsec.models import qel_tensor_totals as model
-    from diff_xsec.numerics.moving_boundary import gauss_legendre
+    from genie_diff_scanner.models import qel_tensor_totals as model
+    from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
     profile,asset=load_case(fixture); keys=fixture['keys']; rule=gauss_legendre(order)
     def fn(x):
         return model.integral(asset.tensor,profile,dict(zip(keys,x)),fixture['energy'],rule,**fixture['constants'])

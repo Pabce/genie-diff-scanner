@@ -5,8 +5,8 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 
-from diff_xsec.models import free_weak as weak,nuclear_general as nuclear
-from diff_xsec.models import nuclear_qel_com as com,nuclear_qel_forward as forward
+from genie_diff_scanner.models import free_weak as weak,nuclear_general as nuclear
+from genie_diff_scanner.models import nuclear_qel_com as com,nuclear_qel_forward as forward
 
 MI=.939565413
 MF=.938272081

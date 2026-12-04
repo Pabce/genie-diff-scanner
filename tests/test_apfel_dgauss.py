@@ -4,7 +4,7 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.numerics.apfel_dgauss import integrate
+from genie_diff_scanner.numerics.apfel_dgauss import integrate
 
 
 def test_polynomial_forward_reverse_and_empty():

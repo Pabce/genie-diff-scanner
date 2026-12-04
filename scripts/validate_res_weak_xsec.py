@@ -6,8 +6,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.inventory.native import atomic_json
-from diff_xsec.models import res_weak as rs
+from genie_diff_scanner.inventory.native import atomic_json
+from genie_diff_scanner.models import res_weak as rs
 from direct_native_campaign import DirectCampaign,sha
 ROOT=Path(__file__).resolve().parents[1];GENIE=Path(os.environ.get('GENIE','/Users/pbarham/opt/genie-dev'))
 
@@ -84,7 +84,7 @@ def qualify(native,out,parameters,c,counts,tables):
     atomic_json(out/'qualification-fixtures.json',dict(rows=rows,native=reference.tolist(),standalone=actual.tolist(),parameters=parameters,constants=c._asdict(),counts=counts,tau_tables=tables,extra=extra_checks))
     summary=dict(state='passed',profile='RS_NoPauliBlock_free_CC_NC',point_count=len(points),total_count=len(totals),flavor_threshold_count=len(extra),xml_parameter_keys=keys,xml_checks=checks,
         value_refinement_max_relative=value_refine,gradient_refinement_max_scaled=gradient_refine,max_point_relative_error=float(np.max(abs(actual[:len(points)]-reference[:len(points)])/scale[:len(points)])),max_total_relative_error=float(np.max(abs(actual[len(points):]-reference[len(points):])/scale[len(points):])),
-        source_identity={str(p.relative_to(ROOT)):sha(p) for p in (ROOT/'src/diff_xsec/models/res_weak.py',ROOT/'src/diff_xsec/models/res_weak_helicity.py',Path(__file__))},native_identity_hash=native.identity_hash,
+        source_identity={str(p.relative_to(ROOT)):sha(p) for p in (ROOT/'src/genie_diff_scanner/models/res_weak.py',ROOT/'src/genie_diff_scanner/models/res_weak_helicity.py',Path(__file__))},native_identity_hash=native.identity_hash,
         timing=dict(seconds=time.monotonic()-started,fresh_native_calls=native.calls,reused_native_calls=native.cached),full_P14_complete=False,
         caveats=['Fixed native Simpson count cells; reprepare counts outside cell, no two-sided derivative at count transition','RS tau reduction tables are explicit fixed assets','No nuclear folding, BSKLN massive CC, SPP routing or alternate form factors qualified by this receipt'])
     atomic_json(out/'summary.json',summary);print('Weak RS density/integral/XML qualification complete',flush=True)
@@ -110,7 +110,7 @@ def main():
     atomic_json(out/'pilot-values.json',dict(rows=rows,standalone=actual.tolist(),native=reference.tolist(),parameters=parameters,constants=c._asdict(),counts=counts,tau_tables=tables,meta=meta))
     np.testing.assert_allclose(actual,reference,rtol=3e-11,atol=1e-28)
     summary=dict(state='pilot_passed',profile='RS_NoPauliBlock_free_CC_NC',points=len(rows),max_relative_error=float(np.max(abs(actual-reference)/np.maximum(abs(reference),1e-28))),normalization_max_relative_error=float(np.max(abs(norm-normref)/normref)),
-        source_identity={str(p.relative_to(ROOT)):sha(p) for p in (ROOT/'src/diff_xsec/models/res_weak.py',ROOT/'src/diff_xsec/models/res_weak_helicity.py',Path(__file__))},native_identity_hash=native.identity_hash,elapsed_seconds=time.monotonic()-started,
+        source_identity={str(p.relative_to(ROOT)):sha(p) for p in (ROOT/'src/genie_diff_scanner/models/res_weak.py',ROOT/'src/genie_diff_scanner/models/res_weak_helicity.py',Path(__file__))},native_identity_hash=native.identity_hash,elapsed_seconds=time.monotonic()-started,
         gradients_qualified=False,integrals_qualified=False,full_P14_complete=False)
     atomic_json(out/'pilot.json',summary);print('Weak RS point pilot passed',flush=True)
     if args.qualify:qualify(native,out,parameters,c,counts,tables)

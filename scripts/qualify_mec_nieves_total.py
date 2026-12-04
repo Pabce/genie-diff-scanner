@@ -10,9 +10,9 @@ from jax.flatten_util import ravel_pytree
 from validate_mec_nieves import ROOT,make_campaign,checked_native
 from validate_mec_nieves_integrals import load_fixture
 from direct_native_campaign import sha
-from diff_xsec.inventory.native import atomic_json
-from diff_xsec.models import mec_nieves as m,mec_nieves_integrals as integral
-from diff_xsec.numerics.moving_boundary import gauss_legendre
+from genie_diff_scanner.inventory.native import atomic_json
+from genie_diff_scanner.models import mec_nieves as m,mec_nieves_integrals as integral
+from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
 
 
 def native_rule(bundle,profile,energy,parameters,order):
@@ -60,7 +60,7 @@ def main():
             try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB);break
             except BlockingIOError:print('Nieves moving-total waiting for shared lock',flush=True);time.sleep(10)
         start=time.monotonic();native=make_campaign(args.out)
-        paths=[Path(__file__),ROOT/'scripts/validate_mec_nieves_integrals.py',ROOT/'src/diff_xsec/models/mec_nieves_integrals.py',ROOT/'src/diff_xsec/models/mec_nieves.py',ROOT/'src/diff_xsec/models/tensor_valencia.py']
+        paths=[Path(__file__),ROOT/'scripts/validate_mec_nieves_integrals.py',ROOT/'src/genie_diff_scanner/models/mec_nieves_integrals.py',ROOT/'src/genie_diff_scanner/models/mec_nieves.py',ROOT/'src/genie_diff_scanner/models/tensor_valencia.py']
         sources={str(p.relative_to(ROOT)):sha(p) for p in paths}
         fixtures=json.loads((ROOT/'audit/full-port-execution-2026-10-31/mec-general/nieves-v2/fixtures.json').read_text())['cases']
         fixture=next(f for f in fixtures if f['native']['target']==1000060120 and f['native']['probe']==14 and f['native']['current']=='CC' and f['native']['channel']=='inclusive')

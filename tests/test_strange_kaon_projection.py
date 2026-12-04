@@ -1,7 +1,7 @@
 import jax
 jax.config.update('jax_enable_x64',True)
 import numpy as np
-from diff_xsec.models import strange_kaon as density,strange_kaon_projection as model
+from genie_diff_scanner.models import strange_kaon as density,strange_kaon_projection as model
 C=density.Constants(1.16639e-5,.939565413,.938272081,.493677,.497611,1.197449,1.192642,1.115683,.547862,.134977,.13957)
 
 def test_boosted_bounds_saturate_literal_native_recoil_cosine():

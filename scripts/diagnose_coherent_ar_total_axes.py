@@ -10,7 +10,7 @@ import argparse,json,os,threading
 import numpy as np
 from direct_native_campaign import DirectCampaign,sha
 from validate_coherent_ar_dependencies import Slot
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 
 ROOT=Path(__file__).resolve().parents[1]
 BASE=ROOT/'audit/full-port-execution-2026-10-31/coherent-ar'
@@ -28,7 +28,7 @@ def main():
         if value is None:os.environ.pop(key,None)
         else:os.environ[key]=value
     files=[Path(p) for p in prior['files'] if p!=str(ROOT/'out/reference/coherent_ar_projection')]
-    sources={str(p):sha(p) for p in [Path(__file__),ROOT/'src/diff_xsec/models/coherent_ar_totals.py',ROOT/'src/diff_xsec/models/coherent_ar_total_geometry.py']}
+    sources={str(p):sha(p) for p in [Path(__file__),ROOT/'src/genie_diff_scanner/models/coherent_ar_totals.py',ROOT/'src/genie_diff_scanner/models/coherent_ar_total_geometry.py']}
     identity=dict(sources=sources,parent_identity=sha(BASE/'full-total-pilot-v1/identity.json'),rules=rules,
         batch_size=32,call_cap=18,timeout_seconds=90,profile='Native-only one-axis refinement; original live log El/Q2 chart, full support; no gradient or convergence qualification')
     ip=out/'processing-identity.json'
@@ -43,8 +43,8 @@ def main():
             native=DirectCampaign(out,ROOT/'out/reference/coherent_ar_projection',files,genie=prior['genie'],timeout=90,native_profile=identity['profile'])
             import jax
             jax.config.update('jax_enable_x64',True)
-            from diff_xsec.models import coherent_ar_totals as model,coherent_ar_total_geometry as geo,coherent_ar_current as current,coherent_ar_eikonal as optical,coherent_ar_nucleus as nucleus,coherent_ar_wrapper as wrapper,coherent_ar
-            from diff_xsec.numerics.moving_boundary import gauss_legendre
+            from genie_diff_scanner.models import coherent_ar_totals as model,coherent_ar_total_geometry as geo,coherent_ar_current as current,coherent_ar_eikonal as optical,coherent_ar_nucleus as nucleus,coherent_ar_wrapper as wrapper,coherent_ar
+            from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
             h,meta=read(BASE/'projection-pilot-v1/0-order32-native.json')
             options=dict(mass_number=12,charge=6,current='NC',probe_sign=1,target_mass=meta['target_mass'],lepton_mass=meta['lepton_mass'],direct_lepton_mass=meta['direct_lepton_mass'],pion_mass=meta['direct_pion_mass'],geometry=nucleus.native_geometry(12),constants=current.Constants(optical=optical.Constants(**h['constants']),**h['current_constants']),electroweak=coherent_ar.Electroweak(**h['electroweak']),wrapper_constants=wrapper.Constants(**h['wrapper_constants']),normalization_rule=gauss_legendre(128))
             edges,status=model.energy_edges(1.,**options);assert int(status)==0;edges=np.asarray(edges)

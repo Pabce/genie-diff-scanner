@@ -7,10 +7,10 @@ import jax.numpy as jnp
 import numpy as np
 import pytest
 
-from diff_xsec.core.compiled import CompiledModel, Numerics
-from diff_xsec.core.composition import CompiledSum, compile_sum
-from diff_xsec.core.checked_composition import CheckedCompiledSum, compile_checked_sum
-from diff_xsec.core.contracts import Current, Interaction, Measure, Prediction, Status, Target
+from genie_diff_scanner.core.compiled import CompiledModel, Numerics
+from genie_diff_scanner.core.composition import CompiledSum, compile_sum
+from genie_diff_scanner.core.checked_composition import CheckedCompiledSum, compile_checked_sum
+from genie_diff_scanner.core.contracts import Current, Interaction, Measure, Prediction, Status, Target
 
 
 @dataclass(frozen=True)

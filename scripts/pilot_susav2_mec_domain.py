@@ -3,7 +3,7 @@
 from pathlib import Path
 import argparse,signal,time
 from susav2_mec_domain_common import ROOT,GENIE,BASE,read,sha,verify,slot,sources,function
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 
 def fixture(out):
     old=ROOT/'audit/full-port-execution-2026-10-31/mec-general/susa-v1'

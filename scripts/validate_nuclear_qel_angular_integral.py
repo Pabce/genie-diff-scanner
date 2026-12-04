@@ -10,7 +10,7 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import nuclear_qel_angular_integral as ai,nuclear_qel_com as q,nuclear_general as n,free_weak as w
+from genie_diff_scanner.models import nuclear_qel_angular_integral as ai,nuclear_qel_com as q,nuclear_general as n,free_weak as w
 ROOT=Path(__file__).resolve().parents[1];GENIE=Path('/Users/pbarham/opt/genie-dev');sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def save(path,data):
  tmp=path.with_suffix('.tmp');tmp.write_text(json.dumps(data,indent=2,allow_nan=False)+'\n');tmp.replace(path)
@@ -31,7 +31,7 @@ def main():
  assert build['source_sha256']==sha(ROOT/'reference/nuclear_qel_angular_integral.cxx') and build['header_sha256']==sha(ROOT/'reference/nuclear_qel_angular_native.h') and build['binary_sha256']==sha(binary)
  for group in ('xml','pdg'):
   for p,h in prior[group].items():assert sha(p)==h
- sources=[ROOT/f'src/diff_xsec/models/{name}.py' for name in ('nuclear_qel_angular_integral','nuclear_qel_angles','nuclear_qel_com','nuclear_general','free_weak','free_weak_com','elastic_form_factors')]+[ROOT/'src/diff_xsec/core/contracts.py',ROOT/'reference/catalogue_json.h',Path(__file__)]
+ sources=[ROOT/f'src/genie_diff_scanner/models/{name}.py' for name in ('nuclear_qel_angular_integral','nuclear_qel_angles','nuclear_qel_com','nuclear_general','free_weak','free_weak_com','elastic_form_factors')]+[ROOT/'src/genie_diff_scanner/core/contracts.py',ROOT/'reference/catalogue_json.h',Path(__file__)]
  identity={**prior,'build':build,'genie_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=GENIE,text=True).strip(),'sources':{**{p:h for p,h in prior['sources'].items() if str(GENIE) in p},**{str(p):sha(p) for p in sources}},'scope':'Fixed nuclear-state native angular total; not nuclear-state average or event sampler','native_relative_tolerances':[1e-8,1e-10],'orders':[32,64]}
  assert identity['genie_commit']=='b230cbdd6b35bedcd0725cd0962a9ff57d58d695'
  for p,h in identity['sources'].items():assert sha(p)==h

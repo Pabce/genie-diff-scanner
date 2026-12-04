@@ -5,9 +5,9 @@ import jax.numpy as jnp
 import numpy as np
 import pytest
 
-from diff_xsec.models import nuclear_general as n
-from diff_xsec.models import nuclear_vertex_policy as vertex
-from diff_xsec.numerics.moving_boundary import gauss_legendre
+from genie_diff_scanner.models import nuclear_general as n
+from genie_diff_scanner.models import nuclear_vertex_policy as vertex
+from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
 
 jax.config.update('jax_enable_x64', True)
 

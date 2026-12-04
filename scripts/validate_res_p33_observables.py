@@ -10,9 +10,9 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import res_p33 as m,res_p33_observables as o
-from diff_xsec.models.free_weak import LEPTON_MASSES
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.models import res_p33 as m,res_p33_observables as o
+from genie_diff_scanner.models.free_weak import LEPTON_MASSES
+from genie_diff_scanner.inventory.native import atomic_json
 from direct_native_campaign import DirectCampaign,sha,digest
 from res_mk_validation_lock import heavy
 ROOT=Path(__file__).resolve().parents[1];GENIE=Path('/Users/pbarham/opt/genie-dev')
@@ -44,9 +44,9 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--output',required=True,type=Path)
     parser.add_argument('--pilot',action='store_true',help='First width, both Pauli selectors, values and refinement only')
     args=parser.parse_args();out=args.output.resolve();out.mkdir(parents=True,exist_ok=True)
-    files=['src/diff_xsec/models/res_p33.py','src/diff_xsec/models/res_p33_observables.py',
-           'src/diff_xsec/models/res_mk_panels.py','src/diff_xsec/models/res_weak.py','src/diff_xsec/models/free_weak.py',
-           'src/diff_xsec/core/contracts.py','scripts/validate_res_p33_observables.py']
+    files=['src/genie_diff_scanner/models/res_p33.py','src/genie_diff_scanner/models/res_p33_observables.py',
+           'src/genie_diff_scanner/models/res_mk_panels.py','src/genie_diff_scanner/models/res_weak.py','src/genie_diff_scanner/models/free_weak.py',
+           'src/genie_diff_scanner/core/contracts.py','scripts/validate_res_p33_observables.py']
     source={p:sha(ROOT/p) for p in files}
     paths=[ROOT/'reference/res_p33_observables.cxx',ROOT/'out/reference/res-p33-observables-build-command.json']
     paths += [GENIE/'src'/p for p in ('Physics/Resonance/XSection/P33PaschosLalakulichPXSec.cxx',

@@ -1,6 +1,6 @@
 # Ordinary MAID outgoing-lepton point density
 
-[`maid_projection.outgoing_density`](../../src/diff_xsec/models/maid_projection.py)
+[`maid_projection.outgoing_density`](../../src/genie_diff_scanner/models/maid_projection.py)
 uses the stationary physical-mass map from outgoing lepton energy and cosine
 to W and Q², multiplying the owning density by `2 M p_in p_out / W`.
 The measure is d²σ/(dE′ dcosθ), GeV⁻³ per hit nucleon; divide by 2π for a

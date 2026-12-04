@@ -9,8 +9,8 @@ from pathlib import Path
 import jax
 jax.config.update('jax_enable_x64',True)
 import numpy as np
-from diff_xsec.models import nuclear_qel_local as local_qel,nuclear_qel_com as qel
-from diff_xsec.models import nuclear_general as nuclear,nuclear_radial as radial
+from genie_diff_scanner.models import nuclear_qel_local as local_qel,nuclear_qel_com as qel
+from genie_diff_scanner.models import nuclear_general as nuclear,nuclear_radial as radial
 from validate_nuclear_histogram_quadrature import slot,save
 ROOT=Path(__file__).resolve().parents[1];AUDIT=ROOT/'audit/full-port-execution-2026-10-31'
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
@@ -40,7 +40,7 @@ def main():
     assert sha(binary)==build['binary_sha256']
     for key,path in [('source_sha256','reference/nuclear_qel_local_fixed.cxx'),('header_sha256','reference/nuclear_qel_angular_native.h'),('fixed_header_sha256','reference/nuclear_qel_local_fixed_native.h'),('adaptive_wrapper_sha256','reference/nuclear_qel_local.cxx')]:assert sha(ROOT/path)==build[key]
     paths=[Path(__file__),fixture_path,node_path,fixed/'seal.json',base/'nodes-pilot-v1/summary.json']
-    paths += [ROOT/'src/diff_xsec/models'/f'{name}.py' for name in ('nuclear_qel_local','nuclear_qel_angular_integral','nuclear_qel_angles','nuclear_qel_com','nuclear_histogram_quadrature','nuclear_general','nuclear_radial','free_weak','elastic_form_factors')]
+    paths += [ROOT/'src/genie_diff_scanner/models'/f'{name}.py' for name in ('nuclear_qel_local','nuclear_qel_angular_integral','nuclear_qel_angles','nuclear_qel_com','nuclear_histogram_quadrature','nuclear_general','nuclear_radial','free_weak','elastic_form_factors')]
     identity={'files':{str(p):sha(p) for p in paths},'build':build,'orders':[args.radial_order,args.momentum_order,args.orientation_order,args.angular_order,args.phi_order],'profile':'C12 nu_mu E=.8; SRC=.2, positive momentum-dependent removal, UseNuclearModel and Pauli; explicit overrides'}
     if out.exists():assert args.resume and json.loads((out/'identity.json').read_text())==identity
     else:out.mkdir(parents=True);save(out/'identity.json',identity)

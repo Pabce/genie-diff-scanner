@@ -5,10 +5,10 @@ import jax
 import jax.numpy as jnp
 import numpy as np
 
-from diff_xsec.core.contracts import Status
-from diff_xsec.models import nuclear_general as nuclear
-from diff_xsec.models import nuclear_nieves_local_coulomb as chart
-from diff_xsec.models import nuclear_qel_com as com
+from genie_diff_scanner.core.contracts import Status
+from genie_diff_scanner.models import nuclear_general as nuclear
+from genie_diff_scanner.models import nuclear_nieves_local_coulomb as chart
+from genie_diff_scanner.models import nuclear_qel_com as com
 from test_nuclear_nieves_coulomb import fixture
 
 jax.config.update('jax_enable_x64', True)

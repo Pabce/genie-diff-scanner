@@ -5,10 +5,10 @@ from pathlib import Path
 import jax
 import numpy as np
 from run_all_xml_fit import load_assets,Evaluator
-from diff_xsec.observables import c12
-from diff_xsec.inference.fit_spec import FitSpec
-from diff_xsec.inference.native_kno import NativeKNOConstraints
-from diff_xsec.inference.smooth_branches import SmoothBranches
+from genie_diff_scanner.observables import c12
+from genie_diff_scanner.inference.fit_spec import FitSpec
+from genie_diff_scanner.inference.native_kno import NativeKNOConstraints
+from genie_diff_scanner.inference.smooth_branches import SmoothBranches
 from benchmark_xml_fit import digest,save
 from validation_progress import progress
 ROOT=Path(__file__).resolve().parents[1]

@@ -7,13 +7,13 @@ jax.config.update('jax_enable_x64',True)
 import numpy as np
 from validate_dis_general import ROOT,GENIE,source_files,parameters,predictor,pilot_rows
 from direct_native_campaign import DirectCampaign,sha
-from diff_xsec.assets.grv98 import load,prepare
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.assets.grv98 import load,prepare
+from genie_diff_scanner.inventory.native import atomic_json
 
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--output',type=Path,required=True);args=ap.parse_args();out=args.output.resolve();out.mkdir(parents=True,exist_ok=True)
-    files=[Path(__file__),ROOT/'scripts/validate_dis_general.py',ROOT/'src/diff_xsec/models/dis_general.py',ROOT/'src/diff_xsec/models/charm_dis.py',ROOT/'src/diff_xsec/models/dis_structure.py']
+    files=[Path(__file__),ROOT/'scripts/validate_dis_general.py',ROOT/'src/genie_diff_scanner/models/dis_general.py',ROOT/'src/genie_diff_scanner/models/charm_dis.py',ROOT/'src/genie_diff_scanner/models/dis_structure.py']
     identity={str(p.relative_to(ROOT)):sha(p) for p in files}
     native=DirectCampaign(out,ROOT/'out/reference/dis_general',source_files(),genie=GENIE);grid=prepare(load(GENIE/'data/evgen/pdfs/GRV98lo_patched.LHgrid'))
     rows=pilot_rows('QPM');overrides={'sf:PDF-Q2min':.86,'pdf:PDF-Q2min':.91};raw=native('QPM',rows,overrides)

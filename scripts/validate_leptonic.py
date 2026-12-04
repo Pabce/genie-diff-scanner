@@ -14,11 +14,11 @@ jax.config.update("jax_enable_x64", True)
 import jax.numpy as jnp
 import numpy as np
 
-from diff_xsec.inventory.native import atomic_json, validate_native_environment, verify_nominal_xml_precedence
-from diff_xsec.models.leptonic import (ELECTRON_MASS, FERMI_CONSTANT, nu_electron_dy,
+from genie_diff_scanner.inventory.native import atomic_json, validate_native_environment, verify_nominal_xml_precedence
+from genie_diff_scanner.models.leptonic import (ELECTRON_MASS, FERMI_CONSTANT, nu_electron_dy,
     nu_electron_native_total, nu_electron_full_support_total, nu_electron_y_support,
     nu_electron_integral, nu_electron_recoil_bin)
-from diff_xsec.models.leptonic import (imd_annihilation_dy, imd_annihilation_y_support,
+from genie_diff_scanner.models.leptonic import (imd_annihilation_dy, imd_annihilation_y_support,
     imd_annihilation_threshold, imd_annihilation_native_total, imd_annihilation_full_support_total)
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -198,7 +198,7 @@ def main():
             timing=dict(new_native_configs=calls,new_native_seconds=native_seconds,elapsed_s=time.monotonic()-started))
         atomic_json(out/"summary.json",summary)
         atomic_json(out/"processing-identity.json",{str(p.relative_to(ROOT)):sha(p) for p in
-            [Path(__file__),ROOT/"src/diff_xsec/models/leptonic.py",ROOT/"tests/test_leptonic.py"]})
+            [Path(__file__),ROOT/"src/genie_diff_scanner/models/leptonic.py",ROOT/"tests/test_leptonic.py"]})
         print(json.dumps({k:summary[k] for k in ("model","complete_for_declared_slice","timing")},indent=2),flush=True)
         return
     rows = []
@@ -374,7 +374,7 @@ def main():
             "Other P17 families, including radiative IMD, remain separate work."])
     atomic_json(out / "summary.json", summary)
     atomic_json(out / "processing-identity.json", {str(p.relative_to(ROOT)): sha(p) for p in
-        [Path(__file__), ROOT / "src/diff_xsec/models/leptonic.py", ROOT / "tests/test_leptonic.py"]})
+        [Path(__file__), ROOT / "src/genie_diff_scanner/models/leptonic.py", ROOT / "tests/test_leptonic.py"]})
     print(json.dumps({k:summary[k] for k in ("model","complete_for_declared_slice","timing")}, indent=2), flush=True)
 
 

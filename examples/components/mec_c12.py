@@ -5,9 +5,9 @@ import json
 from pathlib import Path
 import jax
 jax.config.update('jax_enable_x64',True)
-from diff_xsec.models.mec_c12 import load_c12, Parameters, value_and_jacobian, CHANNELS
-from diff_xsec.observables.mec_bins import Bin, checked_bin
-from diff_xsec.numerics.moving_boundary import gauss_legendre
+from genie_diff_scanner.models.mec_c12 import load_c12, Parameters, value_and_jacobian, CHANNELS
+from genie_diff_scanner.observables.mec_bins import Bin, checked_bin
+from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
 
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--tensor-dir',type=Path,required=True)

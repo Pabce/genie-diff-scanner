@@ -4,7 +4,7 @@ jax.config.update('jax_enable_x64', True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.models import res_nuclear as n
+from genie_diff_scanner.models import res_nuclear as n
 
 
 def test_regular_pauli_joins_match_values_and_first_two_derivatives():

@@ -4,7 +4,7 @@ from pathlib import Path
 import argparse,json,math,threading,time
 from direct_native_campaign import DirectCampaign,sha
 from validate_coherent_ar_dependencies import Slot
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 ROOT=Path(__file__).resolve().parents[1]
 BASE=ROOT/'audit/full-port-execution-2026-10-31/coherent-ar'
 
@@ -16,8 +16,8 @@ def main():
     assert 4<=args.orders[0]<args.orders[1]<=128
     old=json.loads((BASE/'wrapper-pilot-v1/processing-identity.json').read_text())
     paths=[Path(p) for p in old if '/scripts/' not in p]
-    paths += [ROOT/'src/diff_xsec/models'/p for p in ('coherent_ar_prepared.py','coherent_ar_projection.py')]
-    paths += [Path(__file__),ROOT/'src/diff_xsec/numerics/moving_boundary.py',ROOT/'src/diff_xsec/core/contracts.py']
+    paths += [ROOT/'src/genie_diff_scanner/models'/p for p in ('coherent_ar_prepared.py','coherent_ar_projection.py')]
+    paths += [Path(__file__),ROOT/'src/genie_diff_scanner/numerics/moving_boundary.py',ROOT/'src/genie_diff_scanner/core/contracts.py']
     sources={str(p):sha(p) for p in paths}
     identity=dict(sources=sources,orders=args.orders,normalization_order=128,native_gate=3e-7,refinement_gate=2e-5,
                   profile='ordinary noncollinear q-frame pion chart; phi=pi/6+2pi*k/3; physical Delta branch panels; no native Integral')
@@ -37,8 +37,8 @@ def main():
             import jax
             jax.config.update('jax_enable_x64',True)
             import jax.numpy as jnp
-            from diff_xsec.models import coherent_ar_projection as model,coherent_ar_current as current,coherent_ar_eikonal as optical,coherent_ar_nucleus as nucleus,coherent_ar_wrapper as wrapper,coherent_ar
-            from diff_xsec.numerics.moving_boundary import gauss_legendre
+            from genie_diff_scanner.models import coherent_ar_projection as model,coherent_ar_current as current,coherent_ar_eikonal as optical,coherent_ar_nucleus as nucleus,coherent_ar_wrapper as wrapper,coherent_ar
+            from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
             norm=gauss_legendre(128)
         reports=[]
         for cc in (0,1):

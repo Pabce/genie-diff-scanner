@@ -16,8 +16,8 @@ jax.config.update("jax_enable_x64", True)
 
 import numpy as np  # noqa: E402
 
-from diff_xsec.genie_paths import genie_config_root, genie_data_root  # noqa: E402
-from diff_xsec.tunes import build_tune  # noqa: E402
+from genie_diff_scanner.genie_paths import genie_config_root, genie_data_root  # noqa: E402
+from genie_diff_scanner.tunes import build_tune  # noqa: E402
 
 TUNE, NUMU, C12 = "G18_10a_02_11a", 14, 1000060120
 GENERATORS = ("QEL-CC", "MEC-CC", "RES-CC")

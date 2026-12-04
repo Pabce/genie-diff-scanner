@@ -8,7 +8,7 @@ C12 free-electron override. No angular density is inferred.
 
 ```python
 import jax
-from diff_xsec.core import Current, Interaction, Target, compile_model, load_model_manifest
+from genie_diff_scanner.core import Current, Interaction, Target, compile_model, load_model_manifest
 
 jax.config.update("jax_enable_x64", True)
 spec = load_model_manifest("config/compiled-bardin-native_qk31.json")

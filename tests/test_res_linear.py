@@ -2,8 +2,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.core.contracts import Status
-from diff_xsec.models import res_linear as m,res_weak as rs,res_bskln as brs
+from genie_diff_scanner.core.contracts import Status
+from genie_diff_scanner.models import res_linear as m,res_weak as rs,res_bskln as brs
 
 
 def parameters(current='CC'):

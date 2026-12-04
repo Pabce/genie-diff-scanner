@@ -3,7 +3,7 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "diff-xsec"
+name = "genie-diff-scanner"
 dynamic = ["version"]
 description = "Differentiable inclusive lepton-nucleus cross sections of GENIE tunes, in JAX"
 readme = "README.md"
@@ -17,13 +17,13 @@ test = ["pytest==9.2.0"]
 examples = ["matplotlib==3.11.2"]
 
 [project.scripts]
-diff-xsec-scan = "diff_xsec.scan:main"
+genie-diff-scan = "genie_diff_scanner.scan:main"
 
 [project.urls]
 Repository = "https://github.com/Pabce/genie-diff-scanner"
 
 [tool.setuptools.dynamic]
-version = {attr = "diff_xsec.__version__"}
+version = {attr = "genie_diff_scanner.__version__"}
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -33,4 +33,4 @@ testpaths = ["tests"]
 addopts = "-ra"
 
 [tool.setuptools.package-data]
-"diff_xsec.assets" = ["*.json", "nieves_g18_signed_plan.json.gz", "FermiMomentumTables.xml"]
+"genie_diff_scanner.assets" = ["*.json", "nieves_g18_signed_plan.json.gz", "FermiMomentumTables.xml"]

@@ -5,11 +5,11 @@ import argparse,json,threading,time
 import numpy as np
 from direct_native_campaign import DirectCampaign,sha
 from validate_coherent_ar_dependencies import Slot
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 ROOT=Path(__file__).resolve().parents[1];GENIE=Path('/Users/pbarham/opt/genie-dev');BASE=ROOT/'audit/full-port-execution-2026-10-31/coherent-ar'
 def main():
  ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--out',type=Path,required=True);args=ap.parse_args();out=args.out.resolve();out.mkdir(parents=True,exist_ok=True)
- paths=[Path(__file__).resolve(),ROOT/'src/diff_xsec/models/coherent_ar_total_geometry.py',ROOT/'src/diff_xsec/models/coherent_ar_wrapper.py',ROOT/'tests/test_coherent_ar_total_geometry.py',BASE/'total-geometry-tests-v3/result.json'];sources={str(p):sha(p) for p in paths};test=json.loads((BASE/'total-geometry-tests-v3/result.json').read_text());assert test['passed'] and test['returncode']==0
+ paths=[Path(__file__).resolve(),ROOT/'src/genie_diff_scanner/models/coherent_ar_total_geometry.py',ROOT/'src/genie_diff_scanner/models/coherent_ar_wrapper.py',ROOT/'tests/test_coherent_ar_total_geometry.py',BASE/'total-geometry-tests-v3/result.json'];sources={str(p):sha(p) for p in paths};test=json.loads((BASE/'total-geometry-tests-v3/result.json').read_text());assert test['passed'] and test['returncode']==0
  for p,h in test['files'].items():assert sha(p)==h
  identity=dict(sources=sources,scope='Full ordinary-wrapper support chart geometry only; native phase-space and validity methods, no current/XSec/Integral calls',targets=[[12,6],[40,18]],energies=[.1,.3,1.,8.],probes=[12,-12,14,-14,16,-16],currents=[0,1],unit_nodes=[.2,.5,.8],transfer_nodes=[.15,.5,.85],q2_gate=3e-12)
  ip=out/'processing-identity.json'
@@ -24,7 +24,7 @@ def main():
   with Slot():
    import jax
    jax.config.update('jax_enable_x64',True)
-   from diff_xsec.models import coherent_ar_total_geometry as m,coherent_ar_wrapper as wrapper
+   from genie_diff_scanner.models import coherent_ar_total_geometry as m,coherent_ar_wrapper as wrapper
    native=DirectCampaign(out,ROOT/'out/reference/coherent_ar_total_geometry',nativepaths,genie=GENIE,timeout=60,native_profile=identity['scope'])
   seed=[[a,z,cc,p,e,e*.5,.2] for a,z in identity['targets'] for cc in identity['currents'] for p in identity['probes'] for e in identity['energies']]
   path=out/'metadata.json'

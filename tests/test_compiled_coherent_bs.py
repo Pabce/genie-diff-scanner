@@ -9,11 +9,11 @@ jax.config.update('jax_enable_x64', True)
 import numpy as np
 import pytest
 
-from diff_xsec.core.compiled import compile_model
-from diff_xsec.core.coherent_bs import CAP, CoherentBSNumerics, POINT_OBSERVABLE, TOTAL_OBSERVABLE
-from diff_xsec.core.composition import compile_sum
-from diff_xsec.core.checked_composition import CheckedCompiledSum
-from diff_xsec.core.contracts import Current, Interaction, Status, Target, load_model_manifest
+from genie_diff_scanner.core.compiled import compile_model
+from genie_diff_scanner.core.coherent_bs import CAP, CoherentBSNumerics, POINT_OBSERVABLE, TOTAL_OBSERVABLE
+from genie_diff_scanner.core.composition import compile_sum
+from genie_diff_scanner.core.checked_composition import CheckedCompiledSum
+from genie_diff_scanner.core.contracts import Current, Interaction, Status, Target, load_model_manifest
 
 ROOT = Path(__file__).resolve().parents[1]
 PATH = ROOT / 'config/coherent-bs-carbon.json'

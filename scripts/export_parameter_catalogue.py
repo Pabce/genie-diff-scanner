@@ -10,7 +10,7 @@ import re
 from pathlib import Path
 import subprocess
 import time
-from diff_xsec.parameters.catalogue import build,source_reads
+from genie_diff_scanner.parameters.catalogue import build,source_reads
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -56,7 +56,7 @@ def main():
                 matrix_inputs[str(asset)]=sha(asset) if asset.is_file() else None
     identity = dict(tune=args.tune, generator_list=args.generator_list,
                     environment={k:os.environ.get(k) for k in ('GENIE','GXMLPATH','GXMLPATHS','GALGCONF','GENIE_REWEIGHT','GUSERPHYSOPT','GENIE_PDG_TABLE')},
-                    binary=sha(binary), sources={str(p):sha(p) for p in [Path(__file__),ROOT/'reference/export_genie_catalogue.cxx',ROOT/'reference/catalogue_json.h',ROOT/'src/diff_xsec/parameters/catalogue.py']},
+                    binary=sha(binary), sources={str(p):sha(p) for p in [Path(__file__),ROOT/'reference/export_genie_catalogue.cxx',ROOT/'reference/catalogue_json.h',ROOT/'src/genie_diff_scanner/parameters/catalogue.py']},
                     xml_candidates={str(p):sha(p) for p in files},
                     libraries={str(p):sha(p) for p in sorted((genie/'lib').glob('*')) if p.is_file() and p.suffix in ('.so','.dylib')})
     if matrix_inputs:identity['xml_matrix_inputs']=matrix_inputs

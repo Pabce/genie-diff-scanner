@@ -2,7 +2,7 @@
 """Build dedicated unchanged-native-density MEC domain observer."""
 import subprocess
 from susav2_mec_domain_common import ROOT,BASE,read,sha,slot
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 source=ROOT/'reference/susav2_mec_default_domain.cxx';binary=ROOT/'out/reference/susav2_mec_default_domain'
 command=read(ROOT/'out/reference/build-command.json')
 command=[s.replace('/reference/export_genie_runtime.cxx','/reference/susav2_mec_default_domain.cxx').replace('/out/reference/export_genie_runtime','/out/reference/susav2_mec_default_domain') for s in command]

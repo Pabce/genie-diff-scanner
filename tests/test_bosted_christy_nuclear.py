@@ -3,7 +3,7 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import bosted_christy as r,bosted_christy_nuclear as n
+from genie_diff_scanner.models import bosted_christy as r,bosted_christy_nuclear as n
 from test_bosted_christy_free import fixture
 
 

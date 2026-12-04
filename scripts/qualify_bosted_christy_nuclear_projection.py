@@ -13,11 +13,11 @@ import jax
 jax.config.update('jax_enable_x64', True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import bosted_christy as r
-from diff_xsec.models import bosted_christy_nuclear as n
-from diff_xsec.models import bosted_christy_nuclear_xsec as point
-from diff_xsec.models import bosted_christy_nuclear_projection as m
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.models import bosted_christy as r
+from genie_diff_scanner.models import bosted_christy_nuclear as n
+from genie_diff_scanner.models import bosted_christy_nuclear_xsec as point
+from genie_diff_scanner.models import bosted_christy_nuclear_projection as m
+from genie_diff_scanner.inventory.native import atomic_json
 from direct_native_campaign import DirectCampaign, sha, digest, configuration_snapshot
 from res_mk_validation_lock import heavy
 from validate_bosted_christy_nuclear_xsec import load
@@ -54,8 +54,8 @@ def main():
     tables = n.SmearingTables(*(jnp.asarray(tabledata['tables'][key])
                                 for key in ('fyp', 'xxp', 'fyd', 'avpz', 'avp2', 'fydf', 'avp2f')))
     source = dict(fixture['source_hashes'])
-    for path in ('src/diff_xsec/models/bosted_christy_projection.py',
-                 'src/diff_xsec/models/bosted_christy_nuclear_projection.py',
+    for path in ('src/genie_diff_scanner/models/bosted_christy_projection.py',
+                 'src/genie_diff_scanner/models/bosted_christy_nuclear_projection.py',
                  'scripts/qualify_bosted_christy_nuclear_projection.py'):
         source[path] = sha(ROOT/path)
     identity = read(SEED/'identity.json')

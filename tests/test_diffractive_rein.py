@@ -6,9 +6,9 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.core.contracts import Status
-from diff_xsec.models import diffractive_rein as m
-from diff_xsec.models.inelastic_phase_space import Constants as PhaseConstants
+from genie_diff_scanner.core.contracts import Status
+from genie_diff_scanner.models import diffractive_rein as m
+from genie_diff_scanner.models.inelastic_phase_space import Constants as PhaseConstants
 ROOT=Path(__file__).resolve().parents[1]
 
 @pytest.fixture

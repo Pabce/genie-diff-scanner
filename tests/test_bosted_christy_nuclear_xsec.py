@@ -6,8 +6,8 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.core.contracts import Status
-from diff_xsec.models import bosted_christy as response,bosted_christy_xsec as free,bosted_christy_nuclear as nucleus,bosted_christy_nuclear_xsec as m
+from genie_diff_scanner.core.contracts import Status
+from genie_diff_scanner.models import bosted_christy as response,bosted_christy_xsec as free,bosted_christy_nuclear as nucleus,bosted_christy_nuclear_xsec as m
 ROOT=Path(__file__).resolve().parents[1]
 
 

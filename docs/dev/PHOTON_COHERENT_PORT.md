@@ -1,6 +1,6 @@
 # Ordinary coherent-photon density
 
-The pure [`photon_coherent`](../../src/diff_xsec/models/photon_coherent.py) kernel
+The pure [`photon_coherent`](../../src/genie_diff_scanner/models/photon_coherent.py) kernel
 implements the recorded `PhotonCOHPXSec/Default` density in its native
 `n1,n2,n3` chart, in GeV⁻² per nucleus. It preserves the native logarithmic
 kinematic map, Born transverse/longitudinal amplitudes, Woods–Saxon form factor,

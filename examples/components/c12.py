@@ -3,7 +3,7 @@
 import argparse,time,json
 import jax
 jax.config.update('jax_enable_x64',True)
-from diff_xsec.observables import c12,inelastic_c12
+from genie_diff_scanner.observables import c12,inelastic_c12
 
 ap=argparse.ArgumentParser(description=__doc__)
 ap.add_argument('--tensor-dir',required=True);ap.add_argument('--pdf-grid',required=True)

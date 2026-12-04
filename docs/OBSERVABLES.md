@@ -1,7 +1,7 @@
 # Fit-ready observables
 
 Predictions that can be compared with a published measurement and fitted,
-built on the tune interface (`diff_xsec.tunes`, [SPECTRA.md](SPECTRA.md)). For
+built on the tune interface (`genie_diff_scanner.tunes`, [SPECTRA.md](SPECTRA.md)). For
 how to call them, see [PYTHON_API.md](PYTHON_API.md). This page explains how
 they are defined, and records the design decisions and checks behind them.
 
@@ -80,7 +80,7 @@ Settled (2026-12-01):
   from 7472 to 260 and chi2 over the 32 bins from 75.9 to 26.3 (raw fold
   2716). The 5% residual was the sampler's bound.
 
-## Observable layer (`diff_xsec.observables`, on `TuneModel`)
+## Observable layer (`genie_diff_scanner.observables`, on `TuneModel`)
 
 - **Target**: a composition {nucleus: count} with an explicit normalisation
   (per nucleus, per nucleon, per molecule, per neutron); no implicit
@@ -98,10 +98,10 @@ Settled (2026-12-01):
   Jacobian over a chosen parameter subset, one parameter or one channel at a
   time where memory needs it.
 - **Fit**: chi2 with the measurement's covariance (diagonal random errors for
-  Sealock), the existing optimisers in `diff_xsec.inference`, comparison plots
+  Sealock), the existing optimisers in `genie_diff_scanner.inference`, comparison plots
   with the chi2/dof box of AGENTS.md (effective dof labelled `nu_eff`).
 
-Built (2026-12-01), `diff_xsec.observables.lepton`:
+Built (2026-12-01), `genie_diff_scanner.observables.lepton`:
 - `Target(nuclei, per, unit)`: the nuclei of one unit with their numbers, and
   what the sum is divided by (`Target.nucleus(pdg)`, `Target.per_nucleon(pdg)`).
 - `Points.from_energy_transfer(E, theta, omega)`: beam energy, cos(theta),
@@ -213,7 +213,7 @@ more.
      units there.
    - Full fit, raw, 34 controls from nominal (projected Gauss-Newton with the
      trust region, box bounds, Wcut cap 2.335267203 GeV and KNO domain of
-     `diff_xsec.inference`): 2728.14 to 576.96 at the 40-step limit, still
+     `genie_diff_scanner.inference`): 2728.14 to 576.96 at the 40-step limit, still
      falling 0.14% a step (the older fit was at 558 after 40 of its 100
      steps); chi2/nu 576.96/217; per spectrum 112.30/51.06, 88.67/53.54,
      131.20/58.00, 244.80/54.39. 8.9 s a value and Jacobian, 11.0 s a step
@@ -294,7 +294,7 @@ stage to be picked and worked on overnight; a neutrino dataset was the stated
 next target). Nothing was downloaded: the flux here is analytic and the
 reference is a GENIE sample made locally.
 
-`diff_xsec.observables.neutrino`, beside the electron points:
+`genie_diff_scanner.observables.neutrino`, beside the electron points:
 - `composite(name or ((ion, count), ...), per)`: CH, CH2, H2O, C, O, Ar, Fe or
   any composition; `per` = "nucleon" (sum of n A), "molecule", "nucleus" (one
   nucleus only), "neutron", "proton" or a number. Hydrogen is a free proton

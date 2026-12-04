@@ -7,7 +7,7 @@ ignores, mis-scales or routes to the wrong consumer shows up as a mismatch.
 
     python validation/g18_10a/jittered_check.py native    # gmkspl at the perturbed values
     python validation/g18_10a/jittered_check.py nominal   # gmkspl at the tune's values, same knots
-    python validation/g18_10a/jittered_check.py compare   # needs diff_xsec.tunes channel modules
+    python validation/g18_10a/jittered_check.py compare   # needs genie_diff_scanner.tunes channel modules
 
 What is compared is the response to the perturbation, sigma(perturbed) /
 sigma(nominal), from GENIE and from this library. Both native splines have the
@@ -34,7 +34,7 @@ REPO = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "validation"))
 sys.path.insert(0, str(REPO / "src"))
 from native_spline import native_spline  # noqa: E402
-from diff_xsec.tunes.resolve import resolve_tune  # noqa: E402
+from genie_diff_scanner.tunes.resolve import resolve_tune  # noqa: E402
 
 TUNE = "G18_10a_02_11a"
 TARGET = 1000060120
@@ -129,7 +129,7 @@ def _at(grid, x, energy):
 def run_compare(seed, tolerance):
     import jax
     jax.config.update("jax_enable_x64", True)
-    from diff_xsec.tunes import build_tune
+    from genie_diff_scanner.tunes import build_tune
 
     values = json.loads((directory(seed) / "jitter.json").read_text())
     rows, summary = [], {}

@@ -8,8 +8,8 @@ import jax.numpy as jnp
 import numpy as np
 from direct_native_campaign import DirectCampaign,sha
 from validate_mec_empirical_reweight import Slot
-from diff_xsec.inventory.native import atomic_json
-from diff_xsec.models import coherent_rs as m
+from genie_diff_scanner.inventory.native import atomic_json
+from genie_diff_scanner.models import coherent_rs as m
 ROOT=Path(__file__).resolve().parents[1];GENIE=Path('/Users/pbarham/opt/genie-dev')
 
 
@@ -51,7 +51,7 @@ def options(row,ref,header):
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--out',required=True,type=Path);ap.add_argument('--reuse',type=Path);args=ap.parse_args();out=args.out.resolve();out.mkdir(parents=True,exist_ok=True)
-    files=[Path(__file__),ROOT/'src/diff_xsec/models/coherent_rs.py',ROOT/'reference/coherent_rs.cxx',ROOT/'reference/coherent_rs_integral.cxx']
+    files=[Path(__file__),ROOT/'src/genie_diff_scanner/models/coherent_rs.py',ROOT/'reference/coherent_rs.cxx',ROOT/'reference/coherent_rs_integral.cxx']
     sources={str(p.relative_to(ROOT)):sha(p) for p in files};ip=out/'source-identity.json'
     if ip.exists():assert json.loads(ip.read_text())==sources,'Preserve prior source profile'
     atomic_json(ip,sources);(out/'validator-source.py').write_bytes(Path(__file__).read_bytes());start=time.monotonic()

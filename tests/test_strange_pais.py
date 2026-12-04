@@ -7,9 +7,9 @@ import jax.numpy as jnp
 import numpy as np
 import pytest
 
-from diff_xsec.core import Current, Status, Target
-from diff_xsec.models import qel_strange_form_factors as ff, strange_pais as pais
-from diff_xsec.models.elastic_form_factors import elastic_parameter_keys, axial_parameter_keys
+from genie_diff_scanner.core import Current, Status, Target
+from genie_diff_scanner.models import qel_strange_form_factors as ff, strange_pais as pais
+from genie_diff_scanner.models.elastic_form_factors import elastic_parameter_keys, axial_parameter_keys
 
 ROOT = Path(__file__).resolve().parents[1]
 FLAT = json.loads((ROOT/'audit/full-port-execution-2026-10-31/qel-form-factors/qualified-v1/fixtures.json').read_text())['parameters']['LwlynSmithCC']

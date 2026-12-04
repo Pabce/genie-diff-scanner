@@ -2,8 +2,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models.dark_neutrino_integrals import nodes,prediction
-from diff_xsec.core import Target,Status
+from genie_diff_scanner.models.dark_neutrino_integrals import nodes,prediction
+from genie_diff_scanner.core import Target,Status
 
 
 def test_exact_measure_and_live_edges():

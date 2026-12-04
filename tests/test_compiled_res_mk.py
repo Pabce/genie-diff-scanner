@@ -7,9 +7,9 @@ import jax
 import numpy as np
 import pytest
 
-from diff_xsec.core import Current, Interaction, Status, Target, compile_model
-from diff_xsec.core.res_mk import ANGULAR, OUTGOING
-from diff_xsec.models.res_mk import LEPTON_MASSES
+from genie_diff_scanner.core import Current, Interaction, Status, Target, compile_model
+from genie_diff_scanner.core.res_mk import ANGULAR, OUTGOING
+from genie_diff_scanner.models.res_mk import LEPTON_MASSES
 
 jax.config.update('jax_enable_x64', True)
 ROOT = Path(__file__).resolve().parents[1]

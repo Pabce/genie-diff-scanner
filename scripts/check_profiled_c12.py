@@ -4,11 +4,11 @@ import argparse,hashlib,json
 from pathlib import Path
 import numpy as np
 from run_all_xml_fit import Evaluator,load_assets
-from diff_xsec.observables import c12
-from diff_xsec.inference.fit_spec import FitSpec
-from diff_xsec.inference.native_kno import NativeKNOConstraints
-from diff_xsec.inference.profiled_c12 import ProfiledEvaluator
-from diff_xsec.parameters import g21
+from genie_diff_scanner.observables import c12
+from genie_diff_scanner.inference.fit_spec import FitSpec
+from genie_diff_scanner.inference.native_kno import NativeKNOConstraints
+from genie_diff_scanner.inference.profiled_c12 import ProfiledEvaluator
+from genie_diff_scanner.parameters import g21
 from benchmark_xml_fit import save,digest
 from validation_progress import progress
 

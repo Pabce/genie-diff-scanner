@@ -2,8 +2,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import maid_rs_nuclear as n,maid_rs_xsec as f
-from diff_xsec.core.contracts import Target,Status
+from genie_diff_scanner.models import maid_rs_nuclear as n,maid_rs_xsec as f
+from genie_diff_scanner.core.contracts import Target,Status
 from test_maid_rs_xsec import P,MODEL,RES,C,ARGS
 
 

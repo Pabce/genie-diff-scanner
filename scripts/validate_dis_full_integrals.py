@@ -5,10 +5,10 @@ from pathlib import Path
 import jax
 jax.config.update('jax_enable_x64',True)
 import numpy as np
-from diff_xsec.assets.grv98 import load,prepare
-from diff_xsec.core import Current,Target
-from diff_xsec.models import dis_integrals as geometry,dis_native_total_integrals as di
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.assets.grv98 import load,prepare
+from genie_diff_scanner.core import Current,Target
+from genie_diff_scanner.models import dis_integrals as geometry,dis_native_total_integrals as di
+from genie_diff_scanner.inventory.native import atomic_json
 from validate_dis_general import ROOT,GENIE,source_files,parameters,options
 from direct_native_campaign import DirectCampaign,sha,digest
 from archive_direct_raw import archive_completed
@@ -30,7 +30,7 @@ def main():
  paths += [ROOT/'reference/dis_total_contract.cxx',ROOT/'out/reference/dis_total_contract-build-command.json',ROOT/'scripts/direct_native_campaign.py']
  paths += [GENIE/'src'/p for p in ('Physics/XSectionIntegration/GSLXSecFunc.cxx','Framework/Utils/XSecSplineList.cxx')]
  native=DirectCampaign(out,ROOT/'out/reference/dis_total_contract',paths,genie=GENIE,timeout=180,native_profile='fresh_process_explicit_skip_process_and_no_nuclear_bits; optional_fresh_DISXSec_total')
- processing_paths=[Path(__file__),ROOT/'scripts/archive_direct_raw.py']+[ROOT/'src/diff_xsec/models'/n for n in ('dis_native_total_integrals.py','dis_native_total.py','dis_integrals.py','dis_general.py','charm_dis.py','dis_structure.py','inelastic_phase_space.py')]
+ processing_paths=[Path(__file__),ROOT/'scripts/archive_direct_raw.py']+[ROOT/'src/genie_diff_scanner/models'/n for n in ('dis_native_total_integrals.py','dis_native_total.py','dis_integrals.py','dis_general.py','charm_dis.py','dis_structure.py','inelastic_phase_space.py')]
  processing={str(p.relative_to(ROOT)):sha(p) for p in processing_paths}
  current=getattr(Current,args.current);number={'EM':0,'CC':1,'NC':2}[args.current];probe=11 if current==Current.EM else 14;e=10.;m=.938272081
  overrides={'sf:PDF-Q2min':.91,'pdf:PDF-Q2min':.86} if args.xml_profile else {}

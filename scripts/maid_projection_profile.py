@@ -1,6 +1,6 @@
 """Development-only live XML map for the stationary MAID projection proof."""
 import jax.numpy as jnp
-from diff_xsec.models import maid_xsec as m,maid_projection as projection
+from genie_diff_scanner.models import maid_xsec as m,maid_projection as projection
 
 def function(meta,rows,native_rows,entries):
     """Return raw value vector in immutable row order with all inputs live."""

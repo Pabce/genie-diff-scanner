@@ -2,9 +2,9 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import coherent_ar_nucleus as n,coherent_ar_eikonal as e
-from diff_xsec.numerics.moving_boundary import gauss_legendre
-from diff_xsec.core.contracts import Status
+from genie_diff_scanner.models import coherent_ar_nucleus as n,coherent_ar_eikonal as e
+from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
+from genie_diff_scanner.core.contracts import Status
 
 
 def constants():

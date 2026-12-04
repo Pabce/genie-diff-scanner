@@ -11,10 +11,10 @@ import json
 from pathlib import Path
 import jax
 jax.config.update('jax_enable_x64',True)
-from diff_xsec.inference.fit_spec import FitSpec
-from diff_xsec.inference.preparation import strategy
-from diff_xsec.parameters.g21 import coverage
-from diff_xsec.observables import c12
+from genie_diff_scanner.inference.fit_spec import FitSpec
+from genie_diff_scanner.inference.preparation import strategy
+from genie_diff_scanner.parameters.g21 import coverage
+from genie_diff_scanner.observables import c12
 
 
 def main():

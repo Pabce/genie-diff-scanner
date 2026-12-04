@@ -10,9 +10,9 @@ import numpy as np
 from validate_mec_nieves import ROOT,GENIE
 from validate_mec_nieves_integrals import load_fixture
 from direct_native_campaign import DirectCampaign,sha
-from diff_xsec.models import mec_nieves_integrals as integral
-from diff_xsec.inventory.native import atomic_json
-from diff_xsec.numerics.moving_boundary import gauss_legendre
+from genie_diff_scanner.models import mec_nieves_integrals as integral
+from genie_diff_scanner.inventory.native import atomic_json
+from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
 
 
 def main():
@@ -40,6 +40,6 @@ def main():
    record=dict(profile=row,signed_response=True,invalid_as_probability_if_any_point_negative=True,parameters={k:float(v) for k,v in p.items()},threshold=ref['threshold'],native=ref['value'],standalone=vals[-1],standalone_relative_refinement=abs(vals[0]/vals[1]-1),native_relative_difference=abs(ref['value']/vals[-1]-1),numerical_native=meta['integrator_registry'],qualified=False)
    records.append(record);atomic_json(args.out/'totals.json',records)
    print(f'Nieves total diagnostic: quadrature relative {record["standalone_relative_refinement"]:.3g}, native MC difference {record["native_relative_difference"]:.3g}',flush=True)
-  paths=[Path(__file__),ROOT/'src/diff_xsec/models/mec_nieves_integrals.py',ROOT/'src/diff_xsec/models/mec_nieves.py',ROOT/'src/diff_xsec/models/tensor_valencia.py']
+  paths=[Path(__file__),ROOT/'src/genie_diff_scanner/models/mec_nieves_integrals.py',ROOT/'src/genie_diff_scanner/models/mec_nieves.py',ROOT/'src/genie_diff_scanner/models/tensor_valencia.py']
   atomic_json(args.out/'summary.json',dict(diagnostic_complete=True,qualified=False,source_hashes={str(p.relative_to(ROOT)):sha(p) for p in paths},new_native=native.calls,reused_native=native.cached,seconds=time.monotonic()-start,limitation='Native MECXSec numerical MC comparison; fixed-rule native integral and XML FD acceptance remain required'))
 if __name__=='__main__':main()

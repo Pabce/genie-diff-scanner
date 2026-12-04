@@ -1,6 +1,6 @@
 # Stationary nuclear MAID with RS providers
 
-[`maid_rs_nuclear.density`](../../src/diff_xsec/models/maid_rs_nuclear.py)
+[`maid_rs_nuclear.density`](../../src/genie_diff_scanner/models/maid_rs_nuclear.py)
 composes the accepted elementary RS-provider density with the native hit-species
 count, once. The measure is dσ/(dW dQ²), GeV⁻⁵ per nucleus. The physical hit
 four-momentum is stationary and on shell; the native parent is evaluated without

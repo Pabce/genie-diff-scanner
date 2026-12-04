@@ -31,7 +31,7 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import tune_gvle as model,ibd
+from genie_diff_scanner.models import tune_gvle as model,ibd
 data=json.loads(FIXTURE.read_text());v=jnp.asarray(data['vector'])
 const=ibd.Constants(**data['constants']);ps=ibd.PhaseSpace(**data['phase_space'])
 def f(x):
@@ -57,7 +57,7 @@ native_modules=[p for p in sys.modules if p.split('.')[0] in ('ROOT','cppyy','ge
 assert not attempts and not native_modules
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 sources={str(Path(m.__file__).relative_to(ROOT)):sha(m.__file__) for k,m in tuple(sys.modules.items())
-    if k.startswith('diff_xsec') and getattr(m,'__file__',None) and str(m.__file__).endswith('.py')}
+    if k.startswith('genie_diff_scanner') and getattr(m,'__file__',None) and str(m.__file__).endswith('.py')}
 receipt=dict(mode=MODE,values=result.tolist(),direction=direction.tolist(),loaded_images=images,
     production_source_hashes=sources,jax=jax.__version__,x64=bool(jax.config.jax_enable_x64),native_free=True,
     fixture_sha256=sha(FIXTURE),worker_sha256=sha(__file__),python_isolated=bool(sys.flags.isolated),

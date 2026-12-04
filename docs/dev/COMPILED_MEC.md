@@ -1,6 +1,6 @@
 # Compiled baseline SuSAv2 MEC
 
-`diff_xsec.core.mec.compile_susav2_mec` provides the common numerical interface
+`genie_diff_scanner.core.mec.compile_susav2_mec` provides the common numerical interface
 for the existing general-target `mec_general` point density and finite
 **guard** `(q0,q3)` rectangle. This is an explicit configured family profile,
 not a tune resolver, native `MECXSec::Integral`, or full inclusive total.

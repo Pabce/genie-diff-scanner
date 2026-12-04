@@ -3,8 +3,8 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.models import hedis_lo as lo,hedis_nlo_xsec as xs,hedis_nlo_integrals as model
-from diff_xsec.core.contracts import Status,Target
+from genie_diff_scanner.models import hedis_lo as lo,hedis_nlo_xsec as xs,hedis_nlo_integrals as model
+from genie_diff_scanner.core.contracts import Status,Target
 
 P={k:1. for k in xs.KEYS};P.update(MassW=80.4,MassZ=91.1876,Rho=.03,Sin2ThW=.23)
 P.update({'XGrid-Min':1e-6,'Q2Grid-Min':1.,'Q2Grid-Max':1e4,'Xsec-Wmin':2.})

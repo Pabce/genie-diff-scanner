@@ -3,8 +3,8 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.models import dark_neutrino as model
-from diff_xsec.core import Target,Status
+from genie_diff_scanner.models import dark_neutrino as model
+from genie_diff_scanner.core import Target,Status
 P={'Dark-KineticMixing':1.66e-4,'Dark-Alpha':.25,'Dark-NeutrinoMass':.42,'Dark-MediatorMass':.03,'Dark-Mixings2':jnp.asarray([1e-4,9e-4,2e-4,.7])}
 OPTS=dict(target=Target(1000060120,12,6),target_mass=11.174862,pdg_dark_mass=.42,probe_pdg=14,force_unitarity=True,alpha_em=1/137.035999,fm_unit=5.0677307)
 

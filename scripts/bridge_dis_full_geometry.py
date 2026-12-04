@@ -5,10 +5,10 @@ from pathlib import Path
 import jax
 jax.config.update('jax_enable_x64',True)
 import numpy as np
-from diff_xsec.assets.grv98 import load,prepare
-from diff_xsec.core import Target,Current
-from diff_xsec.models import dis_native_total_integrals as di,dis_general,inelastic_phase_space
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.assets.grv98 import load,prepare
+from genie_diff_scanner.core import Target,Current
+from genie_diff_scanner.models import dis_native_total_integrals as di,dis_general,inelastic_phase_space
+from genie_diff_scanner.inventory.native import atomic_json
 from direct_native_campaign import sha
 ROOT=Path(__file__).resolve().parents[1];BASE=ROOT/'audit/full-port-execution-2026-10-31/dis-general'
 
@@ -19,8 +19,8 @@ def main():
     golden_path=BASE/'full-CC-xml-qualified-v1/nominal-coarse.json';golden=json.loads(golden_path.read_text())
     asset=Path(fixture['asset_path']);assert sha(asset)==fixture['asset_sha256'];grid=prepare(load(asset))
     old=BASE/'full-CC-xml-qualified-v2/dis_integrals.py';original=json.loads((BASE/'full-CC-xml-qualified-v2/processing-identity.json').read_text())
-    assert sha(old)==original['sources']['src/diff_xsec/models/dis_integrals.py']
-    paths=[Path(__file__),ROOT/'src/diff_xsec/models/dis_integrals.py',ROOT/'src/diff_xsec/models/dis_native_total_integrals.py']
+    assert sha(old)==original['sources']['src/genie_diff_scanner/models/dis_integrals.py']
+    paths=[Path(__file__),ROOT/'src/genie_diff_scanner/models/dis_integrals.py',ROOT/'src/genie_diff_scanner/models/dis_native_total_integrals.py']
     identity={str(p.relative_to(ROOT)):sha(p) for p in paths}
     opts=dict(fixture['options']);opts['target']=Target(**opts['target']);opts['current']=Current(opts['current'])
     opts['constants']=dis_general.Constants(**opts['constants']);opts['phase_space']=inelastic_phase_space.Constants(**opts['phase_space'])

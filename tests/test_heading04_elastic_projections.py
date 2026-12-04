@@ -1,8 +1,8 @@
 """Common physical Rosenbluth projections and native fixed-state LS angular kernels."""
 import numpy as np
 
-from diff_xsec.core import Current, Interaction, Numerics, Status, Target, compile_model, load_model_manifest
-from diff_xsec.models import free_elastic, free_weak, nuclear_qel_angular_integral
+from genie_diff_scanner.core import Current, Interaction, Numerics, Status, Target, compile_model, load_model_manifest
+from genie_diff_scanner.models import free_elastic, free_weak, nuclear_qel_angular_integral
 from test_heading04_standalone_basics import ELASTIC, ROOT
 from test_nuclear_qel_angular_integral import fixture as angular_fixture
 from test_nuclear_qel_com import fixture as com_fixture

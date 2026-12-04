@@ -3,8 +3,8 @@ import jax
 import numpy as np
 import pytest
 
-from diff_xsec.core import Current, Interaction, Status, Target, compile_model, compile_sum
-from diff_xsec.models import free_weak, maid_helicity, maid_xsec, nuclear_nieves_provider
+from genie_diff_scanner.core import Current, Interaction, Status, Target, compile_model, compile_sum
+from genie_diff_scanner.models import free_weak, maid_helicity, maid_xsec, nuclear_nieves_provider
 from test_heading04_standalone_basics import ROOT, _evtlib, _norm
 from test_nuclear_nieves_coulomb import fixture as nieves_fixture
 

@@ -6,8 +6,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import nuclear_nieves_stationary_medium as model,nuclear_nieves_stationary as geometry,nuclear_nieves_fermi as fermi,nuclear_qel_com as com,nuclear_general as nuclear,free_weak as weak
-from diff_xsec.core.contracts import Status
+from genie_diff_scanner.models import nuclear_nieves_stationary_medium as model,nuclear_nieves_stationary as geometry,nuclear_nieves_fermi as fermi,nuclear_qel_com as com,nuclear_general as nuclear,free_weak as weak
+from genie_diff_scanner.core.contracts import Status
 from validate_nuclear_histogram_quadrature import slot,save
 from validate_nuclear_smith_moniz import verify_xml_namespace
 ROOT=Path(__file__).resolve().parents[1];BASE=ROOT/'audit/full-port-execution-2026-10-31';GENIE=Path('/Users/pbarham/opt/genie-dev')
@@ -17,7 +17,7 @@ def main():
  seed=BASE/'nuclear-nieves-fermi/pilot-v1';prior=read(seed/'identity.json');assert read(seed/'summary.json')['passed'];assert all(sha(p)==h for p,h in prior['files'].items())
  external=prior['external'];assert all(sha(p)==h for p,h in external.items());verify_xml_namespace(GENIE/'config',external)
  build_path=ROOT/'out/reference/nuclear-nieves-stationary-medium-build.json';build=read(build_path);binary=ROOT/'out/reference/nuclear_nieves_stationary_medium';assert sha(binary)==build['binary_sha256'] and all(sha(p)==h for p,h in build['sources'].items())
- sources=[Path(__file__),build_path]+[ROOT/'src/diff_xsec/models'/f'{p}.py' for p in ['nuclear_nieves_stationary_medium','nuclear_nieves_stationary_rpa_geometry','nuclear_nieves_stationary','nuclear_nieves_provider','nuclear_nieves_fermi','nuclear_nieves_rpa','nuclear_qel_stationary','nuclear_nieves','nuclear_nieves_tensor','nuclear_qel_com','nuclear_general','free_weak','free_weak_com','elastic_form_factors']]+[ROOT/'src/diff_xsec/core/contracts.py',ROOT/'scripts/validate_nuclear_smith_moniz.py',ROOT/'scripts/validate_nuclear_histogram_quadrature.py',BASE/'review-nieves-stationary/source.json',BASE/'review-nieves-stationary/status-resolution.json']
+ sources=[Path(__file__),build_path]+[ROOT/'src/genie_diff_scanner/models'/f'{p}.py' for p in ['nuclear_nieves_stationary_medium','nuclear_nieves_stationary_rpa_geometry','nuclear_nieves_stationary','nuclear_nieves_provider','nuclear_nieves_fermi','nuclear_nieves_rpa','nuclear_qel_stationary','nuclear_nieves','nuclear_nieves_tensor','nuclear_qel_com','nuclear_general','free_weak','free_weak_com','elastic_form_factors']]+[ROOT/'src/genie_diff_scanner/core/contracts.py',ROOT/'scripts/validate_nuclear_smith_moniz.py',ROOT/'scripts/validate_nuclear_histogram_quadrature.py',BASE/'review-nieves-stationary/source.json',BASE/'review-nieves-stationary/status-resolution.json']
  profiles=[dict(name='LFG-Pauli',provider='LFG',table='Default',pauli=True,overrides={},probes=[14,-14]),dict(name='BR-Default-Pauli',provider='BR',table='Default',pauli=True,overrides={},probes=[14,-14])]
  identity=dict(files={**prior['files'],**{str(p):sha(p) for p in sources}},external=external,build=build,profiles=profiles,tolerances=[1e-6,1e-8],orders=[64,128],value_gate=3e-7,refinement_gate=3e-7,phi_gate=3e-12,scope='Four C12 E2 stationary states; actual LFG/BR-Default Fermi branches, Pauli/RPA on, Coulomb/Qshift/debug off, UseNuclearModel Er.025. Independent adaptive cosine and live-support logQ2 rules. Raw pilot; no nuclear average, owning native Integral or gradient promotion.')
  reuse=args.reuse_native.resolve() if args.reuse_native else None

@@ -4,14 +4,14 @@ from pathlib import Path
 import argparse,json
 from direct_native_campaign import DirectCampaign,sha
 from validate_coherent_ar_dependencies import Slot
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 ROOT=Path(__file__).resolve().parents[1]
 
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--out',type=Path,required=True);args=ap.parse_args();out=args.out.resolve();out.mkdir(exist_ok=True,parents=True)
     source_names=('coherent_ar_wrapper.py','coherent_ar.py','coherent_ar_current.py','coherent_ar_diagrams.py','coherent_ar_bessel.py','coherent_ar_nucleus.py','coherent_ar_eikonal.py')
-    sources=[ROOT/'src/diff_xsec/models'/p for p in source_names]+[Path(__file__)]
+    sources=[ROOT/'src/genie_diff_scanner/models'/p for p in source_names]+[Path(__file__)]
     hashes={str(p):sha(p) for p in sources};ip=out/'processing-identity.json'
     if ip.exists():assert json.loads(ip.read_text())==hashes
     else:atomic_json(ip,hashes)
@@ -33,8 +33,8 @@ def main():
         jax.config.update('jax_enable_x64',True)
         import jax.numpy as jnp
         import numpy as np
-        from diff_xsec.models import coherent_ar_wrapper as m,coherent_ar as direct,coherent_ar_current as current,coherent_ar_nucleus as n,coherent_ar_eikonal as e
-        from diff_xsec.numerics.moving_boundary import gauss_legendre
+        from genie_diff_scanner.models import coherent_ar_wrapper as m,coherent_ar as direct,coherent_ar_current as current,coherent_ar_nucleus as n,coherent_ar_eikonal as e
+        from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
         header=raw[0];c=current.Constants(optical=e.Constants(**header['constants']),**header['current_constants']);ew=direct.Electroweak(**header['electroweak']);wc=m.Constants(**header['wrapper_constants']);rule=gauss_legendre(128)
     reports=[]
     for i,(row,meta) in enumerate(zip(rows,raw[1:])):

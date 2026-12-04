@@ -6,7 +6,7 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import nuclear_smith_moniz as sm,nuclear_smith_moniz_threshold as phase
+from genie_diff_scanner.models import nuclear_smith_moniz as sm,nuclear_smith_moniz_threshold as phase
 from validate_nuclear_histogram_quadrature import slot,save
 from validate_nuclear_smith_moniz import verify_xml_namespace
 ROOT=Path(__file__).resolve().parents[1];GENIE=Path('/Users/pbarham/opt/genie-dev');BASE=ROOT/'audit/full-port-execution-2026-10-31/nuclear-smith-moniz-q2'
@@ -19,7 +19,7 @@ def main():
  prior=read(BASE.parent/'nuclear-smith-moniz/pilot-v2/identity.json');external=prior['external'];assert all(sha(p)==v for p,v in external.items());verify_xml_namespace(GENIE/'config',external)
  build_path=ROOT/'out/reference/nuclear-smith-moniz-threshold-build.json';build=read(build_path);binary=ROOT/'out/reference/nuclear_smith_moniz_threshold';assert sha(binary)==build['binary_sha256'] and all(sha(p)==v for p,v in build['sources'].items())
  cases=[[a,z,p,e,q] for a,z in ((4,2),(12,6),(208,82)) for p in (12,-12,14,-14,16,-16) for e,q in ((8.,.5),)]
- sources=[Path(__file__),build_path,ROOT/'src/diff_xsec/models/nuclear_smith_moniz_threshold.py',ROOT/'src/diff_xsec/models/nuclear_smith_moniz.py',ROOT/'scripts/validate_nuclear_histogram_quadrature.py',ROOT/'scripts/validate_nuclear_smith_moniz.py',GENIE/'src/Physics/QuasiElastic/XSection/SmithMonizUtils.cxx',GENIE/'src/Physics/QuasiElastic/XSection/SmithMonizUtils.h']
+ sources=[Path(__file__),build_path,ROOT/'src/genie_diff_scanner/models/nuclear_smith_moniz_threshold.py',ROOT/'src/genie_diff_scanner/models/nuclear_smith_moniz.py',ROOT/'scripts/validate_nuclear_histogram_quadrature.py',ROOT/'scripts/validate_nuclear_smith_moniz.py',GENIE/'src/Physics/QuasiElastic/XSection/SmithMonizUtils.cxx',GENIE/'src/Physics/QuasiElastic/XSection/SmithMonizUtils.h']
  identity={'files':{str(p):sha(p) for p in sources},'external':external,'build':build,'cases':cases,'jax':jax.__version__,'steps':[1e-5,3e-6],'energy_steps':[1e-6,3e-7],'target_and_residual_mass_steps':[1e-6,3e-7],'value_gate':3e-12,'refinement_gate':3e-12,'gradient_scaled_gate':3e-7,'scope':'Equation-defined regular endothermic threshold against independently refined linked native gap; default public minimizer threshold retained unpromoted; no full totals'}
  if out.exists():assert args.resume and read(out/'identity.json')==identity
  else:out.mkdir(parents=True);save(out/'identity.json',identity)

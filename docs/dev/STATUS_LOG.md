@@ -40,7 +40,7 @@ remain model assets for XML parity; their hidden physics is not differentiable.
 
 **Status, 2026-12-01:** the seven mainstream tune rows (G18_10a, G18_10i,
 AR23_20i/G24_20i, G21_11a, G18_02a, G18_01a, GEM21_11a) build every generator
-through `diff_xsec.tunes` with gradients: totals pass the four checks
+through `genie_diff_scanner.tunes` with gradients: totals pass the four checks
 ([docs/TUNE_STATUS.md](../TUNE_STATUS.md)), and every generator has a lepton
 spectrum on free nucleons and C12, O16, Ar40, Fe56
 ([docs/SPECTRA.md](../SPECTRA.md)).
@@ -49,7 +49,7 @@ spectrum on free nucleons and C12, O16, Ar40, Fe56
 the Sealock C12 electron points in GENIE's event convention, fitted with 35
 controls through the tune interface (chi2 341.1 raw, 353.5 event, against
 528.8 for the older 36-control fit); flux-averaged neutrino bins on composite
-targets (`diff_xsec.observables.neutrino`), checked against a 1e6-event GENIE
+targets (`genie_diff_scanner.observables.neutrino`), checked against a 1e6-event GENIE
 sample on CH (RES, DIS, COH, DFR within the sample's statistics, MEC chi2
 67/48; QE 70/48 against a 5e5-event QE sample after GENIE's per-radius QE
 event convention, the sampler's bound ruled out, 1 to 3% left in single bins).
@@ -88,7 +88,7 @@ known-tail policy; MEC and PDF loading are strict. No GitHub remote is configure
   and a smoke check with expected values.
 
 - [Running on lxplus](../LXPLUS.md): EOS install, CVMFS Python, the pinned
-  GENIE tree through `DIFF_XSEC_GENIE_ROOT`, an XLA compilation cache and an
+  GENIE tree through `GENIE_DIFF_SCANNER_GENIE_ROOT`, an XLA compilation cache and an
   HTCondor wrapper. Tune and observable tests pass there; values match the Mac
   to 2e-13.
 

@@ -13,12 +13,12 @@ jax.config.update('jax_enable_x64', True)
 import jax.numpy as jnp
 import numpy as np
 
-from diff_xsec.core.contracts import Status
-from diff_xsec.models import bosted_christy as r
-from diff_xsec.models import bosted_christy_nuclear as n
-from diff_xsec.models import bosted_christy_nuclear_xsec as point
-from diff_xsec.models import bosted_christy_nuclear_integrals as m
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.core.contracts import Status
+from genie_diff_scanner.models import bosted_christy as r
+from genie_diff_scanner.models import bosted_christy_nuclear as n
+from genie_diff_scanner.models import bosted_christy_nuclear_xsec as point
+from genie_diff_scanner.models import bosted_christy_nuclear_integrals as m
+from genie_diff_scanner.inventory.native import atomic_json
 from direct_native_campaign import DirectCampaign, sha, digest
 from res_mk_validation_lock import heavy
 from validate_bosted_christy_nuclear_xsec import load
@@ -48,11 +48,11 @@ def main():
     native = DirectCampaign(out, ROOT/'out/reference/bosted_christy_nuclear_integrals', paths,
                             genie=GENIE, timeout=240,
                             native_profile='BostedChristy_Fit_nuclear_explicit_regular_box_XSec_not_Integral')
-    source_paths = ('src/diff_xsec/models/bosted_christy.py',
-                    'src/diff_xsec/models/bosted_christy_xsec.py',
-                    'src/diff_xsec/models/bosted_christy_nuclear.py',
-                    'src/diff_xsec/models/bosted_christy_nuclear_xsec.py',
-                    'src/diff_xsec/models/bosted_christy_nuclear_integrals.py',
+    source_paths = ('src/genie_diff_scanner/models/bosted_christy.py',
+                    'src/genie_diff_scanner/models/bosted_christy_xsec.py',
+                    'src/genie_diff_scanner/models/bosted_christy_nuclear.py',
+                    'src/genie_diff_scanner/models/bosted_christy_nuclear_xsec.py',
+                    'src/genie_diff_scanner/models/bosted_christy_nuclear_integrals.py',
                     'scripts/validate_bosted_christy_nuclear_xsec.py',
                     'scripts/validate_bosted_christy_nuclear_integrals.py')
     source = {p: sha(ROOT/p) for p in source_paths}

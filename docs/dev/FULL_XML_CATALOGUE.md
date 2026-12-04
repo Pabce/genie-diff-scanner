@@ -35,7 +35,7 @@ index, selected tune payload and receipt, and source-review snapshot before
 returning records. From the repository root:
 
 ```bash
-.venv/bin/python -m diff_xsec.parameters.catalogue_query \
+.venv/bin/python -m genie_diff_scanner.parameters.catalogue_query \
   --root /Users/pbarham/opt/diff-xsec \
   --index /Users/pbarham/opt/diff-xsec/audit/heading-closure-2-14-18-2026-11-10/heading02-xml-catalogue/reconciled-v3/catalogue-index.json \
   --tune G21_11a_00_000 \

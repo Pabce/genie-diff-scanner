@@ -3,7 +3,7 @@
 from pathlib import Path
 import argparse,fcntl,json,threading,time
 from direct_native_campaign import DirectCampaign,sha
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 ROOT=Path(__file__).resolve().parents[1];GENIE=Path('/Users/pbarham/opt/genie-dev')
 
 class Slot:
@@ -23,7 +23,7 @@ def campaign(out):
 
 def main():
  ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--out',required=True,type=Path);args=ap.parse_args();out=args.out.resolve();out.mkdir(parents=True,exist_ok=True)
- paths=[Path(__file__),ROOT/'src/diff_xsec/models/coherent_ar_nucleus.py',ROOT/'src/diff_xsec/models/coherent_ar_eikonal.py',ROOT/'src/diff_xsec/numerics/moving_boundary.py'];sources={str(p):sha(p) for p in paths};ip=out/'processing-identity.json'
+ paths=[Path(__file__),ROOT/'src/genie_diff_scanner/models/coherent_ar_nucleus.py',ROOT/'src/genie_diff_scanner/models/coherent_ar_eikonal.py',ROOT/'src/genie_diff_scanner/numerics/moving_boundary.py'];sources={str(p):sha(p) for p in paths};ip=out/'processing-identity.json'
  profile=dict(sources=sources,normalization_orders=[128,256],value_gate=2e-10,fd_gate=3e-6,fd_steps=[2e-5,1e-5])
  if ip.exists():assert json.loads(ip.read_text())==profile
  atomic_json(ip,profile)
@@ -32,8 +32,8 @@ def main():
   jax.config.update('jax_enable_x64',True)
   import jax.numpy as jnp
   import numpy as np
-  from diff_xsec.models import coherent_ar_nucleus as n,coherent_ar_eikonal as m
-  from diff_xsec.numerics.moving_boundary import gauss_legendre
+  from genie_diff_scanner.models import coherent_ar_nucleus as n,coherent_ar_eikonal as m
+  from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
   native=campaign(out);rule=gauss_legendre(256);coarse=gauss_legendre(128)
  targets=[(4,2),(7,3),(12,6),(16,8),(20,10),(40,18),(56,26),(208,82)]
  rows=[[a,z,1,2,r,0.,2.] for a,z in targets for r in (0.,.5,1.5,3.,6.,10.)]

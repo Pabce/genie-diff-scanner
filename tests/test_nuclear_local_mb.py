@@ -7,12 +7,12 @@ import jax.numpy as jnp
 import numpy as np
 import pytest
 
-from diff_xsec.core.contracts import Status
-from diff_xsec.models import nuclear_general as n
-from diff_xsec.models import nuclear_local_mb as mb
-from diff_xsec.models import nuclear_qel_com as com
-from diff_xsec.models import nuclear_qel_stationary as stationary
-from diff_xsec.models import nuclear_radial as radial
+from genie_diff_scanner.core.contracts import Status
+from genie_diff_scanner.models import nuclear_general as n
+from genie_diff_scanner.models import nuclear_local_mb as mb
+from genie_diff_scanner.models import nuclear_qel_com as com
+from genie_diff_scanner.models import nuclear_qel_stationary as stationary
+from genie_diff_scanner.models import nuclear_radial as radial
 
 jax.config.update('jax_enable_x64', True)
 

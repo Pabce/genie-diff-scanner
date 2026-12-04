@@ -3,12 +3,12 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import pytest
-from diff_xsec.assets.tensors import Tensor
-from diff_xsec.core.contracts import Status
-from diff_xsec.models import qel_susav2_general as point,qel_susav2_integrals as model
-from diff_xsec.models.nuclear_general import Target
-from diff_xsec.models.tensor_weak import kinematics
-from diff_xsec.numerics.moving_boundary import gauss_legendre
+from genie_diff_scanner.assets.tensors import Tensor
+from genie_diff_scanner.core.contracts import Status
+from genie_diff_scanner.models import qel_susav2_general as point,qel_susav2_integrals as model
+from genie_diff_scanner.models.nuclear_general import Target
+from genie_diff_scanner.models.tensor_weak import kinematics
+from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
 
 
 def setup(monkeypatch):

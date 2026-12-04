@@ -6,8 +6,8 @@ import jax
 jax.config.update('jax_enable_x64', True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import nuclear_nieves_averaged as model, nuclear_nieves_fermi as fermi, free_weak as weak
-from diff_xsec.models.nuclear_general import Target
+from genie_diff_scanner.models import nuclear_nieves_averaged as model, nuclear_nieves_fermi as fermi, free_weak as weak
+from genie_diff_scanner.models.nuclear_general import Target
 from validate_nuclear_histogram_quadrature import slot, save
 from validate_nuclear_smith_moniz import verify_xml_namespace
 

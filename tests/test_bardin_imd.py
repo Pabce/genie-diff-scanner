@@ -5,7 +5,7 @@ import jax.numpy as jnp
 import numpy as np
 import pytest
 from scipy.integrate import quad
-from diff_xsec.models import bardin_imd as b,bardin_integrals as bi
+from genie_diff_scanner.models import bardin_imd as b,bardin_integrals as bi
 
 
 def test_truncated_li2_integral_and_analytic_derivative():

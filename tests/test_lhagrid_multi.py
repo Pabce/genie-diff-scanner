@@ -4,7 +4,7 @@ jax.config.update('jax_enable_x64', True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.assets import lhagrid, lhagrid_multi as multi
+from genie_diff_scanner.assets import lhagrid, lhagrid_multi as multi
 
 
 def fixture(tmp_path, qaxes=((1, 2, 3), (3, 5)), xaxes=None):

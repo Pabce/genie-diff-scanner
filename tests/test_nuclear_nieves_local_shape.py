@@ -6,10 +6,10 @@ import jax
 import jax.numpy as jnp
 import numpy as np
 
-from diff_xsec.models import nuclear_general as nuclear
-from diff_xsec.models import nuclear_nieves_local_shape as shape
-from diff_xsec.models import nuclear_qel_com as com
-from diff_xsec.models import nuclear_radial as radial
+from genie_diff_scanner.models import nuclear_general as nuclear
+from genie_diff_scanner.models import nuclear_nieves_local_shape as shape
+from genie_diff_scanner.models import nuclear_qel_com as com
+from genie_diff_scanner.models import nuclear_radial as radial
 
 jax.config.update('jax_enable_x64', True)
 MI, MF, ML = .939565, .938272, .105658
@@ -68,7 +68,7 @@ def test_first_fill_includes_stationary_atom_before_moving_bin():
 
 
 def test_first_shell_refinement_keeps_one_full_vertex_normalization():
-    from diff_xsec.models import nuclear_nieves_total as total
+    from genie_diff_scanner.models import nuclear_nieves_total as total
 
     update = dict(vars(LOCAL), flags=dict(momentum_dependent=False,
                                          force_positive=False, use_mb=False), model_type=1)

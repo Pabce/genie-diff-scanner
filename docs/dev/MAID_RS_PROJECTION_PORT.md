@@ -1,6 +1,6 @@
 # RS-provider MAID outgoing-lepton point density
 
-[`maid_projection.outgoing_density`](../../src/diff_xsec/models/maid_projection.py)
+[`maid_projection.outgoing_density`](../../src/genie_diff_scanner/models/maid_projection.py)
 maps the named stationary, free-hit MAIDW2 response to outgoing energy and
 lepton cosine. It preserves physical incident, final and nucleon masses
 separately from fitted resonance and helicity-provider masses. The measure is

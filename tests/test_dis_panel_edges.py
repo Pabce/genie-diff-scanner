@@ -4,7 +4,7 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.models.dis_integrals import _ordered_edges
+from genie_diff_scanner.models.dis_integrals import _ordered_edges
 
 
 def quadrature(c,*,kind):

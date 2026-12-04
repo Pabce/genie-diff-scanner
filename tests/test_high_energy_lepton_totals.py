@@ -2,7 +2,7 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import high_energy_lepton_totals as model,high_energy_lepton as density,high_energy_born as born
+from genie_diff_scanner.models import high_energy_lepton_totals as model,high_energy_lepton as density,high_energy_born as born
 C=born.Constants(1.16639e-5,80.385,91.1876,2.07002,2.48009)
 CH=next(c for c in density.channels() if c.model=='HENuEl' and c.probe==12)
 ME=.00051099895

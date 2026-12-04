@@ -3,8 +3,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import bosted_christy_projection as p,bosted_christy_xsec as point,bosted_christy as r
-from diff_xsec.core.contracts import Status
+from genie_diff_scanner.models import bosted_christy_projection as p,bosted_christy_xsec as point,bosted_christy as r
+from genie_diff_scanner.core.contracts import Status
 from test_bosted_christy_free import fixture
 
 

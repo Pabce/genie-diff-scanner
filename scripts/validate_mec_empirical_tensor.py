@@ -4,12 +4,12 @@ from pathlib import Path
 import argparse,json,threading,time
 from direct_native_campaign import DirectCampaign,sha
 from validate_coherent_ar_dependencies import Slot
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 ROOT=Path(__file__).resolve().parents[1];GENIE=Path('/Users/pbarham/opt/genie-dev');read=lambda p:json.loads(Path(p).read_text())
 def main():
  ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--out',type=Path,required=True);args=ap.parse_args();out=args.out.resolve();out.mkdir(parents=True,exist_ok=True)
  deps=['models/mec_empirical_tensor.py','models/mec_empirical.py','models/qel_tensor_totals.py','models/qel_susav2_general.py','models/qel_susav2_integrals.py','models/qel_crpa_hybrid.py','models/tensor_weak.py','models/mec_controls.py','models/nuclear_general.py','assets/tensors.py','core/contracts.py']
- sources={str(p):sha(p) for p in [Path(__file__).resolve()]+[ROOT/'src/diff_xsec'/p for p in deps]}
+ sources={str(p):sha(p) for p in [Path(__file__).resolve()]+[ROOT/'src/genie_diff_scanner'/p for p in deps]}
  cases=[dict(name='Ar40-numu-pn',row=[1000180400,14,'CC',2000000201,.3]),dict(name='Ar40-electron-pn',row=[1000180400,11,'EM',2000000201,.3])]
  overrides={'model:QvalueShifterAlg':'genie::QvalueShifter/Default','shifter:QvalueShift@Pdg=1000180400':-.03,'integrator:NSV-Q3Max':.2}
  identity=dict(sources=sources,cases=cases,overrides=overrides,orders=[4,8],tolerances=[1e-7,1e-9],native_cap_per_child=5000000,value_gate=3e-6,gradient_refinement_gate=3e-6)
@@ -28,9 +28,9 @@ def main():
    jax.config.update('jax_enable_x64',True)
    import jax.numpy as jnp
    import numpy as np
-   from diff_xsec.models import mec_empirical_tensor as model,mec_empirical,qel_susav2_general as point
-   from diff_xsec.models.nuclear_general import Target,load_fermi_table
-   from diff_xsec.numerics.moving_boundary import gauss_legendre
+   from genie_diff_scanner.models import mec_empirical_tensor as model,mec_empirical,qel_susav2_general as point
+   from genie_diff_scanner.models.nuclear_general import Target,load_fermi_table
+   from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
   reports=[]
   for case in cases:
    name=case['name'];raws=[]

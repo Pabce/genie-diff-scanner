@@ -8,7 +8,7 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 from benchmark_sealock_fit import assemble_files,NOMINAL,SCALES,digest
-from diff_xsec.observables import c12,prepared_c12 as fast
+from genie_diff_scanner.observables import c12,prepared_c12 as fast
 from validation_progress import progress
 run=Path(sys.argv[1]);summary=json.loads((run/'summary.json').read_text())
 paths=[run/'level-1'/f'point-{i:03d}.npz' for i in range(250)]

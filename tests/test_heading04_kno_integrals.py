@@ -1,13 +1,13 @@
 """Sealed cached and uncached KNO bins replay through the common compiler."""
 import json
 from pathlib import Path
-from diff_xsec.genie_paths import genie_data_root
+from genie_diff_scanner.genie_paths import genie_data_root
 
 import jax
 import numpy as np
 import pytest
 
-from diff_xsec.core import Current, Interaction, Status, Target, compile_model
+from genie_diff_scanner.core import Current, Interaction, Status, Target, compile_model
 
 
 ROOT = Path(__file__).resolve().parents[1]

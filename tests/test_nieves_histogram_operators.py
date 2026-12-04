@@ -5,10 +5,10 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.core.compiled import Numerics
-from diff_xsec.core.contracts import Current,Interaction,Measure,Parameter,Target
-from diff_xsec.core.prediction_adapter import compile_prediction,scalar_prediction
-from diff_xsec.core.nieves_histogram_operators import with_fixed_bin_columns
+from genie_diff_scanner.core.compiled import Numerics
+from genie_diff_scanner.core.contracts import Current,Interaction,Measure,Parameter,Target
+from genie_diff_scanner.core.prediction_adapter import compile_prediction,scalar_prediction
+from genie_diff_scanner.core.nieves_histogram_operators import with_fixed_bin_columns
 
 P={'s':2.,'t':4.,'QEL-CC-XSecScale':3.,'a':1.,'b':2.,'c':3.,'d':4.,'e':5.,'r':1.4,'cut':10.}
 POINTS=[[1.],[2.]]

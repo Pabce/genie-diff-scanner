@@ -2,7 +2,7 @@
 import jax
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.assets import lhagrid as lh, lhapdf_continuation as continuation
+from genie_diff_scanner.assets import lhagrid as lh, lhapdf_continuation as continuation
 
 jax.config.update('jax_enable_x64',True)
 

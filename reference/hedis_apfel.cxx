@@ -50,7 +50,7 @@ int main(int argc,char**argv)try {
  fs::path output=fs::weakly_canonical(argv[3]);
  const fs::path root="/Users/pbarham/opt/diff-xsec";
  auto relative=output.lexically_relative(root/"audit");
- if(relative.empty()||relative.string().rfind("..",0)==0||fs::exists(output))throw std::runtime_error("Fresh output below diff-xsec/audit required");
+ if(relative.empty()||relative.string().rfind("..",0)==0||fs::exists(output))throw std::runtime_error("Fresh output below genie-diff-scanner/audit required");
  // DirectCampaign attempt names include the content-addressed request key.
  auto attempt=output.parent_path().filename().string();
  auto sep=attempt.find("-attempt-");if(sep==std::string::npos)throw std::runtime_error("Content-addressed campaign request required");

@@ -7,8 +7,8 @@ import jax
 import numpy as np
 import pytest
 
-from diff_xsec.core import Current, Interaction, Status, Target, compile_model
-from diff_xsec.models import free_weak, nuclear_general, nuclear_qel_com
+from genie_diff_scanner.core import Current, Interaction, Status, Target, compile_model
+from genie_diff_scanner.models import free_weak, nuclear_general, nuclear_qel_com
 
 
 ROOT = Path(__file__).resolve().parents[1]

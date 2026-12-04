@@ -5,7 +5,7 @@ from pathlib import Path
 import jax
 jax.config.update('jax_enable_x64',True)
 import numpy as np
-from diff_xsec.observables import c12,cut_density_c12 as cut
+from genie_diff_scanner.observables import c12,cut_density_c12 as cut
 from benchmark_xml_fit import digest,save,preparation_proof
 from validation_progress import progress
 

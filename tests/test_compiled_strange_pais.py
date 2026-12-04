@@ -7,10 +7,10 @@ jax.config.update('jax_enable_x64', True)
 import numpy as np
 import pytest
 
-from diff_xsec.core import Current, Interaction, Status, Target, compile_model
-from diff_xsec.core.composition import compile_sum
-from diff_xsec.core.contracts import load_model_manifest
-from diff_xsec.core.strange_pais import KEYS, POINT
+from genie_diff_scanner.core import Current, Interaction, Status, Target, compile_model
+from genie_diff_scanner.core.composition import compile_sum
+from genie_diff_scanner.core.contracts import load_model_manifest
+from genie_diff_scanner.core.strange_pais import KEYS, POINT
 
 ROOT = Path(__file__).resolve().parents[1]
 C12 = Target(1000060120, 12, 6)
@@ -142,7 +142,7 @@ def test_extreme_fixed_zero_does_not_poison_reverse_operator():
 
 
 def test_pais_total_copy_and_stationary_outgoing_bins():
-    from diff_xsec.core.compiled import Numerics
+    from genie_diff_scanner.core.compiled import Numerics
     _, spec = model(free=True)
     interaction = Interaction(-14,Current.CC,C12,'StrangeQE',2212,'hyperon_pdg=3122')
     p = spec['parameters']
@@ -166,7 +166,7 @@ def test_pais_total_copy_and_stationary_outgoing_bins():
 
 
 def test_moving_pais_preserves_stationary_limit_and_partitions_outgoing_support():
-    from diff_xsec.core.compiled import Numerics
+    from genie_diff_scanner.core.compiled import Numerics
     old, spec = model(free_parameters=('SU3-F',))
     moving = {**spec, 'selectors': {**spec['selectors'], 'state_representation':'hit_four_vector'}}
     opts = {'interaction':old.interaction,'free_parameters':('SU3-F',),

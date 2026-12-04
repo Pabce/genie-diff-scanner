@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Fits of the 250 Sealock C12 electron points through the tune interface (GEM21_11a, diff_xsec.observables.lepton).
+"""Fits of the 250 Sealock C12 electron points through the tune interface (GEM21_11a, genie_diff_scanner.observables.lepton).
 
 descent        The early prepared benchmark's fit, step for step (scripts/benchmark_sealock_fit.py): its eight
                controls under their tune names, its start, objective (mean squared residual over the random
                errors), coordinate scales, domain and backtracking descent.
 gauss-newton   The controls of config/xml-fit-all-supported.json that the tune interface can fit, by projected
                Gauss-Newton with the trust-region controller, box bounds, Wcut cap and KNO arithmetic domain of
-               scripts/run_all_xml_fit.py (diff_xsec.inference). PDF-Q2min is fitted on its branch above 0.8 GeV^2
+               scripts/run_all_xml_fit.py (genie_diff_scanner.inference). PDF-Q2min is fitted on its branch above 0.8 GeV^2
                and starts at 0.80001, the nominal prediction (docs/dev/ALL_XML_FIT.md). A coordinate held at a bound
                by the gradient is left out of the step. A trial is a value; the Jacobian is computed once a
                trial is accepted. The prediction steps in Wcut (inference/wcut_intervals.py): a step is kept
@@ -41,7 +41,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from fit_quality import report as quality_report  # noqa: E402
-from diff_xsec.observables import lepton  # noqa: E402
+from genie_diff_scanner.observables import lepton  # noqa: E402
 
 TUNE, PROBE, TARGET = "GEM21_11a_00_000", 11, 1000060120
 COMPONENTS = ("QEL-EM", "MEC-EM", "RES-EM", "DIS-EM")
@@ -234,10 +234,10 @@ def finish_descent(a, data, run):
 # ---------------------------------------------------------------- the full fit
 
 def fit_space(observable):
-    from diff_xsec.inference.fit_spec import FitSpec
-    from diff_xsec.inference.native_kno import NativeKNOConstraints
-    from diff_xsec.inference.wcut_intervals import WcutIntervals
-    from diff_xsec.observables import c12
+    from genie_diff_scanner.inference.fit_spec import FitSpec
+    from genie_diff_scanner.inference.native_kno import NativeKNOConstraints
+    from genie_diff_scanner.inference.wcut_intervals import WcutIntervals
+    from genie_diff_scanner.observables import c12
     config = json.loads((ROOT / "config/xml-fit-all-supported.json").read_text())
     free, left_out = [], {}
     for item in config["free"]:
@@ -269,7 +269,7 @@ def start_point(a, names, centers, observable):
 
 
 def gauss_newton_fit(a, data, model, run):
-    from diff_xsec.inference import gauss_newton, trust_region
+    from genie_diff_scanner.inference import gauss_newton, trust_region
     measured, error = data["xsec_nb_sr_GeV"], data["error_random_nb_sr_GeV"]
     names, spec, bound, centers, scales, constraints, intervals, left_out = fit_space(model.observable)
     wcut = intervals.index

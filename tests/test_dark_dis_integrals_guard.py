@@ -3,8 +3,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import pytest
-from diff_xsec.models import dark_dis_integrals as model
-from diff_xsec.core.contracts import Prediction,Status
+from genie_diff_scanner.models import dark_dis_integrals as model
+from genie_diff_scanner.core.contracts import Prediction,Status
 
 @pytest.mark.parametrize('child_value,expected_status',[(1e308,Status.NONCONVERGED),(0.,Status.PHYSICAL_ZERO)])
 def test_finite_child_and_weight_sum_guard(monkeypatch,child_value,expected_status):

@@ -4,7 +4,7 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.models import coherent_rs as m
+from genie_diff_scanner.models import coherent_rs as m
 
 C=m.Constants(1.16639e-5,.938918747,.13957018,.1349766,5.067730717679395,2.5681894626911315,1e-6)
 TABLE=m.PionTable(jnp.ones(60),jnp.ones(60),-.975,.05,.1059)

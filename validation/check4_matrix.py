@@ -36,7 +36,7 @@ import jax
 import numpy as np
 
 jax.config.update("jax_enable_x64", True)
-from diff_xsec.tunes import build_tune  # noqa: E402
+from genie_diff_scanner.tunes import build_tune  # noqa: E402
 
 PROCESS = {
     "QEL-CC": ("Weak[CC],QES",), "QEL-NC": ("Weak[NC],QES",),

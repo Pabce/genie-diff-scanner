@@ -2,7 +2,7 @@
 
 Four free stationary `MAIDRESPXSec` configurations are qualified for their
 bounded density profiles. The implementation is
-[`maid_rs_xsec.py`](../../src/diff_xsec/models/maid_rs_xsec.py), using the separate
+[`maid_rs_xsec.py`](../../src/genie_diff_scanner/models/maid_rs_xsec.py), using the separate
 RS helicity provider. It preserves pinned GENIE
 `b230cbdd6b35bedcd0725cd0962a9ff57d58d695` and each selected P33/momentum
 convention; it does not change the off-resonance longitudinal continuation.

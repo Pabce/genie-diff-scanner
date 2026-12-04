@@ -4,8 +4,8 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.models import nuclear_general as n,nuclear_radial as radial
-from diff_xsec.models import nuclear_measure as measure,nuclear_vertex_cdf as cdf
+from genie_diff_scanner.models import nuclear_general as n,nuclear_radial as radial
+from genie_diff_scanner.models import nuclear_measure as measure,nuclear_vertex_cdf as cdf
 
 @pytest.mark.parametrize('target',[n.Target(12,6),n.Target(16,8),n.Target(56,26)])
 @pytest.mark.parametrize('r0',[.08,1.4])
@@ -58,7 +58,7 @@ def test_cdf_keeps_both_mho_roots_and_flags_density_tangency():
 
 
 def test_fast_mho_mass_preserves_closed_gamma_mass_and_endpoint_tangents():
-    from diff_xsec.models import nuclear_radial_cell_mass as cells
+    from genie_diff_scanner.models import nuclear_radial_cell_mass as cells
     for target in (n.Target(2,1),n.Target(12,6),n.Target(16,8)):
         _,(size,shape)=n.density_parameters(target)
         left=jnp.array([0.,1e-7,.1,.8,2.,6.,9.,.7])

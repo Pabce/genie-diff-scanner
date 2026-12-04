@@ -17,8 +17,8 @@ import jax
 jax.config.update('jax_enable_x64', True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import nuclear_qel_stationary as s, nuclear_qel_com as q
-from diff_xsec.models import nuclear_general as n, free_weak as w
+from genie_diff_scanner.models import nuclear_qel_stationary as s, nuclear_qel_com as q
+from genie_diff_scanner.models import nuclear_general as n, free_weak as w
 from validate_nuclear_histogram_quadrature import slot as original_slot, save
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -54,9 +54,9 @@ def main():
         files.update(prior[group])
     files.update({str(ROOT/p): h for p, h in build['sources'].items()})
     for path in (Path(__file__), prior_path, build_path, BASE/'pilot-v1/summary.json',
-                 ROOT/'src/diff_xsec/models/nuclear_qel_stationary.py',
-                 ROOT/'src/diff_xsec/models/free_weak_com.py',
-                 ROOT/'src/diff_xsec/core/contracts.py', ROOT/'uv.lock'):
+                 ROOT/'src/genie_diff_scanner/models/nuclear_qel_stationary.py',
+                 ROOT/'src/genie_diff_scanner/models/free_weak_com.py',
+                 ROOT/'src/genie_diff_scanner/core/contracts.py', ROOT/'uv.lock'):
         files[str(path)] = sha(path)
     assert all(sha(path) == digest for path, digest in files.items())
     pilot = [json.loads(line) for line in (BASE/'pilot-v1/native.jsonl').read_text().splitlines()]

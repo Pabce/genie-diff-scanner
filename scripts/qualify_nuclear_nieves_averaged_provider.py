@@ -12,7 +12,7 @@ from validate_nuclear_smith_moniz import verify_xml_namespace
 ROOT=Path(__file__).resolve().parents[1];BASE=ROOT/'audit/full-port-execution-2026-10-31/nuclear-nieves-averaged-provider';GENIE=Path('/Users/pbarham/opt/genie-dev');sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest();read=lambda p:json.loads(Path(p).read_text())
 def evaluate(theta,identity):
  import jax.numpy as jnp
- from diff_xsec.models import nuclear_nieves_averaged_provider as m,nuclear_qel_com as com,nuclear_general as n
+ from genie_diff_scanner.models import nuclear_nieves_averaged_provider as m,nuclear_qel_com as com,nuclear_general as n
  keys=identity['keys'][:42];meta=identity['meta'];p=dict(zip(keys,theta[:42]));table={int(k):tuple(v) for k,v in meta['table_entries'].items()};table[1000060120]=tuple(theta[42:44]);table[1000180400]=tuple(theta[44:46]);radius=theta[48];out=[]
  for row in identity['rows']:
   target=n.Target(row['a'],row['z'],row['probe']>0);spec=com.Spec(target,row['probe'],'UseNuclearModel',True);state=com.State(*(jnp.asarray(row[k]) for k in ('momentum','removal_input','nucleus_mass','remnant_mass','isobar_mass','kf_initial','kf_final','pauli_kf')))
@@ -29,7 +29,7 @@ def main():
  if a.pure_worker:return pure_worker(out)
  pilot=BASE/'pilot-v1';prior=read(pilot/'identity.json');assert read(pilot/'summary.json')['passed'];assert all(sha(p)==h for p,h in prior['files'].items()) and all(sha(p)==h for p,h in prior['external'].items());verify_xml_namespace(GENIE/'config',prior['external'])
  native_path=pilot/'profile-1/native.jsonl';meta,*rows=map(json.loads,native_path.read_text().splitlines());rows=[r for r in rows if r['a'] in (12,40) and abs(r['probe'])==14];assert len(rows)==4
- from diff_xsec.models import free_weak as w
+ from genie_diff_scanner.models import free_weak as w
  keys=tuple(w.cc_parameter_keys());p={k:float(v['value']) for group in ('registry','elastic_registry','axial_registry') for k,v in meta[group].items() if k in keys};assert set(p)==set(keys)
  names=(*keys,'KF@1000060120:p','KF@1000060120:n','KF@1000180400:p','KF@1000180400:n','QvalueShiftDefault','QvalueShift@Pdg=1000060120','radius');x=np.array([p[k] for k in keys]+meta['table_entries']['1000060120']+meta['table_entries']['1000180400']+[.03,.08,1.3]);scales=np.maximum(abs(x),.01)
  build_path=ROOT/'out/reference/nuclear-nieves-averaged-provider-xml-build.json';build=read(build_path);binary=ROOT/'out/reference/nuclear_nieves_averaged_provider_xml';assert sha(binary)==build['binary_sha256'] and all(sha(p)==h for p,h in build['sources'].items())

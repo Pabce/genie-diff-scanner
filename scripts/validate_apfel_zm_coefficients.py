@@ -6,7 +6,7 @@ import jax
 jax.config.update('jax_enable_x64', True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import apfel_zm_coefficients as c
+from genie_diff_scanner.models import apfel_zm_coefficients as c
 from validate_lhagrid import sha, save
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -17,7 +17,7 @@ SOURCE=ROOT/'out/external-sources/apfel-72bf6ec7c72c923dd2115f2a98c6f593f9c91d2a
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--output',type=Path,required=True);args=ap.parse_args()
     out=args.output.resolve();out.mkdir(parents=True,exist_ok=True)
-    sources=[Path(__file__),ROOT/'scripts/validate_lhagrid.py',ROOT/'src/diff_xsec/models/apfel_zm_coefficients.py',
+    sources=[Path(__file__),ROOT/'scripts/validate_lhagrid.py',ROOT/'src/genie_diff_scanner/models/apfel_zm_coefficients.py',
              ROOT/'tests/test_apfel_zm_coefficients.py',ROOT/'reference/apfel_zm_coefficients.cxx',
              APFEL/'lib/libAPFEL.0.0.0.dylib',SOURCE/'DIS/ZeroMassCoefficientFunctions.f',SOURCE/'commons/ColorFactors.h',SOURCE/'commons/consts.h']
     identity={str(p):sha(p) for p in sources}

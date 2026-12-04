@@ -3,9 +3,9 @@
 import argparse
 import jax
 jax.config.update('jax_enable_x64',True)
-from diff_xsec.assets.grv98 import load
-from diff_xsec.observables.inelastic_w import Parameters,checked_integral
-from diff_xsec.numerics.moving_boundary import gauss_legendre
+from genie_diff_scanner.assets.grv98 import load
+from genie_diff_scanner.observables.inelastic_w import Parameters,checked_integral
+from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
 
 ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--pdf-grid',required=True);args=ap.parse_args()
 grid=load(args.pdf_grid)

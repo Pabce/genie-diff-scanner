@@ -4,9 +4,9 @@ import jax
 import numpy as np
 import pytest
 
-from diff_xsec.core import Current, Interaction, Numerics, Status, Target, compile_model
-from diff_xsec.core.local_fgm import OBSERVABLE
-from diff_xsec.models import nuclear_general
+from genie_diff_scanner.core import Current, Interaction, Numerics, Status, Target, compile_model
+from genie_diff_scanner.core.local_fgm import OBSERVABLE
+from genie_diff_scanner.models import nuclear_general
 from test_heading04_localfgm import _profile
 
 

@@ -11,10 +11,10 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.assets.grv98 import load,prepare
-from diff_xsec.core import Target
-from diff_xsec.inventory.native import atomic_json
-from diff_xsec.models import dark_dis_integrals as model,dis_structure as sf
+from genie_diff_scanner.assets.grv98 import load,prepare
+from genie_diff_scanner.core import Target
+from genie_diff_scanner.inventory.native import atomic_json
+from genie_diff_scanner.models import dark_dis_integrals as model,dis_structure as sf
 from direct_native_campaign import DirectCampaign,sha,digest,configuration_snapshot
 ROOT=Path(__file__).resolve().parents[1]
 BASE=ROOT/'audit/full-port-execution-2026-10-31/dark-dis'
@@ -41,13 +41,13 @@ def main():
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--output',type=Path,required=True);ap.add_argument('--pilot',action='store_true');ap.add_argument('--orders',nargs=2,type=int,help='Explicit coarse/fine q-and-x orders; scientific identity records both');args=ap.parse_args();out=args.output.resolve();out.mkdir(parents=True,exist_ok=True)
     seal=json.loads((BASE/'density-seal-v1/seal.json').read_text());assert seal['passed']
     assert all(Path(p).is_file() and sha(p)==h for p,h in seal['hashes'].items()),'Accepted density identity drift'
-    paths=[Path(p) for p in seal['hashes']]+[ROOT/'src/diff_xsec/models/dark_dis_integrals.py',ROOT/'src/diff_xsec/models/dis_integrals.py',Path(__file__),ROOT/'tests/test_dark_dis_integrals.py',ROOT/'scripts/check_dark_dis_integrals_isolated.py',BASE/'density-seal-v1/seal.json']
+    paths=[Path(p) for p in seal['hashes']]+[ROOT/'src/genie_diff_scanner/models/dark_dis_integrals.py',ROOT/'src/genie_diff_scanner/models/dis_integrals.py',Path(__file__),ROOT/'tests/test_dark_dis_integrals.py',ROOT/'scripts/check_dark_dis_integrals_isolated.py',BASE/'density-seal-v1/seal.json']
     config=dict(pilot=args.pilot,orders=args.orders or ([4,8] if args.pilot else [12,20]),profiles=[0,2],energy=20.,w_bounds=[1.4,1.8],q2_bounds=[.5,1.2],gates=dict(native_value=3e-10,native_fd=3e-5,value_refinement=2e-7,full_jacobian_refinement=3e-6))
     cp=out/'processing-config.json'
     if cp.exists():assert json.loads(cp.read_text())==config
     else:atomic_json(cp,config)
     paths.append(cp)
-    paths += [Path(m.__file__).resolve() for n,m in tuple(sys.modules.items()) if n.startswith('diff_xsec') and getattr(m,'__file__','').endswith('.py')]
+    paths += [Path(m.__file__).resolve() for n,m in tuple(sys.modules.items()) if n.startswith('genie_diff_scanner') and getattr(m,'__file__','').endswith('.py')]
     identity={str(p):sha(p) for p in paths};ip=out/'identity.json'
     if ip.exists():assert json.loads(ip.read_text())==identity,'Preserve mismatching evidence; new output required'
     else:atomic_json(ip,identity)

@@ -3,10 +3,10 @@ import jax.numpy as jnp
 import numpy as np
 import pytest
 
-from diff_xsec.core.compiled import Numerics
-from diff_xsec.core.contracts import Current, Interaction, Measure, Parameter, Prediction, Status, Target
-from diff_xsec.core.nuclear_elastic_folding import _ScalarBinPrediction
-from diff_xsec.core.prediction_adapter import compile_prediction
+from genie_diff_scanner.core.compiled import Numerics
+from genie_diff_scanner.core.contracts import Current, Interaction, Measure, Parameter, Prediction, Status, Target
+from genie_diff_scanner.core.nuclear_elastic_folding import _ScalarBinPrediction
+from genie_diff_scanner.core.prediction_adapter import compile_prediction
 
 
 jax.config.update('jax_enable_x64', True)

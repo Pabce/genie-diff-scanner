@@ -4,7 +4,7 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.models import dark_dis as d
+from genie_diff_scanner.models import dark_dis as d
 
 
 def params():
@@ -40,8 +40,8 @@ def test_unresolved_provider_and_selector_rejected():
 
 
 def test_inactive_native_sf_branches_skip_singular_pdf_arithmetic():
- from diff_xsec.core import Target
- from diff_xsec.models.dis_structure import BASE_KEYS,BY_KEYS,PDF_KEYS
+ from genie_diff_scanner.core import Target
+ from genie_diff_scanner.models.dis_structure import BASE_KEYS,BY_KEYS,PDF_KEYS
  structure={k:1. for k in BASE_KEYS+BY_KEYS};pdf={k:1. for k in PDF_KEYS};structure['BY-CsU']=-1.
  for probe,target,hit in ((-2000010000,Target(1000060120,12,6),2212),(2000010000,Target(1000000010,1,0),2212)):
   def fn(cs):

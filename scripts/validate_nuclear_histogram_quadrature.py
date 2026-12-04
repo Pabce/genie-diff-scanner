@@ -10,7 +10,7 @@ import jax
 jax.config.update('jax_enable_x64', True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import nuclear_histogram_quadrature as g, nuclear_general as n
+from genie_diff_scanner.models import nuclear_histogram_quadrature as g, nuclear_general as n
 
 ROOT=Path(__file__).resolve().parents[1]
 SEED=ROOT/'audit/full-port-execution-2026-10-31/nuclear/qualification-v8'
@@ -57,7 +57,7 @@ def main():
     original=json.loads((SEED/'identity.json').read_text())
     for group in ('native_hashes','verified_runtime_images'):
         for path,digest in original[group].items():assert sha(path)==digest,path
-    sources=['src/diff_xsec/models/nuclear_histogram_quadrature.py','src/diff_xsec/models/nuclear_general.py','src/diff_xsec/models/nuclear_radial.py','scripts/validate_nuclear_histogram_quadrature.py','uv.lock']
+    sources=['src/genie_diff_scanner/models/nuclear_histogram_quadrature.py','src/genie_diff_scanner/models/nuclear_general.py','src/genie_diff_scanner/models/nuclear_radial.py','scripts/validate_nuclear_histogram_quadrature.py','uv.lock']
     identity=dict(native_identity_sha256=sha(SEED/'identity.json'),native_commit=original['genie_commit'],sources={p:sha(ROOT/p) for p in sources},jax=jax.__version__,orders=[8,16,32],native_projection='Original native bin masses; independent NumPy 32/64 per-bin Gauss; positive-removal cap independently bisected',scope='Numerical Gaussian rule for exact native conditional histogram, not a nuclear cross-section average')
     if out.exists():
         if not args.resume or json.loads((out/'identity.json').read_text())!=identity:ap.error('Fresh output or exact identity resume required')

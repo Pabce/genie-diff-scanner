@@ -7,7 +7,7 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models.free_weak import (cc_parameter_keys,AHRENS_KEYS,weak_q2_limits,llewellyn_smith_cc,ahrens_nc,ls_cc_form_factors,q2_integral)
+from genie_diff_scanner.models.free_weak import (cc_parameter_keys,AHRENS_KEYS,weak_q2_limits,llewellyn_smith_cc,ahrens_nc,ls_cc_form_factors,q2_integral)
 ROOT=Path(__file__).resolve().parents[1]
 GENIE=Path(os.environ.get('GENIE','/Users/pbarham/opt/genie-dev'))
 PROFILES={'CC':('G21_11a_00_000','LwlynSmithQELCCPXSec','Dipole'),'NC':('G18_02a_00_000','AhrensNCELPXSec','Default')}
@@ -173,6 +173,6 @@ def main():
   compact_bins=[{k:v for k,v in b.items() if k not in ('weights','start','stop')}|{'native':float(native_integrals[i]),'standalone':float(standalone_integrals[i])} for i,b in enumerate(bins)]
   summaries.append({'family':family,'profile':PROFILES[family],'parameters':p,'point_count':len(rows),'max_absolute_value_error':float(np.max(abs(pred-ref))),'max_relative_value_error':float(np.max(abs(pred-ref)/np.maximum(abs(ref),1e-18))),'xml_derivatives':derivatives,'bins':compact_bins,'native_totals':totals,'native_total_xml_derivatives':native_total_derivatives,'inactive_xml_checks':inactive_checks,'max_integral_value_refinement':value_refinement,'qualification':'sampled_values_only' if args.nominal_only else 'sampled_values_xml_gradients_and_Q2_integrals','native_metadata':meta})
   atomic(out/'summary.json',{'identity_hash':identity_hash,'models':summaries,'complete':False})
- atomic(out/'summary.json',{'identity_hash':identity_hash,'models':summaries,'complete':True,'elapsed_seconds':time.monotonic()-started,'fresh_native_seconds':seconds,'fresh_native_calls':calls,'standalone_source_hashes':{str(p):sha(p) for p in (ROOT/'src/diff_xsec/models/free_weak.py',ROOT/'src/diff_xsec/models/elastic_form_factors.py',Path(__file__))},'jax_version':jax.__version__})
+ atomic(out/'summary.json',{'identity_hash':identity_hash,'models':summaries,'complete':True,'elapsed_seconds':time.monotonic()-started,'fresh_native_seconds':seconds,'fresh_native_calls':calls,'standalone_source_hashes':{str(p):sha(p) for p in (ROOT/'src/genie_diff_scanner/models/free_weak.py',ROOT/'src/genie_diff_scanner/models/elastic_form_factors.py',Path(__file__))},'jax_version':jax.__version__})
  print(f'Free weak finished {len(summaries)} profiles in {time.monotonic()-started:.1f}s',flush=True)
 if __name__=='__main__':main()

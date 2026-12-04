@@ -4,7 +4,7 @@ Four named profiles now have bounded closure: `DirectAS-RSOriginal`,
 `DirectAS-RSOriginalP33`, `RSOriginalP33` and `RSOriginalP33-QStar`, each with a
 free proton and electron or free neutron and positron at 4 GeV, for
 `P33(1232)` only. The
-existing pure JAX [`regular_total`](../../src/diff_xsec/models/maid_integrals.py)
+existing pure JAX [`regular_total`](../../src/genie_diff_scanner/models/maid_integrals.py)
 integrates the selected RS-provider owning density in `dW dQ²`. The result is
 in GeV⁻² per free hit. `DirectAS` describes the longitudinal-response route;
 the selected helicity source is `RSOriginal`, with the `RSLab` convention.

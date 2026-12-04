@@ -48,7 +48,7 @@ def main():
             gradient=read(BASE/f'split-integral-xml-v3/pure-8-{i}.json')['gradient']
             fixtures.append(fixture(case,header,meta,bin_fixture['keys'],gradient,'guard_q0_q3_bin',i))
         worker=ROOT/'scripts/check_compiled_susav2_isolated.py'
-        sources={str(p):sha(p) for p in [Path(__file__).resolve(),worker,ROOT/'src/diff_xsec/core/susav2.py',ROOT/'src/diff_xsec/core/compiled.py',ROOT/'tests/test_compiled_susav2.py']}
+        sources={str(p):sha(p) for p in [Path(__file__).resolve(),worker,ROOT/'src/genie_diff_scanner/core/susav2.py',ROOT/'src/genie_diff_scanner/core/compiled.py',ROOT/'tests/test_compiled_susav2.py']}
         for p,h in seal['files'].items():
             if p.startswith(str(ROOT/'src/')):sources[p]=h
         identity=dict(sources=sources,saved_seal=sha(seal_path),saved_review=sha(review_path),fixture_names=[f['name'] for f in fixtures])

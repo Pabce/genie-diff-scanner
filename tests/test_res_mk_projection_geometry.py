@@ -2,7 +2,7 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import res_mk_projection_geometry as geometry
+from genie_diff_scanner.models import res_mk_projection_geometry as geometry
 
 
 def test_both_forward_massive_branches_satisfy_unsquared_geometry():

@@ -7,8 +7,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models.free_weak import cc_parameter_keys,weak_q2_limits,q2_integral
-from diff_xsec.models.free_weak_com import com_kinematics,com_differential,com_total
+from genie_diff_scanner.models.free_weak import cc_parameter_keys,weak_q2_limits,q2_integral
+from genie_diff_scanner.models.free_weak_com import com_kinematics,com_differential,com_total
 ROOT=Path(__file__).resolve().parents[1]
 GENIE=Path(os.environ.get('GENIE','/Users/pbarham/opt/genie-dev'))
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
@@ -147,7 +147,7 @@ def main():
     base['native_unsplit_vs_zero_Q2_floor_relative_error']=relative(ref_unsplit_tight,unclipped)
     base['standalone_totals_without_Q2_floor']=unclipped.tolist()
     old=np.array([q2_integral('LlewellynSmithCC',p,r[1],order=128,**opts(r[0])) for r in totals_rows])
-    base.update(complete=True,qualification='sampled_nominal_only' if args.pilot else 'sampled_native_COM_values_totals_and_all_XML_derivatives',old_density_total_relative_difference=((old-totals)/np.maximum(abs(totals),1e-30)).tolist(),elapsed_seconds=time.monotonic()-started,fresh_native_calls=calls,fresh_native_seconds=native_seconds,standalone_source_hashes={str(p):sha(p) for p in (ROOT/'src/diff_xsec/models/free_weak_com.py',ROOT/'src/diff_xsec/models/free_weak.py',ROOT/'src/diff_xsec/models/elastic_form_factors.py',Path(__file__))})
+    base.update(complete=True,qualification='sampled_nominal_only' if args.pilot else 'sampled_native_COM_values_totals_and_all_XML_derivatives',old_density_total_relative_difference=((old-totals)/np.maximum(abs(totals),1e-30)).tolist(),elapsed_seconds=time.monotonic()-started,fresh_native_calls=calls,fresh_native_seconds=native_seconds,standalone_source_hashes={str(p):sha(p) for p in (ROOT/'src/genie_diff_scanner/models/free_weak_com.py',ROOT/'src/genie_diff_scanner/models/free_weak.py',ROOT/'src/genie_diff_scanner/models/elastic_form_factors.py',Path(__file__))})
     atomic(out/'summary.json',base)
     lock.seek(0);lock.truncate();lock.write(json.dumps({'owner':None,'state':'released','previous_owner':'p10_form_factors'}));lock.flush();lock.close()
     print(f'COM validation finished {calls} fresh vectors in {base["elapsed_seconds"]:.1f}s',flush=True)

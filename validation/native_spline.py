@@ -32,9 +32,9 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
-from diff_xsec.tunes.resolve import resolve_tune  # noqa: E402
+from genie_diff_scanner.tunes.resolve import resolve_tune  # noqa: E402
 
-SETUP = os.environ.get("DIFF_XSEC_GENIE_SETUP", "/Users/pbarham/opt/genie-dev/setup_m5.sh")
+SETUP = os.environ.get("GENIE_DIFF_SCANNER_GENIE_SETUP", "/Users/pbarham/opt/genie-dev/setup_m5.sh")
 
 
 def write_overrides(tune, overrides, directory, files=("CommonParam.xml",)):

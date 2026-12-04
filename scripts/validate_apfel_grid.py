@@ -6,7 +6,7 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import apfel_grid as g
+from genie_diff_scanner.models import apfel_grid as g
 
 ROOT=Path(__file__).resolve().parents[1]
 APFEL=ROOT/'out/reference-deps/apfel-3.1.1'
@@ -17,7 +17,7 @@ def save(p,d):p.write_text(json.dumps(d,indent=2)+'\n')
 
 def main(lock):
     ap=argparse.ArgumentParser();ap.add_argument('--output',type=Path,required=True);args=ap.parse_args();out=args.output.resolve();out.mkdir(parents=True,exist_ok=True)
-    files=[Path(__file__),ROOT/'src/diff_xsec/models/apfel_grid.py',ROOT/'tests/test_apfel_grid.py',ROOT/'reference/apfel_interpolants.f',APFEL/'lib/libAPFEL.a']
+    files=[Path(__file__),ROOT/'src/genie_diff_scanner/models/apfel_grid.py',ROOT/'tests/test_apfel_grid.py',ROOT/'reference/apfel_interpolants.f',APFEL/'lib/libAPFEL.a']
     files += [SOURCE/p for p in ('Evolution/initGrid.f','Evolution/initParameters.f','Evolution/SetGridParameters.f','Evolution/SetNumberOfGrids.f','Evolution/interpolants.f','commons/grid.h','commons/lock.h')]
     identity={str(p):sha(p) for p in files}
     if (out/'identity.json').exists():assert json.loads((out/'identity.json').read_text())==identity

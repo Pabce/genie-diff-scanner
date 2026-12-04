@@ -4,8 +4,8 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 from scipy.optimize import minimize_scalar,brentq
-from diff_xsec.models.nuclear_smith_moniz import Medium
-from diff_xsec.models import nuclear_smith_moniz_q2 as m
+from genie_diff_scanner.models.nuclear_smith_moniz import Medium
+from genie_diff_scanner.models import nuclear_smith_moniz_q2 as m
 
 
 def independent(x):

@@ -66,14 +66,14 @@ set, rather than limiting its API to the original eight-parameter fit.
 
 ## Shared implementation and observables
 
-- [mec_c12.py](../../src/diff_xsec/models/mec_c12.py) owns the inclusive channel,
+- [mec_c12.py](../../src/genie_diff_scanner/models/mec_c12.py) owns the inclusive channel,
   strict asset identity, normalization, capabilities and energy shift.
-- [tensor_em.py](../../src/diff_xsec/models/tensor_em.py) provides the shared native
+- [tensor_em.py](../../src/genie_diff_scanner/models/tensor_em.py) provides the shared native
   EM contraction, finite-mass kinematics, physical support and status handling.
-  [qe_c12.py](../../src/diff_xsec/models/qe_c12.py) retains its public API and separate
+  [qe_c12.py](../../src/genie_diff_scanner/models/qe_c12.py) retains its public API and separate
   p/n normalization. No MEC assumptions are applied to QE.
-- [tensor_bins.py](../../src/diff_xsec/observables/tensor_bins.py) supplies common
-  quadrature with model-specific shifts; [mec_bins.py](../../src/diff_xsec/observables/mec_bins.py)
+- [tensor_bins.py](../../src/genie_diff_scanner/observables/tensor_bins.py) supplies common
+  quadrature with model-specific shifts; [mec_bins.py](../../src/genie_diff_scanner/observables/mec_bins.py)
   binds the MEC density and single channel.
 
 The shared prediction's `channels` property is the preferred MEC accessor;

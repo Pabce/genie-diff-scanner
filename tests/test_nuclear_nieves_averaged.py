@@ -3,7 +3,7 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import nuclear_nieves_averaged as model,nuclear_nieves_tensor as ordinary
+from genie_diff_scanner.models import nuclear_nieves_averaged as model,nuclear_nieves_tensor as ordinary
 
 K=np.asarray([2.,.4,.5,np.sqrt(4-.4**2-.5**2)])
 L=np.asarray([1.2,.3,-.2,np.sqrt(1.2**2-.105**2-.3**2-.2**2)])
@@ -45,7 +45,7 @@ def test_malformed_moments_rejected_without_clamping_signed_transverse_moment():
 
 def test_coalescing_moment_faces_preserve_proton_fermi_derivative():
     import jax.numpy as jnp
-    from diff_xsec.models import nuclear_general, nuclear_nieves_transfer, nuclear_qel_com
+    from genie_diff_scanner.models import nuclear_general, nuclear_nieves_transfer, nuclear_qel_com
     from test_nuclear_nieves_coulomb import fixture
 
     meta, _, parameters, _, _ = fixture()

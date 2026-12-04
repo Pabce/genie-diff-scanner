@@ -6,10 +6,10 @@ import jax.numpy as jnp
 import numpy as np
 import pytest
 
-from diff_xsec.models.nuclear_sampler_history import sf1d_state_mixture
-from diff_xsec.models import nuclear_spectral1d as sf1d, nuclear_spectral1d_sampler as sampler
-from diff_xsec.numerics import cubic
-from diff_xsec.numerics.moving_boundary import gauss_legendre
+from genie_diff_scanner.models.nuclear_sampler_history import sf1d_state_mixture
+from genie_diff_scanner.models import nuclear_spectral1d as sf1d, nuclear_spectral1d_sampler as sampler
+from genie_diff_scanner.numerics import cubic
+from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
 from test_nuclear_spectral1d import synthetic
 
 
@@ -85,7 +85,7 @@ def test_cutoff_removal_only_jump_respects_consumed_binding_coordinate():
 
 
 def test_optional_sf1d_momentum_breaks_keep_joint_law_and_endpoint_ad():
-    from diff_xsec.models import nuclear_general, nuclear_map, nuclear_measure
+    from genie_diff_scanner.models import nuclear_general, nuclear_map, nuclear_measure
 
     original = synthetic()
     knots = original.removal.spline.knots
@@ -133,8 +133,8 @@ def test_sf2d_proposal_mass_and_failure_match_the_linked_spectral_assets():
     import hashlib
     import json
     from pathlib import Path
-    from diff_xsec.models import nuclear_general, nuclear_spectral
-    from diff_xsec.models.nuclear_sampler_history import sf2d_proposal_acceptance,sf2d_state_mixture
+    from genie_diff_scanner.models import nuclear_general, nuclear_spectral
+    from genie_diff_scanner.models.nuclear_sampler_history import sf2d_proposal_acceptance,sf2d_state_mixture
 
     root=Path(__file__).resolve().parents[1]
     campaign=root/'audit/heading-closure-6-7-8-2026-11-15/heading07-smith-moniz-nieves'

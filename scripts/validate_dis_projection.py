@@ -8,10 +8,10 @@ import jax.numpy as jnp
 import numpy as np
 from direct_native_campaign import DirectCampaign,sha,digest
 from validate_dis_general import ROOT,GENIE,source_files,parameters,options
-from diff_xsec.assets.grv98 import load,prepare
-from diff_xsec.core import Target,Current
-from diff_xsec.inventory.native import atomic_json
-from diff_xsec.models import dis_projection as projection
+from genie_diff_scanner.assets.grv98 import load,prepare
+from genie_diff_scanner.core import Target,Current
+from genie_diff_scanner.inventory.native import atomic_json
+from genie_diff_scanner.models import dis_projection as projection
 
 
 def rows(model):
@@ -32,7 +32,7 @@ def main(lock):
     sources=[p for p in source_files() if p.name not in ('dis_general.cxx','dis_general-build-command.json')]
     sources += [ROOT/'reference/dis_projection.cxx',ROOT/'out/reference/dis_projection-build-command.json',GENIE/'src/Framework/Utils/KineUtils.cxx']
     native=DirectCampaign(out,ROOT/'out/reference/dis_projection',sources,genie=GENIE,native_profile='stationary_hit_xy_to_WQ2_to_Tlctl_native_Jacobian_chain; exact_incident_mass')
-    production=[ROOT/'src/diff_xsec/models'/n for n in ('dis_projection.py','dis_general.py','charm_dis.py','dis_structure.py','inelastic_phase_space.py')]
+    production=[ROOT/'src/genie_diff_scanner/models'/n for n in ('dis_projection.py','dis_general.py','charm_dis.py','dis_structure.py','inelastic_phase_space.py')]
     production += [Path(__file__)]
     identity={str(p.relative_to(ROOT)):sha(p) for p in production};ip=out/'processing-identity.json'
     if ip.exists():assert json.loads(ip.read_text())==identity

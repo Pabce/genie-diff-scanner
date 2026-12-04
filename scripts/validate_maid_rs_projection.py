@@ -5,13 +5,13 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import maid_rs_xsec as point,maid_projection as projection
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.models import maid_rs_xsec as point,maid_projection as projection
+from genie_diff_scanner.inventory.native import atomic_json
 from direct_native_campaign import DirectCampaign,sha,digest
 from res_mk_validation_lock import heavy
 ROOT=Path(__file__).resolve().parents[1];GENIE=Path('/Users/pbarham/opt/genie-dev');BASE=ROOT/'audit/full-port-execution-2026-10-31/maid'
 PROFILES=('DirectAS-RSOriginal','DirectAS-RSOriginalP33','RSOriginalP33','RSOriginalP33-QStar')
-SOURCES=('src/diff_xsec/models/maid_projection.py','src/diff_xsec/models/maid_rs_xsec.py','src/diff_xsec/models/maid_rs_helicity.py','src/diff_xsec/models/maid_xsec.py','src/diff_xsec/models/maid_helicity.py','src/diff_xsec/models/res_em.py','src/diff_xsec/models/res_weak.py','scripts/validate_maid_rs_projection.py','scripts/maid_rs_projection_profile.py')
+SOURCES=('src/genie_diff_scanner/models/maid_projection.py','src/genie_diff_scanner/models/maid_rs_xsec.py','src/genie_diff_scanner/models/maid_rs_helicity.py','src/genie_diff_scanner/models/maid_xsec.py','src/genie_diff_scanner/models/maid_helicity.py','src/genie_diff_scanner/models/res_em.py','src/genie_diff_scanner/models/res_weak.py','scripts/validate_maid_rs_projection.py','scripts/maid_rs_projection_profile.py')
 
 def evaluate(meta,rows,native,ix):
  hit,probe,name=rows[ix[0]][:3];h=meta['proton' if hit==2212 else 'neutron'];r=meta['resonances'][name]

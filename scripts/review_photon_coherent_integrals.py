@@ -9,10 +9,10 @@ from pathlib import Path
 import numpy as np
 from validate_photon_coherent_integrals import independent_rule,slot
 from direct_native_campaign import sha,digest,configuration_snapshot
-from diff_xsec.inventory.native import atomic_json,verify_nominal_xml_precedence
-from diff_xsec.models import photon_coherent as density
-from diff_xsec.models.high_energy_born import Constants as BornConstants
-from diff_xsec.core import Target
+from genie_diff_scanner.inventory.native import atomic_json,verify_nominal_xml_precedence
+from genie_diff_scanner.models import photon_coherent as density
+from genie_diff_scanner.models.high_energy_born import Constants as BornConstants
+from genie_diff_scanner.core import Target
 ROOT=Path(__file__).resolve().parents[1]
 BASE=ROOT/'audit/full-port-execution-2026-10-31/photon-coherent-integrals'
 read=lambda p:json.loads(Path(p).read_text())

@@ -7,9 +7,9 @@ import jax.numpy as jnp
 import numpy as np
 import pytest
 
-from diff_xsec.core.contracts import Current,Interaction,Target,Status
-from diff_xsec.core.compiled import compile_model
-from diff_xsec.core.composition import compile_sum
+from genie_diff_scanner.core.contracts import Current,Interaction,Target,Status
+from genie_diff_scanner.core.compiled import compile_model
+from genie_diff_scanner.core.composition import compile_sum
 
 ROOT=Path(__file__).resolve().parents[1]
 SPEC=json.loads((ROOT/'config/anomaly-gamma.json').read_text())

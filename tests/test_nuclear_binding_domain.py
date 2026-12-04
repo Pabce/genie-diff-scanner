@@ -5,9 +5,9 @@ jax.config.update('jax_enable_x64', True)
 import jax.numpy as jnp
 import numpy as np
 
-from diff_xsec.models import nuclear_binding_domain as domain
-from diff_xsec.models import nuclear_general as nuclear, nuclear_measure
-from diff_xsec.models import nuclear_qel_com as com, nuclear_spectral
+from genie_diff_scanner.models import nuclear_binding_domain as domain
+from genie_diff_scanner.models import nuclear_general as nuclear, nuclear_measure
+from genie_diff_scanner.models import nuclear_qel_com as com, nuclear_spectral
 
 
 def test_positive_histogram_tail_can_be_invalid_outside_all_gauss_nodes():
@@ -186,7 +186,7 @@ def test_local_first_bin_overflow_matches_the_linked_adjacent_floats():
 
 
 def test_local_mb_joint_domain_brackets_reversed_interval_and_original_branch():
-    from diff_xsec.models import nuclear_local_mb as mb
+    from genie_diff_scanner.models import nuclear_local_mb as mb
 
     target = nuclear.Target(12,6,True)
     algorithm = SimpleNamespace(name='genie::LocalFGM')

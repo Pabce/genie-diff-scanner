@@ -1,4 +1,4 @@
-"""Flux-averaged neutrino observables (diff_xsec.observables.neutrino).
+"""Flux-averaged neutrino observables (genie_diff_scanner.observables.neutrino).
 
 Exact cases on toy channels (a point density and a bin channel, polynomial in E, E' and cos): every flux kind
 (function, histogram, piecewise linear), normalised or not, per bin or per width, composite targets, the
@@ -19,8 +19,8 @@ import pytest
 
 jax.config.update("jax_enable_x64", True)
 
-from diff_xsec.observables import neutrino  # noqa: E402
-from diff_xsec.tunes.api import Channel, TuneModel  # noqa: E402
+from genie_diff_scanner.observables import neutrino  # noqa: E402
+from genie_diff_scanner.tunes.api import Channel, TuneModel  # noqa: E402
 
 C12, H = 1000060120, 1000010010
 SLICES = [(-0.5, 0.5, [0.2, 0.5, 0.9]), (0.5, 1.0, [0.3, 0.6, 1.0, 1.5])]
@@ -208,7 +208,7 @@ TUNE = "G18_10a_02_11a"
 def g18():
     import gc
 
-    from diff_xsec.tunes import build_tune
+    from genie_diff_scanner.tunes import build_tune
     models = {pdg: build_tune(TUNE, 14, pdg, accuracy=1e-2) for pdg in (C12, H)}
     yield models
     models.clear()

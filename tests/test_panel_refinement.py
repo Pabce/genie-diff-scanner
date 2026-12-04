@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
-from diff_xsec.numerics.panel_refinement import select
-from diff_xsec.numerics.refinement import Budget
+from genie_diff_scanner.numerics.panel_refinement import select
+from genie_diff_scanner.numerics.refinement import Budget
 
 
 def test_panel_selection_prevents_value_cancellation_and_checks_all_columns():

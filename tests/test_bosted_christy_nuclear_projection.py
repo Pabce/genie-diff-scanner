@@ -2,9 +2,9 @@
 import jax
 jax.config.update('jax_enable_x64',True)
 import numpy as np
-from diff_xsec.core.contracts import Status
-from diff_xsec.models import bosted_christy_nuclear_projection as m
-from diff_xsec.models.bosted_christy_xsec import Result
+from genie_diff_scanner.core.contracts import Status
+from genie_diff_scanner.models import bosted_christy_nuclear_projection as m
+from genie_diff_scanner.models.bosted_christy_xsec import Result
 
 
 def test_physical_mass_jacobian_no_extra_target_count(monkeypatch):

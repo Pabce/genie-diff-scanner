@@ -6,7 +6,7 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.models.elastic_form_factors import (elastic_form_factors,axial_form_factor,elastic_parameter_keys,validate_parameters,z_coefficients,transverse_enhancement)
+from genie_diff_scanner.models.elastic_form_factors import (elastic_form_factors,axial_form_factor,elastic_parameter_keys,validate_parameters,z_coefficients,transverse_enhancement)
 
 FIXTURE=Path(__file__).resolve().parents[1]/'audit/full-port-execution-2026-10-31/elastic/qualified-fixtures.json'
 
@@ -47,7 +47,7 @@ def test_running_axial_mass_only_a_greater_than_two():
 
 
 def test_dipole_zero_mass_has_native_value_and_smooth_ad_limit():
-    from diff_xsec.models.elastic_form_factors import _dipole
+    from genie_diff_scanner.models.elastic_form_factors import _dipole
     q = jnp.array([1e-4, .1, 1.])
     fn = lambda mass: _dipole(q, mass)
     for evaluate in (fn, jax.jit(fn)):

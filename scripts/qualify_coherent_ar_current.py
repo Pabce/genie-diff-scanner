@@ -4,7 +4,7 @@ from pathlib import Path
 import argparse,json
 from validate_coherent_ar_dependencies import Slot
 from direct_native_campaign import DirectCampaign,sha
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 ROOT=Path(__file__).resolve().parents[1]
 
 
@@ -23,8 +23,8 @@ def main():
   jax.config.update('jax_enable_x64',True)
   import jax.numpy as jnp
   import numpy as np
-  from diff_xsec.models import coherent_ar as m,coherent_ar_current as current,coherent_ar_nucleus as n,coherent_ar_eikonal as e
-  from diff_xsec.numerics.moving_boundary import gauss_legendre
+  from genie_diff_scanner.models import coherent_ar as m,coherent_ar_current as current,coherent_ar_nucleus as n,coherent_ar_eikonal as e
+  from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
   native=DirectCampaign(out,ROOT/'out/reference/coherent_ar_current',list(native_identity['files']),genie=native_identity['genie'],timeout=180,native_profile=native_identity['native_profile'])
   assert native.identity==native_identity
   rule=gauss_legendre(128)

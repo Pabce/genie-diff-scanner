@@ -9,13 +9,13 @@ from direct_native_campaign import sha
 from validate_mec_empirical_reweight import Slot
 from validate_diffractive_rein import campaign,inputs
 from validate_coherent_rs import reuse_native
-from diff_xsec.inventory.native import atomic_json
-from diff_xsec.models import diffractive_rein_integrals as m
+from genie_diff_scanner.inventory.native import atomic_json
+from genie_diff_scanner.models import diffractive_rein_integrals as m
 ROOT=Path(__file__).resolve().parents[1]
 
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('--out',required=True,type=Path);ap.add_argument('--reuse',type=Path);args=ap.parse_args();out=args.out.resolve();out.mkdir(parents=True,exist_ok=True)
- sources={str(p.relative_to(ROOT)):sha(p) for p in [Path(__file__),ROOT/'scripts/validate_diffractive_rein.py',ROOT/'src/diff_xsec/models/diffractive_rein.py',ROOT/'src/diff_xsec/models/diffractive_rein_integrals.py',ROOT/'src/diff_xsec/models/inelastic_phase_space.py']}
+ sources={str(p.relative_to(ROOT)):sha(p) for p in [Path(__file__),ROOT/'scripts/validate_diffractive_rein.py',ROOT/'src/genie_diff_scanner/models/diffractive_rein.py',ROOT/'src/genie_diff_scanner/models/diffractive_rein_integrals.py',ROOT/'src/genie_diff_scanner/models/inelastic_phase_space.py']}
  ip=out/'source-identity.json'
  if ip.exists():assert json.loads(ip.read_text())==sources
  atomic_json(ip,sources);(out/'driver-source.py').write_bytes(Path(__file__).read_bytes());results=[]

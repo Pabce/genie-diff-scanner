@@ -14,7 +14,7 @@ import jax
 jax.config.update('jax_enable_x64', True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.assets import lhagrid as lh
+from genie_diff_scanner.assets import lhagrid as lh
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSET = ROOT/'audit/full-port-execution-2026-10-31/hedis/source-plan-v1/cteq6-acquisition.json'
@@ -31,7 +31,7 @@ def main():
     acquired=json.loads(ASSET.read_text()); files={Path(r['path']).name:r for r in acquired['files']}
     for record in files.values(): assert sha(record['path']) == record['sha256']
     member=files['cteq6_0000.dat']; grid=lh.load(member['path'],expected_sha256=member['sha256'],force_positive=1,interpolator='logcubic')
-    source=[Path(__file__),ROOT/'src/diff_xsec/assets/lhagrid.py',ROOT/'reference/lhagrid.cxx',
+    source=[Path(__file__),ROOT/'src/genie_diff_scanner/assets/lhagrid.py',ROOT/'reference/lhagrid.cxx',
             Path('/opt/homebrew/opt/lhapdf/lib/libLHAPDF.dylib'),Path('/opt/homebrew/share/LHAPDF/lhapdf.conf')]
     identity={str(p):sha(p) for p in source}; identity.update({r['path']:r['sha256'] for r in files.values()})
     idpath=out/'identity.json'
@@ -39,7 +39,7 @@ def main():
     else: save(idpath,identity)
     if args.reuse_native:
         previous=args.reuse_native.resolve();old_identity=json.loads((previous/'identity.json').read_text())
-        processing={str(Path(__file__)),str(ROOT/'src/diff_xsec/assets/lhagrid.py')}
+        processing={str(Path(__file__)),str(ROOT/'src/genie_diff_scanner/assets/lhagrid.py')}
         assert {k:v for k,v in old_identity.items() if k not in processing}=={k:v for k,v in identity.items() if k not in processing}
         for p in previous.glob('native-*'):
             if not p.is_file():continue

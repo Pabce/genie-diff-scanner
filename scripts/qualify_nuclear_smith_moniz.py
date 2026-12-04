@@ -6,8 +6,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import nuclear_smith_moniz as sm
-from diff_xsec.models.nuclear_general import Target
+from genie_diff_scanner.models import nuclear_smith_moniz as sm
+from genie_diff_scanner.models.nuclear_general import Target
 from validate_nuclear_histogram_quadrature import slot,save
 ROOT=Path(__file__).resolve().parents[1];GENIE=Path('/Users/pbarham/opt/genie-dev');BASE=ROOT/'audit/full-port-execution-2026-10-31/nuclear-smith-moniz'
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest();read=lambda p:json.loads(Path(p).read_text())

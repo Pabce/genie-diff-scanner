@@ -1,14 +1,14 @@
 from types import SimpleNamespace
 import numpy as np
 import pytest
-from diff_xsec.inference.profiled_c12 import ProfiledEvaluator,SCALE_NAMES
+from genie_diff_scanner.inference.profiled_c12 import ProfiledEvaluator,SCALE_NAMES
 
 
 def test_actual_xml_bound_fit_uses_canonical_parameter_paths():
     import json
     from pathlib import Path
-    from diff_xsec.observables import c12
-    from diff_xsec.inference.fit_spec import FitSpec
+    from genie_diff_scanner.observables import c12
+    from genie_diff_scanner.inference.fit_spec import FitSpec
     spec=json.loads((Path(__file__).parents[1]/'config/xml-fit-all-supported.json').read_text())
     bound=FitSpec.from_dict(spec).bind(c12.replace(c12.Parameters(),'PDF-Q2min',.80001))
     evaluator=SimpleNamespace(bound=bound,data={'error_random_nb_sr_GeV':np.ones(2),'xsec_nb_sr_GeV':np.ones(2)})
@@ -19,9 +19,9 @@ def test_actual_xml_bound_fit_uses_canonical_parameter_paths():
 def test_actual_zero_scale_respects_existing_inward_coordinate_guard():
     import json
     from pathlib import Path
-    from diff_xsec.observables import c12
-    from diff_xsec.inference.fit_spec import FitSpec
-    from diff_xsec.inference.native_kno import NativeKNOConstraints
+    from genie_diff_scanner.observables import c12
+    from genie_diff_scanner.inference.fit_spec import FitSpec
+    from genie_diff_scanner.inference.native_kno import NativeKNOConstraints
     spec=json.loads((Path(__file__).parents[1]/'config/xml-fit-all-supported.json').read_text())
     bound=FitSpec.from_dict(spec).bind(c12.replace(c12.Parameters(),'PDF-Q2min',.80001));guard=NativeKNOConstraints(bound)
     values=np.c_[np.eye(3),np.zeros(3)];jac=np.zeros((3,4,36))

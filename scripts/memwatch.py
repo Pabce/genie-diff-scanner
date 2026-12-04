@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Safety net: kill any matching process that grows past a memory limit.
 
-    scripts/memwatch.py [--limit-gb 6] [--min-free-pct 35] [--hours 6] [--match diff-xsec]
+    scripts/memwatch.py [--limit-gb 6] [--min-free-pct 35] [--hours 6] [--match genie-diff-scanner]
 
 memguard.py caps a job you launch yourself. This watches the whole machine
 instead, for jobs launched by something else (an agent, a forgotten shell):
@@ -75,7 +75,7 @@ def main():
     ap.add_argument("--limit-gb", type=float, default=6.0)
     ap.add_argument("--min-free-pct", type=float, default=35.0)
     ap.add_argument("--hours", type=float, default=6.0)
-    ap.add_argument("--match", default="diff-xsec")
+    ap.add_argument("--match", default="genie-diff-scanner")
     args = ap.parse_args()
     end, peak, tick = time.time() + 3600 * args.hours, 0.0, 0
     print(f"memwatch: limit {args.limit_gb} GB per process matching {args.match!r}, "

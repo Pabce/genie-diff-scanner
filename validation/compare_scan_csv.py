@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compare a diff-xsec-scan CSV with an xsec_scan (genie-xsec-scan) CSV of the same points.
+"""Compare a genie-diff-scan CSV with an xsec_scan (genie-xsec-scan) CSV of the same points.
 
     python validation/compare_scan_csv.py ours.csv scanner.csv [--json summary.json]
 

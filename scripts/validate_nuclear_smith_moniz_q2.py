@@ -6,7 +6,7 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import nuclear_smith_moniz as sm,nuclear_smith_moniz_q2 as model
+from genie_diff_scanner.models import nuclear_smith_moniz as sm,nuclear_smith_moniz_q2 as model
 from validate_nuclear_histogram_quadrature import slot,save
 from validate_nuclear_smith_moniz import verify_xml_namespace
 ROOT=Path(__file__).resolve().parents[1];GENIE=Path('/Users/pbarham/opt/genie-dev');BASE=ROOT/'audit/full-port-execution-2026-10-31/nuclear-smith-moniz-q2'
@@ -17,7 +17,7 @@ def main():
  ap=argparse.ArgumentParser();ap.add_argument('--output',required=True,type=Path);ap.add_argument('--resume',action='store_true');args=ap.parse_args();out=args.output.resolve()
  external=read(BASE.parent/'nuclear-smith-moniz/pilot-v2/identity.json')['external'];verify_xml_namespace(GENIE/'config',external);assert all(sha(p)==v for p,v in external.items())
  build_path=ROOT/'out/reference/nuclear-smith-moniz-q2-build.json';build=read(build_path);binary=ROOT/'out/reference/nuclear_smith_moniz_q2';assert sha(binary)==build['binary_sha256'] and all(sha(p)==v for p,v in build['sources'].items())
- sources=[Path(__file__),build_path,ROOT/'src/diff_xsec/models/nuclear_smith_moniz_q2.py',ROOT/'src/diff_xsec/models/nuclear_smith_moniz.py',ROOT/'scripts/validate_nuclear_histogram_quadrature.py',ROOT/'scripts/validate_nuclear_smith_moniz.py',GENIE/'src/Physics/QuasiElastic/XSection/SmithMonizUtils.cxx',GENIE/'src/Physics/QuasiElastic/XSection/SmithMonizUtils.h']
+ sources=[Path(__file__),build_path,ROOT/'src/genie_diff_scanner/models/nuclear_smith_moniz_q2.py',ROOT/'src/genie_diff_scanner/models/nuclear_smith_moniz.py',ROOT/'scripts/validate_nuclear_histogram_quadrature.py',ROOT/'scripts/validate_nuclear_smith_moniz.py',GENIE/'src/Physics/QuasiElastic/XSection/SmithMonizUtils.cxx',GENIE/'src/Physics/QuasiElastic/XSection/SmithMonizUtils.h']
  cases=[[a,z,p,e,.5] for a,z in ((4,2),(12,6),(208,82)) for p in (12,-12,14,-14,16,-16) for e in (8.,20.)]
  identity={'files':{str(p):sha(p) for p in sources},'external':external,'build':build,'cases':cases,'jax':jax.__version__,'value_gate':3e-8,'scope':'Public Q2-limit value pilot, three nuclei/six flavors/four table-parametrization selectors/E8,20; native threshold recorded but not ported or qualified; no derivative/total acceptance'}
  if out.exists():assert args.resume and read(out/'identity.json')==identity

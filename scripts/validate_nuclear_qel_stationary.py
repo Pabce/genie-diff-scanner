@@ -10,8 +10,8 @@ from pathlib import Path
 import jax
 jax.config.update('jax_enable_x64',True)
 import numpy as np
-from diff_xsec.models import nuclear_qel_stationary as s,nuclear_qel_com as q
-from diff_xsec.models import nuclear_general as n,free_weak as w
+from genie_diff_scanner.models import nuclear_qel_stationary as s,nuclear_qel_com as q
+from genie_diff_scanner.models import nuclear_general as n,free_weak as w
 from validate_nuclear_histogram_quadrature import slot,save
 ROOT=Path(__file__).resolve().parents[1];AUDIT=ROOT/'audit/full-port-execution-2026-10-31'
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
@@ -31,7 +31,7 @@ def main():
     for group in ('native_sources','xml','pdg'):
         for path,digest in runtime[group].items():assert sha(path)==digest
     sources=[Path(__file__),prerequisites,prior,build_path]
-    sources += [ROOT/'src/diff_xsec/models'/f'{name}.py' for name in ('nuclear_qel_stationary','nuclear_qel_com','free_weak','elastic_form_factors','nuclear_general')]
+    sources += [ROOT/'src/genie_diff_scanner/models'/f'{name}.py' for name in ('nuclear_qel_stationary','nuclear_qel_com','free_weak','elastic_form_factors','nuclear_general')]
     rows=[]
     for probe in (12,-12,14,-14,16,-16):
         for energy in (.8,12.):

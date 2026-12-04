@@ -6,7 +6,7 @@ electron antineutrinos (`-12`) on H1 ion `1000010010`, at **0.005, 0.02 and
 leading component axis. It does not certify other energies, targets, probes,
 generator lists, observables, or the full GVLE tune.
 
-`diff_xsec.models.tune_gvle.native_totals` is a native-free JAX composition of
+`genie_diff_scanner.models.tune_gvle.native_totals` is a native-free JAX composition of
 the existing Strumia–Vissani IBD and mixed-current NuElectron kernels. The
 six SV XML coordinates and the NuElectron Weinberg angle belong to separate
 consumers. Their dictionaries remain separate even when names could coincide

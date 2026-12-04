@@ -7,10 +7,10 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.assets.tensors import Tensor
-from diff_xsec.core.compiled import Numerics
-from diff_xsec.core.contracts import Current,Interaction,Target,Measure,Prediction,Status
-from diff_xsec.core import tensor_totals as adapter
+from genie_diff_scanner.assets.tensors import Tensor
+from genie_diff_scanner.core.compiled import Numerics
+from genie_diff_scanner.core.contracts import Current,Interaction,Target,Measure,Prediction,Status
+from genie_diff_scanner.core import tensor_totals as adapter
 
 COMMON={'EM-Q2-min':.02,'FermiMomentumTable::SuSA::p@Pdg=1000060120':.228,
         'FermiMomentumTable::SuSA::p@Pdg=1000200400':.241,'NSV-Q3Max':2.,

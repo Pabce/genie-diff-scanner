@@ -11,8 +11,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import res_nuclear as n,res_nuclear_xsec as full,res_weak as rs,res_mk as mk
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.models import res_nuclear as n,res_nuclear_xsec as full,res_weak as rs,res_mk as mk
+from genie_diff_scanner.inventory.native import atomic_json
 from direct_native_campaign import sha,digest
 from res_mk_validation_lock import heavy
 
@@ -27,8 +27,8 @@ def sources():
     names=('res_nuclear_xsec','res_nuclear','nuclear_general','res_weak','res_bskln',
            'res_weak_helicity','res_em','res_mk','res_mk_background','res_mk_resonance',
            'free_weak','qel_form_factors','elastic_form_factors')
-    paths=[ROOT/'src/diff_xsec/models'/(name+'.py') for name in names]
-    paths += [Path(__file__),ROOT/'src/diff_xsec/numerics/cubic.py']
+    paths=[ROOT/'src/genie_diff_scanner/models'/(name+'.py') for name in names]
+    paths += [Path(__file__),ROOT/'src/genie_diff_scanner/numerics/cubic.py']
     return {str(p.relative_to(ROOT)):sha(p) for p in paths}
 
 

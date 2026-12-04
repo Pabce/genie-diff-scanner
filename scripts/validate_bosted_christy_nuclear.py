@@ -6,8 +6,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import bosted_christy as r,bosted_christy_nuclear as m
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.models import bosted_christy as r,bosted_christy_nuclear as m
+from genie_diff_scanner.inventory.native import atomic_json
 from direct_native_campaign import DirectCampaign,sha,digest
 from res_mk_validation_lock import heavy
 ROOT=Path(__file__).resolve().parents[1];GENIE=Path('/Users/pbarham/opt/genie-dev')
@@ -27,7 +27,7 @@ def main():
     else:shutil.copy2(path,dest)
    elif path.is_dir():shutil.copytree(path,dest,dirs_exist_ok=True)
   atomic_json(out/'native-reuse.json',dict(source=str(seed),identity=native.identity_hash,processing_values_reused=False))
- source={p:sha(ROOT/p) for p in ('src/diff_xsec/models/bosted_christy.py','src/diff_xsec/models/bosted_christy_nuclear.py','scripts/validate_bosted_christy_nuclear.py')};source[str(tablefile.relative_to(ROOT))]=sha(tablefile)
+ source={p:sha(ROOT/p) for p in ('src/genie_diff_scanner/models/bosted_christy.py','src/genie_diff_scanner/models/bosted_christy_nuclear.py','scripts/validate_bosted_christy_nuclear.py')};source[str(tablefile.relative_to(ROOT))]=sha(tablefile)
  rows=[[a,z,2212,11,10.,w,q,0] for a,z in ((2,1),(12,6),(40,18)) for w,q in ((1.08,.1),(1.13,.3),(1.3,.7),(1.7,2.))]
  signature=digest(dict(source=source,native=native.identity_hash,rows=rows));checkpoint=out/'progress.json';saved=json.loads(checkpoint.read_text()) if checkpoint.exists() else dict(signature=signature,profiles=[]);assert saved['signature']==signature
  for mec in (False,True):

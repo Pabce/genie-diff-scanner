@@ -5,8 +5,8 @@ import jax
 import jax.numpy as jnp
 import numpy as np
 
-from diff_xsec.models import nuclear_general as nuclear
-from diff_xsec.models import nuclear_nieves_local_correlated as correlated
+from genie_diff_scanner.models import nuclear_general as nuclear
+from genie_diff_scanner.models import nuclear_nieves_local_correlated as correlated
 
 jax.config.update('jax_enable_x64', True)
 TARGET = nuclear.Target(12, 6, True)
@@ -62,10 +62,10 @@ def test_finite_empty_stock_mechanism_retains_correlated_atom():
 
 
 def test_raw_owner_rejects_invalid_source_before_harmless_quadrature(monkeypatch):
-    from diff_xsec.core.contracts import Status
-    from diff_xsec.models import nuclear_binding_domain as binding, nuclear_measure as measure
-    from diff_xsec.models import nuclear_nieves_local_shape as shape
-    from diff_xsec.models import nuclear_nieves_total as total, nuclear_qel_com as com
+    from genie_diff_scanner.core.contracts import Status
+    from genie_diff_scanner.models import nuclear_binding_domain as binding, nuclear_measure as measure
+    from genie_diff_scanner.models import nuclear_nieves_local_shape as shape
+    from genie_diff_scanner.models import nuclear_nieves_total as total, nuclear_qel_com as com
 
     law=measure.VertexRule(jnp.asarray([.8]),jnp.ones(1),jnp.asarray(1.),
                            jnp.asarray(True),jnp.asarray(False))

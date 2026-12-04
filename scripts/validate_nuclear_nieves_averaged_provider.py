@@ -6,8 +6,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import nuclear_nieves_averaged_provider as model,nuclear_nieves_fermi as fermi,nuclear_qel_com as com,nuclear_general as nuclear,free_weak as weak
-from diff_xsec.core.contracts import Status
+from genie_diff_scanner.models import nuclear_nieves_averaged_provider as model,nuclear_nieves_fermi as fermi,nuclear_qel_com as com,nuclear_general as nuclear,free_weak as weak
+from genie_diff_scanner.core.contracts import Status
 from validate_nuclear_histogram_quadrature import slot,save
 from validate_nuclear_smith_moniz import verify_xml_namespace
 ROOT=Path(__file__).resolve().parents[1];BASE=ROOT/'audit/full-port-execution-2026-10-31';GENIE=Path('/Users/pbarham/opt/genie-dev')
@@ -19,7 +19,7 @@ def main():
  seed=BASE/'nuclear-nieves-averaged/pilot-v1';assert read(seed/'summary.json')['passed'];prior=read(seed/'identity.json')
  assert all(sha(p)==h for p,h in prior['files'].items());external=prior['external'];assert all(sha(p)==h for p,h in external.items());verify_xml_namespace(GENIE/'config',external)
  build_path=ROOT/'out/reference/nuclear-nieves-averaged-provider-build.json';build=read(build_path);binary=ROOT/'out/reference/nuclear_nieves_averaged_provider';assert sha(binary)==build['binary_sha256'] and all(sha(p)==h for p,h in build['sources'].items())
- sources=[Path(__file__),build_path,seed/'summary.json']+[ROOT/'src/diff_xsec/models'/f'{p}.py' for p in ('nuclear_nieves_averaged_provider','nuclear_nieves_averaged','nuclear_nieves_fermi','nuclear_nieves_rpa','nuclear_nieves_tensor','nuclear_nieves','nuclear_qel_com','nuclear_general','free_weak','free_weak_com','elastic_form_factors')]+[ROOT/'src/diff_xsec/core/contracts.py',ROOT/'scripts/validate_nuclear_smith_moniz.py',ROOT/'scripts/validate_nuclear_histogram_quadrature.py']
+ sources=[Path(__file__),build_path,seed/'summary.json']+[ROOT/'src/genie_diff_scanner/models'/f'{p}.py' for p in ('nuclear_nieves_averaged_provider','nuclear_nieves_averaged','nuclear_nieves_fermi','nuclear_nieves_rpa','nuclear_nieves_tensor','nuclear_nieves','nuclear_qel_com','nuclear_general','free_weak','free_weak_com','elastic_form_factors')]+[ROOT/'src/genie_diff_scanner/core/contracts.py',ROOT/'scripts/validate_nuclear_smith_moniz.py',ROOT/'scripts/validate_nuclear_histogram_quadrature.py']
  profiles=[dict(provider='BR',table='Default',rpa=False,coulomb=False),dict(provider='BR',table='Default',rpa=True,coulomb=False),dict(provider='BR',table='SuSA',rpa=True,coulomb=False),dict(provider='BR',table='SuSA',rpa=True,coulomb=True)]
  rows=[(probe,a,z,8.,.13,-.08,.2,.025,1.3,.6,.9,mode) for a,z in ((12,6),(40,18),(208,82)) for probe in (12,-12,14,-14,16,-16) for mode in ('UseNuclearModel',)]
  identity=json.loads(json.dumps(dict(files={**prior['files'],**{str(p):sha(p) for p in sources}},external=external,build=build,profiles=profiles,rows=rows,value_gate=3e-11,public_bridge_gate=3e-12,kf_readback_absolute_gate=2e-15,scope='Four bound-nucleus averaged-tensor BR/default-SuSA RPA/Coulomb profiles at18fixed C12ArPb E8 states each; native default potential explicit input; no new gradient/initial-state-average/total claim')))

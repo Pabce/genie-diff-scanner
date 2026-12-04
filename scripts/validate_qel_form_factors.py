@@ -7,9 +7,9 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 from direct_native_campaign import DirectCampaign,sha
-from diff_xsec.inventory.native import atomic_json
-from diff_xsec.models import qel_form_factors as qel,transverse_enhancement as te
-from diff_xsec.models.elastic_form_factors import elastic_form_factors,elastic_parameter_keys
+from genie_diff_scanner.inventory.native import atomic_json
+from genie_diff_scanner.models import qel_form_factors as qel,transverse_enhancement as te
+from genie_diff_scanner.models.elastic_form_factors import elastic_form_factors,elastic_parameter_keys
 ROOT=Path(__file__).resolve().parents[1];GENIE=Path(os.environ.get('GENIE','/Users/pbarham/opt/genie-dev'))
 
 
@@ -105,7 +105,7 @@ def main():
     for key,value in (('SU3-D',.9),('SU3-F',.6)):
         changed=native('all',rows,{key:value});np.testing.assert_allclose([r['value'] for r in changed[1:]],ref,rtol=0,atol=0);inactive.append(dict(key=key,value=value,state='inactive_for_nonstrange_provider_outputs'))
     summary=dict(state='passed',profile='named_G21_LS_and_MK_providers_plus_explicit_TE_maps',provider_points=len(rows),te_points=len(te_rows)*(1+len(custom)),parameters=params,xml_checks=checks,te_xml_checks=te_checks,inactive_checks=inactive,
-        max_scaled_point_error=point_error,source_identity={str(p.relative_to(ROOT)):sha(p) for p in (ROOT/'src/diff_xsec/models/qel_form_factors.py',ROOT/'src/diff_xsec/models/transverse_enhancement.py',ROOT/'src/diff_xsec/models/elastic_form_factors.py',Path(__file__))},native_identity_hash=native.identity_hash,
+        max_scaled_point_error=point_error,source_identity={str(p.relative_to(ROOT)):sha(p) for p in (ROOT/'src/genie_diff_scanner/models/qel_form_factors.py',ROOT/'src/genie_diff_scanner/models/transverse_enhancement.py',ROOT/'src/genie_diff_scanner/models/elastic_form_factors.py',Path(__file__))},native_identity_hash=native.identity_hash,
         timing=dict(elapsed_seconds=time.monotonic()-started,fresh_native_calls=native.calls,reused_native_calls=native.cached,native_seconds=native.native_seconds),full_P10_P11_complete=False,
         derivative_caveats=['B=0 fallback is a nonsmooth boundary, not a qualified B derivative','Q2=0 BBA07 kinematic derivatives are not qualified','Strangeness outputs and alternative elastic/axial provider configurations are outside this profile'])
     atomic_json(out/'summary.json',summary);print('Provider and TE qualification complete',flush=True)

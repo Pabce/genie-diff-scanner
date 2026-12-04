@@ -2,8 +2,8 @@ import jax
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.models import charm_slow_integrals as m
-from diff_xsec.core import Current
+from genie_diff_scanner.models import charm_slow_integrals as m
+from genie_diff_scanner.core import Current
 from test_dis_general import CP
 from test_res_dis import grid
 

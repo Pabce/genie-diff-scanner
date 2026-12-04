@@ -5,12 +5,12 @@ import argparse,json,time
 from direct_native_campaign import sha
 from validate_coherent_bs import campaign,inputs
 from validate_mec_empirical_reweight import Slot
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 ROOT=Path(__file__).resolve().parents[1]
 
 def main():
  ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--out',type=Path,required=True);args=ap.parse_args();out=args.out.resolve();out.mkdir(parents=True,exist_ok=True);start=time.monotonic()
- paths=[Path(__file__),ROOT/'scripts/validate_coherent_bs.py',ROOT/'src/diff_xsec/models/coherent_bs.py',ROOT/'src/diff_xsec/models/coherent_rs.py',ROOT/'reference/coherent_bs.cxx',ROOT/'audit/full-port-execution-2026-10-31/coherent-bs/source/pion-inputs.json'];sources={str(p.relative_to(ROOT)):sha(p) for p in paths}
+ paths=[Path(__file__),ROOT/'scripts/validate_coherent_bs.py',ROOT/'src/genie_diff_scanner/models/coherent_bs.py',ROOT/'src/genie_diff_scanner/models/coherent_rs.py',ROOT/'reference/coherent_bs.cxx',ROOT/'audit/full-port-execution-2026-10-31/coherent-bs/source/pion-inputs.json'];sources={str(p.relative_to(ROOT)):sha(p) for p in paths}
  rows=[[target,pdg,1,e,q,y,0] for target in (1000060120,1000180400) for pdg in (16,-16) for e,q,y in ((5.,.4,.1),(10.,1.,.2),(20.,2.,.3))]
  steps={'COH-Ma':[2e-4,5e-5],'COH-Ro':[1.25e-5,3.125e-6],'CabibboAngle':[2e-4,5e-5]};identity=dict(sources=sources,rows=rows,steps=steps,value_gate=3e-11,fd_gate=3e-6,scope='Positive CC-tau point/XML extension, C12/Ar40 and both signs, both pion-response settings; no additional totals')
  ip=out/'processing-identity.json'
@@ -21,7 +21,7 @@ def main():
   jax.config.update('jax_enable_x64',True)
   import jax.numpy as jnp
   import numpy as np
-  from diff_xsec.models import coherent_bs as m
+  from genie_diff_scanner.models import coherent_bs as m
   native=campaign(out)
  checks=[];nominals=[]
  for rs in (False,True):

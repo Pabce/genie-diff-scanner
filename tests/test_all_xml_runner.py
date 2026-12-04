@@ -46,7 +46,7 @@ def test_point_cache_requires_gradient_and_valid_parameter_identity(tmp_path,mon
 
 def test_runner_rejects_unhandled_priors(tmp_path,monkeypatch):
     module=runner(monkeypatch)
-    from diff_xsec.inference.fit_spec import FitSpec
+    from genie_diff_scanner.inference.fit_spec import FitSpec
     bound=FitSpec.from_dict({'free':[dict(name='Wcut',prior_mean=1.7,prior_sigma=.1)]}).bind()
     with pytest.raises(ValueError,match='priors'):module.Evaluator(None,None,bound,tmp_path,{})
 

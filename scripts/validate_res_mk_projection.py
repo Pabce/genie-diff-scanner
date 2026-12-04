@@ -6,8 +6,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import res_mk as mk,res_mk_projection as projection
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.models import res_mk as mk,res_mk_projection as projection
+from genie_diff_scanner.inventory.native import atomic_json
 from direct_native_campaign import DirectCampaign,sha,digest
 from validate_res_mk import source_closure,inputs,ROOT,GENIE
 from res_mk_validation_lock import heavy
@@ -21,7 +21,7 @@ def main():
  nodes,weights=np.polynomial.legendre.leggauss(64);rows=[[ch,pr,e,w,q,float(x),0.,3] for ch,pr,e,w,q in cases for x in nodes]
  with heavy('MK independent native boost/projection'):data=native('NoPauliBlock',rows)
  p,c,br=inputs(data[0]);keys=tuple(sorted(set(p['CC'])|set(p['NC'])));nominal={**p['CC'],**p['NC']};vector=jnp.array([nominal[k] for k in keys])
- source={str(f.relative_to(ROOT)):sha(f) for f in [Path(__file__),ROOT/'src/diff_xsec/models/res_mk.py',ROOT/'src/diff_xsec/models/res_mk_projection.py']};signature=digest(dict(source=source,native_identity=native.identity_hash,rows=rows))
+ source={str(f.relative_to(ROOT)):sha(f) for f in [Path(__file__),ROOT/'src/genie_diff_scanner/models/res_mk.py',ROOT/'src/genie_diff_scanner/models/res_mk_projection.py']};signature=digest(dict(source=source,native_identity=native.identity_hash,rows=rows))
  path=out/'progress.json';saved=json.loads(path.read_text()) if path.exists() else dict(signature=signature,cases=[])
  if saved['signature']!=signature:raise ValueError('Projection source/input identity changed; choose fresh output')
  prior=json.loads((ROOT/'audit/full-port-execution-2026-10-31/weak-res/mk-angular-xml-v1/xml/fixtures.json').read_text());assert keys==tuple(prior['keys'])

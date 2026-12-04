@@ -4,9 +4,9 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.models import nuclear_nieves_stationary as s,nuclear_qel_com as com
-from diff_xsec.models import nuclear_general as nuclear,nuclear_nieves_tensor as tensor
-from diff_xsec.core.contracts import Prediction,Status
+from genie_diff_scanner.models import nuclear_nieves_stationary as s,nuclear_qel_com as com
+from genie_diff_scanner.models import nuclear_general as nuclear,nuclear_nieves_tensor as tensor
+from genie_diff_scanner.core.contracts import Prediction,Status
 
 
 def fixture():

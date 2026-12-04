@@ -10,10 +10,10 @@ import os
 from pathlib import Path
 import subprocess
 
-from diff_xsec.inventory.ledger import (capability_ledger, identity, sha256,
+from genie_diff_scanner.inventory.ledger import (capability_ledger, identity, sha256,
     source_parameter_ledger, summarize, tune_candidates, verify_planning_identity,
     xml_parameter_ledger)
-from diff_xsec.inventory.native import (atomic_json, atomic_gzip_json, collect_native,
+from genie_diff_scanner.inventory.native import (atomic_json, atomic_gzip_json, collect_native,
     import_native, read_gzip_json, validate_native_environment, verify_nominal_xml_precedence)
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -125,7 +125,7 @@ def main():
     summary["default_graphs_with_unresolved_references"] = sum(bool(s["unresolved_configured_references"]) for s in summaries)
     atomic_json(out / "summary.json", summary)
     atomic_json(out / "processing-identity.json", {str(p.relative_to(ROOT)): sha256(p) for p in
-        [Path(__file__), *sorted((ROOT / "src/diff_xsec/inventory").glob("*.py")), ROOT / "src/diff_xsec/parameters/catalogue.py"]})
+        [Path(__file__), *sorted((ROOT / "src/genie_diff_scanner/inventory").glob("*.py")), ROOT / "src/genie_diff_scanner/parameters/catalogue.py"]})
     atomic_json(out / "manifest.json", {str(p.relative_to(out)): sha256(p) for p in sorted(out.rglob("*"))
         if p.is_file() and p.name != "manifest.json"})
     print(json.dumps(summary, indent=2), flush=True)

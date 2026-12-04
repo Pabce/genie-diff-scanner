@@ -6,9 +6,9 @@ import jax.numpy as jnp
 import numpy as np
 import pytest
 
-from diff_xsec.core import Current, Interaction, Measure, Status, Target
-from diff_xsec.core.checked_composition import compile_checked_sum
-from diff_xsec.core.compiled import CompiledModel, Numerics
+from genie_diff_scanner.core import Current, Interaction, Measure, Status, Target
+from genie_diff_scanner.core.checked_composition import compile_checked_sum
+from genie_diff_scanner.core.compiled import CompiledModel, Numerics
 
 
 @dataclass(frozen=True)

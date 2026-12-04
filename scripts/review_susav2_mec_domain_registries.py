@@ -4,7 +4,7 @@ from pathlib import Path
 import gzip,json,xml.etree.ElementTree as ET
 from susav2_mec_domain_common import ROOT,BASE,read,sha,slot
 from susav2_mec_domain_source_bridge import verify
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 
 def main():
     f=read(BASE/'pure-v3/inputs.json');files={};groups=[]

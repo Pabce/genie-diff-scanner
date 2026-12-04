@@ -10,9 +10,9 @@ from pathlib import Path
 import jax
 jax.config.update('jax_enable_x64',True)
 import numpy as np
-from diff_xsec.models import nuclear_qel_high_energy as h,nuclear_qel_stationary as s
-from diff_xsec.models import nuclear_qel_local as l,nuclear_qel_com as q
-from diff_xsec.models import nuclear_general as n,nuclear_histogram_quadrature as hist,free_weak as w
+from genie_diff_scanner.models import nuclear_qel_high_energy as h,nuclear_qel_stationary as s
+from genie_diff_scanner.models import nuclear_qel_local as l,nuclear_qel_com as q
+from genie_diff_scanner.models import nuclear_general as n,nuclear_histogram_quadrature as hist,free_weak as w
 from validate_nuclear_histogram_quadrature import slot,save
 ROOT=Path(__file__).resolve().parents[1];AUDIT=ROOT/'audit/full-port-execution-2026-10-31'
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
@@ -41,7 +41,7 @@ def main():
     for group in ('native_sources','xml','pdg'):
         for path,digest in runtime[group].items():assert sha(path)==digest
     paths=[Path(__file__),prerequisite,build_path,prior,ROOT/'uv.lock']
-    paths += [ROOT/'src/diff_xsec/models'/f'{name}.py' for name in ('nuclear_qel_high_energy','nuclear_qel_stationary','nuclear_qel_local','nuclear_qel_com','nuclear_qel_angles','nuclear_histogram_quadrature','nuclear_general','nuclear_radial','free_weak','elastic_form_factors')]
+    paths += [ROOT/'src/genie_diff_scanner/models'/f'{name}.py' for name in ('nuclear_qel_high_energy','nuclear_qel_stationary','nuclear_qel_local','nuclear_qel_com','nuclear_qel_angles','nuclear_histogram_quadrature','nuclear_general','nuclear_radial','free_weak','elastic_form_factors')]
     cases=[{'probe':probe,'energy':12.,'pmax':1.0005,'cutoff':.70037,'src':.2,'removal':.0317,'momdep':momdep,'positive':True,'binding':'UseNuclearModel'} for probe in (14,-14) for momdep in (False,True)]
     orders=[(8,64,16),(16,128,32)]
     identity={'files':{str(p):sha(p) for p in paths},'jax_version':jax.__version__,'numpy_version':np.__version__,'build':build,'cases':cases,'native_orders':orders,'pure_orders':[[8,32],[16,64],[32,128]],

@@ -8,7 +8,7 @@ an existing receipt with different content. Normalized output payloads stay inta
 """
 import argparse,fcntl,gzip,hashlib,json,os,shutil,threading,time
 from pathlib import Path
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 ROOT=Path(__file__).resolve().parents[1]
 
 

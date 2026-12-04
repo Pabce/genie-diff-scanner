@@ -1,14 +1,14 @@
 from pathlib import Path
-from diff_xsec.genie_paths import genie_data_root
+from genie_diff_scanner.genie_paths import genie_data_root
 import json
 import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.models import nuclear_general as n,nuclear_spectral1d as s
-from diff_xsec.numerics import cubic
-from diff_xsec.numerics.moving_boundary import gauss_legendre
+from genie_diff_scanner.models import nuclear_general as n,nuclear_spectral1d as s
+from genie_diff_scanner.numerics import cubic
+from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
 ROOT=Path(__file__).resolve().parents[1]
 DATA=genie_data_root()/'evgen/nucl/spectral_functions'
 PROFILE='native_public_probability'

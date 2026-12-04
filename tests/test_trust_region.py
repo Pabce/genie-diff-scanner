@@ -1,8 +1,8 @@
 import json
 import numpy as np
 import pytest
-from diff_xsec.inference.gauss_newton import solve
-from diff_xsec.inference.trust_region import State,Policy,assess
+from genie_diff_scanner.inference.gauss_newton import solve
+from genie_diff_scanner.inference.trust_region import State,Policy,assess
 
 
 def test_linear_model_accepts_and_expands_only_actual_boundary_step():

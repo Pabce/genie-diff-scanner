@@ -6,8 +6,8 @@ from pathlib import Path
 import jax
 jax.config.update('jax_enable_x64', True)
 import jax.numpy as jnp
-from diff_xsec.core import load_model_manifest
-from diff_xsec.core.elastic import compile_free_elastic
+from genie_diff_scanner.core import load_model_manifest
+from genie_diff_scanner.core.elastic import compile_free_elastic
 
 root = Path(__file__).resolve().parents[2]
 parser = argparse.ArgumentParser(description=__doc__)

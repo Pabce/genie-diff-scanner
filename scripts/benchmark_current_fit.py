@@ -52,8 +52,8 @@ jax.config.update('jax_compilation_cache_dir',str(Path(fit['compilation_cache'])
 jax.config.update('jax_persistent_cache_min_compile_time_secs',0)
 e=Evaluator(data,model,bound,a.out/'setup',fit['rules'],workers=a.workers,join_strides=fit['join_strides'],**options)
 if a.native_join:
-    from diff_xsec.observables.shared_c12 import SharedParameters
-    from diff_xsec.observables.inelastic_c12 import rules
+    from genie_diff_scanner.observables.shared_c12 import SharedParameters
+    from genie_diff_scanner.observables.inelastic_c12 import rules
     e.shared_factory=SharedParameters(bound,rules(normalization=fit['rules']['coarse'][0][3]).normalization,polynomial_join=False)
 reference=None
 if a.reference:

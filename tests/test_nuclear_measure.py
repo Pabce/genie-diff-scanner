@@ -1,7 +1,7 @@
 """Contracts for live source-specific nuclear state integration."""
 from dataclasses import replace
 from pathlib import Path
-from diff_xsec.genie_paths import genie_data_root
+from genie_diff_scanner.genie_paths import genie_data_root
 import json
 
 import jax
@@ -10,14 +10,14 @@ import jax.numpy as jnp
 import numpy as np
 import pytest
 
-from diff_xsec.models import nuclear_general as n, nuclear_map as mapping
-from diff_xsec.models import nuclear_measure as measure
-from diff_xsec.models import nuclear_effective as effective
-from diff_xsec.models import nuclear_spectral1d as sf1d
-from diff_xsec.models import nuclear_spectral1d_sampler as sampler
-from diff_xsec.models import nuclear_spectral as spectral
-from diff_xsec.models import nuclear_radial as radial
-from diff_xsec.numerics.moving_boundary import gauss_legendre
+from genie_diff_scanner.models import nuclear_general as n, nuclear_map as mapping
+from genie_diff_scanner.models import nuclear_measure as measure
+from genie_diff_scanner.models import nuclear_effective as effective
+from genie_diff_scanner.models import nuclear_spectral1d as sf1d
+from genie_diff_scanner.models import nuclear_spectral1d_sampler as sampler
+from genie_diff_scanner.models import nuclear_spectral as spectral
+from genie_diff_scanner.models import nuclear_radial as radial
+from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = genie_data_root()/'evgen/nucl/spectral_functions'

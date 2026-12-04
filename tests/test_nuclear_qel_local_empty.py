@@ -6,10 +6,10 @@ import jax.numpy as jnp
 import numpy as np
 import pytest
 from test_nuclear_qel_local import fixture
-from diff_xsec.models import nuclear_qel_local as local,nuclear_general as n,nuclear_radial as radial
-from diff_xsec.models import nuclear_qel_invariants as angular,nuclear_qel_total_operators as operators,nuclear_qel_total as owner
-from diff_xsec.models import free_weak as weak
-from diff_xsec.core.contracts import Status
+from genie_diff_scanner.models import nuclear_qel_local as local,nuclear_general as n,nuclear_radial as radial
+from genie_diff_scanner.models import nuclear_qel_invariants as angular,nuclear_qel_total_operators as operators,nuclear_qel_total as owner
+from genie_diff_scanner.models import free_weak as weak
+from genie_diff_scanner.core.contracts import Status
 
 
 def test_empty_accepted_owner_has_held_rate_and_live_removal():

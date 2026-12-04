@@ -4,7 +4,7 @@ from pathlib import Path
 import argparse,json,time
 from direct_native_campaign import DirectCampaign,sha
 from validate_mec_empirical_reweight import Slot
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 ROOT=Path(__file__).resolve().parents[1];GENIE=Path('/Users/pbarham/opt/genie-dev')
 NATIVE_SOURCES=('Physics/Coherent/XSection/BergerSehgalFMCOHPiPXSec2015.cxx','Physics/Coherent/XSection/COHXSec.cxx','Framework/Utils/HadXSUtils.cxx','Framework/Utils/HadXSUtils.h','Framework/EventGen/XSecAlgorithmI.cxx','Framework/Interaction/KPhaseSpace.cxx','Framework/Interaction/Interaction.cxx','Framework/Interaction/Kinematics.cxx','Framework/Interaction/InitialState.cxx','Framework/Interaction/Target.cxx','Framework/Utils/KineUtils.cxx','Physics/XSectionIntegration/GSLXSecFunc.cxx','Framework/Conventions/Constants.h','Framework/Conventions/Controls.h','Framework/Conventions/Units.h')
 def campaign(out):
@@ -23,12 +23,12 @@ def portable_pion_data():
  return dict(fit=fit,nucleus_table=table,source_sha256=sha(GENIE/'src/Framework/Utils/HadXSUtils.cxx'))
 def inputs(header,data):
  import jax.numpy as jnp
- from diff_xsec.models import coherent_bs as m
+ from genie_diff_scanner.models import coherent_bs as m
  p={k:jnp.asarray(header['registry'][k]['value'],dtype=jnp.float64) for k in m.PARAMETER_KEYS};c=m.Constants(**header['constants']);fit=m.PionNucleonFit(**{k:jnp.asarray(v,dtype=jnp.float64) for k,v in data['fit'].items()});table=m.PionNucleusTable(**{k:jnp.asarray(v,dtype=jnp.float64) for k,v in data['nucleus_table'].items()})
  return p,c,fit,table
 def main():
  ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--out',required=True,type=Path);args=ap.parse_args();out=args.out.resolve();out.mkdir(parents=True,exist_ok=True);start=time.monotonic()
- paths=[Path(__file__),ROOT/'src/diff_xsec/models/coherent_bs_fm.py',ROOT/'src/diff_xsec/models/coherent_rs.py',ROOT/'src/diff_xsec/models/coherent_bs.py',ROOT/'reference/coherent_bs_fm.cxx'];sources={str(p.relative_to(ROOT)):sha(p) for p in paths};ip=out/'sources.json'
+ paths=[Path(__file__),ROOT/'src/genie_diff_scanner/models/coherent_bs_fm.py',ROOT/'src/genie_diff_scanner/models/coherent_rs.py',ROOT/'src/genie_diff_scanner/models/coherent_bs.py',ROOT/'reference/coherent_bs_fm.cxx'];sources={str(p.relative_to(ROOT)):sha(p) for p in paths};ip=out/'sources.json'
  if ip.exists():assert json.loads(ip.read_text())==sources
  atomic_json(ip,sources);data=portable_pion_data();atomic_json(out/'pion-inputs.json',data)
  with Slot():
@@ -36,7 +36,7 @@ def main():
   jax.config.update('jax_enable_x64',True)
   import jax.numpy as jnp
   import numpy as np
-  from diff_xsec.models import coherent_bs_fm as m
+  from genie_diff_scanner.models import coherent_bs_fm as m
   native=campaign(out)
  rows=[[target,pdg,cc,e,q,y,t,0] for target in (1000060120,1000180400) for cc in (0,1) for pdg in (12,-12,14,-14,16,-16) for e,q,y in ((1.,.02,.3),(3.,.1,.4),(5.,.2,.4),(5.,.4,.1)) for t in (.005,.05,.2,.5)]
  records=[]

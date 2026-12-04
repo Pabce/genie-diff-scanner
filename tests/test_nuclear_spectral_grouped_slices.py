@@ -5,10 +5,10 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.core.contracts import Status
-from diff_xsec.models import nuclear_general as nuclear,nuclear_map as mapping
-from diff_xsec.models import nuclear_measure as measure,nuclear_qel_general as general
-from diff_xsec.models import nuclear_qel_local as local,nuclear_qel_com as com
+from genie_diff_scanner.core.contracts import Status
+from genie_diff_scanner.models import nuclear_general as nuclear,nuclear_map as mapping
+from genie_diff_scanner.models import nuclear_measure as measure,nuclear_qel_general as general
+from genie_diff_scanner.models import nuclear_qel_local as local,nuclear_qel_com as com
 
 
 @pytest.mark.parametrize('model,partition,pieces',[

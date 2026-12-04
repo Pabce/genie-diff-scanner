@@ -13,9 +13,9 @@ from jax.flatten_util import ravel_pytree
 from validate_mec_nieves import ROOT,make_campaign,checked_native
 from validate_mec_nieves_integrals import load_fixture
 from direct_native_campaign import sha,digest
-from diff_xsec.inventory.native import atomic_json
-from diff_xsec.models import mec_nieves as m,mec_map_integrals as mapped
-from diff_xsec.numerics.moving_boundary import gauss_legendre
+from genie_diff_scanner.inventory.native import atomic_json
+from genie_diff_scanner.models import mec_nieves as m,mec_map_integrals as mapped
+from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
 
 
 def native_rule(bundle,profile,p,energy,bounds,order):
@@ -70,7 +70,7 @@ def native_rule(bundle,profile,p,energy,bounds,order):
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--out',type=Path,required=True);ap.add_argument('--profile',choices=['flat','cubic','full'],default='flat');args=ap.parse_args();args.out.mkdir(parents=True,exist_ok=True)
-    paths=[Path(__file__),ROOT/'src/diff_xsec/models/mec_map_integrals.py',ROOT/'src/diff_xsec/models/mec_map_roots.py',ROOT/'src/diff_xsec/models/mec_nieves.py',ROOT/'src/diff_xsec/models/mec_controls.py']
+    paths=[Path(__file__),ROOT/'src/genie_diff_scanner/models/mec_map_integrals.py',ROOT/'src/genie_diff_scanner/models/mec_map_roots.py',ROOT/'src/genie_diff_scanner/models/mec_nieves.py',ROOT/'src/genie_diff_scanner/models/mec_controls.py']
     initial_hashes={str(p.relative_to(ROOT)):sha(p) for p in paths}
     atomic_json(args.out/'source-identity.json',dict(profile=args.profile,source_hashes=initial_hashes))
     with (ROOT/'out/full-port-heavy.lock').open('a+') as lock:

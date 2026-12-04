@@ -177,7 +177,7 @@ def main():
         'graph_scope':'Generated interactions and their list generators, cross-section registry edges, explicit FermiMover/LocalFGM/helicity probes. Event final-state modules and alternate hybrid branches are declarations only; configured graph is not an execution trace.',
         'legacy_q2_min':base['legacy_q2_min'],'service_q2_min':args.em_q2_min,
         'source_identity':{name:subprocess.check_output(['git','-C',str(path),'rev-parse','HEAD'],text=True).strip()
-                           for name,path in [('genie',genie),('diff_xsec',ROOT)]},
+                           for name,path in [('genie',genie),('genie_diff_scanner',ROOT)]},
         'probe_contract':'Direct XSec, not Integral or scanner fold. Skip generic kinematics checks only; retain process checks, model cuts and native nuclear multiplicity/scales. Do not set assume-free-nucleon, which bypasses the DIS scale in this GENIE implementation. Beam four-vector explicitly populated in each interaction. QE/MEC coordinate is Eprime, Tl=Eprime-me,costheta=0.96; RES/DIS coordinate is W,Q2=0.3 with consistent x,y for a stationary nucleon. Units nb per native coordinate pair.',
     })
     print('Completed runtime audit: eight override checks passed; folded physics remains unvalidated.',flush=True)

@@ -1,12 +1,12 @@
-# `diff-xsec-scan`: scans from the command line
+# `genie-diff-scan`: scans from the command line
 
-`diff-xsec-scan` evaluates a tune at a grid or list of kinematic points and
+`genie-diff-scan` evaluates a tune at a grid or list of kinematic points and
 writes the same long-form CSV as `xsec_scan` from
 [genie-xsec-scan](https://github.com/Pabce/genie-xsec-scan). It is installed with the
-package; `python -m diff_xsec.scan` is the same program.
+package; `python -m genie_diff_scanner.scan` is the same program.
 
 ```bash
-diff-xsec-scan --mode tune --tune GEM21_11a_00_000 --probe 11 --target 1000060120 \
+genie-diff-scan --mode tune --tune GEM21_11a_00_000 --probe 11 --target 1000060120 \
   --observable d2 --diff Eprime,costheta_l \
   --fixed E=0.56 --fixed costheta_l=0.5 --scan Eprime:0.555:0.105:96 \
   --xsec-unit nb --components --output out/c12_e056_th60.csv
@@ -58,8 +58,8 @@ The quick-start command of the [README](../README.md#quick-start) writes
 (header abbreviated):
 
 ```text
-# command,diff-xsec-scan,--tune,GEM21_11a_00_000,--probe,11,--target,1000060120,...
-# tool,diff-xsec 0.1.0
+# command,genie-diff-scan,--tune,GEM21_11a_00_000,--probe,11,--target,1000060120,...
+# tool,genie-diff-scanner 0.1.0
 # tune,GEM21_11a_00_000
 # event_generator_list,EM
 # ...
@@ -115,7 +115,7 @@ The scanner's own `config/c12_fig6_gem21.batch.ini` runs as it is.
 
 ## Differences from `xsec_scan`
 
-| | `xsec_scan` | `diff-xsec-scan` |
+| | `xsec_scan` | `genie-diff-scan` |
 | --- | --- | --- |
 | Components | GENIE interactions (`QES:EM:hit=2212:model=...`, one per resonance and struck nucleon) | the tune's generators (`QEL-EM`, `MEC-EM`, `RES-EM`, `DIS-EM`, `QEL-CC`, ...) |
 | Nuclear motion for RES, DIS, empirical MEC | `--fold auto` with a fixed number of sampled nuclear states | always folded, by quadrature of the nuclear model's own momentum distribution; `--accuracy` sets the rule |

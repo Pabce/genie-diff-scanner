@@ -6,8 +6,8 @@ jax.config.update('jax_enable_x64', True)
 import jax.numpy as jnp
 import numpy as np
 
-from diff_xsec.core.contracts import Status, Target
-from diff_xsec.models import nuclear_smith_moniz_light as light
+from genie_diff_scanner.core.contracts import Status, Target
+from genie_diff_scanner.models import nuclear_smith_moniz_light as light
 from test_nuclear_smith_moniz import fixture
 
 
@@ -48,8 +48,8 @@ def test_open_zero_invalid_and_moving_finite_bin_are_distinct():
 
 
 def test_compiled_light_observables_match_native_points_and_matched_integral():
-    from diff_xsec.core.compiled import compile_model
-    from diff_xsec.core.contracts import Current, Interaction
+    from genie_diff_scanner.core.compiled import compile_model
+    from genie_diff_scanner.core.contracts import Current, Interaction
     root = Path(__file__).resolve().parents[1]
     base = root/'audit/heading-closure-6-7-8-2026-11-15/heading07-smith-moniz-nieves/smith-moniz-light-v3/Dipole/native.jsonl'
     if not base.exists():
@@ -82,7 +82,7 @@ def test_compiled_light_observables_match_native_points_and_matched_integral():
 
 
 def test_outgoing_cosine_surface_rejects_the_wrong_unsquared_root():
-    from diff_xsec.models.nuclear_smith_moniz_total import _cosine_crossings, _lab_cosine
+    from genie_diff_scanner.models.nuclear_smith_moniz_total import _cosine_crossings, _lab_cosine
     energy, lepton, outgoing, cosine = .8, .1056583745, .35, .72
     q2 = 2*energy*(outgoing-cosine*np.sqrt(outgoing**2-lepton**2))-lepton**2
     roots = np.asarray(_cosine_crossings(q2,energy,lepton,cosine,.9,0.,energy-lepton))
@@ -95,8 +95,8 @@ def test_outgoing_cosine_surface_rejects_the_wrong_unsquared_root():
 
 
 def test_resolved_provider_keeps_elastic_and_axial_z_coordinates_distinct():
-    from diff_xsec.core.contracts import Target
-    from diff_xsec.core.smith_moniz import _form_factors
+    from genie_diff_scanner.core.contracts import Target
+    from genie_diff_scanner.core.smith_moniz import _form_factors
     selectors={
         'FormFactorsAlg':'genie::LwlynSmithFFCC/Default',
         'ElasticFormFactorsModel':'genie::ZExpELFormFactorModel/Default',
@@ -118,8 +118,8 @@ def test_resolved_provider_keeps_elastic_and_axial_z_coordinates_distinct():
 
 
 def test_stationary_energy_density_and_complementary_massive_angle_bins():
-    from diff_xsec.models import free_weak_projection as stationary
-    from diff_xsec.models import nuclear_smith_moniz_light_projection as projection
+    from genie_diff_scanner.models import free_weak_projection as stationary
+    from genie_diff_scanner.models import nuclear_smith_moniz_light_projection as projection
 
     p, _, _ = fixture()
     state = light.Spec(Target(1000010020, 2, 1), 16)

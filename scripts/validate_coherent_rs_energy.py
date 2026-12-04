@@ -9,13 +9,13 @@ from direct_native_campaign import sha
 from validate_coherent_rs import campaign,inputs
 from qualify_coherent_rs import compact_completed
 from validate_mec_empirical_reweight import Slot
-from diff_xsec.inventory.native import atomic_json
-from diff_xsec.models import coherent_rs as m
+from genie_diff_scanner.inventory.native import atomic_json
+from genie_diff_scanner.models import coherent_rs as m
 ROOT=Path(__file__).resolve().parents[1]
 def main():
  ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--pilot',required=True,type=Path);ap.add_argument('--out',required=True,type=Path);args=ap.parse_args();out=args.out.resolve();out.mkdir(parents=True,exist_ok=True)
  pilot=json.loads((args.pilot/'summary.json').read_text());assert pilot['passed'];fixture=json.loads((args.pilot/'fixture.json').read_text());p,table,c=inputs(fixture['header'])
- files=[Path(__file__),ROOT/'src/diff_xsec/models/coherent_rs.py',ROOT/'scripts/validate_coherent_rs.py',ROOT/'reference/coherent_rs.cxx',args.pilot/'summary.json'];sources={str(f.resolve()):sha(f) for f in files}
+ files=[Path(__file__),ROOT/'src/genie_diff_scanner/models/coherent_rs.py',ROOT/'scripts/validate_coherent_rs.py',ROOT/'reference/coherent_rs.cxx',args.pilot/'summary.json'];sources={str(f.resolve()):sha(f) for f in files}
  ip=out/'source-identity.json'
  if ip.exists():assert json.loads(ip.read_text())==sources
  atomic_json(ip,sources);(out/'validator-source.py').write_bytes(Path(__file__).read_bytes())

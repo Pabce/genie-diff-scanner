@@ -17,8 +17,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models.elastic_form_factors import elastic_parameter_keys,axial_parameter_keys,elastic_form_factors,axial_form_factor
-from diff_xsec.models.free_elastic import rosenbluth_dq2,rosenbluth_bin,native_em_q2_limits
+from genie_diff_scanner.models.elastic_form_factors import elastic_parameter_keys,axial_parameter_keys,elastic_form_factors,axial_form_factor
+from genie_diff_scanner.models.free_elastic import rosenbluth_dq2,rosenbluth_bin,native_em_q2_limits
 
 ROOT=Path(__file__).resolve().parents[1]
 GENIE=Path(os.environ.get('GENIE','/Users/pbarham/opt/genie-dev'))
@@ -130,7 +130,7 @@ def main():
             val2=np.asarray(elastic_form_factors(model,p,q,mass,isoscalar=True,proton_mass=meta['proton_mass'],neutron_mass=meta['neutron_mass']))
             np.testing.assert_allclose(val2,ref2,rtol=1e-11,atol=1e-11);alternatives.append('isIsoscalarNucleon=true values only')
         summaries.append({'family':family,'model':model,'fixture_overrides':base_overrides,'native_default_blocker':'Missing QEL-Gep0/Gmp0/Gen0/Gmn0 in native XML; explicit direct-model fixture used' if base_overrides else None,'parameters':p,'points':len(points),'max_abs_value_error':maxerr,'derivatives':derivatives,'alternatives':alternatives,'qualification':'sampled_values_and_xml_fd' if derivatives else 'sampled_values_only','q2_sample_GeV2':[0.,1e-5,.02,.12,.7,1.5,6.1,10.]})
-        atomic(out/'summary.json',{'identity_hash':identity_hash,'standalone_source_hashes':{str(path):sha(path) for path in (ROOT/'src/diff_xsec/models/elastic_form_factors.py',ROOT/'src/diff_xsec/models/free_elastic.py',Path(__file__))},'jax_version':jax.__version__,'numpy_version':np.__version__,'models':summaries,'elapsed_seconds':time.monotonic()-start,'new_native_seconds':native_seconds,'new_native_configs':calls,'complete':False})
+        atomic(out/'summary.json',{'identity_hash':identity_hash,'standalone_source_hashes':{str(path):sha(path) for path in (ROOT/'src/genie_diff_scanner/models/elastic_form_factors.py',ROOT/'src/genie_diff_scanner/models/free_elastic.py',Path(__file__))},'jax_version':jax.__version__,'numpy_version':np.__version__,'models':summaries,'elapsed_seconds':time.monotonic()-start,'new_native_seconds':native_seconds,'new_native_configs':calls,'complete':False})
     if args.rosenbluth_only:
         rp=[]
         for hit,mass in ((2212,.938272081),(2112,.939565413)):
@@ -179,7 +179,7 @@ def main():
                 np.testing.assert_allclose(v,oracle,rtol=2e-12,atol=1e-16)
                 bins.append({'hit':hit,'order':order,'native_integral_GeV_minus2':oracle,'standalone':v})
         summaries.append({'family':'free-QE-EM','model':'Rosenbluth-BBA07','parameters':p,'points':len(rp),'max_abs_value_error':float(np.max(abs(pred-ref))),'derivatives':derivatives,'bins':bins,'qualification':'sampled_free_target_values_xml_fd_and_bin_integrals','domain':{'energy_GeV':[.3,1.,3.],'probe':[11,-11],'hit':[2212,2112],'q2':'three interior fractions of [0.02, massless Q2max]; exact endpoints unqualified'}})
-    atomic(out/'summary.json',{'identity_hash':identity_hash,'standalone_source_hashes':{str(path):sha(path) for path in (ROOT/'src/diff_xsec/models/elastic_form_factors.py',ROOT/'src/diff_xsec/models/free_elastic.py',Path(__file__))},'jax_version':jax.__version__,'numpy_version':np.__version__,'models':summaries,'elapsed_seconds':time.monotonic()-start,'new_native_seconds':native_seconds,'new_native_configs':calls,'complete':True})
+    atomic(out/'summary.json',{'identity_hash':identity_hash,'standalone_source_hashes':{str(path):sha(path) for path in (ROOT/'src/genie_diff_scanner/models/elastic_form_factors.py',ROOT/'src/genie_diff_scanner/models/free_elastic.py',Path(__file__))},'jax_version':jax.__version__,'numpy_version':np.__version__,'models':summaries,'elapsed_seconds':time.monotonic()-start,'new_native_seconds':native_seconds,'new_native_configs':calls,'complete':True})
     print(f'Finished {len(summaries)} form-factor cases in {time.monotonic()-start:.1f}s',flush=True)
 
 if __name__=='__main__':main()

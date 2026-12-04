@@ -6,8 +6,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import nuclear_nieves_averaged as model,nuclear_nieves_fermi as fermi,free_weak as weak
-from diff_xsec.models.nuclear_general import Target
+from genie_diff_scanner.models import nuclear_nieves_averaged as model,nuclear_nieves_fermi as fermi,free_weak as weak
+from genie_diff_scanner.models.nuclear_general import Target
 from validate_nuclear_histogram_quadrature import slot,save
 from validate_nuclear_smith_moniz import verify_xml_namespace
 ROOT=Path(__file__).resolve().parents[1];GENIE=Path('/Users/pbarham/opt/genie-dev');BASE=ROOT/'audit/full-port-execution-2026-10-31/nuclear-nieves-averaged'
@@ -17,7 +17,7 @@ def main():
  ap=argparse.ArgumentParser();ap.add_argument('--output',type=Path,required=True);ap.add_argument('--resume',action='store_true');args=ap.parse_args();out=args.output.resolve()
  external=read(BASE.parent/'nuclear-nieves/coulomb-pilot-v1/identity.json')['external'];assert all(sha(p)==h for p,h in external.items());verify_xml_namespace(GENIE/'config',external)
  build_path=ROOT/'out/reference/nuclear-nieves-averaged-build.json';build=read(build_path);binary=ROOT/'out/reference/nuclear_nieves_averaged';assert sha(binary)==build['binary_sha256'] and all(sha(p)==h for p,h in build['sources'].items())
- files=[Path(__file__),build_path]+[ROOT/'src/diff_xsec/models'/p for p in ('nuclear_nieves_averaged.py','nuclear_nieves_fermi.py','nuclear_general.py','nuclear_nieves_rpa.py','nuclear_nieves_tensor.py','free_weak.py','elastic_form_factors.py')]+[ROOT/'scripts/validate_nuclear_smith_moniz.py',ROOT/'scripts/validate_nuclear_histogram_quadrature.py']
+ files=[Path(__file__),build_path]+[ROOT/'src/genie_diff_scanner/models'/p for p in ('nuclear_nieves_averaged.py','nuclear_nieves_fermi.py','nuclear_general.py','nuclear_nieves_rpa.py','nuclear_nieves_tensor.py','free_weak.py','elastic_form_factors.py')]+[ROOT/'scripts/validate_nuclear_smith_moniz.py',ROOT/'scripts/validate_nuclear_histogram_quadrature.py']
  cases=[[a,z,sign,1.3,q,dq,.939,4.,.4,.5,np.sqrt(16-.41),2.8,-.3,.2,np.sqrt(2.8**2-.105**2-.13)] for a,z in ((12,6),(40,18)) for sign in (1,-1) for q,dq in ((.005,.05),(.06,.35),(.2,.6),(.45,1.))]
  profiles=[['LFG','Default',False],['LFG','Default',True],['BR','Default',True],['BR','SuSA',True]]
  identity=dict(files={str(p):sha(p) for p in files},external=external,build=build,cases=cases,profiles=profiles,gate=3e-10,scope='Bound-nucleus PrintDebugData=true tensor dependency with explicit synthetic k/l and q transfer; actual provider/RPA/table; no physical density, total, or derivative promotion')

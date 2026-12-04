@@ -5,7 +5,7 @@ import jax.numpy as jnp
 import numpy as np
 import pytest
 
-from diff_xsec.models import elastic_lab_transfer
+from genie_diff_scanner.models import elastic_lab_transfer
 
 
 jax.config.update('jax_enable_x64', True)

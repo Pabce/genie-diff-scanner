@@ -6,7 +6,7 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import nuclear_qel_angles as a,nuclear_qel_com as q,nuclear_general as n,free_weak as w
+from genie_diff_scanner.models import nuclear_qel_angles as a,nuclear_qel_com as q,nuclear_general as n,free_weak as w
 ROOT=Path(__file__).resolve().parents[1];GENIE=Path('/Users/pbarham/opt/genie-dev');sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def save(path,data):
  tmp=path.with_suffix('.tmp');tmp.write_text(json.dumps(data,indent=2,allow_nan=False)+'\n');tmp.replace(path)
@@ -16,7 +16,7 @@ def main():
  base=ROOT/'audit/full-port-execution-2026-10-31/nuclear-qel-com/points-v3';base_identity=json.loads((base/'identity.json').read_text());binary=ROOT/'out/reference/nuclear_qel_angles';build=json.loads((ROOT/'out/reference/nuclear-qel-angles-build.json').read_text());assert build['source_sha256']==sha(ROOT/'reference/nuclear_qel_angles.cxx') and build['binary_sha256']==sha(binary)
  for p,h in base_identity['xml'].items():assert sha(p)==h
  for p,h in base_identity['pdg'].items():assert sha(p)==h
- sources=[ROOT/f'src/diff_xsec/models/{name}.py' for name in ('nuclear_qel_angles','nuclear_qel_com','nuclear_general','free_weak','free_weak_com','elastic_form_factors')]+[ROOT/'src/diff_xsec/core/contracts.py',ROOT/'reference/catalogue_json.h',Path(__file__)]
+ sources=[ROOT/f'src/genie_diff_scanner/models/{name}.py' for name in ('nuclear_qel_angles','nuclear_qel_com','nuclear_general','free_weak','free_weak_com','elastic_form_factors')]+[ROOT/'src/genie_diff_scanner/core/contracts.py',ROOT/'reference/catalogue_json.h',Path(__file__)]
  identity={**base_identity,'build':build,'sources':{**{p:h for p,h in base_identity['sources'].items() if str(GENIE) in p},**{str(p):sha(p) for p in sources}},'scope':'Exact incoming-beam COM coordinates and azimuth support, no angular/nuclear total'}
  for p,h in identity['sources'].items():assert sha(p)==h
  if out.exists():

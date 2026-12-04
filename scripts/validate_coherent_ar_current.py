@@ -4,13 +4,13 @@ from pathlib import Path
 import argparse,json
 from validate_coherent_ar_dependencies import Slot,campaign as dependency_campaign
 from direct_native_campaign import DirectCampaign,sha
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 ROOT=Path(__file__).resolve().parents[1];GENIE=Path('/Users/pbarham/opt/genie-dev')
 
 
 def main():
  ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--out',type=Path,required=True);args=ap.parse_args();out=args.out.resolve();out.mkdir(parents=True,exist_ok=True)
- sources=[ROOT/'src/diff_xsec/models'/p for p in ('coherent_ar.py','coherent_ar_current.py','coherent_ar_diagrams.py','coherent_ar_bessel.py','coherent_ar_nucleus.py','coherent_ar_eikonal.py')]+[Path(__file__)]
+ sources=[ROOT/'src/genie_diff_scanner/models'/p for p in ('coherent_ar.py','coherent_ar_current.py','coherent_ar_diagrams.py','coherent_ar_bessel.py','coherent_ar_nucleus.py','coherent_ar_eikonal.py')]+[Path(__file__)]
  identity={str(p):sha(p) for p in sources};ip=out/'processing-identity.json'
  if ip.exists():assert json.loads(ip.read_text())==identity
  atomic_json(ip,identity)
@@ -19,8 +19,8 @@ def main():
   jax.config.update('jax_enable_x64',True)
   import jax.numpy as jnp
   import numpy as np
-  from diff_xsec.models import coherent_ar as model,coherent_ar_current as current,coherent_ar_nucleus as n,coherent_ar_eikonal as e,coherent_ar_bessel as bessel
-  from diff_xsec.numerics.moving_boundary import gauss_legendre
+  from genie_diff_scanner.models import coherent_ar as model,coherent_ar_current as current,coherent_ar_nucleus as n,coherent_ar_eikonal as e,coherent_ar_bessel as bessel
+  from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
   # Same exact native source closure as dependency observer, with separate binary.
   dep=dependency_campaign(out/'dependency-identity-only')
   paths=[Path(p) for p in dep.identity['files'] if Path(p).suffix not in ('.dylib',) and '/out/reference/' not in p and 'coherent_ar_dependencies.cxx' not in p]

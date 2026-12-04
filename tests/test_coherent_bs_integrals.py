@@ -6,12 +6,12 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.core.contracts import Status
-from diff_xsec.models import coherent_bs as point,coherent_bs_integrals as m
+from genie_diff_scanner.core.contracts import Status
+from genie_diff_scanner.models import coherent_bs as point,coherent_bs_integrals as m
 
 ROOT=Path(__file__).resolve().parents[1]
 def fixture():
- data=json.loads((ROOT/'src/diff_xsec/assets/coherent_bs_pion_inputs.json').read_text())
+ data=json.loads((ROOT/'src/genie_diff_scanner/assets/coherent_bs_pion_inputs.json').read_text())
  raw=json.loads((ROOT/'audit/full-port-execution-2026-10-31/coherent-bs/points-v1/response-0.json').read_text());h=raw['header']
  p={k:jnp.asarray(h['registry'][k]['value'],dtype=jnp.float64) for k in point.PARAMETER_KEYS};p['integrator::COH-Q2-max']=jnp.asarray(h['integrator_registry']['COH-Q2-max']['value'],dtype=jnp.float64)
  c=point.Constants(**h['constants']);fit=point.PionNucleonFit(**{k:jnp.asarray(v,dtype=jnp.float64) for k,v in data['fit'].items()});table=point.PionNucleusTable(**{k:jnp.asarray(v,dtype=jnp.float64) for k,v in data['nucleus_table'].items()})

@@ -2,7 +2,7 @@ import jax
 import jax.numpy as jnp
 import numpy as np
 
-from diff_xsec.models.elastic_polynomial_binding_contacts import local_correlated_contacts, spline_contacts
+from genie_diff_scanner.models.elastic_polynomial_binding_contacts import local_correlated_contacts, spline_contacts
 
 
 def test_spline_contacts_filter_mirrored_mass_shell_and_keep_live_derivatives():
@@ -54,7 +54,7 @@ def test_local_correlated_contacts_match_unsquared_recoil_and_pauli():
 
 
 def test_correlated_total_pauli_faces_retain_the_four_physical_crossings():
-    from diff_xsec.models.elastic_polynomial_binding_contacts import correlated_total_pauli_joins
+    from genie_diff_scanner.models.elastic_polynomial_binding_contacts import correlated_total_pauli_joins
 
     mass = .939565413
     kf = .23

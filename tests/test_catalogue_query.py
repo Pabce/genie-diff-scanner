@@ -2,8 +2,8 @@ import gzip
 import json
 import pytest
 
-from diff_xsec.parameters.catalogue_query import SourceCatalogue
-from diff_xsec.parameters.source_contracts import sha256
+from genie_diff_scanner.parameters.catalogue_query import SourceCatalogue
+from genie_diff_scanner.parameters.source_contracts import sha256
 
 
 def fixture(tmp_path):

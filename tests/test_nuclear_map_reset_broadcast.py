@@ -4,7 +4,7 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 
-from diff_xsec.models import nuclear_general as nuclear, nuclear_map as mapping
+from genie_diff_scanner.models import nuclear_general as nuclear, nuclear_map as mapping
 
 
 def resolved(name,target):

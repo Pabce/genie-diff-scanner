@@ -6,7 +6,7 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import nuclear_general as n,nuclear_effective as e
+from genie_diff_scanner.models import nuclear_general as n,nuclear_effective as e
 ROOT=Path(__file__).resolve().parents[1];GENIE=Path('/Users/pbarham/opt/genie-dev')
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def write(p,x):
@@ -20,7 +20,7 @@ def main():
  paths=list((GENIE/'config').rglob('*.xml'))+list((GENIE/'src/Physics/NuclearState').glob('*.*'))+[GENIE/'src/Framework/Utils/ConfigIsotopeMapUtils.cxx',GENIE/'data/evgen/catalogues/pdg/genie_pdg_table.txt']+[Path(p) for p in previous_runtime if Path(p).is_file()]
  native_id=dict(build=build,files={str(p):sha(p) for p in paths},tune='G21_11a_00_000',commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=GENIE,text=True).strip())
  if native_id['commit']!='b230cbdd6b35bedcd0725cd0962a9ff57d58d695':ap.error('Wrong GENIE commit')
- sources=['src/diff_xsec/models/nuclear_effective.py','src/diff_xsec/models/nuclear_general.py','reference/nuclear_effective.cxx','reference/catalogue_json.h','scripts/validate_nuclear_effective.py','scripts/build_nuclear_effective_reference.py']
+ sources=['src/genie_diff_scanner/models/nuclear_effective.py','src/genie_diff_scanner/models/nuclear_general.py','reference/nuclear_effective.cxx','reference/catalogue_json.h','scripts/validate_nuclear_effective.py','scripts/build_nuclear_effective_reference.py']
  identity=dict(native=native_id,sources={p:sha(ROOT/p) for p in sources},jax=jax.__version__,x64=True,gates=dict(bin_absolute=2e-13,scalar_absolute=1e-13,fd_scaled=3e-6))
  out=args.output.resolve();seed=args.reuse_native_from.resolve() if args.reuse_native_from else None
  if out.exists():

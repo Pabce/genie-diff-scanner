@@ -1,5 +1,5 @@
 import numpy as np
-from diff_xsec.inference.lbfgs import direction,update
+from genie_diff_scanner.inference.lbfgs import direction,update
 
 
 def test_stiff_quadratic_descent_and_checkpoint_reconstruction():

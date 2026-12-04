@@ -7,9 +7,9 @@ import numpy as np
 import pytest
 from scipy.special import spence
 
-from diff_xsec.core import Current, Interaction, Status, Target, compile_model, load_model_manifest
-from diff_xsec.core.bardin import LEPTON_BIN, LEPTON_SPECTRUM, NATIVE_CUT, NATIVE_TOTAL, POINT, RANGE
-from diff_xsec.models import bardin_imd
+from genie_diff_scanner.core import Current, Interaction, Status, Target, compile_model, load_model_manifest
+from genie_diff_scanner.core.bardin import LEPTON_BIN, LEPTON_SPECTRUM, NATIVE_CUT, NATIVE_TOTAL, POINT, RANGE
+from genie_diff_scanner.models import bardin_imd
 
 ROOT=Path(__file__).resolve().parents[1]
 H=Target(1000010010,1,1)

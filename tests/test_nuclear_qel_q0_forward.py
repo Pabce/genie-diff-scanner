@@ -7,8 +7,8 @@ import jax.numpy as jnp
 import numpy as np
 import pytest
 
-from diff_xsec.models import nuclear_general as n, nuclear_qel_com as q
-from diff_xsec.models import nuclear_qel_local as l, nuclear_radial as radial
+from genie_diff_scanner.models import nuclear_general as n, nuclear_qel_com as q
+from genie_diff_scanner.models import nuclear_qel_local as l, nuclear_radial as radial
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] /
                       'audit/full-port-execution-2026-11-09/prejoin-radius-v1'))

@@ -6,7 +6,7 @@ precedes removal of a redundant uncompressed raw file.
 """
 import gzip,hashlib,json,shutil
 from pathlib import Path
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 
 def file_hash(path):
  with Path(path).open('rb') as stream:return hashlib.file_digest(stream,'sha256').hexdigest()

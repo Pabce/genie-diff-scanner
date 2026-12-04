@@ -5,8 +5,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import maid_rs_helicity as m
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.models import maid_rs_helicity as m
+from genie_diff_scanner.inventory.native import atomic_json
 from direct_native_campaign import DirectCampaign,sha,digest
 from res_mk_validation_lock import heavy
 ROOT=Path(__file__).resolve().parents[1];GENIE=Path('/Users/pbarham/opt/genie-dev')
@@ -19,7 +19,7 @@ def main():
  paths=[owning/f for f in ('MAIDHelicityAmplModelEMp.cxx','MAIDHelicityAmplModelEMp.h','MAIDHelicityAmplModelEMn.cxx','MAIDHelicityAmpl.cxx','RSHelicityAmplModelEMp.cxx','RSHelicityAmplModelEMn.cxx')]
  paths += [GENIE/'src/Framework/ParticleData/BaryonResUtils.cxx',ROOT/'reference/maid_rs_helicity.cxx',ROOT/'out/reference/maid-rs-helicity-build-command.json']
  native=DirectCampaign(out,ROOT/'out/reference/maid_rs_helicity',paths,genie=GENIE,tune='G21_11m_00_000',native_profile='MAID_owning_RSOriginal_RSOriginalP33_actual_nested_EM_p_n')
- source={p:sha(ROOT/p) for p in ('src/diff_xsec/models/maid_rs_helicity.py','src/diff_xsec/models/maid_helicity.py','src/diff_xsec/models/res_em.py','scripts/validate_maid_rs_helicity.py')}
+ source={p:sha(ROOT/p) for p in ('src/genie_diff_scanner/models/maid_rs_helicity.py','src/genie_diff_scanner/models/maid_helicity.py','src/genie_diff_scanner/models/res_em.py','scripts/validate_maid_rs_helicity.py')}
  profiles=[target+':'+profile for target in ('p','n') for profile in ('RSOriginal','RSOriginalP33','RSOriginalP33-QStar')]
  rows=[[name,w,q] for name in m.res_em.NAMES for w in (1.1,1.5,2.1) for q in (0.,.1,1.,3.)]
  gates=dict(value_scaled=2e-12,gradient_scaled=2e-6);fractions=(1e-4,2.5e-5)

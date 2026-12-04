@@ -4,9 +4,9 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 from test_coherent_ar_integrals import options
-from diff_xsec.models import coherent_ar_total_panels as model,coherent_ar_projection as child
-from diff_xsec.core.contracts import Status
-from diff_xsec.numerics.moving_boundary import gauss_legendre
+from genie_diff_scanner.models import coherent_ar_total_panels as model,coherent_ar_projection as child
+from genie_diff_scanner.core.contracts import Status
+from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
 
 
 def test_reciprocal_map_jacobian_and_full_endpoints():

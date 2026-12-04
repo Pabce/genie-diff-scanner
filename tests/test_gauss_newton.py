@@ -1,6 +1,6 @@
 import numpy as np
 import pytest
-from diff_xsec.inference.gauss_newton import direction,solve,sensitivity_metric,predicted_reduction
+from genie_diff_scanner.inference.gauss_newton import direction,solve,sensitivity_metric,predicted_reduction
 
 
 def test_linear_solution_and_rank_deficiency():

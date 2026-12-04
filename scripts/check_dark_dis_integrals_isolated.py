@@ -24,9 +24,9 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.assets.grv98 import load,prepare
-from diff_xsec.core import Target
-from diff_xsec.models import dark_dis_integrals as model,dis_structure as sf
+from genie_diff_scanner.assets.grv98 import load,prepare
+from genie_diff_scanner.core import Target
+from genie_diff_scanner.models import dark_dis_integrals as model,dis_structure as sf
 f=json.loads(fixture_path.read_text());asset=Path(f['asset_path']);assert hashlib.sha256(asset.read_bytes()).hexdigest()==f['asset_sha256'];grid=prepare(load(asset));v=jnp.asarray(f['vector']);names=f['names'];options=f['options'];options['target']=Target(**options['target']);options['constants']=sf.Constants(**options['constants'])
 def fn(v):
     p={g:{k:v[i] for i,(gg,k) in enumerate(names) if gg==g} for g in ('cross_section','structure','pdf')}
@@ -43,6 +43,6 @@ lhs=float(jnp.vdot(tangent,cotangent));rhs=float(jnp.vdot(direction,adjoint));te
 operators=HERE/(fixture_path.stem+'-operators.npz');np.savez_compressed(operators,eager=eager,compiled=compiled,direction=np.asarray(direction),cotangent=np.asarray(cotangent),jvp=np.asarray(tangent),vjp=np.asarray(adjoint),saved_jacobian=jac,expected=expected,scales=scales)
 process=ctypes.CDLL(None);process._dyld_image_count.restype=ctypes.c_uint32;process._dyld_get_image_name.argtypes=[ctypes.c_uint32];process._dyld_get_image_name.restype=ctypes.c_char_p
 images=[process._dyld_get_image_name(i).decode() for i in range(process._dyld_image_count())];native_images=[p for p in images if forbidden(p) or Path(p).name.startswith(('libGFw','libGPh'))];native_modules=[p for p in sys.modules if p.split('.')[0] in ('ROOT','cppyy','genie','pyroot','lhapdf','apfel')];assert not native_images and not native_modules and not attempts
-sources={str(Path(m.__file__).resolve()):hashlib.sha256(Path(m.__file__).read_bytes()).hexdigest() for n,m in tuple(sys.modules.items()) if n.startswith('diff_xsec') and getattr(m,'__file__','').endswith('.py')}
+sources={str(Path(m.__file__).resolve()):hashlib.sha256(Path(m.__file__).read_bytes()).hexdigest() for n,m in tuple(sys.modules.items()) if n.startswith('genie_diff_scanner') and getattr(m,'__file__','').endswith('.py')}
 result=dict(passed=True,profile=f['profile'],coordinates=len(v),value=float(compiled[0]),jvp_scaled=je,vjp_scaled=ve,lhs=lhs,rhs=rhs,term_scale=terms,operators_sha256=hashlib.sha256(operators.read_bytes()).hexdigest(),input_sha256=hashlib.sha256(fixture_path.read_bytes()).hexdigest(),production_source_hashes=sources,python_isolated=bool(sys.flags.isolated),environment=dict(os.environ),forbidden_attempts=attempts,native_images=native_images,native_modules=native_modules,loaded_images=images,reference_reads=sorted(p for p in reads if forbidden(p)))
 (HERE/(fixture_path.stem+'-result.json')).write_text(json.dumps(result,indent=2,allow_nan=False)+'\n');print('Finite dark DIS isolated passed',flush=True)

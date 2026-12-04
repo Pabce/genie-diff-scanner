@@ -22,9 +22,9 @@ import pytest
 
 jax.config.update("jax_enable_x64", True)
 
-from diff_xsec.tunes import Unsupported, build_channel, build_tune, resolve_tune  # noqa: E402
-from diff_xsec.tunes.channels import qe_susav2  # noqa: E402
-from diff_xsec.tunes.resolve import DEFAULT_CONFIG_ROOT  # noqa: E402
+from genie_diff_scanner.tunes import Unsupported, build_channel, build_tune, resolve_tune  # noqa: E402
+from genie_diff_scanner.tunes.channels import qe_susav2  # noqa: E402
+from genie_diff_scanner.tunes.resolve import DEFAULT_CONFIG_ROOT  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 KNOTS = ROOT / "validation/gem21_11a/native_knots.json"

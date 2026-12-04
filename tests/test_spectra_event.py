@@ -28,7 +28,7 @@ import pytest
 
 jax.config.update("jax_enable_x64", True)
 
-from diff_xsec.tunes import Unsupported, build_channel, build_tune, resolve_tune  # noqa: E402
+from genie_diff_scanner.tunes import Unsupported, build_channel, build_tune, resolve_tune  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SUMMARY = json.loads((ROOT / "validation/event_convention_summary.json").read_text())
@@ -255,7 +255,7 @@ def test_qe_event_convention_by_radius(channels):
     angles, so in GENIE's events each radius's spectrum enters normalised: spectrum_bins is sigma x sum_r w_r bin_r /
     sigma_r, spectrum_bins_raw the plain average sum_r w_r bin_r. Both tile sigma; their ratio is pinned; the tune
     model's raw convention takes the plain one."""
-    from diff_xsec.tunes.api import TuneModel
+    from genie_diff_scanner.tunes.api import TuneModel
     channel = channels("g18_10a", "QEL-CC", NUMU, "C12")
     values = dict(channel.parameters)
     edges = np.sqrt(np.array([0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.5, 0.7]) ** 2 + MUON_MASS ** 2)

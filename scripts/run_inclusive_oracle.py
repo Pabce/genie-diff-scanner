@@ -3,7 +3,7 @@
 import argparse
 import json
 from pathlib import Path
-from diff_xsec.reference.oracle import run_case
+from genie_diff_scanner.reference.oracle import run_case
 
 root = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser(description=__doc__)

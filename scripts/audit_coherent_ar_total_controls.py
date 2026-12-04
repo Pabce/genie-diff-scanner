@@ -3,7 +3,7 @@
 from pathlib import Path
 import json,re,subprocess
 from direct_native_campaign import sha
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 ROOT=Path(__file__).resolve().parents[1];GENIE=Path('/Users/pbarham/opt/genie-dev');BASE=ROOT/'audit/full-port-execution-2026-10-31/coherent-ar';OUT=BASE/'full-total-continuation-v1/source-controls-cache'
 def main():
     OUT.mkdir(parents=True,exist_ok=True)

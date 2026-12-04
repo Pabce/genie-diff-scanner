@@ -5,10 +5,10 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.core.compiled import Numerics
-from diff_xsec.core.contracts import Current,Interaction,Measure,Parameter,Status,Target
-from diff_xsec.core.prediction_adapter import compile_prediction,scalar_prediction
-from diff_xsec.core.nieves_correlated_pieces import with_correlated_pieces
+from genie_diff_scanner.core.compiled import Numerics
+from genie_diff_scanner.core.contracts import Current,Interaction,Measure,Parameter,Status,Target
+from genie_diff_scanner.core.prediction_adapter import compile_prediction,scalar_prediction
+from genie_diff_scanner.core.nieves_correlated_pieces import with_correlated_pieces
 
 P={'src':.2,'w':.02,'QEL-CC-XSecScale':2.,'cut':10.}
 X=jnp.asarray([[1.],[2.]])

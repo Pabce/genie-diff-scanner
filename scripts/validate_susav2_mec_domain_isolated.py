@@ -3,7 +3,7 @@
 from pathlib import Path
 import argparse,gzip,os,subprocess,tempfile,time
 from susav2_mec_domain_common import ROOT,BASE,read,sha,verify,slot
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--out',type=Path,default=BASE/'isolated-v1');args=ap.parse_args();out=args.out.resolve();out.mkdir(parents=True,exist_ok=True)

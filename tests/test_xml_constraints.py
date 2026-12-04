@@ -1,6 +1,6 @@
 import numpy as np
-from diff_xsec.inference.fit_spec import FitSpec,Coordinate
-from diff_xsec.inference.xml_constraints import Constraints
+from genie_diff_scanner.inference.fit_spec import FitSpec,Coordinate
+from genie_diff_scanner.inference.xml_constraints import Constraints
 
 
 def test_physical_mean_projection_preserves_other_coordinates_and_tangent():

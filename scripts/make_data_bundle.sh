@@ -1,25 +1,25 @@
 #!/usr/bin/env bash
-# Pack the inputs a fresh checkout lacks into one tarball, for installing diff-xsec on another machine:
+# Pack the inputs a fresh checkout lacks into one tarball, for installing genie-diff-scanner on another machine:
 #
-#     bash scripts/make_data_bundle.sh [--with-local-data] [out.tar.gz]   (default out/diff-xsec-data.tar.gz)
+#     bash scripts/make_data_bundle.sh [--with-local-data] [out.tar.gz]   (default out/genie-diff-scanner-data.tar.gz)
 #
-# Unpack it at the top of the checkout (tar -xzf diff-xsec-data.tar.gz). It holds
-#     genie-ref/config, genie-ref/data/evgen   the pinned GENIE tree; diff_xsec.genie_paths finds it there
+# Unpack it at the top of the checkout (tar -xzf genie-diff-scanner-data.tar.gz). It holds
+#     genie-ref/config, genie-ref/data/evgen   the pinned GENIE tree; genie_diff_scanner.genie_paths finds it there
 #     genie-ref/GENIE_COMMIT                   the GENIE commit it came from
 #     out/tune-census/**/spline_*.json         reduced official GENIE splines used by the tune tests (git-ignored)
-#     BUNDLE_INFO                              diff-xsec commit and date
+#     BUNDLE_INFO                              genie-diff-scanner commit and date
 # With --with-local-data it also holds data/local/ (comparison data, git-ignored). That is third-party data whose
 # terms do not allow redistribution, so the published bundle is made without it.
-# GENIE comes from DIFF_XSEC_GENIE_ROOT, default the local genie-dev checkout. data/local and out/ come from the
+# GENIE comes from GENIE_DIFF_SCANNER_GENIE_ROOT, default the local genie-dev checkout. data/local and out/ come from the
 # main checkout when this runs in a worktree.
 set -euo pipefail
 
 repo="$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
 main="$(cd "$(git -C "$repo" rev-parse --path-format=absolute --git-common-dir)/.." && pwd)"
-genie="${DIFF_XSEC_GENIE_ROOT:-/Users/pbarham/opt/genie-dev}"
+genie="${GENIE_DIFF_SCANNER_GENIE_ROOT:-/Users/pbarham/opt/genie-dev}"
 local_data=
 if [ "${1:-}" = --with-local-data ]; then local_data=1; shift; fi
-out="${1:-$repo/out/diff-xsec-data.tar.gz}"
+out="${1:-$repo/out/genie-diff-scanner-data.tar.gz}"
 stage="$(mktemp -d)"
 trap 'rm -rf "$stage"' EXIT
 
@@ -42,7 +42,7 @@ for src in "$repo" "$main"; do
         break
     fi
 done
-printf 'diff-xsec %s\ncreated %s\nGENIE %s\n' "$(git -C "$repo" rev-parse HEAD)" "$(date -u +%FT%TZ)" \
+printf 'genie-diff-scanner %s\ncreated %s\nGENIE %s\n' "$(git -C "$repo" rev-parse HEAD)" "$(date -u +%FT%TZ)" \
     "$(cat "$stage/genie-ref/GENIE_COMMIT")" > "$stage/BUNDLE_INFO"
 
 mkdir -p "$(dirname "$out")"

@@ -2,7 +2,7 @@ import copy
 import hashlib
 import json
 import pytest
-from diff_xsec.reference.oracle import (atomic_json, canonical, digest_file,
+from genie_diff_scanner.reference.oracle import (atomic_json, canonical, digest_file,
     finite_difference_requests, validate_request, verify_completed)
 
 

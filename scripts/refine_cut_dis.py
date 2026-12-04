@@ -5,7 +5,7 @@ from pathlib import Path
 import jax
 jax.config.update('jax_enable_x64',True)
 import numpy as np
-from diff_xsec.observables import c12,cut_density_c12 as cut
+from genie_diff_scanner.observables import c12,cut_density_c12 as cut
 from benchmark_xml_fit import digest,save
 from validation_progress import progress
 ROOT=Path(__file__).resolve().parents[1]
@@ -14,9 +14,9 @@ def main():
  ap=argparse.ArgumentParser();ap.add_argument('--source',type=Path,required=True);ap.add_argument('--out',type=Path,required=True);a=ap.parse_args()
  previous=json.loads((a.source/'identity.json').read_text());source=previous['source']
  archived=a.source/'source-before-dis-refinement/cut_density_c12.py'
- if digest(archived)!=source['src/diff_xsec/observables/cut_density_c12.py']:raise ValueError('RES source archive mismatch')
+ if digest(archived)!=source['src/genie_diff_scanner/observables/cut_density_c12.py']:raise ValueError('RES source archive mismatch')
  for path,sha in source.items():
-  if path in ('src/diff_xsec/observables/cut_density_c12.py','src/diff_xsec/numerics/cut_measure.py','src/diff_xsec/inference/preparation.py'):continue
+  if path in ('src/genie_diff_scanner/observables/cut_density_c12.py','src/genie_diff_scanner/numerics/cut_measure.py','src/genie_diff_scanner/inference/preparation.py'):continue
   if digest(ROOT/path)!=sha:raise ValueError('Original physics changed: '+path)
  identity={**previous,'source':{str(p.relative_to(ROOT)):digest(p) for p in sorted((ROOT/'src').rglob('*.py'))},'driver':digest(__file__),
  'reuse':{'source':str(a.source.resolve()),'identity_sha256':digest(a.source/'identity.json'),'components':['RES Gaussian measure','p=0 atoms','Q2'],

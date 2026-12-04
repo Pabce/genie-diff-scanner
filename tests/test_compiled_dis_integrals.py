@@ -8,12 +8,12 @@ import jax
 import numpy as np
 import pytest
 
-from diff_xsec.core import Current, Interaction, Status, Target, compile_model
-from diff_xsec.core.dis_integrals import BIN, BIN_POINT, TOTAL, DISIntegralNumerics
+from genie_diff_scanner.core import Current, Interaction, Status, Target, compile_model
+from genie_diff_scanner.core.dis_integrals import BIN, BIN_POINT, TOTAL, DISIntegralNumerics
 
 jax.config.update('jax_enable_x64', True)
 ROOT = Path(__file__).resolve().parents[1]
-ASSET = os.environ.get('DIFF_XSEC_TEST_GRV98')
+ASSET = os.environ.get('GENIE_DIFF_SCANNER_TEST_GRV98')
 C12 = Target(1000060120, 12, 6)
 
 
@@ -43,7 +43,7 @@ def test_unsupported_selectors_and_invalid_rule_contract():
 
 def test_off_anchor_raw_status_and_invalid_precedence():
     if ASSET is None:
-        pytest.skip('Set DIFF_XSEC_TEST_GRV98 to the explicit hash-locked GRV98 asset')
+        pytest.skip('Set GENIE_DIFF_SCANNER_TEST_GRV98 to the explicit hash-locked GRV98 asset')
     recipe = spec('qpm-bin')
     recipe['assets']['grv98_lo']['path'] = ASSET
     rules = DISIntegralNumerics((2, 2, 1), (3, 3, 1))
@@ -71,7 +71,7 @@ def test_off_anchor_raw_status_and_invalid_precedence():
 
 def test_compiled_integral_consumer_activity():
     if ASSET is None:
-        pytest.skip('Set DIFF_XSEC_TEST_GRV98 to the explicit hash-locked GRV98 asset')
+        pytest.skip('Set GENIE_DIFF_SCANNER_TEST_GRV98 to the explicit hash-locked GRV98 asset')
     for label, current, count in (('fresh-cc', Current.CC, 21),
                                   ('fresh-nc', Current.NC, 16),
                                   ('fresh-em', Current.EM, 19)):

@@ -2,13 +2,13 @@
 import copy
 import hashlib
 import numpy as np
-from diff_xsec.core import Current,Interaction,Target,compile_model
-from diff_xsec.core.compiled import Numerics
-from diff_xsec.core.contracts import Status
+from genie_diff_scanner.core import Current,Interaction,Target,compile_model
+from genie_diff_scanner.core.compiled import Numerics
+from genie_diff_scanner.core.contracts import Status
 
 
 def fixture(tmp_path):
-    from diff_xsec.core.free_ccqe import CONSTANTS
+    from genie_diff_scanner.core.free_ccqe import CONSTANTS
     path = tmp_path/'fermi.xml'
     path.write_text('<fermi_momentum_const><kf_table name="Default">'
         '<kf nucleus_pdgc="1000060120"><p>.22</p><n>.23</n></kf></kf_table></fermi_momentum_const>')

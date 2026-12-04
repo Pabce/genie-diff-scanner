@@ -2,10 +2,10 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.core.contracts import Prediction, Status
-from diff_xsec.models import nuclear_smith_moniz as sm, nuclear_smith_moniz_integrals as m
+from genie_diff_scanner.core.contracts import Prediction, Status
+from genie_diff_scanner.models import nuclear_smith_moniz as sm, nuclear_smith_moniz_integrals as m
 
-from diff_xsec.models.nuclear_general import Target
+from genie_diff_scanner.models.nuclear_general import Target
 
 SPEC = sm.Spec(Target(12, 6, True), 14)
 MEDIUM=sm.Medium(.939565413,.938272081,11.1748631,.1056583745,.221,.02)

@@ -6,8 +6,8 @@ import jax
 import numpy as np
 import pytest
 
-from diff_xsec.core import Current, Interaction, Status, Target, compile_model
-from diff_xsec.core.dark_neutrino import KEYS
+from genie_diff_scanner.core import Current, Interaction, Status, Target, compile_model
+from genie_diff_scanner.core.dark_neutrino import KEYS
 
 
 ROOT = Path(__file__).resolve().parents[1]

@@ -3,8 +3,8 @@ from pathlib import Path
 import jax
 jax.config.update('jax_enable_x64', True)
 
-from diff_xsec.core import compile_model, load_model_manifest
-from diff_xsec.core.contracts import Current, Interaction, Target
+from genie_diff_scanner.core import compile_model, load_model_manifest
+from genie_diff_scanner.core.contracts import Current, Interaction, Target
 
 ROOT = Path(__file__).resolve().parents[2]
 spec = load_model_manifest(ROOT/'config/free-ccqe-com.json')

@@ -86,8 +86,8 @@ def main():
     import jax
     jax.config.update('jax_enable_x64',True)
     import jax.numpy as jnp
-    from diff_xsec.core import Prediction
-    from diff_xsec.models import strange_kaon_channel_sum as channel_model
+    from genie_diff_scanner.core import Prediction
+    from genie_diff_scanner.models import strange_kaon_channel_sum as channel_model
     child_rows={}
     for reaction in ('NN','NP','PP'):
         if reaction=='NN':
@@ -101,8 +101,8 @@ def main():
     for i,reaction in enumerate(channel_model.REACTIONS):
         np.testing.assert_array_equal(combined.values[i],child_rows[reaction].values[0]);np.testing.assert_array_equal(combined.value_status[i],child_rows[reaction].value_status[0]);np.testing.assert_array_equal(combined.gradient_status[i],child_rows[reaction].gradient_status[0]);assert np.isnan(combined.errors[i])
     combined_total=float(combined.total);assert abs(combined_total-total)/abs(total)<2e-14
-    helper=ROOT/'src/diff_xsec/models/strange_kaon_channel_sum.py';references[str(helper)]=sha(helper)
-    for path in sorted((ROOT/'src/diff_xsec/core').glob('*.py')):references[str(path)]=sha(path)
+    helper=ROOT/'src/genie_diff_scanner/models/strange_kaon_channel_sum.py';references[str(helper)]=sha(helper)
+    for path in sorted((ROOT/'src/genie_diff_scanner/core').glob('*.py')):references[str(path)]=sha(path)
     component_prediction=dict(values=np.asarray(combined.values).tolist(),value_status=np.asarray(combined.value_status).tolist(),gradient_status=np.asarray(combined.gradient_status).tolist(),errors=[None,None,None],total=combined_total,helper_sha256=sha(helper),same_profile_proof='External source/runtime/XML/constant/request identity checks in this receipt; the helper itself does not infer profile identity.')
     result=dict(passed=True,scope='Source-complete positive-neutrino CC single-kaon reaction sum only; C12 +14 E2. No inclusive/named-tune or stochastic Integral qualification.',value=float(total),native_value=native_sum['nominal'],units='GeV^-2 per nucleus',jacobian=jac.tolist(),value_refinement=vr,scaled_jacobian_refinement=gr,native_value_relative=ve,max_scaled_six_FD=max(x['scaled_error'] for x in checks),checks=checks,retained_child_positivity=child_positivity,operator_evidence=operator_evidence,component_prediction=component_prediction,component_order=['NN','NP','PP'],components={k:dict(value=v['fine']['value'],value_status=0,gradient_status=7,error=None,jacobian=v['fine']['jacobian'].tolist()) for k,v in components.items()},identities=identities,files=references,full_tune_qualified=False,new_native_configurations_for_sum=0,raw_gradient_status='UNQUALIFIED')
     out=BASE/'channel-sum-v1';out.mkdir(exist_ok=True);tmp=out/'result.tmp';tmp.write_text(json.dumps(result,indent=2,allow_nan=False)+'\n');tmp.replace(out/'result.json');print(json.dumps({k:v for k,v in result.items() if k not in ('files','identities','checks')},indent=2))

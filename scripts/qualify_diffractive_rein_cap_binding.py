@@ -7,11 +7,11 @@ from validate_diffractive_rein_reduced import campaign
 from validate_diffractive_rein import inputs
 from validate_coherent_rs import reuse_native
 from validate_mec_empirical_reweight import Slot
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 ROOT=Path(__file__).resolve().parents[1]
 def main():
  ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--pilot',required=True,type=Path);ap.add_argument('--out',required=True,type=Path);args=ap.parse_args();out=args.out.resolve();out.mkdir(parents=True,exist_ok=True);pilot=args.pilot.resolve();start=time.monotonic();report=json.loads((pilot/'summary.json').read_text());assert report['passed']
- paths=[Path(__file__),ROOT/'scripts/validate_diffractive_rein_reduced.py',ROOT/'src/diff_xsec/models/diffractive_rein.py',ROOT/'src/diff_xsec/models/diffractive_rein_integrals.py',ROOT/'src/diff_xsec/models/inelastic_phase_space.py',ROOT/'reference/diffractive_rein_reduced.cxx',pilot/'summary.json']
+ paths=[Path(__file__),ROOT/'scripts/validate_diffractive_rein_reduced.py',ROOT/'src/genie_diff_scanner/models/diffractive_rein.py',ROOT/'src/genie_diff_scanner/models/diffractive_rein_integrals.py',ROOT/'src/genie_diff_scanner/models/inelastic_phase_space.py',ROOT/'reference/diffractive_rein_reduced.cxx',pilot/'summary.json']
  fine=[]
  for a,b in ((.3,.35),(.35,.3)):
   path=pilot/f'phase{a}-integrator{b}-order96.json';paths.append(path);fine.append(json.loads(path.read_text()))
@@ -23,7 +23,7 @@ def main():
   import jax
   jax.config.update('jax_enable_x64',True)
   import jax.numpy as jnp
-  from diff_xsec.models import diffractive_rein_integrals as m
+  from genie_diff_scanner.models import diffractive_rein_integrals as m
   native=campaign(out);reuse_native(native,pilot)
  checks=[];adaptive=[]
  for case,f in enumerate(fine):

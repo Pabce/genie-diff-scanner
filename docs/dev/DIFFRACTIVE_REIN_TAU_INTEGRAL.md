@@ -6,7 +6,7 @@ bound to the same parameter. It uses the same current-state native density
 and positive-pion-energy domain as the [muon profile](DIFFRACTIVE_REIN_INTEGRALS.md).
 It does not qualify the history-dependent default `DFRXSec::Integral`.
 
-`diff_xsec.models.diffractive_rein_split_integrals.integral` accepts all three
+`genie_diff_scanner.models.diffractive_rein_split_integrals.integral` accepts all three
 continuous coordinates (`DFR-Ma`, `DFR-Beta`, `phase::DFR-t-max`), explicit
 constants and the portable native pion table. Table values, boundaries,
 normalizations and roots remain live inputs. The result is a named scalar

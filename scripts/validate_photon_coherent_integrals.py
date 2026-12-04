@@ -6,10 +6,10 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.core import Target
-from diff_xsec.models import photon_coherent as density,photon_coherent_integrals as model
-from diff_xsec.models.high_energy_born import Constants as BornConstants
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.core import Target
+from genie_diff_scanner.models import photon_coherent as density,photon_coherent_integrals as model
+from genie_diff_scanner.models.high_energy_born import Constants as BornConstants
+from genie_diff_scanner.inventory.native import atomic_json
 from direct_native_campaign import DirectCampaign,sha,digest
 from check_photon_coherent_measure import check as check_measure
 ROOT=Path(__file__).resolve().parents[1]
@@ -100,7 +100,7 @@ def main():
     if cp.exists():assert json.loads(cp.read_text())==config
     else:atomic_json(cp,config)
     seal=json.loads((BASE/'density-seal-v1/seal.json').read_text());assert seal['passed'];assert all(sha(p)==h for p,h in seal['hashes'].items()),'Accepted density seal drift'
-    paths=[Path(p) for p in seal['hashes']]+[Path(__file__),ROOT/'src/diff_xsec/models/photon_coherent_integrals.py',ROOT/'src/diff_xsec/models/photon_coherent_stable.py',ROOT/'tests/test_photon_coherent_integrals.py',ROOT/'tests/test_photon_coherent_stable.py',ROOT/'scripts/check_photon_coherent_integrals_isolated.py',ROOT/'scripts/check_photon_coherent_measure.py',cp,Path('/Users/pbarham/opt/genie-dev/src/Physics/HELepton/XSection/HELeptonXSec.cxx'),Path('/Users/pbarham/opt/genie-dev/src/Physics/XSectionIntegration/GSLXSecFunc.cxx')]
+    paths=[Path(p) for p in seal['hashes']]+[Path(__file__),ROOT/'src/genie_diff_scanner/models/photon_coherent_integrals.py',ROOT/'src/genie_diff_scanner/models/photon_coherent_stable.py',ROOT/'tests/test_photon_coherent_integrals.py',ROOT/'tests/test_photon_coherent_stable.py',ROOT/'scripts/check_photon_coherent_integrals_isolated.py',ROOT/'scripts/check_photon_coherent_measure.py',cp,Path('/Users/pbarham/opt/genie-dev/src/Physics/HELepton/XSection/HELeptonXSec.cxx'),Path('/Users/pbarham/opt/genie-dev/src/Physics/XSectionIntegration/GSLXSecFunc.cxx')]
     identity={str(p):sha(p) for p in paths};ip=out/'identity.json'
     if ip.exists():assert json.loads(ip.read_text())==identity
     else:atomic_json(ip,identity)

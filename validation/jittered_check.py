@@ -29,7 +29,7 @@ REPO = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "validation"))
 sys.path.insert(0, str(REPO / "src"))
 from native_spline import native_spline  # noqa: E402
-from diff_xsec.tunes.resolve import DEFAULT_CONFIG_ROOT, resolve_tune  # noqa: E402
+from genie_diff_scanner.tunes.resolve import DEFAULT_CONFIG_ROOT, resolve_tune  # noqa: E402
 
 C12, PROTON = 1000060120, 1000010010
 SUSAV2_MEC = REPO / "out/tune-census/g24_20i/override/SuSAv2MECHadronTensorModel.xml"   # subnormal tensor entry set to 0
@@ -83,7 +83,7 @@ def channels(spec):
     """Built channels per run, as {(probe, target): TuneModel restricted to the spec's generators}."""
     import jax
     jax.config.update("jax_enable_x64", True)
-    from diff_xsec.tunes import build_tune
+    from genie_diff_scanner.tunes import build_tune
     models = {}
     for probe, target, *_ in spec["runs"]:
         if (probe, target) not in models:

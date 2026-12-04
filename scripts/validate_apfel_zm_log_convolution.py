@@ -15,7 +15,7 @@ import jax
 jax.config.update('jax_enable_x64', True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import apfel_grid as grid, apfel_zm_log_convolution as conv
+from genie_diff_scanner.models import apfel_grid as grid, apfel_zm_log_convolution as conv
 
 ROOT = Path(__file__).resolve().parents[1]
 PILOT = ROOT/'audit/full-port-execution-2026-10-31/hedis/apfel-zm-convolution-split-diagnostic-v1'
@@ -41,7 +41,7 @@ def main(lock):
     identity = read(PILOT/'identity.json')
     assert identity == {p:sha(p) for p in identity}
     identity[str(Path(__file__))] = sha(__file__)
-    module = ROOT/'src/diff_xsec/models/apfel_zm_log_convolution.py'
+    module = ROOT/'src/genie_diff_scanner/models/apfel_zm_log_convolution.py'
     identity[str(module)] = sha(module)
     binary = PILOT/'convolution-native'
     identity[str(binary)] = sha(binary)

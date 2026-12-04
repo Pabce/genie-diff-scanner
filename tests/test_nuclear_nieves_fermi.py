@@ -3,8 +3,8 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.models import nuclear_nieves_fermi as model
-from diff_xsec.models.nuclear_general import Target
+from genie_diff_scanner.models import nuclear_nieves_fermi as model
+from genie_diff_scanner.models.nuclear_general import Target
 
 H=.19732698040000002
 C=1000060120;O=1000080160

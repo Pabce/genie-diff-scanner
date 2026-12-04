@@ -4,7 +4,7 @@ import argparse,json
 from pathlib import Path
 import numpy as np
 from direct_native_campaign import DirectCampaign,sha,digest
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 from validate_res_mk import ROOT,GENIE,source_closure,inputs
 from res_mk_validation_lock import heavy
 

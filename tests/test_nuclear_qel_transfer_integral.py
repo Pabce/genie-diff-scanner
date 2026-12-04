@@ -6,9 +6,9 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.models import nuclear_qel_com as com,nuclear_general as nuclear,free_weak as weak
-from diff_xsec.models import nuclear_qel_transfer_integral as transfer
-from diff_xsec.core.contracts import Status
+from genie_diff_scanner.models import nuclear_qel_com as com,nuclear_general as nuclear,free_weak as weak
+from genie_diff_scanner.models import nuclear_qel_transfer_integral as transfer
+from genie_diff_scanner.core.contracts import Status
 ROOT=Path(__file__).resolve().parents[1]
 BASE=ROOT/'audit/heading-closure-6-7-8-2026-11-15/heading06-general-nuclear'
 
@@ -64,8 +64,8 @@ def test_closed_interval_skips_undefined_form_factor_cotangents():
 
 
 def test_manifest_refines_the_stationary_fallback_as_well():
-    from diff_xsec.core.compiled import compile_model
-    from diff_xsec.core.contracts import Current,Interaction,Target
+    from genie_diff_scanner.core.compiled import compile_model
+    from genie_diff_scanner.core.contracts import Current,Interaction,Target
     manifest=json.loads((BASE/'general-transfer-snapshot-v1/valencia-manifest.json').read_text())
     manifest['fine_rule']['angular']=manifest['coarse_rule']['angular']
     with pytest.raises(ValueError,match='stationary angular branch'):

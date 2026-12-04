@@ -11,7 +11,7 @@ resolve on the development machine, and the older tests and
 
 Nothing in `src/` reads `audit/`. The three records the tune channels used
 to read at run time are now package assets; see
-`src/diff_xsec/assets/RUNTIME_INPUTS.md`.
+`src/genie_diff_scanner/assets/RUNTIME_INPUTS.md`.
 
 ## How the split was made
 
@@ -34,7 +34,7 @@ maps each old commit of this repository to its new one. The audit
 repository holds its own map,
 `history-rewrite-2026-12-03-commit-map.txt` at its root, and its own
 `.gitignore` with the patterns that used to live here.
-Use the map to resolve a diff-xsec commit hash recorded in a validation
+Use the map to resolve a genie-diff-scanner commit hash recorded in a validation
 summary, document or commit message written before the split.
 
 ## Getting the audit repository

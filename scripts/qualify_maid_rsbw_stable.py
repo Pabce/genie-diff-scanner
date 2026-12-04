@@ -9,12 +9,12 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 from direct_native_campaign import DirectCampaign,sha,digest
 from res_mk_validation_lock import heavy
 from validate_maid_rsbw_refined import ROOT,GENIE,PROFILES,width_mesh_signature
 from maid_rsbw_profile import manifest,resolved,function,line_inputs
-from diff_xsec.models import res_weak
+from genie_diff_scanner.models import res_weak
 BASE=ROOT/'audit/full-port-execution-2026-10-31/maid'
 
 

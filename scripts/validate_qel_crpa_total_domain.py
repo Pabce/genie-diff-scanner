@@ -5,12 +5,12 @@ import argparse,json,threading,time
 from direct_native_campaign import DirectCampaign,sha
 from validate_qel_crpa_hybrid import ROOT,GENIE,ASSETS,campaign
 from validate_coherent_ar_dependencies import Slot
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 
 def read(p):return json.loads(Path(p).read_text())
 def main():
  ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--out',type=Path,required=True);args=ap.parse_args();out=args.out.resolve();out.mkdir(parents=True,exist_ok=True)
- sources={str(p):sha(p) for p in [Path(__file__).resolve(),ROOT/'src/diff_xsec/models/qel_tensor_totals.py',ROOT/'src/diff_xsec/models/qel_crpa_hybrid.py',ROOT/'src/diff_xsec/models/qel_susav2_integrals.py',ROOT/'src/diff_xsec/models/qel_susav2_general.py',ROOT/'src/diff_xsec/models/tensor_weak.py',ROOT/'src/diff_xsec/models/mec_controls.py',ROOT/'src/diff_xsec/models/nuclear_general.py',ROOT/'src/diff_xsec/assets/tensors.py']}
+ sources={str(p):sha(p) for p in [Path(__file__).resolve(),ROOT/'src/genie_diff_scanner/models/qel_tensor_totals.py',ROOT/'src/genie_diff_scanner/models/qel_crpa_hybrid.py',ROOT/'src/genie_diff_scanner/models/qel_susav2_integrals.py',ROOT/'src/genie_diff_scanner/models/qel_susav2_general.py',ROOT/'src/genie_diff_scanner/models/tensor_weak.py',ROOT/'src/genie_diff_scanner/models/mec_controls.py',ROOT/'src/genie_diff_scanner/models/nuclear_general.py',ROOT/'src/genie_diff_scanner/assets/tensors.py']}
  cases=[dict(name='CRPA-Ca40-nu',config='CRPA',row=[1000200400,14,2112,.3]),dict(name='HFhybrid-Ar40-antinu',config='HFSuSAv2Hybrid',row=[1000180400,-14,2212,.3])];overrides={'model:QvalueShifterAlg':'genie::QvalueShifter/Default','shifter:QvalueShiftDefault':.07,'shifter:QvalueShift@Pdg=1000180400':-.03,'integrator:NSV-Q3Max':.2};identity=dict(sources=sources,cases=cases,overrides=overrides,orders=[4,8],tolerances=[1e-7,1e-9],value_gate=3e-6,gradient_refinement_gate=3e-6,native_cap=5000000)
  ip=out/'processing-identity.json'
  if ip.exists():assert read(ip)==identity
@@ -26,9 +26,9 @@ def main():
    jax.config.update('jax_enable_x64',True)
    import jax.numpy as jnp
    import numpy as np
-   from diff_xsec.models import qel_tensor_totals as model,qel_crpa_hybrid as point
-   from diff_xsec.models.nuclear_general import Target,load_fermi_table
-   from diff_xsec.numerics.moving_boundary import gauss_legendre
+   from genie_diff_scanner.models import qel_tensor_totals as model,qel_crpa_hybrid as point
+   from genie_diff_scanner.models.nuclear_general import Target,load_fermi_table
+   from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
   reports=[]
   for case in cases:
    name=case['name'];raws=[]

@@ -8,10 +8,10 @@ import jax.numpy as jnp
 import numpy as np
 from direct_native_campaign import DirectCampaign,sha
 from validate_mec_empirical_reweight import Slot
-from diff_xsec.inventory.native import atomic_json
-from diff_xsec.core.contracts import Target,Status
-from diff_xsec.models import nuclear_qel_suppression as suppression,mec_empirical_nc as nc,free_weak
-from diff_xsec.numerics.moving_boundary import gauss_legendre
+from genie_diff_scanner.inventory.native import atomic_json
+from genie_diff_scanner.core.contracts import Target,Status
+from genie_diff_scanner.models import nuclear_qel_suppression as suppression,mec_empirical_nc as nc,free_weak
+from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
 ROOT=Path(__file__).resolve().parents[1];GENIE=Path('/Users/pbarham/opt/genie-dev')
 
 
@@ -31,7 +31,7 @@ def parameters(header):
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--out',type=Path,required=True);args=ap.parse_args();out=args.out.resolve();out.mkdir(parents=True,exist_ok=True)
-    paths=[Path(__file__),ROOT/'reference/nuclear_qel_suppression.cxx']+[ROOT/'src/diff_xsec/models'/p for p in ('nuclear_qel_suppression.py','mec_empirical_nc.py','nuclear_general.py','free_weak.py','mec_empirical.py')]
+    paths=[Path(__file__),ROOT/'reference/nuclear_qel_suppression.cxx']+[ROOT/'src/genie_diff_scanner/models'/p for p in ('nuclear_qel_suppression.py','mec_empirical_nc.py','nuclear_general.py','free_weak.py','mec_empirical.py')]
     sources={str(p.relative_to(ROOT)):sha(p) for p in paths};ip=out/'source-identity.json'
     if ip.exists():assert json.loads(ip.read_text())==sources,'Preserve prior evidence after source changes'
     atomic_json(ip,sources);(out/'validator-source.py').write_bytes(Path(__file__).read_bytes())

@@ -3,7 +3,7 @@ from dataclasses import replace
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.core.contracts import Prediction,Status
+from genie_diff_scanner.core.contracts import Prediction,Status
 from test_compiled_nuclear_qel import compile,held_fixture
 
 

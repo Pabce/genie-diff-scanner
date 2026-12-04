@@ -12,9 +12,9 @@ import time
 import jax
 jax.config.update('jax_enable_x64',True)
 import numpy as np
-from diff_xsec.models.mec_c12 import load_c12, Parameters, density
-from diff_xsec.observables.mec_bins import Bin, bin_value_and_jacobian
-from diff_xsec.numerics.moving_boundary import gauss_legendre
+from genie_diff_scanner.models.mec_c12 import load_c12, Parameters, density
+from genie_diff_scanner.observables.mec_bins import Bin, bin_value_and_jacobian
+from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
 ROOT=Path(__file__).resolve().parents[1]
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 

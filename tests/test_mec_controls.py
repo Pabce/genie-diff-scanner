@@ -3,7 +3,7 @@ jax.config.update('jax_enable_x64', True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.models.mec_controls import cubic_spline, mec_scale, qvalue_shift_key
+from genie_diff_scanner.models.mec_controls import cubic_spline, mec_scale, qvalue_shift_key
 
 
 def parameters():

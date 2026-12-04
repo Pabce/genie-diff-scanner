@@ -6,10 +6,10 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.assets import grv98,grv98_slice
-from diff_xsec.models import dis_em,dis_slice,dis_join
-from diff_xsec.observables import c12,inelastic_c12 as f,angular_c12 as angular
-from diff_xsec.inference.fit_spec import FitSpec
+from genie_diff_scanner.assets import grv98,grv98_slice
+from genie_diff_scanner.models import dis_em,dis_slice,dis_join
+from genie_diff_scanner.observables import c12,inelastic_c12 as f,angular_c12 as angular
+from genie_diff_scanner.inference.fit_spec import FitSpec
 from test_res_dis import grid
 
 
@@ -75,8 +75,8 @@ def test_sliced_dis_node_all36_and_moving_p_w_derivatives(neutron):
 
 
 def test_sparse_slice_hook_preserves_parameter_node_and_shared_adjoints():
-    from diff_xsec.observables.sparse_c12 import SparseFold
-    from diff_xsec.observables.shared_c12 import SharedParameters
+    from genie_diff_scanner.observables.sparse_c12 import SparseFold
+    from genie_diff_scanner.observables.shared_c12 import SharedParameters
     spec=json.loads((Path(__file__).parents[1]/'config/xml-fit-all-supported.json').read_text())
     bound=FitSpec.from_dict(spec).bind(c12.replace(c12.Parameters(),'PDF-Q2min',.80001))
     rule=f.rules(2,2,4,64);model=c12.Model(None,None,varied_grid())

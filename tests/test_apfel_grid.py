@@ -4,7 +4,7 @@ import pytest
 import jax
 jax.config.update('jax_enable_x64', True)
 import jax.numpy as jnp
-from diff_xsec.models import apfel_grid as g
+from genie_diff_scanner.models import apfel_grid as g
 
 
 def test_live_knots_and_derivatives():

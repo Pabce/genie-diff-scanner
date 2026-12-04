@@ -2,8 +2,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.numerics import cut_measure as cm
-from diff_xsec.models.dis_join import Spline
+from genie_diff_scanner.numerics import cut_measure as cm
+from genie_diff_scanner.models.dis_join import Spline
 
 
 def polynomial_measure(edges,order=8):
@@ -38,8 +38,8 @@ def test_join_derivative_contains_jump_and_live_spline_bulk():
 
 
 def test_tiny_spline_intervals_keep_finite_differences_stable():
-    from diff_xsec.models import dis_join,dis_em
-    from diff_xsec.models.inelastic_common import Common
+    from genie_diff_scanner.models import dis_join,dis_em
+    from genie_diff_scanner.models.inelastic_common import Common
     m=polynomial_measure(np.linspace(1.08,1.4,31),10)
     def value(cut):return cm.joined(m,dis_join.build(dis_em.Parameters(),Common(wcut=cut),False),cut,1.2)[0]
     for cut in [1.1,1.3]:
@@ -48,7 +48,7 @@ def test_tiny_spline_intervals_keep_finite_differences_stable():
 
 
 def test_crossing_cut_lifts_dis_nrb_product_degeneracy_and_retains_atoms():
-    from diff_xsec.observables import cut_density_c12 as cd,c12
+    from genie_diff_scanner.observables import cut_density_c12 as cd,c12
     edges=np.array([1.2,1.4,1.6]);m=polynomial_measure(edges)
     res=cm.prepare(edges,np.ones((2,8,4)))
     point=cd.Prepared(res,(m,m),np.array([1.45,1.45]),np.zeros((2,4)),np.array([1.45,1.45]),np.zeros(2),np.array(.2))

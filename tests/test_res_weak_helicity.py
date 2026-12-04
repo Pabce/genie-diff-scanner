@@ -5,7 +5,7 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.models import res_weak_helicity as h
+from genie_diff_scanner.models import res_weak_helicity as h
 FIXTURE=Path(__file__).resolve().parents[1]/'audit/full-port-execution-2026-10-31/weak-res/helicity-v1/fixtures.json'
 
 @pytest.mark.parametrize('current',('CC','NCp','NCn'))

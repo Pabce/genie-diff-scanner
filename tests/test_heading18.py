@@ -8,13 +8,13 @@ import jax.numpy as jnp
 import numpy as np
 import pytest
 
-from diff_xsec.core.compiled import Numerics, compile_model
-from diff_xsec.core.composition import compile_sum
-from diff_xsec.core.contracts import Current, Interaction, Measure, Prediction, Status, Target
-from diff_xsec.core.photon import PhotonNumerics
-from diff_xsec.core.photon_complete import CompletePhoton, DivergentPhotonFlux
-from diff_xsec.observables.component_flux_mixture import compile_component_flux_mixture
-from diff_xsec.observables.flux_mixture import compile_flux_mixture
+from genie_diff_scanner.core.compiled import Numerics, compile_model
+from genie_diff_scanner.core.composition import compile_sum
+from genie_diff_scanner.core.contracts import Current, Interaction, Measure, Prediction, Status, Target
+from genie_diff_scanner.core.photon import PhotonNumerics
+from genie_diff_scanner.core.photon_complete import CompletePhoton, DivergentPhotonFlux
+from genie_diff_scanner.observables.component_flux_mixture import compile_component_flux_mixture
+from genie_diff_scanner.observables.flux_mixture import compile_flux_mixture
 
 jax.config.update('jax_enable_x64',True)
 ROOT=Path(__file__).resolve().parents[1]
@@ -192,8 +192,8 @@ def test_h3_flux_partitions_two_narrow_massive_cutoff_crossings(compile_flux):
 
 
 def test_coherent_physical_opening_and_literal_bare_chart():
-    from diff_xsec.core.photon import COHERENT
-    from diff_xsec.models.photon_coherent_full import threshold
+    from genie_diff_scanner.core.photon import COHERENT
+    from genie_diff_scanner.models.photon_coherent_full import threshold
     ctx=Interaction(11,Current.CC,C12,'PhotonCoherent')
     model,p=compiled('photon-coh',ctx,'d3Sigma_dn1dn2dn3')
     _,_,opening=threshold(C12,11,COHERENT)
@@ -255,9 +255,9 @@ def test_literal_fixed_angle_fibre_can_diverge_without_angular_measure():
 
 
 def test_asymmetric_spline_gives_distinct_one_sided_pole_disposition():
-    from diff_xsec.core.photon import BORN
-    from diff_xsec.models.photon_res_full import prediction
-    from diff_xsec.numerics.genie_spline import prepare
+    from genie_diff_scanner.core.photon import BORN
+    from genie_diff_scanner.models.photon_res_full import prediction
+    from genie_diff_scanner.numerics.genie_spline import prepare
     spline=prepare([.125,.25,.5,.75,1.],[0.,1.,0.,1.,1.])
     params={'Xsec-Wmin':0.,'Q2Grid-Min':.25,'XGrid-Min':0.}
     opts=dict(hit_mass=1.,outgoing_mass=.1,outgoing_pdg=-13,probe_pdg=14,
@@ -294,9 +294,9 @@ def test_literal_coherent_uses_explicit_hash_and_has_empty_xml_space():
 
 
 def test_point_xml_derivative_survives_a_smooth_cubic_knot(monkeypatch):
-    from diff_xsec.core import photon_complete
-    from diff_xsec.core.photon import HIT_MASSES
-    from diff_xsec.numerics.genie_spline import prepare
+    from genie_diff_scanner.core import photon_complete
+    from genie_diff_scanner.core.photon import HIT_MASSES
+    from genie_diff_scanner.numerics.genie_spline import prepare
     ctx=Interaction(14,Current.CC,C12,'PhotonResonance',2212,'outgoing_pdg=-11')
     knots=[.125,.25,.5,.75,1.]
     model_spec=manifest('photon-res-default')

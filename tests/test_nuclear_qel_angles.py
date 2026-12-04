@@ -6,8 +6,8 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.models import nuclear_qel_angles as a,nuclear_qel_com as q,nuclear_general as n,free_weak as w
-from diff_xsec.core.contracts import Status
+from genie_diff_scanner.models import nuclear_qel_angles as a,nuclear_qel_com as q,nuclear_general as n,free_weak as w
+from genie_diff_scanner.core.contracts import Status
 ROOT=Path(__file__).resolve().parents[1]
 def fixture():
  rows=[json.loads(s) for s in (ROOT/'audit/full-port-execution-2026-10-31/nuclear-qel-com/pilot-v1/pauli-1.jsonl').read_text().splitlines()];meta=rows[0]

@@ -7,8 +7,8 @@ import jax.numpy as jnp
 import numpy as np
 import pytest
 
-from diff_xsec.core.contracts import Target
-from diff_xsec.models.anomaly_gamma import total
+from genie_diff_scanner.core.contracts import Target
+from genie_diff_scanner.models.anomaly_gamma import total
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = json.loads((ROOT/'audit/full-port-execution-2026-10-31/anomaly-gamma/qualification-v2/fixtures.json').read_text())

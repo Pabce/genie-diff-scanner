@@ -2,8 +2,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models.nuclear_smith_moniz import Medium
-from diff_xsec.models import nuclear_smith_moniz_phase as phase
+from genie_diff_scanner.models.nuclear_smith_moniz import Medium
+from genie_diff_scanner.models import nuclear_smith_moniz_phase as phase
 
 
 def state():return Medium(.94,.939,11.17,.105,.22,.025)

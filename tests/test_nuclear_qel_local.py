@@ -6,8 +6,8 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.models import nuclear_qel_local as l,nuclear_qel_com as q,nuclear_general as n,nuclear_radial as r,free_weak as w
-from diff_xsec.numerics.moving_boundary import gauss_legendre
+from genie_diff_scanner.models import nuclear_qel_local as l,nuclear_qel_com as q,nuclear_general as n,nuclear_radial as r,free_weak as w
+from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
 
 ROOT=Path(__file__).resolve().parents[1]
 def fixture(probe=14,mode='UseNuclearModel'):

@@ -8,9 +8,9 @@ jax.config.update('jax_enable_x64', True)
 import numpy as np
 import pytest
 
-from diff_xsec.core import Current, Interaction, Target, Status, compile_model
-from diff_xsec.core.dark_electron import POINT, BIN, YLIM, TOTAL, DarkElectronNumerics
-from diff_xsec.core.composition import compile_sum
+from genie_diff_scanner.core import Current, Interaction, Target, Status, compile_model
+from genie_diff_scanner.core.dark_electron import POINT, BIN, YLIM, TOTAL, DarkElectronNumerics
+from genie_diff_scanner.core.composition import compile_sum
 
 ROOT=Path(__file__).resolve().parents[1]
 

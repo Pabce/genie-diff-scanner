@@ -6,8 +6,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import nuclear_general as n,nuclear_radial as r
-from diff_xsec.numerics.moving_boundary import gauss_legendre
+from genie_diff_scanner.models import nuclear_general as n,nuclear_radial as r
+from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
 ROOT=Path(__file__).resolve().parents[1]
 GENIE=Path('/Users/pbarham/opt/genie-dev')
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
@@ -21,7 +21,7 @@ def main():
     native_paths += [GENIE/'src/Physics/Common/VertexGenerator.cxx',GENIE/'src/Physics/Common/VertexGenerator.h',GENIE/'data/evgen/catalogues/pdg/genie_pdg_table.txt']
     native_identity={'genie_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=GENIE,text=True).strip(),'native_hashes':{str(p):sha(p) for p in native_paths if p.is_file()},'binary_sha256':sha(binary),'build':json.loads((ROOT/'out/reference/nuclear-radial-build-command.json').read_text()),'tune':'G21_11a_00_000','override_environment':'GXMLPATH explicitly unset before BuildTune'}
     if native_identity['genie_commit']!='b230cbdd6b35bedcd0725cd0962a9ff57d58d695':ap.error('Wrong native source commit')
-    sources=['src/diff_xsec/models/nuclear_general.py','src/diff_xsec/models/nuclear_radial.py','reference/nuclear_radial.cxx','scripts/build_nuclear_radial_reference.py','scripts/validate_nuclear_radial.py','src/diff_xsec/numerics/moving_boundary.py','uv.lock']
+    sources=['src/genie_diff_scanner/models/nuclear_general.py','src/genie_diff_scanner/models/nuclear_radial.py','reference/nuclear_radial.cxx','scripts/build_nuclear_radial_reference.py','scripts/validate_nuclear_radial.py','src/genie_diff_scanner/numerics/moving_boundary.py','uv.lock']
     identity={'native':native_identity,'sources':{p:sha(ROOT/p) for p in sources},'jax':jax.__version__,'x64':True,'gates':{'moment_relative':2e-9,'moment_absolute':2e-12,'fd_scaled':3e-6},'units':dict(zip(r.STATISTICS,['1','GeV','GeV^2','fm^2','GeV','GeV^3','fm^2 GeV^2'])),'scope':'LocalFGM ordinary volume vertices; deterministic removal; MB disabled; no cross-section fold'}
     out=args.output.resolve();seed=args.reuse_native_from.resolve() if args.reuse_native_from else None
     if out.exists():

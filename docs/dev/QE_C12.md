@@ -51,11 +51,11 @@ without declaring the file defect a general physical boundary condition.
 
 Modules:
 
-- [tensors.py](../../src/diff_xsec/assets/tensors.py): strict regular/nonuniform table
+- [tensors.py](../../src/genie_diff_scanner/assets/tensors.py): strict regular/nonuniform table
   parsing, provenance and native bilinear interpolation.
-- [qe_c12.py](../../src/diff_xsec/models/qe_c12.py): electron kinematics, support,
+- [qe_c12.py](../../src/genie_diff_scanner/models/qe_c12.py): electron kinematics, support,
   Rosenbluth contraction, C12 species factors and parameter capabilities.
-- [qe_bins.py](../../src/diff_xsec/observables/qe_bins.py): rectangular Eprime/cosine
+- [qe_bins.py](../../src/genie_diff_scanner/observables/qe_bins.py): rectangular Eprime/cosine
   integration, boundary motion and value/Jacobian refinement checks.
 
 Only probe 11, target 1000060120 and pure SuSAv2 nuclear QE are supported.

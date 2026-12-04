@@ -4,8 +4,8 @@ jax.config.update('jax_enable_x64', True)
 import jax.numpy as jnp
 import numpy as np
 
-from diff_xsec.models import nuclear_nieves_lindhard_geometry as geometry
-from diff_xsec.models import nuclear_nieves_tensor as tensor
+from genie_diff_scanner.models import nuclear_nieves_lindhard_geometry as geometry
+from genie_diff_scanner.models import nuclear_nieves_tensor as tensor
 
 TOL = 1e-6
 

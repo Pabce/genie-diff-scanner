@@ -4,9 +4,9 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import bounded_qag31 as rule,charm_kovalenko as model
-from diff_xsec.assets.grv98 import load,prepare
-from diff_xsec.core import Target,Current,Status
+from genie_diff_scanner.models import bounded_qag31 as rule,charm_kovalenko as model
+from genie_diff_scanner.assets.grv98 import load,prepare
+from genie_diff_scanner.core import Target,Current,Status
 
 ROOT=Path(__file__).resolve().parents[1]
 F=json.loads((ROOT/'audit/full-port-execution-2026-10-31/charm-slow/standalone-v1/inputs.json').read_text())['cases'][0]

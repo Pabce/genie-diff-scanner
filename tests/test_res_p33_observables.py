@@ -4,8 +4,8 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.models import res_p33 as p33,res_p33_observables as obs
-from diff_xsec.core.contracts import Status
+from genie_diff_scanner.models import res_p33 as p33,res_p33_observables as obs
+from genie_diff_scanner.core.contracts import Status
 
 P={'FermiConstant':1.16639e-5,'RES-Ma':1.12,'RES-Mv':.84,'CabibboAngle':.22853207}
 

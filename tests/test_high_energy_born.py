@@ -2,7 +2,7 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import high_energy_born as m
+from genie_diff_scanner.models import high_energy_born as m
 
 
 def test_massless_two_body_invariants():

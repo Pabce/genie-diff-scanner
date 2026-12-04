@@ -19,8 +19,8 @@ jax.config.update('jax_enable_x64', True)
 import jax.numpy as jnp
 import numpy as np
 from direct_native_campaign import DirectCampaign, sha, digest, configuration_snapshot
-from diff_xsec.inventory.native import atomic_json
-from diff_xsec.models import tune_gvle_flavors as model, ibd
+from genie_diff_scanner.inventory.native import atomic_json
+from genie_diff_scanner.models import tune_gvle_flavors as model, ibd
 
 ROOT=Path(__file__).resolve().parents[1]
 GENIE=Path('/Users/pbarham/opt/genie-dev')
@@ -53,9 +53,9 @@ def main(out):
         sources.append(path)
     native=DirectCampaign(out,ROOT/'out/reference/tune_gvle_flavors',sources,genie=GENIE,
                           tune=model.TUNE,native_profile=f'GEVGDriver_Default_probe{PROBE}_H1_integrals_and_XSecSum')
-    processing=[Path(__file__),ROOT/'scripts/direct_native_campaign.py',ROOT/'src/diff_xsec/models/tune_gvle_flavors.py',
-        ROOT/'src/diff_xsec/models/tune_gvle.py',ROOT/'src/diff_xsec/models/ibd.py',ROOT/'src/diff_xsec/models/leptonic.py',
-        ROOT/'src/diff_xsec/models/free_weak.py',ROOT/'src/diff_xsec/core/contracts.py',ROOT/'scripts/tune_gvle_flavors_worker.py']
+    processing=[Path(__file__),ROOT/'scripts/direct_native_campaign.py',ROOT/'src/genie_diff_scanner/models/tune_gvle_flavors.py',
+        ROOT/'src/genie_diff_scanner/models/tune_gvle.py',ROOT/'src/genie_diff_scanner/models/ibd.py',ROOT/'src/genie_diff_scanner/models/leptonic.py',
+        ROOT/'src/genie_diff_scanner/models/free_weak.py',ROOT/'src/genie_diff_scanner/core/contracts.py',ROOT/'scripts/tune_gvle_flavors_worker.py']
     identity={str(p.relative_to(ROOT)):sha(p) for p in processing}
     if (out/'processing-identity.json').exists():assert json.loads((out/'processing-identity.json').read_text())==identity
     atomic_json(out/'processing-identity.json',identity)

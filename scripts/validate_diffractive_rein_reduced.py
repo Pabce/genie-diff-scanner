@@ -6,7 +6,7 @@ from direct_native_campaign import DirectCampaign,sha
 from validate_mec_empirical_reweight import Slot
 from validate_diffractive_rein import inputs
 from validate_coherent_rs import reuse_native
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 ROOT=Path(__file__).resolve().parents[1];GENIE=Path('/Users/pbarham/opt/genie-dev')
 NATIVE_SOURCES=('Physics/Diffractive/XSection/ReinDFRPXSec.cxx','Physics/Diffractive/XSection/DFRXSec.cxx','Framework/Utils/HadXSUtils.cxx','Framework/Utils/HadXSUtils.h','Framework/EventGen/XSecAlgorithmI.cxx','Framework/Interaction/KPhaseSpace.cxx','Framework/Interaction/Interaction.cxx','Framework/Interaction/Kinematics.cxx','Framework/Interaction/InitialState.cxx','Framework/Interaction/Target.cxx','Framework/Utils/KineUtils.cxx','Physics/XSectionIntegration/GSLXSecFunc.cxx','Framework/Conventions/Constants.h','Framework/Conventions/Controls.h','Framework/Conventions/Units.h')
 def campaign(out):
@@ -14,14 +14,14 @@ def campaign(out):
  return DirectCampaign(out,ROOT/'out/reference/diffractive_rein_reduced',paths,genie=GENIE,timeout=180,native_profile='separate_ReinDFR_current_state_exactQ2_tPpi;native_midpoint_density_and_phase_bounds;explicit_UpdateWQ2;positive_Epi_tcap;Gauss_or_adaptive_with_error_status_NEval;not_default_DFRXSec')
 def main():
  ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--out',type=Path,required=True);ap.add_argument('--reuse',type=Path);args=ap.parse_args();out=args.out.resolve();out.mkdir(parents=True,exist_ok=True)
- source_paths=[Path(__file__),ROOT/'src/diff_xsec/models/diffractive_rein.py',ROOT/'src/diff_xsec/models/diffractive_rein_integrals.py',ROOT/'src/diff_xsec/models/inelastic_phase_space.py',ROOT/'reference/diffractive_rein_reduced.cxx']
+ source_paths=[Path(__file__),ROOT/'src/genie_diff_scanner/models/diffractive_rein.py',ROOT/'src/genie_diff_scanner/models/diffractive_rein_integrals.py',ROOT/'src/genie_diff_scanner/models/inelastic_phase_space.py',ROOT/'reference/diffractive_rein_reduced.cxx']
  sources={str(p.relative_to(ROOT)):sha(p) for p in source_paths};ip=out/'source-identity.json'
  if ip.exists():assert json.loads(ip.read_text())==sources
  atomic_json(ip,sources);start=time.monotonic();cases=[(14,'CC',3.),(14,'NC',3.),(16,'CC',5.)];records=[]
  with Slot():
   import jax
   jax.config.update('jax_enable_x64',True)
-  from diff_xsec.models import diffractive_rein_integrals as m
+  from genie_diff_scanner.models import diffractive_rein_integrals as m
   native=campaign(out);reuse_native(native,args.reuse)
  for order in (32,64,96):
   path=out/f'order-{order}.json'

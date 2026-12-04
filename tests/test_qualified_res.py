@@ -2,8 +2,8 @@
 from types import SimpleNamespace
 import numpy as np
 import pytest
-from diff_xsec.numerics.refinement import Budget,RefinementFailure
-from diff_xsec.observables.qualified_res import QualifiedRES
+from genie_diff_scanner.numerics.refinement import Budget,RefinementFailure
+from genie_diff_scanner.observables.qualified_res import QualifiedRES
 
 
 class FixedFold:

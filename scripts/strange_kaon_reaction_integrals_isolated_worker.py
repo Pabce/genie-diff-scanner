@@ -63,9 +63,9 @@ def main():
         import jax
         jax.config.update('jax_enable_x64',True)
         import jax.numpy as jnp
-        from diff_xsec.models import strange_kaon as density,strange_kaon_reaction_integrals as model
-        from diff_xsec.core import Target,Status
-        loaded_sources={str(Path(module.__file__).resolve()):sha(module.__file__) for name,module in tuple(sys.modules.items()) if name.startswith('diff_xsec') and getattr(module,'__file__',None) and str(module.__file__).endswith('.py')}
+        from genie_diff_scanner.models import strange_kaon as density,strange_kaon_reaction_integrals as model
+        from genie_diff_scanner.core import Target,Status
+        loaded_sources={str(Path(module.__file__).resolve()):sha(module.__file__) for name,module in tuple(sys.modules.items()) if name.startswith('genie_diff_scanner') and getattr(module,'__file__',None) and str(module.__file__).endswith('.py')}
         assert all(identity['physics_sources'].get(p)==h for p,h in loaded_sources.items()),'Unbound production source import'
         vector=jnp.asarray(fixture['vector']);order=fixture['order'];c=density.Constants(*fixture['constants'])
         opts=dict(reaction=fixture['reaction'],target=Target(1000060120,12,6),probe_pdg=14,hit_mass=fixture['hit_mass'],lepton_mass=fixture['lepton_mass'],constants=c,momentum_order=order[0],angular_order=order[1],kaon_order=order[2])

@@ -2,8 +2,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import maid_rs_helicity as m
-from diff_xsec.core.contracts import Status
+from genie_diff_scanner.models import maid_rs_helicity as m
+from genie_diff_scanner.core.contracts import Status
 
 P=dict(DeltaMass=1.232,RSVectorMass=.84,**{'RES-Omega':1.05,'RES-Zeta':.76338,'RSOriginalPhase':-1.})
 OPTIONS=dict(resonance='P33(1232)',neutron=False,source='RSOriginalP33',pole_mass=1.233,alpha=1/137.)

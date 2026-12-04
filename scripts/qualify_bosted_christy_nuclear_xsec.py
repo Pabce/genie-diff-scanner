@@ -10,8 +10,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import bosted_christy as r,bosted_christy_xsec as free,bosted_christy_nuclear as n,bosted_christy_nuclear_xsec as m
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.models import bosted_christy as r,bosted_christy_xsec as free,bosted_christy_nuclear as n,bosted_christy_nuclear_xsec as m
+from genie_diff_scanner.inventory.native import atomic_json
 from direct_native_campaign import DirectCampaign,sha,digest
 from res_mk_validation_lock import heavy
 from validate_bosted_christy_nuclear_xsec import load
@@ -23,7 +23,7 @@ def main():
  tablefile=ROOT/'audit/full-port-execution-2026-10-31/bosted-christy/nuclear-source-v1/table-extraction.json';data=json.loads(tablefile.read_text());assert sha(Path(data['source']))==data['source_sha256'];t=data['tables'];tables=n.SmearingTables(*(jnp.asarray(t[k]) for k in ('fyp','xxp','fyd','avpz','avp2','fydf','avp2f')))
  paths=[GENIE/'src/Physics/Resonance/XSection/BostedChristyEMPXSec.cxx',GENIE/'src/Physics/Resonance/XSection/BostedChristyEMPXSec.h',ROOT/'reference/bosted_christy_nuclear_xsec.cxx',ROOT/'out/reference/bosted-christy-nuclear-xsec-build-command.json']
  native=DirectCampaign(out,ROOT/'out/reference/bosted_christy_nuclear_xsec',paths,genie=GENIE,timeout=120,native_profile='BostedChristyEMPXSec_Fit_A_ge_2_ion_targets_direct_WQ2_density_no_Integral')
- source={p:sha(ROOT/p) for p in ('src/diff_xsec/models/bosted_christy.py','src/diff_xsec/models/bosted_christy_xsec.py','src/diff_xsec/models/bosted_christy_nuclear.py','src/diff_xsec/models/bosted_christy_nuclear_xsec.py','scripts/validate_bosted_christy_nuclear_xsec.py','scripts/qualify_bosted_christy_nuclear_xsec.py')};source[str(tablefile.relative_to(ROOT))]=sha(tablefile)
+ source={p:sha(ROOT/p) for p in ('src/genie_diff_scanner/models/bosted_christy.py','src/genie_diff_scanner/models/bosted_christy_xsec.py','src/genie_diff_scanner/models/bosted_christy_nuclear.py','src/genie_diff_scanner/models/bosted_christy_nuclear_xsec.py','scripts/validate_bosted_christy_nuclear_xsec.py','scripts/qualify_bosted_christy_nuclear_xsec.py')};source[str(tablefile.relative_to(ROOT))]=sha(tablefile)
  targets=((2,1),(12,6),(40,18));kinematics=((1.08,.1),(1.13,.3),(1.3,.7),(1.7,2.));rows=[[a,z,2212,11,10.,w,q,1] for a,z in targets for w,q in kinematics]
  controls={r.PREFIX+'UseMEC':1};fractions=(3.125e-6,7.8125e-7);gates=dict(value_relative=2e-10,xml_scaled_fd=2e-5)
  signature=digest(dict(source=source,native=native.identity_hash,rows=rows,controls=controls,fractions=fractions,gates=gates));checkpoint=out/'progress.json';saved=json.loads(checkpoint.read_text()) if checkpoint.exists() else dict(signature=signature,gradients={},checks=[]);assert saved['signature']==signature

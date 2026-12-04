@@ -6,8 +6,8 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.models import nuclear_qel_com as q,nuclear_general as n,free_weak as w,free_weak_com as free
-from diff_xsec.core.contracts import Status
+from genie_diff_scanner.models import nuclear_qel_com as q,nuclear_general as n,free_weak as w,free_weak_com as free
+from genie_diff_scanner.core.contracts import Status
 ROOT=Path(__file__).resolve().parents[1]
 
 def fixture():

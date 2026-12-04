@@ -2,9 +2,9 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import numpy as np
 import pytest
-from diff_xsec.numerics.root_graph import Graph,evaluate
-from diff_xsec.models.event_library import total,differential
-from diff_xsec.core import Status
+from genie_diff_scanner.numerics.root_graph import Graph,evaluate
+from genie_diff_scanner.models.event_library import total,differential
+from genie_diff_scanner.core import Status
 
 def test_native_unsorted_extrapolation_retains_first_secondary_candidate():
     g=Graph([1.,5.,2.,4.],[1.,25.,4.,16.])
@@ -35,7 +35,7 @@ def test_nc_sign_routing_per_nucleus_and_missing_assets():
 
 def test_portable_export_hash_and_native_sorted_bit_are_strict(tmp_path):
     import hashlib,json
-    from diff_xsec.assets.event_library import load
+    from genie_diff_scanner.assets.event_library import load
     payload=dict(schema_version=1,native_asset_sha256='0'*64,root_version='6.40.00',graphs=[dict(target_pdg=1000060120,probe_pdg=14,current='NC',sorted_x=True,x=[2.,1.],y=[4.,2.])])
     path=tmp_path/'graphs.json';path.write_text(json.dumps(payload));sha=hashlib.sha256(path.read_bytes()).hexdigest()
     with pytest.raises(ValueError,match='identity'):load(path,expected_sha256='1'*64)

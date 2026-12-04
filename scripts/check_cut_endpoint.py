@@ -43,8 +43,8 @@ def main():
  if not a.set and a.step is None:
   with np.load(a.fit/'predictions.npz') as d:actual=d['final'][indices,2:]*(2*np.pi)
  else:
-  from diff_xsec.observables import cut_density_c12 as cd,c12
-  from diff_xsec.parameters import g21
+  from genie_diff_scanner.observables import cut_density_c12 as cd,c12
+  from genie_diff_scanner.parameters import g21
   p=c12.Parameters()
   for key,value in summary['parameters'].items():p=c12.replace(p,g21.resolve(key).canonical,value)
   from check_cut_fit import load

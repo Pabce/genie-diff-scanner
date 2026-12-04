@@ -7,9 +7,9 @@ import os
 import jax
 jax.config.update("jax_enable_x64",True)
 import numpy as np
-from diff_xsec.models import res_spp as spp
+from genie_diff_scanner.models import res_spp as spp
 from pathlib import Path
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 from direct_native_campaign import DirectCampaign, sha
 ROOT=Path(__file__).resolve().parents[1]
 GENIE=Path(os.environ.get('GENIE','/Users/pbarham/opt/genie-dev'))
@@ -63,7 +63,7 @@ def main():
         print(f'Legacy SPP diagnostic composition passed list {names}',flush=True)
 
     atomic_json(out/'summary.json',dict(state='predicate_audit_passed',rows=len(rows),no_skip_rows=sum(r[2]==0 for r in rows),diagnostic_skip_both_rows=sum(r[2]==3 for r in rows),
-        native_identity_hash=native.identity_hash,fresh_native_calls=native.calls,reused_native_calls=native.cached,diagnostic_composition_cases=sum(len(c['checks']) for c in composition),composition_source_sha256=sha(ROOT/'src/diff_xsec/models/res_spp.py'),
+        native_identity_hash=native.identity_hash,fresh_native_calls=native.calls,reused_native_calls=native.cached,diagnostic_composition_cases=sum(len(c['checks']) for c in composition),composition_source_sha256=sha(ROOT/'src/genie_diff_scanner/models/res_spp.py'),
         advertised_default='unresolved: selected RS/Default first fails required UsePauliBlockingForRES; XSec-Integrator also absent',explicit_child_no_pauli='No-skip SPP state fails generic kinematic check and RS child process check; positive skip-both result is diagnostic only',full_P14_complete=False))
     print(f'Legacy SPP predicate audit passed {len(rows)} rows',flush=True)
 

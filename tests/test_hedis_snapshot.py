@@ -5,8 +5,8 @@ import json
 import jax
 import numpy as np
 import pytest
-from diff_xsec.assets.manifest import AssetManifest,AssetRecord,ConstructionInput,AssetConstructionChanged
-from diff_xsec.assets.hedis_snapshot import CONSTRUCTION_KEYS,CONSUMER,load_table
+from genie_diff_scanner.assets.manifest import AssetManifest,AssetRecord,ConstructionInput,AssetConstructionChanged
+from genie_diff_scanner.assets.hedis_snapshot import CONSTRUCTION_KEYS,CONSUMER,load_table
 
 
 def bundle(tmp_path):

@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from diff_xsec.reference.native_charts import NATIVE_CHARTS, encode_rows, read_rows
+from genie_diff_scanner.reference.native_charts import NATIVE_CHARTS, encode_rows, read_rows
 
 
 ROOT = Path(__file__).resolve().parents[1]

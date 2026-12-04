@@ -1,6 +1,6 @@
 # Common standalone model and component interfaces
 
-`diff_xsec.core.compile_model` now adapts four explicit family profiles to
+`genie_diff_scanner.core.compile_model` now adapts four explicit family profiles to
 values, selected Jacobians and matrix-free JVP/VJP. It consumes an immutable
 manifest, typed `Interaction`, requested observable, `Numerics` and optional
 active-parameter selection. Unsupported models, selectors, targets, processes,

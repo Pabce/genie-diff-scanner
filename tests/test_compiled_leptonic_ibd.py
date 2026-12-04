@@ -9,11 +9,11 @@ import numpy as np
 import pytest
 from scipy.optimize import brentq
 
-from diff_xsec.core import Current, Interaction, Status, Target, compile_model, load_model_manifest
-from diff_xsec.core.composition import compile_sum
-from diff_xsec.core.ibd import KLV, MAP, SV, resolve_ibd_map
-from diff_xsec.core.leptonic import ANNIHILATION, NUE
-from diff_xsec.models import ibd, leptonic
+from genie_diff_scanner.core import Current, Interaction, Status, Target, compile_model, load_model_manifest
+from genie_diff_scanner.core.composition import compile_sum
+from genie_diff_scanner.core.ibd import KLV, MAP, SV, resolve_ibd_map
+from genie_diff_scanner.core.leptonic import ANNIHILATION, NUE
+from genie_diff_scanner.models import ibd, leptonic
 
 ROOT=Path(__file__).resolve().parents[1]
 H=Target(1000010010,1,1)

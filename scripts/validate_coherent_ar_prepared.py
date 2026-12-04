@@ -4,14 +4,14 @@ from pathlib import Path
 import argparse,json,math
 from direct_native_campaign import DirectCampaign,sha
 from validate_coherent_ar_dependencies import Slot
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 ROOT=Path(__file__).resolve().parents[1];BASE=ROOT/'audit/full-port-execution-2026-10-31/coherent-ar'
 
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--out',type=Path,required=True);args=ap.parse_args();out=args.out.resolve();out.mkdir(exist_ok=True,parents=True)
     old=json.loads((BASE/'current-coordinate-v2/processing-identity.json').read_text())
-    paths=[Path(p) for p in old['sources'] if '/scripts/' not in p]+[ROOT/'src/diff_xsec/models/coherent_ar_prepared.py',Path(__file__)]
+    paths=[Path(p) for p in old['sources'] if '/scripts/' not in p]+[ROOT/'src/genie_diff_scanner/models/coherent_ar_prepared.py',Path(__file__)]
     identity={str(p):sha(p) for p in paths};ip=out/'processing-identity.json'
     if ip.exists():assert json.loads(ip.read_text())==identity
     else:atomic_json(ip,identity)
@@ -21,8 +21,8 @@ def main():
         import jax
         jax.config.update('jax_enable_x64',True)
         import jax.numpy as jnp
-        from diff_xsec.models import coherent_ar_prepared as m,coherent_ar_current as current,coherent_ar_eikonal as e,coherent_ar_nucleus as n,coherent_ar
-        from diff_xsec.numerics.moving_boundary import gauss_legendre
+        from genie_diff_scanner.models import coherent_ar_prepared as m,coherent_ar_current as current,coherent_ar_eikonal as e,coherent_ar_nucleus as n,coherent_ar
+        from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
         prior=json.loads((BASE/'current-pilot-v1/identity.json').read_text())
         native=DirectCampaign(out,ROOT/'out/reference/coherent_ar_current',list(prior['files']),genie=prior['genie'],timeout=300,native_profile=prior['native_profile']);assert native.identity==prior
         header=fixture[0]['constants'];c=current.Constants(optical=e.Constants(**header['constants']),**header['current_constants']);ew=coherent_ar.Electroweak(**header['electroweak']);rule=gauss_legendre(128)

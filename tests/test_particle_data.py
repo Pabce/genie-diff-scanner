@@ -1,7 +1,7 @@
 """The portable inclusive catalogue must not guess on corrupt input."""
 import hashlib
 import pytest
-from diff_xsec.assets import particle_data
+from genie_diff_scanner.assets import particle_data
 
 
 def read(payload):

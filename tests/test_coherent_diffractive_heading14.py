@@ -6,12 +6,12 @@ import jax
 import numpy as np
 import pytest
 
-from diff_xsec.core.contracts import Current, Interaction, Status, Target, load_model_manifest
-from diff_xsec.core.coherent_ar import compile_coherent_ar, CoherentARNumerics
-from diff_xsec.core.coherent_bs import compile_coherent_bs, CoherentBSNumerics
-from diff_xsec.core.coherent_bs_fm import compile_coherent_bs_fm, CoherentBSFMNumerics
-from diff_xsec.core.coherent_rs import compile_coherent_rs, CoherentRSNumerics
-from diff_xsec.core.diffractive import compile_diffractive, DiffractiveNumerics
+from genie_diff_scanner.core.contracts import Current, Interaction, Status, Target, load_model_manifest
+from genie_diff_scanner.core.coherent_ar import compile_coherent_ar, CoherentARNumerics
+from genie_diff_scanner.core.coherent_bs import compile_coherent_bs, CoherentBSNumerics
+from genie_diff_scanner.core.coherent_bs_fm import compile_coherent_bs_fm, CoherentBSFMNumerics
+from genie_diff_scanner.core.coherent_rs import compile_coherent_rs, CoherentRSNumerics
+from genie_diff_scanner.core.diffractive import compile_diffractive, DiffractiveNumerics
 
 ROOT=Path(__file__).resolve().parents[1]
 AR40=Target(1000180400,40,18)

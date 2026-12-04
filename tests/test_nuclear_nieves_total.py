@@ -3,10 +3,10 @@ jax.config.update('jax_enable_x64', True)
 import jax.numpy as jnp
 import numpy as np
 
-from diff_xsec.core.contracts import Status
-from diff_xsec.models import nuclear_nieves_total as total,nuclear_qel_com as com
-from diff_xsec.models import nuclear_nieves_provider as provider
-from diff_xsec.numerics.moving_boundary import gauss_legendre
+from genie_diff_scanner.core.contracts import Status
+from genie_diff_scanner.models import nuclear_nieves_total as total,nuclear_qel_com as com
+from genie_diff_scanner.models import nuclear_nieves_provider as provider
+from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
 from test_nuclear_nieves_coulomb import fixture
 
 
@@ -63,7 +63,7 @@ def test_unbounded_lepton_endpoint_has_finite_moving_state_transpose():
 
 
 def test_isotropic_endpoint_padding_has_finite_longitudinal_transpose():
-    from diff_xsec.models import nuclear_measure
+    from genie_diff_scanner.models import nuclear_measure
 
     def moment(momentum, edge):
         rule = nuclear_measure.isotropic_rule(momentum,cosine_order=4,azimuth_order=2,
@@ -109,8 +109,8 @@ def test_axial_transfer_has_exact_zero_azimuth_width_and_tangent():
 
 def test_owning_state_routes_apply_radius_and_keep_removal_after_cutoff(monkeypatch):
     from types import SimpleNamespace
-    from diff_xsec.models.nuclear_general import Target
-    from diff_xsec.models import nuclear_measure
+    from genie_diff_scanner.models.nuclear_general import Target
+    from genie_diff_scanner.models import nuclear_measure
 
     target = Target(12,6,True)
     spec = com.Spec(target,14,do_pauli=False)
@@ -171,7 +171,7 @@ def test_outgoing_lab_bins_are_physical_integrals():
 
 
 def test_gaussian_measure_live_exact_moments_and_atom():
-    from diff_xsec.models.nuclear_measure import gaussian_rule_from_measure
+    from genie_diff_scanner.models.nuclear_measure import gaussian_rule_from_measure
     gauss=gauss_legendre(4)
     powers=jnp.arange(8)
 
@@ -203,7 +203,7 @@ def test_gaussian_measure_live_exact_moments_and_atom():
 
 
 def test_split_orientation_preserves_unconditional_mass_and_moments():
-    from diff_xsec.models.nuclear_general import Target
+    from genie_diff_scanner.models.nuclear_general import Target
 
     spec = com.Spec(Target(12,6,True),14,'UseNuclearModel',True)
     state = com.State(jnp.array([0.,0.,.7]),.025,11.17486,10.25,11.19,.22,.22,.22)
@@ -220,7 +220,7 @@ def test_split_orientation_preserves_unconditional_mass_and_moments():
 
 
 def test_valencia_uses_virtual_parameterized_br_fermi_momenta(monkeypatch):
-    from diff_xsec.models import nuclear_general as nuclear, nuclear_map
+    from genie_diff_scanner.models import nuclear_general as nuclear, nuclear_map
 
     ion = nuclear.Target(40,18,True)
     model = nuclear_map.Algorithm('genie::FGMBodekRitchie','Default')
@@ -247,7 +247,7 @@ def test_valencia_uses_virtual_parameterized_br_fermi_momenta(monkeypatch):
 def test_continuous_vertex_endpoint_keeps_separate_and_tied_coulomb_tangents(monkeypatch):
     from types import SimpleNamespace
 
-    from diff_xsec.models import nuclear_general as nuclear, nuclear_measure
+    from genie_diff_scanner.models import nuclear_general as nuclear, nuclear_measure
 
     target = nuclear.Target(12,6,True)
     spec = com.Spec(target,14,'OnShell',False)
@@ -290,7 +290,7 @@ def test_continuous_vertex_endpoint_keeps_separate_and_tied_coulomb_tangents(mon
 
 def test_local_whole_radial_guard_excludes_spacelike_tail_before_rule_nodes(monkeypatch):
     from types import SimpleNamespace
-    from diff_xsec.models import nuclear_general, nuclear_measure
+    from genie_diff_scanner.models import nuclear_general, nuclear_measure
 
     target = nuclear_general.Target(12,6,True)
     spec = com.Spec(target,14,'UseNuclearModel',False)
@@ -340,7 +340,7 @@ def test_local_whole_radial_guard_excludes_spacelike_tail_before_rule_nodes(monk
 
 
 def _stubbed_local_mb_owner(monkeypatch,pmax,initial_cutoff,binding):
-    from diff_xsec.models import nuclear_general as nuclear, nuclear_map, nuclear_measure
+    from genie_diff_scanner.models import nuclear_general as nuclear, nuclear_map, nuclear_measure
 
     target = nuclear.Target(12,6,True)
     choice = nuclear_map.Selection(nuclear_map.Algorithm('genie::LocalFGM','Default'),

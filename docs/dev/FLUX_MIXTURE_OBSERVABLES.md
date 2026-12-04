@@ -1,6 +1,6 @@
 # Explicit flux and target mixtures
 
-`diff_xsec.observables.flux_mixture.compile_flux_mixture` supplies a bounded, native-free
+`genie_diff_scanner.observables.flux_mixture.compile_flux_mixture` supplies a bounded, native-free
 JAX x64 experimental observable layer over existing `CompiledModel` totals and
 finite-bin integrals. It does not infer channel completeness or qualify a tune.
 

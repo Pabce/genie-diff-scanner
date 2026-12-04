@@ -9,10 +9,10 @@ from direct_native_campaign import DirectCampaign,sha,digest
 from validate_kno_dis import ROOT,GENIE,sources as direct_sources,parameters
 from validate_kno_cached import source_files as cached_sources
 from validate_dis_general import options
-from diff_xsec.assets.grv98 import load,prepare
-from diff_xsec.core import Current,Target
-from diff_xsec.models import kno_cached_integrals as kno_integrals
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.assets.grv98 import load,prepare
+from genie_diff_scanner.core import Current,Target
+from genie_diff_scanner.models import kno_cached_integrals as kno_integrals
+from genie_diff_scanner.inventory.native import atomic_json
 from archive_direct_raw import archive_completed
 
 
@@ -38,9 +38,9 @@ def main(lock):
         mass=mass,nucleon_mass=mass,lepton_mass=meta[1]['lepton_mass'],**options(meta[0],'QPM'))
     opts['phase_space']=opts['phase_space']._replace(em_q2_min=meta[1]['em_q2_min'])
     grid=prepare(load(GENIE/'data/evgen/pdfs/GRV98lo_patched.LHgrid'));bounds=dict(q2_bounds=(.15,.75),w_bounds=(1.4,1.405))
-    files=[Path(__file__),ROOT/'scripts/validate_kno_dis.py',ROOT/'scripts/archive_direct_raw.py']+[ROOT/'src/diff_xsec/models'/n for n in (
+    files=[Path(__file__),ROOT/'scripts/validate_kno_dis.py',ROOT/'scripts/archive_direct_raw.py']+[ROOT/'src/genie_diff_scanner/models'/n for n in (
         'kno_cached_integrals.py','kno_pdf_crossings.py','kno_integrals.py','kno_dis.py','kno_cached.py','agky_kno.py','dis_integrals.py','dis_native_total_integrals.py','dis_general.py','dis_native_total.py','dis_structure.py','charm_dis.py','inelastic_phase_space.py','dis_em.py','inelastic_common.py')]
-    files += [ROOT/'src/diff_xsec/assets/grv98.py']
+    files += [ROOT/'src/genie_diff_scanner/assets/grv98.py']
     processing={str(f.relative_to(ROOT)):sha(f) for f in files}
     identity=dict(sources=processing,parameters=p,bounds=bounds,options=repr(opts),join_mode=args.join_mode,native_identity=native.identity_hash,
         metadata_identity=metadata.identity_hash,bridge_sha256=sha(bridge),rules=[4,8],value_gate=3e-7,gradient_gate=5e-5)

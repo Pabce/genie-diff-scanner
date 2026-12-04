@@ -16,7 +16,7 @@ jax.config.update("jax_enable_x64", True)
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "validation" / "g18_10a"))
 from probe_channel import spline  # noqa: E402
-from diff_xsec.tunes import build_channel, resolve_tune  # noqa: E402
+from genie_diff_scanner.tunes import build_channel, resolve_tune  # noqa: E402
 
 C12, PROTON = 1000060120, 1000010010
 ENERGIES = np.asarray([0.5, 0.7, 1.0, 2.0, 3.0, 5.0, 8.0, 15.0, 30.0])

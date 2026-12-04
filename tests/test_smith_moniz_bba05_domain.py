@@ -2,7 +2,7 @@
 import jax
 import pytest
 
-from diff_xsec.core.smith_moniz import _regular_bba05_denominators
+from genie_diff_scanner.core.smith_moniz import _regular_bba05_denominators
 
 
 @pytest.mark.parametrize(('linear', 'quadratic', 'cap', 'accepted'), [

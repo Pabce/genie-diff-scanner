@@ -3,9 +3,9 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.core.contracts import Prediction, Status
-from diff_xsec.models import nuclear_nieves_stationary_checked as c
-from diff_xsec.numerics.moving_boundary import gauss_legendre
+from genie_diff_scanner.core.contracts import Prediction, Status
+from genie_diff_scanner.models import nuclear_nieves_stationary_checked as c
+from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
 
 
 def prediction(value,status=Status.OK,gradient=Status.UNQUALIFIED):

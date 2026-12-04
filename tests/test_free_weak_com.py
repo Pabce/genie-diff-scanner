@@ -6,8 +6,8 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.models.free_weak import llewellyn_smith_cc,PROTON_MASS,NEUTRON_MASS,LEPTON_MASSES
-from diff_xsec.models.free_weak_com import com_kinematics,com_differential,full_dq2,com_total
+from genie_diff_scanner.models.free_weak import llewellyn_smith_cc,PROTON_MASS,NEUTRON_MASS,LEPTON_MASSES
+from genie_diff_scanner.models.free_weak_com import com_kinematics,com_differential,full_dq2,com_total
 ROOT=Path(__file__).resolve().parents[1]
 DATA=json.loads((ROOT/'audit/full-port-execution-2026-10-31/weak-com/qualified/fixtures.json').read_text())
 P=DATA['parameters']

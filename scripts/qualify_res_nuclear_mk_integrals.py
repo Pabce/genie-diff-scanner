@@ -12,8 +12,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import res_nuclear as n,res_nuclear_mk_integrals as ni
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.models import res_nuclear as n,res_nuclear_mk_integrals as ni
+from genie_diff_scanner.inventory.native import atomic_json
 from direct_native_campaign import DirectCampaign,sha,digest
 from qualify_res_nuclear_xsec import inputs,source_closure
 from validate_res_nuclear_xsec import ROOT,sources
@@ -38,7 +38,7 @@ def main():
     source={**sources(),str(Path(__file__).relative_to(ROOT)):sha(Path(__file__)),
         'scripts/validate_res_nuclear_mk_integrals.py':sha(ROOT/'scripts/validate_res_nuclear_mk_integrals.py')}
     for name in ('res_nuclear_mk_integrals','res_nuclear_integrals','res_mk_integrals','res_mk_panels'):
-        path='src/diff_xsec/models/'+name+'.py';source[path]=sha(ROOT/path)
+        path='src/genie_diff_scanner/models/'+name+'.py';source[path]=sha(ROOT/path)
     paths=source_closure()+[ROOT/'reference/res_nuclear_mk_integrals.cxx',ROOT/'out/reference/res-nuclear-mk-integrals-build-command.json',
         GENIE/'src/Physics/Resonance/XSection/SPPXSec.cxx',GENIE/'src/Physics/Resonance/XSection/SPPXSecWithCache.cxx']
     native=DirectCampaign(out,ROOT/'out/reference/res_nuclear_mk_integrals',paths,genie=GENIE,timeout=600,

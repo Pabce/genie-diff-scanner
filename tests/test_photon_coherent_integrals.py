@@ -3,10 +3,10 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.models import photon_coherent_integrals as m
-from diff_xsec.models import photon_coherent as d
-from diff_xsec.models.high_energy_born import Constants as BornConstants
-from diff_xsec.core import Target,Status
+from genie_diff_scanner.models import photon_coherent_integrals as m
+from genie_diff_scanner.models import photon_coherent as d
+from genie_diff_scanner.models.high_energy_born import Constants as BornConstants
+from genie_diff_scanner.core import Target,Status
 C=d.Constants(BornConstants(1.16639e-5,80.385,91.1876,2.085,2.4952),.938272,.939565,.000511,.105658,1.77686,5.06773)
 T=Target(1000060120,12,6)
 
@@ -42,7 +42,7 @@ def test_massive_threshold_and_low_energy_undefined_branch():
 
 
 def test_finite_children_overflow_is_nonconverged(monkeypatch):
-    from diff_xsec.core.contracts import Prediction
+    from genie_diff_scanner.core.contracts import Prediction
     def huge(*args,**kwargs):
         return Prediction(jnp.array([1e308]),jnp.array([Status.OK]),jnp.array([Status.UNQUALIFIED]),jnp.array([jnp.nan]))
     monkeypatch.setattr(m.density,'prediction',huge)
@@ -51,7 +51,7 @@ def test_finite_children_overflow_is_nonconverged(monkeypatch):
 
 
 def test_exact_hyperbolic_rewrite_and_overflow_derivative():
-    from diff_xsec.models import photon_coherent_stable as stable
+    from genie_diff_scanner.models import photon_coherent_stable as stable
     r=1.126*C.fermi_unit*T.A**(1/3);a=.523*C.fermi_unit
     q=jnp.asarray([.01,.1,1.,10.,80.])
     np.testing.assert_allclose(stable.woods_saxon_squared(q,r,a),d.woods_saxon_squared(q,r,a),rtol=3e-12,atol=0)
@@ -61,7 +61,7 @@ def test_exact_hyperbolic_rewrite_and_overflow_derivative():
     assert np.isnan(stable.woods_saxon_squared(0.,r,a))
 
 def test_stable_density_bridge_in_accepted_neighborhood():
-    from diff_xsec.models import photon_coherent_stable as stable
+    from genie_diff_scanner.models import photon_coherent_stable as stable
     for point in ((.2,.1,.1),(-.6,.3,.15),(.7,.5,.2)):
         old=d.prediction({},1e5,*point,target=T,probe_pdg=14,constants=C)
         new=stable.prediction({},1e5,*point,target=T,probe_pdg=14,constants=C)

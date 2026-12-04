@@ -7,9 +7,9 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import numpy as np
 import pytest
-from diff_xsec.core import compile_model, compile_sum
-from diff_xsec.core.contracts import Current,Interaction,Target,Status
-from diff_xsec.core.diffractive import POINT,TOTAL,DiffractiveNumerics
+from genie_diff_scanner.core import compile_model, compile_sum
+from genie_diff_scanner.core.contracts import Current,Interaction,Target,Status
+from genie_diff_scanner.core.diffractive import POINT,TOTAL,DiffractiveNumerics
 
 ROOT=Path(__file__).resolve().parents[1]
 SPEC=json.loads((ROOT/'config/diffractive-rein-shared.json').read_text())

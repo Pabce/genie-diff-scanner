@@ -3,8 +3,8 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.models import dark_elastic_nuclear as model,nuclear_general as nuclear,dark_elastic
-from diff_xsec.core import Status
+from genie_diff_scanner.models import dark_elastic_nuclear as model,nuclear_general as nuclear,dark_elastic
+from genie_diff_scanner.core import Status
 P=dict(zip(dark_elastic.KEYS,(.2,.7,1.3,.8,.4,1.2,.9,.3,.6,1.1,.99,.84,.938,.135,.548,2.793,-1.913,.84,-.43,-.09)))
 T=nuclear.Target(40,18,True)
 

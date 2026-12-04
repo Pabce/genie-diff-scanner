@@ -6,7 +6,7 @@ this does not change native-value or derivative science gates.
 import jax
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import photon_coherent_integrals as model
+from genie_diff_scanner.models import photon_coherent_integrals as model
 
 
 def check(energy,bounds,order,panels,threshold_map,target,constants,independent):

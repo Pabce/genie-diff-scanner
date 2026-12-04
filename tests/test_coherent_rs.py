@@ -4,8 +4,8 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.core.contracts import Status
-from diff_xsec.models import coherent_rs as m
+from genie_diff_scanner.core.contracts import Status
+from genie_diff_scanner.models import coherent_rs as m
 
 
 def fixture():

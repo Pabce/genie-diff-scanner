@@ -3,7 +3,7 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.assets.grv98 import evaluate,prepare
+from genie_diff_scanner.assets.grv98 import evaluate,prepare
 from test_res_dis import grid
 
 

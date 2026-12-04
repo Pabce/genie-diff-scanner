@@ -110,8 +110,8 @@ def main():
         import jax
         jax.config.update('jax_enable_x64',True)
         import jax.numpy as jnp
-        from diff_xsec.models import strange_kaon as density,strange_kaon_integrals as model
-        from diff_xsec.core import Target,Status
+        from genie_diff_scanner.models import strange_kaon as density,strange_kaon_integrals as model
+        from genie_diff_scanner.core import Target,Status
         vector=jnp.asarray(fixture['vector']);order=fixture['order'];c=density.Constants(*fixture['constants'])
         print('Guarded ordinary direct model.prediction: no outer jax.jit; lax.map may compile internally',flush=True)
         # Deliberately call the ordinary model API with no outer jit wrapper.

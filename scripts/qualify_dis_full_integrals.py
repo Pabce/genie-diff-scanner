@@ -14,10 +14,10 @@ from pathlib import Path
 import jax
 jax.config.update('jax_enable_x64',True)
 import numpy as np
-from diff_xsec.assets.grv98 import load,prepare
-from diff_xsec.core import Current,Target
-from diff_xsec.models import dis_integrals as geometry,dis_native_total_integrals as integral
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.assets.grv98 import load,prepare
+from genie_diff_scanner.core import Current,Target
+from genie_diff_scanner.models import dis_integrals as geometry,dis_native_total_integrals as integral
+from genie_diff_scanner.inventory.native import atomic_json
 from validate_dis_general import ROOT,GENIE,source_files,parameters,options
 from direct_native_campaign import DirectCampaign,sha,digest
 from archive_direct_raw import archive_completed
@@ -51,16 +51,16 @@ def main():
         paths += [GENIE/'src'/p for p in ('Physics/XSectionIntegration/GSLXSecFunc.cxx','Framework/Utils/XSecSplineList.cxx')]
         native=DirectCampaign(out,ROOT/f'out/reference/{oracle}',paths,genie=GENIE,timeout=240,
             native_profile='fresh_process_explicit_skip_process_and_no_nuclear_bits; optional_fresh_DISXSec_total')
-        processing_paths=[Path(__file__),ROOT/'scripts/archive_direct_raw.py']+[ROOT/'src/diff_xsec/models'/n for n in (
+        processing_paths=[Path(__file__),ROOT/'scripts/archive_direct_raw.py']+[ROOT/'src/genie_diff_scanner/models'/n for n in (
             'dis_native_total_integrals.py','dis_native_total.py','dis_integrals.py','dis_general.py',
             'charm_dis.py','dis_structure.py','inelastic_phase_space.py')]
         # Lock imported scientific helpers as well as the explicit entry points.
         # The GRV triangle topology is a separate portable model asset, not a
         # Python module and not part of the external LHgrid file's checksum.
         processing_paths += [Path(module.__file__) for name,module in tuple(sys.modules.items())
-            if name.startswith('diff_xsec') and getattr(module,'__file__',None)
+            if name.startswith('genie_diff_scanner') and getattr(module,'__file__',None)
             and str(module.__file__).endswith('.py')]
-        processing_paths.append(ROOT/'src/diff_xsec/assets/grv98_root640_topology.json')
+        processing_paths.append(ROOT/'src/genie_diff_scanner/assets/grv98_root640_topology.json')
         processing_paths=sorted(set(processing_paths))
         processing={str(p.relative_to(ROOT)):sha(p) for p in processing_paths}
         current=getattr(Current,args.current);number={'EM':0,'CC':1,'NC':2}[args.current]

@@ -13,13 +13,13 @@ Parameters are named by their GENIE XML keys (`QEL-Ma`, `RES-Mv`, `Wcut`,
 value is one parameter. Any parameter you do not set stays at the tune's
 nominal value. [PARAMETERS.md](PARAMETERS.md) lists every parameter of each
 supported tune. For a given probe and target, run
-`diff-xsec-scan --tune T --probe P --target A --list-parameters`, or read
+`genie-diff-scan --tune T --probe P --target A --list-parameters`, or read
 `model.parameters` and `model.differentiable` below.
 
-## Whole tunes: `diff_xsec.tunes`
+## Whole tunes: `genie_diff_scanner.tunes`
 
 ```python
-from diff_xsec.tunes import build_tune
+from genie_diff_scanner.tunes import build_tune
 
 model = build_tune("G18_10a_02_11a", 14, 1000060120)        # numu on carbon, the tune's Default list
 model.channels                                               # {'QEL-CC': Channel, 'MEC-CC': ..., ...}
@@ -40,7 +40,7 @@ model.jvp({"QEL-Ma": 1.0, "RES-Ma": 0.5}, energies=E)        # directional deriv
   total. With `strict=True` it raises `Unsupported`.
 - Units: cross sections are in natural units, GeV⁻² per target (per nucleus, or
   per nucleon for a free nucleon). 1 GeV⁻² = 0.3893794 mb, and
-  `diff_xsec.models.tensor_em.GEV2_TO_NB` converts to nb.
+  `genie_diff_scanner.models.tensor_em.GEV2_TO_NB` converts to nb.
 - A parameter that a channel depends on but defines no derivative for raises an
   error when you differentiate. It is never treated as constant.
 
@@ -60,12 +60,12 @@ states, which differs only for RES and DIS on a nucleus (and Nieves QE bins).
 [SPECTRA.md](SPECTRA.md) says which channel provides a point density and which
 provides bins.
 
-## Predictions at data points: `diff_xsec.observables.lepton`
+## Predictions at data points: `genie_diff_scanner.observables.lepton`
 
 The layer to use for fitting electron-scattering data.
 
 ```python
-from diff_xsec.observables import lepton
+from genie_diff_scanner.observables import lepton
 
 points = lepton.Points.from_energy_transfer(E_GeV, theta_deg, omega_GeV)   # arrays of one length
 spectrum = lepton.PointSpectrum("GEM21_11a_00_000", 11, lepton.Target.nucleus(1000060120), points,
@@ -89,10 +89,10 @@ jacobian.total                                     # (N, 2); jacobian.channels p
   forward pass. It is faster and uses more memory. A parameter that scales a
   whole channel (`QEL-EM-XSecScale`, ...) costs no pass.
 
-## Neutrino bins and fluxes: `diff_xsec.observables.neutrino`
+## Neutrino bins and fluxes: `genie_diff_scanner.observables.neutrino`
 
 ```python
-from diff_xsec.observables import neutrino
+from genie_diff_scanner.observables import neutrino
 
 target = neutrino.composite("CH", per="nucleon")
 bins = neutrino.Bins([(0.8, 0.9, [0.2, 0.4, 0.6, 1.0]), (0.9, 1.0, [0.2, 0.5, 1.0, 2.0])], variable="p")
@@ -106,10 +106,10 @@ observable.quadrature_check()
 See [OBSERVABLES.md](OBSERVABLES.md) for the target, flux and bin
 conventions, and for the MicroBooNE comparison built on them.
 
-## Fitting: `diff_xsec.fit`
+## Fitting: `genie_diff_scanner.fit`
 
 ```python
-from diff_xsec.fit import levenberg_marquardt, fit_quality
+from genie_diff_scanner.fit import levenberg_marquardt, fit_quality
 
 names = ("QEL-EM-XSecScale", "RES-Mv")
 value = lambda x: (spectrum.value(dict(zip(names, x))).total - data) / error
@@ -139,13 +139,13 @@ per-spectrum chi2/nu_eff of a joint fit add up correctly.
   `PointSpectrum.value_and_jacobian` already goes channel by channel. Reverse
   mode (`jax.grad`) through a nuclear fold does not fit in memory.
 - Keep compiled programs between runs with a persistent cache:
-  `export JAX_COMPILATION_CACHE_DIR=$HOME/.cache/diff-xsec-jax` and
+  `export JAX_COMPILATION_CACHE_DIR=$HOME/.cache/genie-diff-scanner-jax` and
   `JAX_PERSISTENT_CACHE_MIN_COMPILE_TIME_SECS=0`.
 
 ## Lower-level modules
 
-`diff_xsec.models`, `diff_xsec.core` and the `diff_xsec.observables.*_c12`
+`genie_diff_scanner.models`, `genie_diff_scanner.core` and the `genie_diff_scanner.observables.*_c12`
 modules hold the individual model implementations and the C12 fit paths that
 came before the tune interface. They are documented in [dev/](dev/README.md)
 and used by the development scripts. New work should go through
-`diff_xsec.tunes` and `diff_xsec.observables.lepton`/`neutrino`.
+`genie_diff_scanner.tunes` and `genie_diff_scanner.observables.lepton`/`neutrino`.

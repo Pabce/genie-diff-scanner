@@ -11,8 +11,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import nuclear_qel_local as l,nuclear_qel_com as q
-from diff_xsec.models import nuclear_general as n,nuclear_radial as r
+from genie_diff_scanner.models import nuclear_qel_local as l,nuclear_qel_com as q
+from genie_diff_scanner.models import nuclear_general as n,nuclear_radial as r
 from validate_nuclear_histogram_quadrature import slot,save
 
 ROOT=Path(__file__).resolve().parents[1]

@@ -6,10 +6,10 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.assets import lhagrid
-from diff_xsec.models import hedis_lo as he,hedis_lo_xsec as xs
-from diff_xsec.core import Target
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.assets import lhagrid
+from genie_diff_scanner.models import hedis_lo as he,hedis_lo_xsec as xs
+from genie_diff_scanner.core import Target
+from genie_diff_scanner.inventory.native import atomic_json
 from direct_native_campaign import DirectCampaign,sha,digest
 ROOT=Path(__file__).resolve().parents[1];GENIE=Path('/Users/pbarham/opt/genie-dev')
 BASE=ROOT/'audit/full-port-execution-2026-10-31/hedis/native-continuous-Rho003-v1'
@@ -55,7 +55,7 @@ def main(lock):
             values.append(jax.vmap(one)(tables.values[lo:hi]))
         return jnp.concatenate(values).reshape(-1)
     evaluate=jax.jit(evaluate);jacobian=jax.jit(jax.jacfwd(evaluate))
-    closure={str(Path(m.__file__).resolve()):sha(m.__file__) for name,m in sys.modules.items() if name.startswith('diff_xsec') and getattr(m,'__file__',None) and m.__file__.endswith('.py')}
+    closure={str(Path(m.__file__).resolve()):sha(m.__file__) for name,m in sys.modules.items() if name.startswith('genie_diff_scanner') and getattr(m,'__file__',None) and m.__file__.endswith('.py')}
     closure[str(Path(__file__).resolve())]=sha(__file__)
     identity=dict(sources=closure,native_identity=native.identity_hash,baseline_summary_sha256=sha(BASE/'summary.json'),baseline_receipt_sha256=sha(baseline_receipts[0]),parameters=parameters,keys=keys,
         density_value_gate=5e-11,fd_scaled_gate=3e-6,coordinate_scales={k:(abs(parameters[k]) if k=='XGrid-Min' else max(abs(parameters[k]),.1)) for k in keys},steps=[5e-5,1.25e-5],profile='continuous, Rho=.03, threshold0, 16x16')

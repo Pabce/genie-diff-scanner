@@ -7,7 +7,7 @@ Owning source: MAIDRESPXSec::LoadConfig/LoadMAID2007ResParam and the actual
 exported provider registry. Optional per-resonance controls remain represented.
 """
 import jax.numpy as jnp
-from diff_xsec.models import maid_rs_xsec as m,maid_rs_nuclear as nuclear
+from genie_diff_scanner.models import maid_rs_xsec as m,maid_rs_nuclear as nuclear
 
 
 def manifest(meta):

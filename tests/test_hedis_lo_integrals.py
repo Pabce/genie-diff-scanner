@@ -2,7 +2,7 @@ import jax
 jax.config.update('jax_enable_x64', True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import hedis_lo as he, hedis_lo_integrals as integ
+from genie_diff_scanner.models import hedis_lo as he, hedis_lo_integrals as integ
 
 
 def tables():
@@ -31,8 +31,8 @@ def test_geometry_empty_and_invalid_are_distinct():
 
 
 def test_whole_rectangle_guard_rejects_arbitrarily_thin_unsupported_strip():
-    from diff_xsec.models import inelastic_phase_space as phase
-    from diff_xsec.core import Current
+    from genie_diff_scanner.models import inelastic_phase_space as phase
+    from genie_diff_scanner.core import Current
     c = he.Channel('CC', 14, 2212, 1, False, 2)
     mass, energy, ml = .938272081, 5., .105658
     p = {'Xsec-Wmin': 2.}

@@ -6,8 +6,8 @@ import jax
 import numpy as np
 import pytest
 
-from diff_xsec.core import Current, Interaction, Status, Target, compile_model
-from diff_xsec.models import maid_xsec
+from genie_diff_scanner.core import Current, Interaction, Status, Target, compile_model
+from genie_diff_scanner.models import maid_xsec
 
 
 ROOT = Path(__file__).resolve().parents[1]

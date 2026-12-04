@@ -12,8 +12,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import nuclear_qel_high_energy as h,nuclear_qel_local as l
-from diff_xsec.models import nuclear_general as n,nuclear_qel_com as q,free_weak as w
+from genie_diff_scanner.models import nuclear_qel_high_energy as h,nuclear_qel_local as l
+from genie_diff_scanner.models import nuclear_general as n,nuclear_qel_com as q,free_weak as w
 from validate_nuclear_histogram_quadrature import slot,save
 from validate_nuclear_qel_high_energy import parse_native
 ROOT=Path(__file__).resolve().parents[1];AUDIT=ROOT/'audit/full-port-execution-2026-10-31'

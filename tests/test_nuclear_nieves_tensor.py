@@ -3,7 +3,7 @@ import itertools
 import jax
 jax.config.update('jax_enable_x64',True)
 import numpy as np
-from diff_xsec.models import nuclear_nieves_tensor as model
+from genie_diff_scanner.models import nuclear_nieves_tensor as model
 
 
 def test_contraction_uses_native_leptonic_metric_and_antisymmetric_sign():

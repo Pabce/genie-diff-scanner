@@ -26,9 +26,9 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import mec_tensor_totals as model,mec_general as point
-from diff_xsec.models.nuclear_general import Target
-from diff_xsec.numerics.moving_boundary import gauss_legendre
+from genie_diff_scanner.models import mec_tensor_totals as model,mec_general as point
+from genie_diff_scanner.models.nuclear_general import Target
+from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
 p=f['profile'];profile=point.Profile(Target(40,18),11,'SuSA',1000200400,1000060120)
 asset=point.load_tensor(asset_path,profile,expected_sha256=f['asset']['sha256'])
 keys=f['keys'];x=jnp.asarray([f['parameters'][k] for k in keys]);rule=gauss_legendre(8)
@@ -67,7 +67,7 @@ assert not any(forbidden(p) or Path(p).name.startswith(('libGFw','libGPh')) for 
 native_modules=[n for n in sys.modules if n.split('.')[0] in ('ROOT','cppyy','genie','pyroot','lhapdf','apfel')]
 reference_reads=[p for p in reads if (forbidden(p) and Path(p)!=asset_path) or ('/audit/' in p and Path(p)!=fixture_path)]
 assert not native_modules and not reference_reads and not attempts
-source_hashes={str(Path(m.__file__).resolve()):hashlib.sha256(Path(m.__file__).read_bytes()).hexdigest() for n,m in tuple(sys.modules.items()) if n.startswith('diff_xsec') and getattr(m,'__file__','').endswith('.py')}
+source_hashes={str(Path(m.__file__).resolve()):hashlib.sha256(Path(m.__file__).read_bytes()).hexdigest() for n,m in tuple(sys.modules.items()) if n.startswith('genie_diff_scanner') and getattr(m,'__file__','').endswith('.py')}
 result.update(passed=True,loaded_images=images,native_modules=native_modules,forbidden_attempts=attempts,reference_reads=reference_reads,explicit_asset_reads=sorted(set(p for p in reads if Path(p)==asset_path)),fixture_sha256=hashlib.sha256(fixture_path.read_bytes()).hexdigest(),production_source_hashes=source_hashes,isolated=True,cwd=str(Path.cwd().resolve()),home=str(Path.home().resolve()))
 temporary=output.with_suffix('.tmp');temporary.write_bytes(gzip.compress((json.dumps(result,indent=2,allow_nan=False)+'\n').encode(),mtime=0));temporary.replace(output)
 print('Isolated full/default-domain SuSAv2',f['name'],mode,'passed',flush=True)

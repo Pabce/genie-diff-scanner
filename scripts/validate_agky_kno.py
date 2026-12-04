@@ -6,9 +6,9 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.core import Current
-from diff_xsec.models import agky_kno as agky
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.core import Current
+from genie_diff_scanner.models import agky_kno as agky
+from genie_diff_scanner.inventory.native import atomic_json
 from direct_native_campaign import DirectCampaign,sha
 ROOT=Path(__file__).resolve().parents[1];GENIE=Path('/Users/pbarham/opt/genie-dev')
 
@@ -18,7 +18,7 @@ def main(lock):
     sources=[ROOT/'reference/agky_kno.cxx',ROOT/'reference/catalogue_json.h',ROOT/'out/reference/agky_kno-build-command.json',ROOT/'scripts/direct_native_campaign.py']
     sources += [GENIE/'src'/n for n in ('Physics/Hadronization/AGKYLowW2019.cxx','Physics/Hadronization/AGKYLowW2019.h','Framework/Utils/KineUtils.cxx','Framework/Conventions/Constants.h')]
     native=DirectCampaign(out,ROOT/'out/reference/agky_kno',sources,genie=GENIE,native_profile='AGKY_private_MultiplicityProb_via_member_pointer; ordinary_factory; no_event_generation; cap_invariant_domain_only')
-    processing={str(p.relative_to(ROOT)):sha(p) for p in (Path(__file__),ROOT/'src/diff_xsec/models/agky_kno.py')}
+    processing={str(p.relative_to(ROOT)):sha(p) for p in (Path(__file__),ROOT/'src/genie_diff_scanner/models/agky_kno.py')}
     rows=[]
     for current,probes in ((0,(11,-11,13,-13,15,-15)),(1,(12,-12,14,-14,16,-16)),(2,(12,-12,14,-14,16,-16))):
         for hit in (2212,2112):

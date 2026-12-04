@@ -6,7 +6,7 @@ import os
 from pathlib import Path
 import subprocess
 import time
-from diff_xsec.reference.oracle import atomic_json, digest_file
+from genie_diff_scanner.reference.oracle import atomic_json, digest_file
 
 root = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser(description=__doc__)

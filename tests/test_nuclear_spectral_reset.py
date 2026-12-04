@@ -6,11 +6,11 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.core.contracts import Status
-from diff_xsec.core.nuclear_input import resolve_nuclear
-from diff_xsec.models import nuclear_general as nuclear,nuclear_map as mapping
-from diff_xsec.models import nuclear_measure as measure,nuclear_binding_domain as binding
-from diff_xsec.models import nuclear_qel_general as general,nuclear_qel_history as history
+from genie_diff_scanner.core.contracts import Status
+from genie_diff_scanner.core.nuclear_input import resolve_nuclear
+from genie_diff_scanner.models import nuclear_general as nuclear,nuclear_map as mapping
+from genie_diff_scanner.models import nuclear_measure as measure,nuclear_binding_domain as binding
+from genie_diff_scanner.models import nuclear_qel_general as general,nuclear_qel_history as history
 from test_nuclear_input import fixture as input_fixture,node
 from test_nuclear_qel_local import fixture as response_fixture
 

@@ -24,7 +24,7 @@ configurations below. Tunes on one row differ only in `HadronTransp-Model`
 | G18_01a/b | Bodek-Ritchie Fermi gas | Llewellyn-Smith | Empirical | Rein-Sehgal | Rein-Sehgal | pass |
 
 All seven rows pass every cell of their grids as of 2026-11-30 (totals only;
-lepton spectra, from 2026-12-01, are tracked in [SPECTRA.md](SPECTRA.md)). `diff_xsec.tunes.build_tune(tune, probe, target)` builds every generator of
+lepton spectra, from 2026-12-01, are tracked in [SPECTRA.md](SPECTRA.md)). `genie_diff_scanner.tunes.build_tune(tune, probe, target)` builds every generator of
 each row from the tune's XML, with nothing `Unsupported`, and returns
 `components`, `total`, `jvp` and `jacobian`. Each row has a test file
 `tests/test_tune_<tune>.py`.

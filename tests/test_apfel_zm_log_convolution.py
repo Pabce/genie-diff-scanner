@@ -5,8 +5,8 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.models import apfel_zm_log_convolution as c
-from diff_xsec.models.apfel_zm_coefficients import Constants
+from genie_diff_scanner.models import apfel_zm_log_convolution as c
+from genie_diff_scanner.models.apfel_zm_coefficients import Constants
 
 
 def test_closed_form_cubic_first_cell_moments():

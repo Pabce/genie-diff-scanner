@@ -7,9 +7,9 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.models import dis_structure as sf
-from diff_xsec.models.dis_structure_domain import smooth_for_all_xml
-from diff_xsec.core import Current,Target
+from genie_diff_scanner.models import dis_structure as sf
+from genie_diff_scanner.models.dis_structure_domain import smooth_for_all_xml
+from genie_diff_scanner.core import Current,Target
 from test_res_dis import grid
 
 ROOT=Path(__file__).resolve().parents[1]

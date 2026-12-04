@@ -6,10 +6,10 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.observables import c12
-from diff_xsec.models import dis_em
-from diff_xsec.inference.fit_spec import FitSpec,Coordinate
-from diff_xsec.inference.native_kno import NativeKNOConstraints
+from genie_diff_scanner.observables import c12
+from genie_diff_scanner.models import dis_em
+from genie_diff_scanner.inference.fit_spec import FitSpec,Coordinate
+from genie_diff_scanner.inference.native_kno import NativeKNOConstraints
 from benchmark_xml_fit import digest,save
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -51,7 +51,7 @@ def main():
         cases.append(('fit-beta-boundary',point({'KNO-Beta-vn':beta}),True))
     identity=dict(native_identity_sha256=digest(native_path),binary_sha256=digest(binary),
                   oracle_source_sha256=digest(ROOT/'reference/kno_domain.cxx'),driver_sha256=digest(__file__),
-                  guard_source_sha256=digest(ROOT/'src/diff_xsec/inference/native_kno.py'),policy=guard.receipt(),
+                  guard_source_sha256=digest(ROOT/'src/genie_diff_scanner/inference/native_kno.py'),policy=guard.receipt(),
                   fit_identity_sha256=digest(a.fit/'identity.json') if a.fit else None,
                   cases=[dict(name=n,z=z.tolist(),expected_compatible=e) for n,z,e in cases])
     ip=a.out/'identity.json'

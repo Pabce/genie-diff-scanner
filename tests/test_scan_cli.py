@@ -1,4 +1,4 @@
-"""diff-xsec-scan: kinematics, options and batch files as in xsec_scan, and one small end-to-end run.
+"""genie-diff-scan: kinematics, options and batch files as in xsec_scan, and one small end-to-end run.
 
     scripts/memguard.py --limit-gb 6 -- .venv/bin/python -m pytest tests/test_scan_cli.py -q
 """
@@ -8,7 +8,7 @@ import math
 import numpy as np
 import pytest
 
-from diff_xsec import scan
+from genie_diff_scanner import scan
 
 
 def test_kinematics_from_any_pair():
@@ -69,7 +69,7 @@ def test_end_to_end_against_point_spectrum(tmp_path):
     derivative is the channel over the scale."""
     import jax
     jax.config.update("jax_enable_x64", True)
-    from diff_xsec.observables import lepton
+    from genie_diff_scanner.observables import lepton
 
     out = tmp_path / "scan.csv"
     scan.main(["--mode", "tune", "--tune", "GEM21_11a_00_000", "--probe", "11", "--target", "1000060120",

@@ -5,7 +5,7 @@ import argparse,json,math,threading,time,gzip,hashlib,shutil
 import numpy as np
 from direct_native_campaign import DirectCampaign,sha
 from validate_coherent_ar_dependencies import Slot
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 ROOT=Path(__file__).resolve().parents[1];BASE=ROOT/'audit/full-port-execution-2026-10-31/coherent-ar'
 read=lambda p:json.loads(Path(p).read_text())
 
@@ -49,7 +49,7 @@ def reuse_complete_rule(old,out,identity):
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--out',type=Path,required=True);ap.add_argument('--reuse-pilot',type=Path,required=True);a=ap.parse_args();out=a.out.resolve();out.mkdir(parents=True,exist_ok=True)
-    test=BASE/'finite-bin-tests-v1/result.json';assert read(test)['passed'];prior=read(BASE/'projection-pilot-v1/processing-identity.json');seal_path=BASE/'projection-seal-v1/seal.json';seal=read(seal_path);assert seal['passed'];sources={p:seal['hashes'][p] for p in prior['sources']}|{str(ROOT/'src/diff_xsec/models/coherent_ar_integrals.py'):sha(ROOT/'src/diff_xsec/models/coherent_ar_integrals.py'),str(Path(__file__).resolve()):sha(__file__)};assert all(sha(p)==h for p,h in sources.items())
+    test=BASE/'finite-bin-tests-v1/result.json';assert read(test)['passed'];prior=read(BASE/'projection-pilot-v1/processing-identity.json');seal_path=BASE/'projection-seal-v1/seal.json';seal=read(seal_path);assert seal['passed'];sources={p:seal['hashes'][p] for p in prior['sources']}|{str(ROOT/'src/genie_diff_scanner/models/coherent_ar_integrals.py'):sha(ROOT/'src/genie_diff_scanner/models/coherent_ar_integrals.py'),str(Path(__file__).resolve()):sha(__file__)};assert all(sha(p)==h for p,h in sources.items())
     vector=[1.,.645,.655,math.cos(.125),math.cos(.115)];identity=dict(sources=sources,tests_sha256=sha(test),projection_seal_sha256=sha(seal_path),coordinates=['energy','lepton_energy_lower','lepton_energy_upper','cosine_lower','cosine_upper'],vector=vector,scales=[1.,.65,.65,1.,1.],rules=[[5,64],[7,96]],normalization_order=128,native_gate=3e-7,value_refinement_gate=3e-6,gradient_refinement_gate=3e-6,profile='ordinary noncollinear q-frame projection; wholly-supported forward finite lepton bins; no literal COHXSecAR Integral')
     ip=out/'processing-identity.json'
     if ip.exists():assert read(ip)==identity
@@ -64,8 +64,8 @@ def main():
             import jax
             jax.config.update('jax_enable_x64',True)
             import jax.numpy as jnp
-            from diff_xsec.models import coherent_ar_integrals as model,coherent_ar_current as current,coherent_ar_eikonal as optical,coherent_ar_nucleus as nucleus,coherent_ar_wrapper as wrapper,coherent_ar
-            from diff_xsec.numerics.moving_boundary import gauss_legendre
+            from genie_diff_scanner.models import coherent_ar_integrals as model,coherent_ar_current as current,coherent_ar_eikonal as optical,coherent_ar_nucleus as nucleus,coherent_ar_wrapper as wrapper,coherent_ar
+            from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
             norm=gauss_legendre(identity['normalization_order'])
         reports=[]
         for cc in (0,1):

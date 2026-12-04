@@ -7,8 +7,8 @@ import jax.numpy as jnp
 import numpy as np
 import pytest
 
-from diff_xsec.core.contracts import Current,Interaction,Target,Status
-from diff_xsec.core.compiled import compile_model,Numerics
+from genie_diff_scanner.core.contracts import Current,Interaction,Target,Status
+from genie_diff_scanner.core.compiled import compile_model,Numerics
 
 ROOT=Path(__file__).resolve().parents[1]
 IBD=json.loads((ROOT/'config/free-ibd-strumia-vissani.json').read_text())

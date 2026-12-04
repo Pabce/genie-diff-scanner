@@ -2,9 +2,9 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.core import Status
-from diff_xsec.models import coherent_ar_total_geometry as m
-from diff_xsec.models.coherent_ar_wrapper import Constants, support
+from genie_diff_scanner.core import Status
+from genie_diff_scanner.models import coherent_ar_total_geometry as m
+from genie_diff_scanner.models.coherent_ar_wrapper import Constants, support
 
 C=Constants(.939,.13957,.13498,1e-8,2.568e27)
 O=dict(target_mass=11.174,lepton_mass=.105658,direct_lepton_mass=.105658/.197327,

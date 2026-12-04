@@ -8,7 +8,7 @@ from direct_native_campaign import DirectCampaign,digest
 from susav2_mec_domain_archives import node_bytes,canonicalize
 import hashlib
 from susav2_mec_domain_source_bridge import verify,validated_bridge,BRIDGE
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 
 from susav2_mec_domain_common import override_key
 

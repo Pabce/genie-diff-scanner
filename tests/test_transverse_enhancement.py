@@ -4,8 +4,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import transverse_enhancement as te
-from diff_xsec.models.elastic_form_factors import elastic_form_factors
+from genie_diff_scanner.models import transverse_enhancement as te
+from genie_diff_scanner.models.elastic_form_factors import elastic_form_factors
 
 FIXTURE=Path(__file__).resolve().parents[1]/'audit/full-port-execution-2026-10-31/qel-form-factors/qualified-v1/te-fixtures.json'
 

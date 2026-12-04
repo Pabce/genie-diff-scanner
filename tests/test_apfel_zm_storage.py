@@ -3,7 +3,7 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.models.apfel_zm_storage import narrow,pack
+from genie_diff_scanner.models.apfel_zm_storage import narrow,pack
 
 
 def test_rounding_has_no_straight_through_jvp_or_vjp():

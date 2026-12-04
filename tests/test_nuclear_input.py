@@ -8,8 +8,8 @@ jax.config.update('jax_enable_x64', True)
 import jax.numpy as jnp
 import pytest
 
-from diff_xsec.core.nuclear_input import resolve_nuclear
-from diff_xsec.models import nuclear_general as nuclear, nuclear_measure as measure
+from genie_diff_scanner.core.nuclear_input import resolve_nuclear
+from genie_diff_scanner.models import nuclear_general as nuclear, nuclear_measure as measure
 
 
 def asset(path):

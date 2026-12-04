@@ -3,9 +3,9 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.models import photon_coherent as m
-from diff_xsec.models.high_energy_born import Constants as BornConstants
-from diff_xsec.core import Target,Status
+from genie_diff_scanner.models import photon_coherent as m
+from genie_diff_scanner.models.high_energy_born import Constants as BornConstants
+from genie_diff_scanner.core import Target,Status
 
 C = m.Constants(BornConstants(1.16639e-5,80.385,91.1876,2.085,2.4952),
                 .938272,.939565,.000511,.105658,1.77686,5.06773)

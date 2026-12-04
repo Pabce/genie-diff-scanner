@@ -11,8 +11,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import res_nuclear as n
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.models import res_nuclear as n
+from genie_diff_scanner.inventory.native import atomic_json
 from direct_native_campaign import DirectCampaign,sha,digest
 from validate_res_mk import source_closure as mk_closure,GENIE
 from res_mk_validation_lock import heavy
@@ -72,7 +72,7 @@ def factors(family,points,meta,table=None):
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--output',type=Path,required=True);parser.add_argument('--xml',action='store_true');parser.add_argument('--table',choices=('Default','SuSA'),default='SuSA');args=parser.parse_args()
     out=args.output.resolve();out.mkdir(parents=True,exist_ok=True)
-    source={str(p.relative_to(ROOT)):sha(p) for p in (Path(__file__),ROOT/'src/diff_xsec/models/res_nuclear.py',ROOT/'src/diff_xsec/models/nuclear_general.py')}
+    source={str(p.relative_to(ROOT)):sha(p) for p in (Path(__file__),ROOT/'src/genie_diff_scanner/models/res_nuclear.py',ROOT/'src/genie_diff_scanner/models/nuclear_general.py')}
     build=json.loads((ROOT/'out/reference/res-nuclear-build-receipt.json').read_text())
     assert build['source_sha256']==sha(ROOT/'reference/res_nuclear.cxx') and build['binary_sha256']==sha(ROOT/'out/reference/res_nuclear')
     native=DirectCampaign(out,ROOT/'out/reference/res_nuclear',source_closure(),genie=GENIE,

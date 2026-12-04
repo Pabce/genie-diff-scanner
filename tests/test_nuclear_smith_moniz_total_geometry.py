@@ -3,7 +3,7 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 from numpy.polynomial import Polynomial as Polynomial
-from diff_xsec.models import nuclear_smith_moniz_total_geometry as g
+from genie_diff_scanner.models import nuclear_smith_moniz_total_geometry as g
 
 BASE=np.array([.939565413,.938272081,11.1748631,.1056583745,.221,.025,10.2540193,8.])
 LOW=1e-5;HIGH=20.

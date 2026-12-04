@@ -6,10 +6,10 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import dis_integrals as di
-from diff_xsec.assets.grv98 import load,prepare
-from diff_xsec.inventory.native import atomic_json
-from diff_xsec.core import Target,Current
+from genie_diff_scanner.models import dis_integrals as di
+from genie_diff_scanner.assets.grv98 import load,prepare
+from genie_diff_scanner.inventory.native import atomic_json
+from genie_diff_scanner.core import Target,Current
 from validate_dis_general import ROOT,GENIE,source_files,parameters,options
 from direct_native_campaign import DirectCampaign,sha
 
@@ -28,7 +28,7 @@ def progress(label):
 def main():
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--output',required=True,type=Path);args=ap.parse_args();out=args.output.resolve();out.mkdir(parents=True,exist_ok=True)
     native=DirectCampaign(out,ROOT/'out/reference/dis_general',source_files(),genie=GENIE,timeout=120)
-    paths=[Path(__file__),ROOT/'scripts/validate_dis_general.py',*[ROOT/'src/diff_xsec/models'/n for n in ('dis_integrals.py','dis_general.py','charm_dis.py','inelastic_phase_space.py','dis_structure.py')]]
+    paths=[Path(__file__),ROOT/'scripts/validate_dis_general.py',*[ROOT/'src/genie_diff_scanner/models'/n for n in ('dis_integrals.py','dis_general.py','charm_dis.py','inelastic_phase_space.py','dis_structure.py')]]
     identity={str(p.relative_to(ROOT)):sha(p) for p in paths}
     grid=prepare(load(GENIE/'data/evgen/pdfs/GRV98lo_patched.LHgrid'));results=[]
     for model in ('CHARM','QPM'):

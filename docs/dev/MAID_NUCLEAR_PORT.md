@@ -2,7 +2,7 @@
 
 The bounded `MAIDRESPXSec/Default` stationary nuclear density is qualified
 for C12, Ar40 and Fe56 with physical proton/neutron hits at rest. The pure
-[`maid_nuclear`](../../src/diff_xsec/models/maid_nuclear.py) composition applies
+[`maid_nuclear`](../../src/genie_diff_scanner/models/maid_nuclear.py) composition applies
 exactly one static Z or N factor to the owning elementary response. Its
 measure is dσ/(dW dQ²), GeV⁻⁵ per nucleus. This is a fixed-state calculation,
 without a nuclear momentum, binding or Pauli average.

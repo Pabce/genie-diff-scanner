@@ -5,9 +5,9 @@ from pathlib import Path
 import jax
 import numpy as np
 
-from diff_xsec.core import Current, Interaction, Status, Target, compile_model
-from diff_xsec.models import free_weak, mec_empirical
-from diff_xsec.numerics.moving_boundary import gauss_legendre
+from genie_diff_scanner.core import Current, Interaction, Status, Target, compile_model
+from genie_diff_scanner.models import free_weak, mec_empirical
+from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
 
 
 MEC = Path(__file__).resolve().parents[1]/'audit/full-port-execution-2026-10-31/mec-general'

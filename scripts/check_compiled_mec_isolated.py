@@ -26,10 +26,10 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.core.compiled import Numerics
-from diff_xsec.core.contracts import Interaction,Target,Current,Measure
-from diff_xsec.core.mec import compile_susav2_mec
-from diff_xsec.models import mec_general as child
+from genie_diff_scanner.core.compiled import Numerics
+from genie_diff_scanner.core.contracts import Interaction,Target,Current,Measure
+from genie_diff_scanner.core.mec import compile_susav2_mec
+from genie_diff_scanner.models import mec_general as child
 interaction=Interaction(f['probe'],Current(f['current']),Target(f['target'],f['A'],f['Z']),'MEC')
 measure=child.MEASURE if f['observable']=='d2Sigma_dTl_dcostheta' else child.PROJECTION_MEASURE
 model=compile_susav2_mec(f['spec'],interaction=interaction,observable=f['observable'],measure=measure,numerics=Numerics(**f['numerics']))
@@ -62,7 +62,7 @@ assert not any(forbidden(p) or Path(p).name.startswith(('libGFw','libGPh')) for 
 native_modules=[n for n in sys.modules if n.split('.')[0] in ('ROOT','cppyy','genie','pyroot','lhapdf','apfel')]
 reference_reads=[p for p in reads if (forbidden(p) and Path(p)!=asset_path) or ('/audit/' in p and Path(p)!=fixture_path)]
 assert not native_modules and not reference_reads and not attempts
-source_hashes={str(Path(m.__file__).resolve()):hashlib.sha256(Path(m.__file__).read_bytes()).hexdigest() for n,m in tuple(sys.modules.items()) if n.startswith('diff_xsec') and getattr(m,'__file__','').endswith('.py')}
+source_hashes={str(Path(m.__file__).resolve()):hashlib.sha256(Path(m.__file__).read_bytes()).hexdigest() for n,m in tuple(sys.modules.items()) if n.startswith('genie_diff_scanner') and getattr(m,'__file__','').endswith('.py')}
 result=dict(passed=True,name=f['name'],parameter_names=model.parameter_names,free_parameters=model.free_parameters,values=compiled.tolist(),direct_unwrapped_values=np.asarray(direct.total).tolist(),evaluation='direct unwrapped batch values plus compiled interface operators',jacobian=jac.tolist(),direction=np.asarray(direction).tolist(),jvp=np.asarray(tangent).tolist(),basis_vjp=adjoints.tolist(),errors=error,value_scaled=value_error,direct_unwrapped_scaled=direct_error,jacobian_scaled=jac_error,jvp_scaled=jvp_error,vjp_scaled=vjp_error,value_status=np.asarray(r.value_status).tolist(),gradient_status=np.asarray(r.gradient_status).tolist(),raw_gradient_status=np.asarray(raw.gradient_status).tolist(),loaded_images=images,native_modules=native_modules,forbidden_attempts=attempts,reference_reads=reference_reads,explicit_asset_reads=sorted(set(p for p in reads if Path(p)==asset_path)),fixture_sha256=hashlib.sha256(fixture_path.read_bytes()).hexdigest(),production_source_hashes=source_hashes,isolated=True,cwd=str(Path.cwd().resolve()),home=str(Path.home().resolve()))
 temporary=output.with_suffix('.tmp');temporary.write_bytes(gzip.compress((json.dumps(result,indent=2,allow_nan=False)+'\n').encode(),mtime=0));temporary.replace(output)
 print('Compiled MEC isolated operators passed',flush=True)

@@ -5,20 +5,20 @@ from pathlib import Path
 import jax
 jax.config.update('jax_enable_x64',True)
 import numpy as np
-from diff_xsec.assets.grv98 import load,prepare
-from diff_xsec.models import dis_integrals as di
-from diff_xsec.core import Target,Current
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.assets.grv98 import load,prepare
+from genie_diff_scanner.models import dis_integrals as di
+from genie_diff_scanner.core import Target,Current
+from genie_diff_scanner.inventory.native import atomic_json
 from validate_dis_general import ROOT,GENIE,parameters,options
 from direct_native_campaign import sha
 
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('--output',required=True,type=Path);args=ap.parse_args();out=args.output.resolve();out.mkdir(parents=True,exist_ok=True)
  base=ROOT/'audit/full-port-execution-2026-10-31/dis-general/integrals-pilot-v2';previous=json.loads((base/'summary.json').read_text())
- source=ROOT/'src/diff_xsec/models/dis_integrals.py';current=sha(source)
- old=subprocess.check_output(['git','show','537e327a:src/diff_xsec/models/dis_integrals.py'])
+ source=ROOT/'src/genie_diff_scanner/models/dis_integrals.py';current=sha(source)
+ old=subprocess.check_output(['git','show','537e327a:src/genie_diff_scanner/models/dis_integrals.py'])
  import hashlib
- assert hashlib.sha256(old).hexdigest()==previous['sources']['src/diff_xsec/models/dis_integrals.py']
+ assert hashlib.sha256(old).hexdigest()==previous['sources']['src/genie_diff_scanner/models/dis_integrals.py']
  (out/'previous_dis_integrals.py').write_bytes(old)
  grid=prepare(load(GENIE/'data/evgen/pdfs/GRV98lo_patched.LHgrid'));checks=[]
  for model in ('CHARM','QPM'):

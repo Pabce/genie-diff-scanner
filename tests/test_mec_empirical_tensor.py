@@ -3,9 +3,9 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.core.contracts import Prediction,Status
-from diff_xsec.models import mec_empirical_tensor as model,qel_susav2_general as susa
-from diff_xsec.models.nuclear_general import Target
+from genie_diff_scanner.core.contracts import Prediction,Status
+from genie_diff_scanner.models import mec_empirical_tensor as model,qel_susav2_general as susa
+from genie_diff_scanner.models.nuclear_general import Target
 
 
 def profiles(probe=11):

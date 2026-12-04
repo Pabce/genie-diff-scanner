@@ -17,10 +17,10 @@ import numpy as np
 from direct_native_campaign import sha
 from validate_nuclear_qel_suppression import campaign,parameters,target
 from validate_mec_empirical_reweight import Slot
-from diff_xsec.inventory.native import atomic_json
-from diff_xsec.models import mec_empirical_nc as nc
-from diff_xsec.core.contracts import Status
-from diff_xsec.numerics.moving_boundary import gauss_legendre
+from genie_diff_scanner.inventory.native import atomic_json
+from genie_diff_scanner.models import mec_empirical_nc as nc
+from genie_diff_scanner.core.contracts import Status
+from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
 ROOT=Path(__file__).resolve().parents[1]
 
 
@@ -28,7 +28,7 @@ def main():
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--out',type=Path,required=True);args=ap.parse_args()
     out=args.out.resolve();out.mkdir(parents=True,exist_ok=True)
     files=[Path(__file__),ROOT/'scripts/validate_nuclear_qel_suppression.py',ROOT/'reference/nuclear_qel_suppression.cxx']
-    files += [ROOT/'src/diff_xsec/models'/x for x in ('nuclear_qel_suppression.py','mec_empirical_nc.py','nuclear_general.py','free_weak.py','mec_empirical.py')]
+    files += [ROOT/'src/genie_diff_scanner/models'/x for x in ('nuclear_qel_suppression.py','mec_empirical_nc.py','nuclear_general.py','free_weak.py','mec_empirical.py')]
     sources={str(p.relative_to(ROOT)):sha(p) for p in files}
     rows=[[1000180400,2000000201,probe,e,0.,0.,1] for probe,e in ((14,1.),(-14,1.),(16,3.))]+[[1000060120,2000000200,-12,1.,0.,0.,1]]
     profile=dict(sources=sources,rows=rows,orders=[16,24,36],native_tolerances=[1e-9,1e-11],steps=[2e-4,5e-5],fd_gate=3e-6,value_gate=3e-8,gradient_refinement_gate=3e-7)

@@ -11,9 +11,9 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 from direct_native_campaign import DirectCampaign,sha
-from diff_xsec.inventory.native import atomic_json
-from diff_xsec.core.contracts import Target
-from diff_xsec.models.anomaly_gamma import total
+from genie_diff_scanner.inventory.native import atomic_json
+from genie_diff_scanner.core.contracts import Target
+from genie_diff_scanner.models.anomaly_gamma import total
 
 ROOT=Path(__file__).resolve().parents[1]
 GENIE=Path(os.environ.get('GENIE','/Users/pbarham/opt/genie-dev'))
@@ -86,7 +86,7 @@ def main():
     atomic_json(out/'fixtures.json',dict(meta=meta,rows=rows,native=ref.tolist()))
     atomic_json(out/'summary.json',summary)
     atomic_json(out/'processing-identity.json',{str(p.relative_to(ROOT)):sha(p) for p in
-        [Path(__file__),ROOT/'scripts/direct_native_campaign.py',ROOT/'src/diff_xsec/models/anomaly_gamma.py']})
+        [Path(__file__),ROOT/'scripts/direct_native_campaign.py',ROOT/'src/genie_diff_scanner/models/anomaly_gamma.py']})
     print(json.dumps(summary,indent=2),flush=True)
 
 

@@ -11,7 +11,7 @@ def verify(files):
     for p,h in files.items():
         if sha(p)!=h:raise ValueError('Identity drift: '+str(p))
 def sources():
-    names=['src/diff_xsec/models/mec_tensor_totals.py','src/diff_xsec/models/mec_general.py','src/diff_xsec/models/mec_controls.py','src/diff_xsec/models/tensor_weak.py','src/diff_xsec/models/qel_susav2_integrals.py','src/diff_xsec/core/susav2.py','src/diff_xsec/core/contracts.py','src/diff_xsec/assets/tensors.py','scripts/susav2_mec_domain_common.py','scripts/pilot_susav2_mec_domain.py']
+    names=['src/genie_diff_scanner/models/mec_tensor_totals.py','src/genie_diff_scanner/models/mec_general.py','src/genie_diff_scanner/models/mec_controls.py','src/genie_diff_scanner/models/tensor_weak.py','src/genie_diff_scanner/models/qel_susav2_integrals.py','src/genie_diff_scanner/core/susav2.py','src/genie_diff_scanner/core/contracts.py','src/genie_diff_scanner/assets/tensors.py','scripts/susav2_mec_domain_common.py','scripts/pilot_susav2_mec_domain.py']
     return {str(ROOT/n):sha(ROOT/n) for n in names}
 @contextlib.contextmanager
 def slot(label):
@@ -25,14 +25,14 @@ def slot(label):
         try:yield
         finally:fcntl.flock(stream,fcntl.LOCK_UN);stop.set();time.sleep(2)
 def load_case(case):
-    from diff_xsec.models import mec_general as m
-    from diff_xsec.models.nuclear_general import Target
+    from genie_diff_scanner.models import mec_general as m
+    from genie_diff_scanner.models.nuclear_general import Target
     p=case['profile'];profile=m.Profile(Target(40,18),11,p['table_name'],p['kf_target_pdg'],p['kf_reference_pdg'])
     return profile,m.load_tensor(case['asset']['path'],profile,expected_sha256=case['asset']['sha256'])
 def function(case,order):
     import jax.numpy as jnp
-    from diff_xsec.models import mec_tensor_totals as m
-    from diff_xsec.numerics.moving_boundary import gauss_legendre
+    from genie_diff_scanner.models import mec_tensor_totals as m
+    from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
     profile,asset=load_case(case);keys=case['keys'];rule=gauss_legendre(order)
     def fn(x):return m.integral(asset.tensor,profile,dict(zip(keys,x)),case['energy'],rule,**case['constants'])
     return fn,jnp.asarray([case['parameters'][k] for k in keys])

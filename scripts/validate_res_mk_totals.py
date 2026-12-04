@@ -6,8 +6,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import res_mk as mk,res_mk_integrals as integrals
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.models import res_mk as mk,res_mk_integrals as integrals
+from genie_diff_scanner.inventory.native import atomic_json
 from direct_native_campaign import DirectCampaign,sha
 from validate_res_mk import inputs,source_closure
 ROOT=Path(__file__).resolve().parents[1];GENIE=Path(os.environ.get('GENIE','/Users/pbarham/opt/genie-dev'))
@@ -39,7 +39,7 @@ def main():
    value=float(fn());refined.append(dict(order=order,value=value,seconds=time.monotonic()-started,relative_native_error=abs(value-result[1]['value'])/max(abs(result[1]['value']),1e-25)))
    atomic_json(out/'total-refinement.json',refined);print(f'MK total order {order}: {value:.12g}, {refined[-1]["seconds"]:.2f}s',flush=True);jax.clear_caches()
   atomic_json(out/'total-summary.json',dict(state='pilot_only',native=result[1],direct_model_total=result[2],refinement=refined,full_total_qualified=False))
- atomic_json(out/'summary.json',dict(state='CC_unit_cube_passed_NC_numerical_domain_unresolved',point_count=3*len(checks[0]['checks']),strict_CC_points=36,NC_observation_points=18,source_hashes={str(p.relative_to(ROOT)):sha(p) for p in (ROOT/'src/diff_xsec/models/res_mk_integrals.py',ROOT/'src/diff_xsec/models/res_mk.py',Path(__file__))},native_identity_hash=native.identity_hash,full_P14_complete=False))
+ atomic_json(out/'summary.json',dict(state='CC_unit_cube_passed_NC_numerical_domain_unresolved',point_count=3*len(checks[0]['checks']),strict_CC_points=36,NC_observation_points=18,source_hashes={str(p.relative_to(ROOT)):sha(p) for p in (ROOT/'src/genie_diff_scanner/models/res_mk_integrals.py',ROOT/'src/genie_diff_scanner/models/res_mk.py',Path(__file__))},native_identity_hash=native.identity_hash,full_P14_complete=False))
 
 if __name__=='__main__':
  with (ROOT/'out/full-port-heavy.lock').open('a+') as lock:

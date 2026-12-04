@@ -9,10 +9,10 @@ import numpy as np
 from run_all_xml_fit import load_assets
 from benchmark_xml_fit import save,digest
 from validation_progress import progress
-from diff_xsec.observables import c12,inelastic_c12 as fold
-from diff_xsec.observables.sparse_c12 import SparseFold
-from diff_xsec.observables.batched_c12 import BatchedFold
-from diff_xsec.inference.fit_spec import FitSpec
+from genie_diff_scanner.observables import c12,inelastic_c12 as fold
+from genie_diff_scanner.observables.sparse_c12 import SparseFold
+from genie_diff_scanner.observables.batched_c12 import BatchedFold
+from genie_diff_scanner.inference.fit_spec import FitSpec
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__)

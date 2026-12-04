@@ -7,9 +7,9 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.core import CompiledModel, Numerics, Measure, Interaction, Current, Target, compile_sum
-from diff_xsec.observables.component_flux_mixture import compile_component_flux_mixture,compile_gvle_h1_native_sum
-from diff_xsec.models import tune_gvle,ibd
+from genie_diff_scanner.core import CompiledModel, Numerics, Measure, Interaction, Current, Target, compile_sum
+from genie_diff_scanner.observables.component_flux_mixture import compile_component_flux_mixture,compile_gvle_h1_native_sum
+from genie_diff_scanner.models import tune_gvle,ibd
 
 
 def polynomial(channel,scale=1.,coarse=None,target=None):

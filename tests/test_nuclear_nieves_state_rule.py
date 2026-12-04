@@ -6,8 +6,8 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 
-from diff_xsec.models import nuclear_general, nuclear_measure, nuclear_qel_com as com
-from diff_xsec.models.nuclear_nieves_state_rule import local_response_rule
+from genie_diff_scanner.models import nuclear_general, nuclear_measure, nuclear_qel_com as com
+from genie_diff_scanner.models.nuclear_nieves_state_rule import local_response_rule
 
 
 def test_response_split_preserves_live_force_positive_histogram_moments():
@@ -52,7 +52,7 @@ def test_response_split_preserves_live_force_positive_histogram_moments():
 
 def test_initial_threshold_contacts_match_held_bound_state_brackets():
     from scipy.optimize import brentq
-    from diff_xsec.models.nuclear_nieves_state_rule import initial_threshold_contacts
+    from genie_diff_scanner.models.nuclear_nieves_state_rule import initial_threshold_contacts
 
     target=nuclear_general.Target(12,6,False)
     state=com.State(jnp.zeros(3),.025,11.1748631,10.252,11.20,.19,.23,0.)
@@ -88,7 +88,7 @@ def test_initial_threshold_contacts_match_held_bound_state_brackets():
 
 
 def test_on_shell_phase_floor_contact_includes_the_exact_q2_ceiling():
-    from diff_xsec.models.nuclear_nieves_state_rule import initial_threshold_contacts
+    from genie_diff_scanner.models.nuclear_nieves_state_rule import initial_threshold_contacts
 
     target=nuclear_general.Target(12,6,True)
     channel=com.Spec(target,14,'OnShell',False)

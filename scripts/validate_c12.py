@@ -5,7 +5,7 @@ from pathlib import Path
 import jax
 jax.config.update('jax_enable_x64',True)
 import numpy as np
-from diff_xsec.observables import c12,inelastic_c12
+from genie_diff_scanner.observables import c12,inelastic_c12
 from validate_nuclear_inelastic import ROOT,sha,write
 from validation_progress import progress
 

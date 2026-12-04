@@ -3,7 +3,7 @@ from pathlib import Path
 import json
 import jax
 jax.config.update('jax_enable_x64',True)
-from diff_xsec.core import Current,Interaction,Target,load_model_manifest,compile_model,compile_sum
+from genie_diff_scanner.core import Current,Interaction,Target,load_model_manifest,compile_model,compile_sum
 
 ROOT=Path(__file__).resolve().parents[2]
 

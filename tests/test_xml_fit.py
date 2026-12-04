@@ -3,10 +3,10 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.inference.fit_spec import FitSpec,Coordinate
-from diff_xsec.inference.preparation import strategy,cache_key,PreparedFit,prepare,_point_checkpoint
-from diff_xsec.observables import c12,prepared_c12,inelastic_c12
-from diff_xsec.models import dis_join,mec_c12
+from genie_diff_scanner.inference.fit_spec import FitSpec,Coordinate
+from genie_diff_scanner.inference.preparation import strategy,cache_key,PreparedFit,prepare,_point_checkpoint
+from genie_diff_scanner.observables import c12,prepared_c12,inelastic_c12
+from genie_diff_scanner.models import dis_join,mec_c12
 from test_qe_c12 import constant_model
 from test_mec_c12 import synthetic_table
 from test_res_dis import grid

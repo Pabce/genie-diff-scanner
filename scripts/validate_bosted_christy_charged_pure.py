@@ -5,13 +5,13 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import bosted_christy as r,bosted_christy_nuclear as n,bosted_christy_xsec as free,bosted_christy_nuclear_xsec as nuclear,bosted_christy_projection as fp,bosted_christy_nuclear_projection as npj
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.models import bosted_christy as r,bosted_christy_nuclear as n,bosted_christy_xsec as free,bosted_christy_nuclear_xsec as nuclear,bosted_christy_projection as fp,bosted_christy_nuclear_projection as npj
+from genie_diff_scanner.inventory.native import atomic_json
 from direct_native_campaign import sha,digest
 from res_mk_validation_lock import heavy
 from validate_bosted_christy_nuclear_xsec import load
 ROOT=Path(__file__).resolve().parents[1];BASE=ROOT/'audit/full-port-execution-2026-10-31/bosted-christy'
-SOURCES=('src/diff_xsec/models/bosted_christy.py','src/diff_xsec/models/bosted_christy_xsec.py','src/diff_xsec/models/bosted_christy_nuclear.py','src/diff_xsec/models/bosted_christy_nuclear_xsec.py','src/diff_xsec/models/bosted_christy_projection.py','src/diff_xsec/models/bosted_christy_nuclear_projection.py','scripts/validate_bosted_christy_charged_pure.py')
+SOURCES=('src/genie_diff_scanner/models/bosted_christy.py','src/genie_diff_scanner/models/bosted_christy_xsec.py','src/genie_diff_scanner/models/bosted_christy_nuclear.py','src/genie_diff_scanner/models/bosted_christy_nuclear_xsec.py','src/genie_diff_scanner/models/bosted_christy_projection.py','src/genie_diff_scanner/models/bosted_christy_nuclear_projection.py','scripts/validate_bosted_christy_charged_pure.py')
 def main():
  ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--output',type=Path,required=True);args=ap.parse_args();out=args.output.resolve();out.mkdir(parents=True,exist_ok=True)
  prior=BASE/'charged-native-pilot-v3';summary=json.loads((prior/'summary.json').read_text());assert summary['state']=='passed_native_only_selector_prerequisite'

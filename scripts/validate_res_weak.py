@@ -6,8 +6,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.inventory.native import atomic_json
-from diff_xsec.models import res_weak_helicity as h
+from genie_diff_scanner.inventory.native import atomic_json
+from genie_diff_scanner.models import res_weak_helicity as h
 from direct_native_campaign import DirectCampaign,sha
 ROOT=Path(__file__).resolve().parents[1];GENIE=Path(os.environ.get('GENIE','/Users/pbarham/opt/genie-dev'))
 
@@ -58,7 +58,7 @@ def main():
     atomic_json(out/'fixtures.json',dict(rows=rows,native=reference.tolist(),WeinbergAngle=theta))
     summary=dict(state='passed',profile='CC_NCp_NCn_helicity_dependency_only',native_rows=len(rows),amplitudes_per_row=6,coefficient_counts={k:len(v) for k,v in h.COEFFICIENTS.items()},
         max_scaled_value_error=float(np.max(abs(actual-reference)/np.maximum(abs(reference),1.))),xml_checks=checks,lambda_derivative_rows=len(subset),lambda_max_scaled_derivative_error=lamerr,
-        source_identity={str(p.relative_to(ROOT)):sha(p) for p in (ROOT/'src/diff_xsec/models/res_weak_helicity.py',ROOT/'scripts/derive_res_weak_helicity.py',Path(__file__))},native_identity_hash=native.identity_hash,
+        source_identity={str(p.relative_to(ROOT)):sha(p) for p in (ROOT/'src/genie_diff_scanner/models/res_weak_helicity.py',ROOT/'scripts/derive_res_weak_helicity.py',Path(__file__))},native_identity_hash=native.identity_hash,
         timing=dict(seconds=time.monotonic()-started,fresh_native_calls=native.calls,reused_native_calls=native.cached),cross_section_qualification=False,full_P14_complete=False)
     atomic_json(out/'summary.json',summary);print('Weak helicity dependency qualification passed',flush=True)
 

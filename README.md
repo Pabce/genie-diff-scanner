@@ -1,6 +1,6 @@
 # Differentiable GENIE inclusive cross sections for fitting tunes
 
-diff-xsec re-implements the inclusive cross-section models of the
+genie-diff-scanner re-implements the inclusive cross-section models of the
 [GENIE](https://github.com/GENIE-MC/Generator) neutrino event generator in
 [JAX](https://github.com/jax-ml/jax), in double precision. It reads a tune's XML
 configuration directly and evaluates the tune's total cross sections and
@@ -40,7 +40,7 @@ is checked on free nucleons, C12, O16, Ar40 and Fe56:
 The grid of checks is in [docs/TUNE_STATUS.md](docs/TUNE_STATUS.md), and the
 spectra in [docs/SPECTRA.md](docs/SPECTRA.md). Other tunes (G00, MK19,
 GVLE18, GHE19, the dark-matter and HNL tunes) are not yet complete. Many of
-their individual models are implemented under `diff_xsec.core`.
+their individual models are implemented under `genie_diff_scanner.core`.
 
 What you can compute:
 
@@ -55,9 +55,9 @@ What you can compute:
 ## Install
 
 ```bash
-git clone https://github.com/Pabce/genie-diff-scanner.git diff-xsec && cd diff-xsec
-curl -LO https://github.com/Pabce/genie-diff-scanner/releases/download/v0.1.0/diff-xsec-data.tar.gz
-tar -xzf diff-xsec-data.tar.gz                 # GENIE config and data at the pinned commit -> genie-ref/
+git clone https://github.com/Pabce/genie-diff-scanner.git && cd genie-diff-scanner
+curl -LO https://github.com/Pabce/genie-diff-scanner/releases/download/v0.1.0/genie-diff-scanner-data.tar.gz
+tar -xzf genie-diff-scanner-data.tar.gz   # GENIE config and data at the pinned commit -> genie-ref/
 python3.12 -m venv .venv && . .venv/bin/activate
 pip install -e '.[test,examples]'
 python scripts/memguard.py --limit-gb 8 -- python scripts/smoke.py
@@ -76,7 +76,7 @@ covers CERN lxplus and HTCondor.
 ### From the command line, as with [genie-xsec-scan](https://github.com/Pabce/genie-xsec-scan)
 
 ```bash
-diff-xsec-scan --tune GEM21_11a_00_000 --probe 11 --target 1000060120 \
+genie-diff-scan --tune GEM21_11a_00_000 --probe 11 --target 1000060120 \
   --observable d2 --diff Eprime,costheta_l --fixed E=1.299 --fixed theta_l_deg=37.5 \
   --scan omega:0.1:0.85:76 --xsec-unit nb --components \
   --param RES-Mv=0.9 --jacobian RES-Mv,QEL-EM-XSecScale --output out/c12.csv
@@ -93,8 +93,8 @@ scanner.
 ```python
 import jax
 jax.config.update("jax_enable_x64", True)
-from diff_xsec.tunes import build_tune
-from diff_xsec.observables import lepton
+from genie_diff_scanner.tunes import build_tune
+from genie_diff_scanner.observables import lepton
 
 # numu on carbon, every generator of G18_10a's list
 model = build_tune("G18_10a_02_11a", 14, 1000060120)
@@ -121,8 +121,8 @@ import csv
 import jax
 jax.config.update("jax_enable_x64", True)
 import numpy as np
-from diff_xsec.fit import levenberg_marquardt
-from diff_xsec.observables import lepton
+from genie_diff_scanner.fit import levenberg_marquardt
+from genie_diff_scanner.observables import lepton
 
 # 1. data: d2sigma/dOmega dE' in nb/(sr GeV), with its random error
 with open("examples/data/c12_inclusive_electron.csv") as stream:
@@ -185,7 +185,7 @@ supported tune, with nominal values, which channels read them and whether they
 have a derivative. For any tune, probe and target:
 
 ```bash
-diff-xsec-scan --tune G18_10a_02_11a --probe 14 --target 1000060120 --list-parameters
+genie-diff-scan --tune G18_10a_02_11a --probe 14 --target 1000060120 --list-parameters
 ```
 
 The ones most often fitted:
@@ -223,7 +223,7 @@ Asking for their derivative raises an error.
 | | |
 | --- | --- |
 | [INSTALL.md](docs/INSTALL.md), [LXPLUS.md](docs/LXPLUS.md) | installation, clusters |
-| [SCAN.md](docs/SCAN.md) | `diff-xsec-scan` and migrating from [genie-xsec-scan](https://github.com/Pabce/genie-xsec-scan) |
+| [SCAN.md](docs/SCAN.md) | `genie-diff-scan` and migrating from [genie-xsec-scan](https://github.com/Pabce/genie-xsec-scan) |
 | [PYTHON_API.md](docs/PYTHON_API.md) | tunes, observables, fits, memory |
 | [PARAMETERS.md](docs/PARAMETERS.md) | every parameter of every supported tune |
 | [examples/](examples/README.md) | the quick-start fit, the full C12 fit, a hydrogen resonance-region fit and single-model examples |
@@ -235,11 +235,11 @@ Asking for their derivative raises an error.
 ## Repository layout
 
 ```text
-src/diff_xsec/
+src/genie_diff_scanner/
   tunes/          whole tunes: XML resolution, one module per generator family
   observables/    lepton.py (electron points), neutrino.py (flux-averaged bins)
   fit.py          Levenberg-Marquardt with bounds, chi2/nu_eff diagnostics
-  scan.py         diff-xsec-scan
+  scan.py         genie-diff-scan
   core/, models/  the individual cross-section models
   numerics/       quadrature, moving boundaries, interpolation
   assets/         readers for GENIE data files, small packaged inputs
@@ -267,7 +267,7 @@ and fail without it.
 
 ## License, data and citations
 
-diff-xsec is distributed under the GNU General Public License v3
+genie-diff-scanner is distributed under the GNU General Public License v3
 ([LICENSE](LICENSE)). The models it implements, and the configuration and data
 files in the data bundle, are GENIE's, under GENIE's terms
 ([genie-mc.github.io/copyright.html](https://genie-mc.github.io/copyright.html)),

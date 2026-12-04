@@ -6,13 +6,13 @@ from direct_native_campaign import sha
 from validate_coherent_bs_fm import campaign,inputs
 from validate_coherent_rs import reuse_native
 from validate_mec_empirical_reweight import Slot
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 ROOT=Path(__file__).resolve().parents[1]
 
 def main():
  ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--pilot',required=True,type=Path);ap.add_argument('--out',required=True,type=Path);ap.add_argument('--reuse',type=Path);args=ap.parse_args();pilot=args.pilot.resolve();out=args.out.resolve();out.mkdir(parents=True,exist_ok=True);start=time.monotonic()
  assert json.loads((pilot/'summary.json').read_text())['passed']
- paths=[Path(__file__),ROOT/'scripts/validate_coherent_bs_fm.py',ROOT/'src/diff_xsec/models/coherent_bs_fm.py',ROOT/'src/diff_xsec/models/coherent_rs.py',ROOT/'src/diff_xsec/models/coherent_bs.py',ROOT/'reference/coherent_bs_fm.cxx',pilot/'summary.json',pilot/'pion-inputs.json',pilot/'response-0.json',pilot/'response-1.json']
+ paths=[Path(__file__),ROOT/'scripts/validate_coherent_bs_fm.py',ROOT/'src/genie_diff_scanner/models/coherent_bs_fm.py',ROOT/'src/genie_diff_scanner/models/coherent_rs.py',ROOT/'src/genie_diff_scanner/models/coherent_bs.py',ROOT/'reference/coherent_bs_fm.cxx',pilot/'summary.json',pilot/'pion-inputs.json',pilot/'response-0.json',pilot/'response-1.json']
  sources={str(p.relative_to(ROOT)):sha(p) for p in paths};identity=dict(sources=sources,steps={'COH-Ma':[2e-4,5e-5],'COH-Ro':[1.25e-5,3.125e-6],'CabibboAngle':[2e-4,5e-5]},fd_gate=3e-6,value_gate=3e-11,scope='Both finite-target-mass BS pion-response choices; 384 explicit point states each, all three active XML coordinates')
  ip=out/'processing-identity.json'
  if ip.exists():assert json.loads(ip.read_text())==identity
@@ -23,7 +23,7 @@ def main():
   jax.config.update('jax_enable_x64',True)
   import jax.numpy as jnp
   import numpy as np
-  from diff_xsec.models import coherent_bs_fm as m
+  from genie_diff_scanner.models import coherent_bs_fm as m
   native=campaign(out);reuse_native(native,pilot);reuse_native(native,args.reuse)
  checks=[]
  for rs in (False,True):

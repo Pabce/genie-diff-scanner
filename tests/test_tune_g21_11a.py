@@ -22,11 +22,11 @@ import pytest
 
 jax.config.update("jax_enable_x64", True)
 
-from diff_xsec.models import mec_general, nuclear_general  # noqa: E402
-from diff_xsec.numerics.moving_boundary import gauss_legendre  # noqa: E402
-from diff_xsec.tunes import Unsupported, build_channel, build_tune, resolve_tune  # noqa: E402
-from diff_xsec.tunes.channels import mec_susav2, qe_susav2  # noqa: E402
-from diff_xsec.tunes.resolve import DEFAULT_CONFIG_ROOT  # noqa: E402
+from genie_diff_scanner.models import mec_general, nuclear_general  # noqa: E402
+from genie_diff_scanner.numerics.moving_boundary import gauss_legendre  # noqa: E402
+from genie_diff_scanner.tunes import Unsupported, build_channel, build_tune, resolve_tune  # noqa: E402
+from genie_diff_scanner.tunes.channels import mec_susav2, qe_susav2  # noqa: E402
+from genie_diff_scanner.tunes.resolve import DEFAULT_CONFIG_ROOT  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 KNOTS = ROOT / "validation/g21_11a/native_knots.json"

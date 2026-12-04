@@ -6,10 +6,10 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.models import res_em,res_basis,dis_em,dis_join
-from diff_xsec.observables import angular_c12 as angular,prepared_c12 as old,c12,inelastic_c12 as f
-from diff_xsec.observables.sparse_c12 import dis_node as reference_dis
-from diff_xsec.inference.fit_spec import FitSpec
+from genie_diff_scanner.models import res_em,res_basis,dis_em,dis_join
+from genie_diff_scanner.observables import angular_c12 as angular,prepared_c12 as old,c12,inelastic_c12 as f
+from genie_diff_scanner.observables.sparse_c12 import dis_node as reference_dis
+from genie_diff_scanner.inference.fit_spec import FitSpec
 from test_res_dis import grid
 
 

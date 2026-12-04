@@ -6,9 +6,9 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.observables import c12,cut_density_c12 as cut
-from diff_xsec.inference.fit_spec import FitSpec
-from diff_xsec.inference.preparation import FAST_XML
+from genie_diff_scanner.observables import c12,cut_density_c12 as cut
+from genie_diff_scanner.inference.fit_spec import FitSpec
+from genie_diff_scanner.inference.preparation import FAST_XML
 from benchmark_xml_fit import digest,save
 from validation_progress import progress
 
@@ -19,9 +19,9 @@ def load(preparation):
  # This consumer/planner is not imported by native density preparation. Its
  # later route wiring does not invalidate the already computed quadrature.
  for path,sha in identity['source'].items():
-  if path=='src/diff_xsec/inference/preparation.py':continue
+  if path=='src/genie_diff_scanner/inference/preparation.py':continue
   if digest(root/path)==sha:continue
-  if path=='src/diff_xsec/numerics/cut_measure.py':
+  if path=='src/genie_diff_scanner/numerics/cut_measure.py':
    old=preparation/'source-before-consumer-change/cut_measure.py'
    if digest(old)!=sha:raise ValueError('Unverified preparation source archive')
    def tree(text):return [ast.dump(n,include_attributes=False) for n in ast.parse(text).body if not isinstance(n,ast.FunctionDef) or n.name!='joined']
@@ -53,7 +53,7 @@ def functions(data,spec):
   p=bound.unpack(z);inelastic=cut.values(plan,p)
   tensors,status=jax.vmap(lambda point:c12._tensors(model,p,*point))(points)
   good=(status[:,0]<=2)&(status[:,1]==0)
-  from diff_xsec.observables import inelastic_c12 as fold
+  from genie_diff_scanner.observables import inelastic_c12 as fold
   good &= jax.vmap(lambda point:fold.valid(p.inelastic,*point)&~fold.nonsmooth(p.inelastic,*point,'scanner_cached',include_pdf_floor=False))(points)
   return jnp.where((bound.valid(z)&good)[:,None],jnp.concatenate([tensors,inelastic],axis=1),jnp.nan)
  def loss(plan,model,z):return jnp.mean(((components(plan,model,z).sum(axis=1)/(2*jnp.pi)-data['xsec_nb_sr_GeV'])/data['error_random_nb_sr_GeV'])**2)

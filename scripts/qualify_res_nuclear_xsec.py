@@ -10,8 +10,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import res_nuclear as n,res_nuclear_xsec as full,res_weak as rs,res_bskln as bs
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.models import res_nuclear as n,res_nuclear_xsec as full,res_weak as rs,res_bskln as bs
+from genie_diff_scanner.inventory.native import atomic_json
 from direct_native_campaign import DirectCampaign,sha,digest
 from validate_res_nuclear import source_closure as factor_closure,GENIE
 from validate_res_nuclear_xsec import ROOT,sources

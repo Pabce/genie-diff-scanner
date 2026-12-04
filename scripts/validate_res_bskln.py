@@ -6,8 +6,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.inventory.native import atomic_json
-from diff_xsec.models import res_weak as rs,res_bskln as bs
+from genie_diff_scanner.inventory.native import atomic_json
+from genie_diff_scanner.models import res_weak as rs,res_bskln as bs
 from direct_native_campaign import DirectCampaign,sha
 ROOT=Path(__file__).resolve().parents[1];GENIE=Path(os.environ.get('GENIE','/Users/pbarham/opt/genie-dev'))
 PROFILES={'BRS':bs.Profile(),'KLN-completed':bs.Profile('KLN'),'BRS-I':bs.Profile('BRS','SaritaSchwinger','SaritaSchwinger'),'BRS-II':bs.Profile('BRS','SaritaSchwinger','SaritaSchwinger'),'BRS-Dipole':bs.Profile('BRS','Dipole','Dipole')}
@@ -95,7 +95,7 @@ def qualify(native,out,name,profile,parameters,c,counts):
     atomic_json(out/'qualification-fixtures.json',dict(rows=rows,native=reference.tolist(),standalone=actual.tolist(),parameters=parameters,constants=c._asdict(),counts=counts,extra=extra_checks))
     summary=dict(state='passed',profile=name,point_count=len(points),total_count=len(totals),flavor_threshold_count=len(extra),xml_parameter_keys=keys,xml_checks=checks,
         value_refinement_max_relative=value_refine,gradient_refinement_max_scaled=gradient_refine,max_point_relative_error=float(np.max(abs(actual[:len(points)]-reference[:len(points)])/scale[:len(points)])),max_total_relative_error=float(np.max(abs(actual[len(points):]-reference[len(points):])/scale[len(points):])),
-        source_identity={str(p.relative_to(ROOT)):sha(p) for p in (ROOT/'src/diff_xsec/models/res_bskln.py',ROOT/'src/diff_xsec/models/res_weak.py',ROOT/'src/diff_xsec/models/res_weak_helicity.py',Path(__file__))},native_identity_hash=native.identity_hash,
+        source_identity={str(p.relative_to(ROOT)):sha(p) for p in (ROOT/'src/genie_diff_scanner/models/res_bskln.py',ROOT/'src/genie_diff_scanner/models/res_weak.py',ROOT/'src/genie_diff_scanner/models/res_weak_helicity.py',Path(__file__))},native_identity_hash=native.identity_hash,
         timing=dict(seconds=time.monotonic()-started,fresh_native_calls=native.calls,reused_native_calls=native.cached),full_P14_complete=False,
         caveats=['Fixed native Simpson count cells; reprepare counts outside cell, no two-sided derivative at count transition','No ordinary derivatives at moving Simpson-node pion branch crossings','No nuclear folding or SPP routing; KLN-completed is an explicit diagnostic registry completion'])
     atomic_json(out/'summary.json',summary);print(f'BSKLN {name} density/integral/XML qualification complete',flush=True)
@@ -118,7 +118,7 @@ def main():
         atomic_json(out/'progress.json',dict(state='running',completed=checks));print('BSKLN point pilot complete '+name,flush=True)
         if args.qualify:
             profile_out=out/name;profile_out.mkdir(exist_ok=True);qualify(native,profile_out,name,profile,p,c,counts)
-    atomic_json(out/'summary.json',dict(state='pilot_passed',checks=checks,seconds=time.monotonic()-started,source_identity={str(p.relative_to(ROOT)):sha(p) for p in (ROOT/'src/diff_xsec/models/res_bskln.py',Path(__file__))},native_identity_hash=native.identity_hash,gradients_qualified=False,integrals_qualified=False))
+    atomic_json(out/'summary.json',dict(state='pilot_passed',checks=checks,seconds=time.monotonic()-started,source_identity={str(p.relative_to(ROOT)):sha(p) for p in (ROOT/'src/genie_diff_scanner/models/res_bskln.py',Path(__file__))},native_identity_hash=native.identity_hash,gradients_qualified=False,integrals_qualified=False))
 
 if __name__=='__main__':
     with (ROOT/'out/full-port-heavy.lock').open('a+') as lock:

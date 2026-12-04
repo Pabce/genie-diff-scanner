@@ -2,8 +2,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.core.contracts import Status
-from diff_xsec.models import nuclear_nieves_provider as model,nuclear_nieves_coulomb as coulomb,nuclear_nieves_medium as medium,nuclear_nieves as plain
+from genie_diff_scanner.core.contracts import Status
+from genie_diff_scanner.models import nuclear_nieves_provider as model,nuclear_nieves_coulomb as coulomb,nuclear_nieves_medium as medium,nuclear_nieves as plain
 from test_nuclear_nieves_coulomb import fixture
 
 

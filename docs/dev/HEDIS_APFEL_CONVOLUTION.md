@@ -28,15 +28,15 @@ and tolerance1e-9. This explicitly differs from its original unsplit controller.
 The continuous first-row kernel accepts a step and interval count, not arbitrary
 knots that it would silently replace by a geometric grid.
 
-The literal profile uses the pure [DGAUSS controller](../../src/diff_xsec/numerics/apfel_dgauss.py)
-and [native-policy convolution](../../src/diff_xsec/models/apfel_zm_native_convolution.py).
+The literal profile uses the pure [DGAUSS controller](../../src/genie_diff_scanner/numerics/apfel_dgauss.py)
+and [native-policy convolution](../../src/genie_diff_scanner/models/apfel_zm_native_convolution.py).
 A separate120-coefficient unrounded pilot matches native to5.122e-13. The
 controller preserves its local 8/16 comparison and restart on the remaining
 interval. Completion of this controller is not a rigorous accuracy bound.
 Nonfinite rules, its minimum-interval failure and the explicit work cap return
 invalid NaN with a reason; they cannot be interpreted as physical zero.
 
-[SC packing](../../src/diff_xsec/models/apfel_zm_storage.py) performs the binary32
+[SC packing](../../src/genie_diff_scanner/models/apfel_zm_storage.py) performs the binary32
 assignment before widening for subsequent arithmetic. Its layout is
 `[displacement,nf=3..6,gluon/PS/NS+/NS-,LO/NLO,F2/FL/F3]`. Both non-singlet
 channels and all four flavor-count slots are independently checked. The

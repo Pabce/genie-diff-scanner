@@ -154,6 +154,6 @@ the shape of the model, which these parameters cannot change:
 
 Earlier, single-model examples: free-nucleon CCQE and elastic scattering, IBD,
 and C12 QE, MEC and RES/DIS through the module-level interfaces that predate
-`diff_xsec.tunes`. Some need external tensor or PDF files passed on the command
+`genie_diff_scanner.tunes`. Some need external tensor or PDF files passed on the command
 line. They show how the individual models are called; for physics work, use
 the tune interface.

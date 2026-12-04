@@ -7,9 +7,9 @@ import jax.numpy as jnp
 import numpy as np
 import pytest
 
-from diff_xsec.core.compiled import compile_model
-from diff_xsec.core.contracts import Current, Interaction, Status, Target
-from diff_xsec.models import free_weak
+from genie_diff_scanner.core.compiled import compile_model
+from genie_diff_scanner.core.contracts import Current, Interaction, Status, Target
+from genie_diff_scanner.models import free_weak
 
 
 def test_common_nieves_free_owning_rate_and_lab_bin():
@@ -59,8 +59,8 @@ def test_common_nieves_free_owning_rate_and_lab_bin():
 
 def test_common_nieves_owning_binds_native_br_and_independent_pauli_source():
     from hashlib import sha256
-    from diff_xsec.core.nuclear_input import resolve_nuclear
-    from diff_xsec.models import nuclear_general as nuclear
+    from genie_diff_scanner.core.nuclear_input import resolve_nuclear
+    from genie_diff_scanner.models import nuclear_general as nuclear
 
     root=Path(__file__).resolve().parents[1]
     fixture=root/'audit/heading-closure-6-7-8-2026-11-15/heading07-smith-moniz-nieves/nieves-owning-native-v2/native.jsonl'
@@ -135,9 +135,9 @@ def test_checked_held_nieves_qvalue_jvp_and_vjp_match_native_steps():
     from hashlib import sha256
     from itertools import islice
 
-    from diff_xsec.core.compiled import Numerics
-    from diff_xsec.core.nuclear_input import resolve_nuclear
-    from diff_xsec.models import nuclear_general, nuclear_qel_com
+    from genie_diff_scanner.core.compiled import Numerics
+    from genie_diff_scanner.core.nuclear_input import resolve_nuclear
+    from genie_diff_scanner.models import nuclear_general, nuclear_qel_com
 
     root = Path(__file__).resolve().parents[1]
     audit = root/'audit/heading-closure-6-7-8-2026-11-15/heading07-smith-moniz-nieves'
@@ -219,8 +219,8 @@ def test_checked_held_nieves_qvalue_jvp_and_vjp_match_native_steps():
 
 
 def test_grouped_bba03_nieves_total_splits_live_effective_transfer_cut():
-    from diff_xsec.models import nuclear_nieves_provider, nuclear_nieves_total, nuclear_qel_com
-    from diff_xsec.numerics.moving_boundary import gauss_legendre
+    from genie_diff_scanner.models import nuclear_nieves_provider, nuclear_nieves_total, nuclear_qel_com
+    from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
     from test_elastic_form_factors import params
 
     elastic = dict(params('elastic','BBA03'),**{'BBA03-Q2Max':.37})
@@ -288,9 +288,9 @@ def test_grouped_bba03_nieves_total_splits_live_effective_transfer_cut():
 @pytest.mark.parametrize('operator',('value','jacobian','jvp','vjp'))
 def test_checked_joint_vertex_coulomb_radius_follows_linked_native_stencils(operator):
     from hashlib import sha256
-    from diff_xsec.core.compiled import Numerics
-    from diff_xsec.core.nuclear_input import resolve_nuclear
-    from diff_xsec.models import nuclear_general, nuclear_map
+    from genie_diff_scanner.core.compiled import Numerics
+    from genie_diff_scanner.core.nuclear_input import resolve_nuclear
+    from genie_diff_scanner.models import nuclear_general, nuclear_map
 
     root = Path(__file__).resolve().parents[1]
     audit = root/'audit/heading-closure-6-7-8-2026-11-15'
@@ -370,8 +370,8 @@ def test_checked_joint_vertex_coulomb_radius_follows_linked_native_stencils(oper
 def finite_sf1d_owner_fixture(branch):
     from hashlib import sha256
 
-    from diff_xsec.core.nuclear_input import resolve_nuclear
-    from diff_xsec.models import nuclear_general, nuclear_map
+    from genie_diff_scanner.core.nuclear_input import resolve_nuclear
+    from genie_diff_scanner.models import nuclear_general, nuclear_map
 
     root = Path(__file__).resolve().parents[1]
     audit = root/'audit/heading-closure-6-7-8-2026-11-15'
@@ -454,7 +454,7 @@ def finite_sf1d_owner_fixture(branch):
 @pytest.mark.parametrize('operator',('value','jacobian','jvp','vjp'))
 @pytest.mark.parametrize('branch',('above','ordinary'))
 def test_checked_finite_sf1d_uses_linked_history_stencils(operator,branch):
-    from diff_xsec.core.compiled import Numerics
+    from genie_diff_scanner.core.compiled import Numerics
 
     manifest,reaction,fields,native_value,expected,genie,_ = finite_sf1d_owner_fixture(branch)
     model=compile_model(manifest,interaction=reaction,observable='nieves_owning_total',
@@ -482,9 +482,9 @@ def test_checked_finite_sf1d_uses_linked_history_stencils(operator,branch):
 
 def test_compiled_joint_sf2d_keeps_p_reset_and_refuses_ordinary_bad_support():
     from hashlib import sha256
-    from diff_xsec.core.compiled import Numerics
-    from diff_xsec.core.nuclear_input import resolve_nuclear
-    from diff_xsec.models import nuclear_general, nuclear_map
+    from genie_diff_scanner.core.compiled import Numerics
+    from genie_diff_scanner.core.nuclear_input import resolve_nuclear
+    from genie_diff_scanner.models import nuclear_general, nuclear_map
 
     root = Path(__file__).resolve().parents[1]
     base = root.parent
@@ -560,7 +560,7 @@ def test_compiled_joint_sf2d_keeps_p_reset_and_refuses_ordinary_bad_support():
 
 @pytest.mark.parametrize('profile',('sf2d-reset','sf1d-reset'))
 def test_finite_missing_target_spectral_reset_qualifies_positive_scale(profile):
-    from diff_xsec.core.compiled import Numerics
+    from genie_diff_scanner.core.compiled import Numerics
 
     root=Path(__file__).resolve().parents[1]
     audit=root/'audit/heading-closure-6-7-8-2026-11-15/heading07-smith-moniz-nieves'

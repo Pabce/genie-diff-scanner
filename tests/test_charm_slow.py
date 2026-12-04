@@ -3,8 +3,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import charm_slow as model
-from diff_xsec.core import Current,Target
+from genie_diff_scanner.models import charm_slow as model
+from genie_diff_scanner.core import Current,Target
 from test_res_dis import grid
 
 P={'charm':{'Charm-Mass':1.3,'CKM-Vcd':.225,'CKM-Vcs':.973},'pdf':{}}

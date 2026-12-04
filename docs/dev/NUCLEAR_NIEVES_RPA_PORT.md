@@ -73,7 +73,7 @@ folds and native Integral remain independent obligations.
 
 ### Stock G18 antineutrino dispatch
 
-The wheel includes `diff_xsec.assets/nieves_g18_signed_manifest.json` for
+The wheel includes `genie_diff_scanner.assets/nieves_g18_signed_manifest.json` for
 `compile_model` with `nieves_owning_total`, a 1 GeV muon antineutrino,
 C12, CCQE, and a struck proton. Enable JAX float64. The fixed LocalFGM source
 uses 0.025 GeV removal, a normalized shell measure and tabulated stock

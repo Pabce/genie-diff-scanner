@@ -3,8 +3,8 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.models.native_dispatch import norm_prediction,linear_prediction,linear_coefficients,linear_valid_process,HybridDispatch,hybrid_valid_process
-from diff_xsec.core import Target,Prediction,Status
+from genie_diff_scanner.models.native_dispatch import norm_prediction,linear_prediction,linear_coefficients,linear_valid_process,HybridDispatch,hybrid_valid_process
+from genie_diff_scanner.core import Target,Prediction,Status
 
 
 def p(v,status=Status.OK,gradient=Status.OK):

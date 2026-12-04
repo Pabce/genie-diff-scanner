@@ -20,8 +20,8 @@ The NC calculation is independent of the PCAC selector. Supply a
 import jax
 jax.config.update("jax_enable_x64", True)
 
-from diff_xsec.core.compiled import compile_model
-from diff_xsec.core.contracts import Current, Interaction, Target, load_model_manifest
+from genie_diff_scanner.core.compiled import compile_model
+from genie_diff_scanner.core.contracts import Current, Interaction, Target, load_model_manifest
 
 manifest = load_model_manifest("config/coherent-rs-pcac-on.json")
 interaction = Interaction(14, Current.CC, Target(1000060120, 12, 6), "COH")

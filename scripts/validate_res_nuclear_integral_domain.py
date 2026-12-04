@@ -6,8 +6,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import res_nuclear as n,res_nuclear_integrals as ni
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.models import res_nuclear as n,res_nuclear_integrals as ni
+from genie_diff_scanner.inventory.native import atomic_json
 from direct_native_campaign import DirectCampaign,sha,digest
 from qualify_res_nuclear_xsec import inputs,source_closure as density_closure
 from validate_res_nuclear_xsec import ROOT,sources,INPUTS
@@ -19,8 +19,8 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--output',type=Path,required=True)
     args=parser.parse_args();out=args.output.resolve();out.mkdir(parents=True,exist_ok=True)
     source={**sources(),str(Path(__file__).relative_to(ROOT)):sha(Path(__file__)),
-        'src/diff_xsec/models/res_nuclear_integrals.py':sha(ROOT/'src/diff_xsec/models/res_nuclear_integrals.py'),
-        'src/diff_xsec/models/res_mk_panels.py':sha(ROOT/'src/diff_xsec/models/res_mk_panels.py')}
+        'src/genie_diff_scanner/models/res_nuclear_integrals.py':sha(ROOT/'src/genie_diff_scanner/models/res_nuclear_integrals.py'),
+        'src/genie_diff_scanner/models/res_mk_panels.py':sha(ROOT/'src/genie_diff_scanner/models/res_mk_panels.py')}
     paths=density_closure()+[ROOT/'reference/res_nuclear_integrals.cxx',ROOT/'out/reference/res-nuclear-integrals-build-command.json',
         GENIE/'src/Physics/Resonance/XSection/ReinSehgalRESXSecWithCacheFast.cxx']
     paths+=list((GENIE/'data/evgen/rein_sehgal/res').glob('*scaling_factors.dat'))

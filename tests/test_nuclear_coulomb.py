@@ -4,10 +4,10 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.models import nuclear_coulomb as c
-from diff_xsec.models.nuclear_general import Target,density
-from diff_xsec.numerics.moving_boundary import gauss_legendre
-from diff_xsec.core.contracts import Status
+from genie_diff_scanner.models import nuclear_coulomb as c
+from genie_diff_scanner.models.nuclear_general import Target,density
+from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
+from genie_diff_scanner.core.contracts import Status
 
 
 def test_gaussian_charge_integral_including_center_and_clamped_exterior():
@@ -59,8 +59,8 @@ def test_invalid_input_and_zero_scale_do_not_claim_gradient_convergence():
 
 
 def test_literal_argon_native_voltage_and_failed_refinement(monkeypatch):
-    from diff_xsec.models import bounded_qag31
-    from diff_xsec.models.bardin_quadrature import NativeResult
+    from genie_diff_scanner.models import bounded_qag31
+    from genie_diff_scanner.models.bardin_quadrature import NativeResult
 
     p = c.Parameters(hbarc=.19732698040000002)
     target = Target(40,18)

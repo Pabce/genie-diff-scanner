@@ -6,9 +6,9 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import nuclear_nieves_coulomb as model,nuclear_coulomb as vc,nuclear_qel_com as com,nuclear_general as nuclear,free_weak as w
-from diff_xsec.core.contracts import Status
-from diff_xsec.numerics.moving_boundary import gauss_legendre
+from genie_diff_scanner.models import nuclear_nieves_coulomb as model,nuclear_coulomb as vc,nuclear_qel_com as com,nuclear_general as nuclear,free_weak as w
+from genie_diff_scanner.core.contracts import Status
+from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
 from validate_nuclear_histogram_quadrature import slot,save
 from validate_nuclear_smith_moniz import verify_xml_namespace
 ROOT=Path(__file__).resolve().parents[1];BASE=ROOT/'audit/full-port-execution-2026-10-31/nuclear-nieves';GENIE=Path('/Users/pbarham/opt/genie-dev')
@@ -22,7 +22,7 @@ def main():
  for name in ('src/Physics/Common/QvalueShifter.cxx','src/Physics/Common/QvalueShifter.h','src/Physics/QuasiElastic/XSection/NievesQELCCPXSec.h'):
   path=GENIE/name;external[str(path)]=sha(path)
  assert all(sha(p)==h for p,h in external.items());verify_xml_namespace(GENIE/'config',external)
- paths=[Path(__file__),build_path]+[ROOT/'src/diff_xsec/models'/f'{name}.py' for name in ('nuclear_nieves_coulomb','nuclear_coulomb','nuclear_nieves_rpa','nuclear_nieves','nuclear_nieves_tensor','nuclear_qel_com','nuclear_general','free_weak','free_weak_com','elastic_form_factors','mec_controls')]+[ROOT/'src/diff_xsec/numerics/moving_boundary.py',ROOT/'src/diff_xsec/core/contracts.py',ROOT/'scripts/validate_nuclear_smith_moniz.py']
+ paths=[Path(__file__),build_path]+[ROOT/'src/genie_diff_scanner/models'/f'{name}.py' for name in ('nuclear_nieves_coulomb','nuclear_coulomb','nuclear_nieves_rpa','nuclear_nieves','nuclear_nieves_tensor','nuclear_qel_com','nuclear_general','free_weak','free_weak_com','elastic_form_factors','mec_controls')]+[ROOT/'src/genie_diff_scanner/numerics/moving_boundary.py',ROOT/'src/genie_diff_scanner/core/contracts.py',ROOT/'scripts/validate_nuclear_smith_moniz.py']
  profiles=[dict(rpa=rpa,mode=mode,r0=1.4,scale=1.,default_shift=.03,c12_shift=.08) for rpa in (False,True) for mode in ('VertexGenerator','Nieves')]+[dict(rpa=True,mode='VertexGenerator',r0=1.4,scale=scale,default_shift=0.,c12_shift=0.) for scale in (0.,-1.)]
  rows=[(probe,a,z,e,.13,-.08,.2,.025,1.3,c,.9,mode) for probe in (12,-12,14,-14,16,-16) for a,z in ((12,6),(40,18),(208,82)) for e in (.8,8.) for c in (-.4,.6) for mode in ('UseNuclearModel','OnShell')]
  identity=dict(files={str(p):sha(p) for p in paths},external=external,build=build,profiles=profiles,rows=rows,rules=[128,256],gates=dict(density=3e-11,potential=2e-11,refinement=2e-10,public_bridge=3e-12),scope='Explicit native-default-potential fixed-state density and separately converged linked-integrand-potential composition; signed responses retained, all raw gradients unqualified; no averages/totals')

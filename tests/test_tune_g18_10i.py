@@ -16,9 +16,9 @@ import pytest
 
 jax.config.update("jax_enable_x64", True)
 
-from diff_xsec.tunes import build_channel, build_tune, resolve_tune  # noqa: E402
-from diff_xsec.tunes.channels.res import _resonances  # noqa: E402
-from diff_xsec.tunes.resolve import DEFAULT_CONFIG_ROOT  # noqa: E402
+from genie_diff_scanner.tunes import build_channel, build_tune, resolve_tune  # noqa: E402
+from genie_diff_scanner.tunes.channels.res import _resonances  # noqa: E402
+from genie_diff_scanner.tunes.resolve import DEFAULT_CONFIG_ROOT  # noqa: E402
 
 TUNE = "G18_10i_00_000"
 C12, PROTON, NEUTRON = 1000060120, 1000010010, 1000000010

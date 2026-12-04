@@ -6,13 +6,13 @@ import numpy as np
 from susav2_mec_domain_common import ROOT,BASE,read,sha,slot,load_case
 from susav2_mec_domain_source_bridge import verify
 from susav2_mec_domain_archives import node_bytes
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 
 def main():
     import jax
     jax.config.update('jax_enable_x64',True)
     import jax.numpy as jnp
-    from diff_xsec.models import mec_general as point
+    from genie_diff_scanner.models import mec_general as point
     fixture=BASE/'pure-v3/inputs.json';f=read(fixture);profile,asset=load_case(f)
     p={k:v for k,v in f['parameters'].items() if k!='NSV-Q3Max'};e=f['energy'];mf=f['constants']['final_mass']
     def density(q):

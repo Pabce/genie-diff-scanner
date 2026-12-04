@@ -1,6 +1,6 @@
 # Compiled named SuSAv2 QE
 
-`diff_xsec.core.susav2.compile_susav2_qe` exposes the existing general-target
+`genie_diff_scanner.core.susav2.compile_susav2_qe` exposes the existing general-target
 SuSAv2 QE point and finite guard-(q0,q3) rectangle kernels through the frozen
 `CompiledModel` value, full/selected Jacobian, JVP and VJP interface. Import it
 directly; the existing core exports and C12 implementation are unchanged.
@@ -22,9 +22,9 @@ before asset I/O. No native factory, environment-variable lookup, XML lookup,
 repository audit read or native fallback runs in the library.
 
 ```python
-from diff_xsec.core.contracts import Current, Interaction, Target
-from diff_xsec.core.susav2 import compile_susav2_qe, POINT_OBSERVABLE
-from diff_xsec.models.qel_susav2_general import MEASURE
+from genie_diff_scanner.core.contracts import Current, Interaction, Target
+from genie_diff_scanner.core.susav2 import compile_susav2_qe, POINT_OBSERVABLE
+from genie_diff_scanner.models.qel_susav2_general import MEASURE
 
 interaction = Interaction(11, Current.EM, Target(1000060120, 12, 6),
                           'QEL', 2212)

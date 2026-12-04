@@ -6,7 +6,7 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import nuclear_qel_com as q,nuclear_general as n,free_weak as w
+from genie_diff_scanner.models import nuclear_qel_com as q,nuclear_general as n,free_weak as w
 ROOT=Path(__file__).resolve().parents[1];GENIE=Path('/Users/pbarham/opt/genie-dev');sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def write(path,obj):
  tmp=path.with_suffix(path.suffix+'.tmp');tmp.write_text(json.dumps(obj,indent=2,allow_nan=False)+'\n');tmp.replace(path)
@@ -15,7 +15,7 @@ def main():
  if any(os.environ.get(k) for k in ('GXMLPATH','GENIE_REWEIGHT','GENIE_PDG_TABLE')):ap.error('Unset native overrides')
  out=args.output.resolve();binary=ROOT/'out/reference/nuclear_qel_com';build=json.loads((ROOT/'out/reference/nuclear-qel-com-build.json').read_text())
  if build['source_sha256']!=sha(ROOT/'reference/nuclear_qel_com.cxx') or build['binary_sha256']!=sha(binary):ap.error('Rebuild native oracle')
- sources=[ROOT/f'src/diff_xsec/models/{name}.py' for name in ('nuclear_qel_com','nuclear_general','free_weak','free_weak_com','elastic_form_factors')]+[ROOT/'reference/catalogue_json.h',Path(__file__)]+[GENIE/f'src/Physics/QuasiElastic/XSection/{name}.cxx' for name in ('QELUtils','NewQELXSec','LwlynSmithQELCCPXSec','LwlynSmithFF','LwlynSmithFFCC')]+[GENIE/'src/Physics/NuclearState/PauliBlocker.cxx',GENIE/'src/Framework/Interaction/KPhaseSpace.cxx',GENIE/'src/Framework/Utils/KineUtils.cxx',GENIE/'src/Framework/Interaction/InitialState.cxx']
+ sources=[ROOT/f'src/genie_diff_scanner/models/{name}.py' for name in ('nuclear_qel_com','nuclear_general','free_weak','free_weak_com','elastic_form_factors')]+[ROOT/'reference/catalogue_json.h',Path(__file__)]+[GENIE/f'src/Physics/QuasiElastic/XSection/{name}.cxx' for name in ('QELUtils','NewQELXSec','LwlynSmithQELCCPXSec','LwlynSmithFF','LwlynSmithFFCC')]+[GENIE/'src/Physics/NuclearState/PauliBlocker.cxx',GENIE/'src/Framework/Interaction/KPhaseSpace.cxx',GENIE/'src/Framework/Utils/KineUtils.cxx',GENIE/'src/Framework/Interaction/InitialState.cxx']
  identity=dict(build=build,sources={str(p):sha(p) for p in sources},genie_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=GENIE,text=True).strip(),xml={str(p):sha(p) for p in (GENIE/'config').rglob('*.xml')},pdg={str(p):sha(p) for p in [*list((GENIE/'data/evgen/catalogues/pdg').glob('*')),Path('/opt/homebrew/Cellar/root/6.40.00/etc/root/pdg_table.txt')] if p.is_file()},jax=jax.__version__,x64=True,scope='Fixed-state direct LS/Dipole/BBA07 COM integrand, not tune dispatch or nuclear average',edge_cases=args.edge_cases)
  if identity['genie_commit']!='b230cbdd6b35bedcd0725cd0962a9ff57d58d695':ap.error('Unexpected native source')
  if out.exists():

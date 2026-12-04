@@ -6,7 +6,7 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import nuclear_qel_angles as a,nuclear_qel_com as q,nuclear_general as n,free_weak as w
+from genie_diff_scanner.models import nuclear_qel_angles as a,nuclear_qel_com as q,nuclear_general as n,free_weak as w
 ROOT=Path(__file__).resolve().parents[1];sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def save(path,data):
  tmp=path.with_suffix('.tmp');tmp.write_text(json.dumps(data,indent=2,allow_nan=False)+'\n');tmp.replace(path)
@@ -17,7 +17,7 @@ def main():
  for group in ('sources','xml','pdg'):
   for p,h in identity[group].items():assert sha(p)==h,(group,p)
  assert sha(ROOT/'out/reference/nuclear_qel_com')==identity['build']['binary_sha256']
- out.mkdir(parents=True);files=[ROOT/'src/diff_xsec/models/nuclear_qel_angles.py',Path(__file__),source/'cases.json',source/'summary.json',source/'identity.json'];save(out/'identity.json',dict(source_native_identity=identity,current_sources={str(p):sha(p) for p in files},scope='42 XML coordinates only; angular rotation, native support and solid-angle Jacobian do not depend on these FF/rate controls'))
+ out.mkdir(parents=True);files=[ROOT/'src/genie_diff_scanner/models/nuclear_qel_angles.py',Path(__file__),source/'cases.json',source/'summary.json',source/'identity.json'];save(out/'identity.json',dict(source_native_identity=identity,current_sources={str(p):sha(p) for p in files},scope='42 XML coordinates only; angular rotation, native support and solid-angle Jacobian do not depend on these FF/rate controls'))
  cases=json.loads((source/'cases.json').read_text());header=json.loads((source/'xml-0-0.0001-1.jsonl').read_text().splitlines()[0]);base_header=json.loads((ROOT/'audit/full-port-execution-2026-10-31/nuclear-qel-com/points-v3/pauli-1.jsonl').read_text().splitlines()[0]);p={k:float(v['value']) for name in ('elastic_registry','axial_registry','registry') for k,v in base_header[name].items() if k in w.cc_parameter_keys()};keys=w.cc_parameter_keys();images={};records=[]
  with (ROOT/'out/full-port-heavy.lock').open('a+') as lock:
   print('Waiting for angular XML bridge lock',flush=True);fcntl.flock(lock,fcntl.LOCK_EX);contexts=[];slopes=[]

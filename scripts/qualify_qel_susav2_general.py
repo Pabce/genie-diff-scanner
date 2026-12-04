@@ -5,7 +5,7 @@ import argparse,json,threading,time
 from direct_native_campaign import sha
 from validate_qel_susav2_general import campaign,ROOT,BASE,ASSETS
 from validate_coherent_ar_dependencies import Slot
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 
 def main():
  ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--pilot',required=True,type=Path);ap.add_argument('--out',required=True,type=Path);args=ap.parse_args();out=args.out.resolve();out.mkdir(parents=True,exist_ok=True);pilot=args.pilot.resolve()
@@ -26,8 +26,8 @@ def main():
    jax.config.update('jax_enable_x64',True)
    import jax.numpy as jnp
    import numpy as np
-   from diff_xsec.models import qel_susav2_general as model
-   from diff_xsec.models.nuclear_general import Target,load_fermi_table
+   from genie_diff_scanner.models import qel_susav2_general as model
+   from genie_diff_scanner.models.nuclear_general import Target,load_fermi_table
   record=json.loads((pilot/'optional.json').read_text());raw=json.loads((pilot/'optional-native.json').read_text());h=raw[0]
   selected=[];seen=set()
   for case,meta in zip(record['cases'],raw[1:]):

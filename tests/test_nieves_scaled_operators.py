@@ -5,10 +5,10 @@ import jax.numpy as jnp
 import numpy as np
 import pytest
 
-from diff_xsec.core.compiled import Numerics
-from diff_xsec.core.contracts import Current, Interaction, Measure, Parameter, Target
-from diff_xsec.core.nieves_scaled_operators import with_yield_scaled_derivatives
-from diff_xsec.core.prediction_adapter import compile_prediction, scalar_prediction
+from genie_diff_scanner.core.compiled import Numerics
+from genie_diff_scanner.core.contracts import Current, Interaction, Measure, Parameter, Target
+from genie_diff_scanner.core.nieves_scaled_operators import with_yield_scaled_derivatives
+from genie_diff_scanner.core.prediction_adapter import compile_prediction, scalar_prediction
 
 
 @pytest.mark.parametrize('transpose_from_jacobian',[False,True])

@@ -6,8 +6,8 @@ import json
 import os
 from pathlib import Path
 from direct_native_campaign import DirectCampaign,sha
-from diff_xsec.inventory.native import atomic_json
-from diff_xsec.models.ibd import select_native_ibd_model
+from genie_diff_scanner.inventory.native import atomic_json
+from genie_diff_scanner.models.ibd import select_native_ibd_model
 
 ROOT=Path(__file__).resolve().parents[1]
 GENIE=Path(os.environ.get('GENIE','/Users/pbarham/opt/genie-dev'))
@@ -39,7 +39,7 @@ def main():
         identity_hash=native.identity_hash,full_tune_complete=False,
         unsupported_selected_physics='An invalid selected model/target remains unsupported, not an accepted physical zero.')
     atomic_json(out/'summary.json',summary)
-    atomic_json(out/'processing-identity.json',{str(f.relative_to(ROOT)):sha(f) for f in [Path(__file__),ROOT/'src/diff_xsec/models/ibd.py']})
+    atomic_json(out/'processing-identity.json',{str(f.relative_to(ROOT)):sha(f) for f in [Path(__file__),ROOT/'src/genie_diff_scanner/models/ibd.py']})
     print(json.dumps(summary,indent=2),flush=True)
 
 

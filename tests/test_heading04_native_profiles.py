@@ -6,11 +6,11 @@ import jax
 import numpy as np
 import pytest
 
-from diff_xsec.core import Current, Interaction, Status, Target, compile_model, compile_sum
-from diff_xsec.models import res_p33
-from diff_xsec.parameters.catalogue_query import SourceCatalogue
-from diff_xsec.parameters.resolved_manifest import resolve_coordinates
-from diff_xsec.reference.native_charts import NATIVE_CHARTS, encode_rows, read_rows
+from genie_diff_scanner.core import Current, Interaction, Status, Target, compile_model, compile_sum
+from genie_diff_scanner.models import res_p33
+from genie_diff_scanner.parameters.catalogue_query import SourceCatalogue
+from genie_diff_scanner.parameters.resolved_manifest import resolve_coordinates
+from genie_diff_scanner.reference.native_charts import NATIVE_CHARTS, encode_rows, read_rows
 
 
 ROOT = Path(__file__).resolve().parents[1]

@@ -5,8 +5,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import maid_rsbw as m,maid_xsec as point,res_weak,res_em
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.models import maid_rsbw as m,maid_xsec as point,res_weak,res_em
+from genie_diff_scanner.inventory.native import atomic_json
 from direct_native_campaign import DirectCampaign,sha,digest
 from res_mk_validation_lock import heavy
 ROOT=Path(__file__).resolve().parents[1];GENIE=Path('/Users/pbarham/opt/genie-dev')
@@ -55,7 +55,7 @@ def main():
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--output',type=Path,required=True);args=ap.parse_args();out=args.output.resolve();out.mkdir(parents=True,exist_ok=True)
     own=GENIE/'src/Physics/Resonance/XSection';paths=[own/f for f in ('MAIDRESPXSec.cxx','MAIDRESPXSec.h','MAIDHelicityAmplModelEMp.cxx','MAIDHelicityAmplModelEMp.h','MAIDHelicityAmplModelEMn.cxx','RSHelicityAmplModelEMp.cxx','RSHelicityAmplModelEMn.cxx')]+[GENIE/'src/Framework/ParticleData/BaryonResUtils.cxx',GENIE/'src/Framework/Utils/BWFunc.cxx',GENIE/'src/Framework/Interaction/KPhaseSpace.cxx',GENIE/'src/Framework/Utils/KineUtils.cxx',ROOT/'reference/maid_rsbw.cxx',ROOT/'out/reference/maid-rsbw-build-command.json']
     native=DirectCampaign(out,ROOT/'out/reference/maid_rsbw',paths,genie=GENIE,tune='G21_11m_00_000',native_profile='MAID_advertised_RSOriginal_BW_fresh_normalization_first_use')
-    sources=('src/diff_xsec/models/maid_rsbw.py','src/diff_xsec/models/maid_xsec.py','src/diff_xsec/models/maid_rs_xsec.py','src/diff_xsec/models/maid_helicity.py','src/diff_xsec/models/maid_rs_helicity.py','src/diff_xsec/models/res_em.py','src/diff_xsec/models/res_weak.py','scripts/validate_maid_rsbw_refined.py')
+    sources=('src/genie_diff_scanner/models/maid_rsbw.py','src/genie_diff_scanner/models/maid_xsec.py','src/genie_diff_scanner/models/maid_rs_xsec.py','src/genie_diff_scanner/models/maid_helicity.py','src/genie_diff_scanner/models/maid_rs_helicity.py','src/genie_diff_scanner/models/res_em.py','src/genie_diff_scanner/models/res_weak.py','scripts/validate_maid_rsbw_refined.py')
     source={p:sha(ROOT/p) for p in sources};gates=dict(value=2e-11,width_fd=2e-6);signature=digest(dict(native=native.identity_hash,source=source,gates=gates,profiles=PROFILES));cp=out/'progress.json';saved=json.loads(cp.read_text()) if cp.exists() else dict(signature=signature,profiles={});assert saved['signature']==signature
     fixture=json.loads((ROOT/'audit/full-port-execution-2026-10-31/maid/density-pilot-v2/Default-fixture.json').read_text());names=list(fixture['native'][0]['resonances'])
     rows=[[hit,11,name,4.,w,q] for hit in (2212,2112) for name in names for w,q in ((1.02,.1),(1.3,.1),(1.55,.7),(1.8,.3))]

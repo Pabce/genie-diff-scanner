@@ -2,7 +2,7 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import nuclear_nieves_stationary_rpa_geometry as g
+from genie_diff_scanner.models import nuclear_nieves_stationary_rpa_geometry as g
 
 
 def test_interface_satisfies_native_log_factors_and_occupancy_join():

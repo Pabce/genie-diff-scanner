@@ -73,7 +73,7 @@ def main(out):
     assert len(energies) == 59
     native = [[max(row['components'][i], 0.) for row in rows[1:]] for i in range(2)]
     source_hashes = dict(original['processing_sources'])
-    source_hashes['src/diff_xsec/core/checked_composition.py'] = sha(ROOT/'src/diff_xsec/core/checked_composition.py')
+    source_hashes['src/genie_diff_scanner/core/checked_composition.py'] = sha(ROOT/'src/genie_diff_scanner/core/checked_composition.py')
     fixture = dict(ibd_spec=original['ibd_spec'], nue_spec=original['nue_spec'], inner_order=original['inner_order'],
         energies=energies, native_values=native, source_sha256=source_hashes,
         saved_source_fixture=dict(path=str(SOURCE/'fixture.json'), sha256=sha(SOURCE/'fixture.json')),

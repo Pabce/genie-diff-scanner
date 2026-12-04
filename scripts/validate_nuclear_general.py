@@ -7,7 +7,7 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import nuclear_general as n
+from genie_diff_scanner.models import nuclear_general as n
 ROOT=Path(__file__).resolve().parents[1]
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def write(path,obj):
@@ -17,7 +17,7 @@ def main():
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--output',type=Path,required=True);ap.add_argument('--resume',action='store_true');ap.add_argument('--reuse-native-from',type=Path);args=ap.parse_args()
     if any(os.environ.get(k) for k in ('GXMLPATH','GENIE_REWEIGHT','GENIE_PDG_TABLE')):ap.error('Unset ambient native overrides')
     genie=Path(os.environ.get('GENIE','/Users/pbarham/opt/genie-dev'));binary=ROOT/'out/reference/nuclear_general'
-    sources=[ROOT/'src/diff_xsec/models/nuclear_general.py',ROOT/'reference/nuclear_general.cxx',Path(__file__),ROOT/'uv.lock']
+    sources=[ROOT/'src/genie_diff_scanner/models/nuclear_general.py',ROOT/'reference/nuclear_general.cxx',Path(__file__),ROOT/'uv.lock']
     native=list((genie/'config').rglob('*.xml'))+list((genie/'lib').glob('*.dylib'))
     native+=list((genie/'src/Physics/NuclearState').glob('*.*'))+[genie/'data/evgen/catalogues/pdg/genie_pdg_table.txt']
     identity={'genie_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=genie,text=True).strip(),'source_hashes':{str(p.relative_to(ROOT)):sha(p) for p in sources},'native_hashes':{str(p):sha(p) for p in native if p.is_file()},'binary_sha256':sha(binary),'build':json.loads((ROOT/'out/reference/nuclear-general-build-command.json').read_text()),'tune':'G21_11a_00_000','jax':jax.__version__,'x64':True,'units':{'momentum':'GeV','radius':'fm','density':'fm^-3','probabilities':'dimensionless bin masses'},'scope':'conditional histograms, not radius-integrated cross sections','fermi_table_override_profile':'G21 SuSA','gates':{'bin_mass_abs':1e-13,'scalar_relative':1e-12,'native_fd_abs':2e-8}}

@@ -5,8 +5,8 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.assets.grv98 import load,prepare
-from diff_xsec.models import dark_dis_integrals as model,dark_dis
+from genie_diff_scanner.assets.grv98 import load,prepare
+from genie_diff_scanner.models import dark_dis_integrals as model,dark_dis
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -61,7 +61,7 @@ def test_moving_pdf_panel_tangents_cancel_for_constant_integrand():
 
 @pytest.mark.parametrize('bad_status',[3,5,7])
 def test_finite_unqualified_or_failed_child_cannot_be_accepted(monkeypatch,bad_status):
-    from diff_xsec.core.contracts import Prediction
+    from genie_diff_scanner.core.contracts import Prediction
     grid,p=fixture()
     def child(*args,**kwargs):return Prediction(jnp.array([1.]),jnp.array([bad_status]),jnp.array([bad_status]),jnp.array([jnp.nan]))
     monkeypatch.setattr(model.dark_dis,'prediction',child)
@@ -70,7 +70,7 @@ def test_finite_unqualified_or_failed_child_cannot_be_accepted(monkeypatch,bad_s
 
 
 def test_physical_zero_child_is_preserved(monkeypatch):
-    from diff_xsec.core.contracts import Prediction,Status
+    from genie_diff_scanner.core.contracts import Prediction,Status
     grid,p=fixture()
     def child(*args,**kwargs):return Prediction(jnp.array([0.]),jnp.array([Status.PHYSICAL_ZERO]),jnp.array([Status.UNQUALIFIED]),jnp.array([jnp.nan]))
     monkeypatch.setattr(model.dark_dis,'prediction',child)

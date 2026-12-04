@@ -1,6 +1,6 @@
 import pytest
 
-from diff_xsec.parameters.source_contracts import (
+from genie_diff_scanner.parameters.source_contracts import (
     expand_key_rule, expand_resolved_key_rule, read_sites, resolve_parameter, validate_reviews,
 )
 

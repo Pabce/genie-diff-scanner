@@ -6,9 +6,9 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.observables import inelastic_c12 as f
-from diff_xsec.models import inelastic_bound as b,res_em,dis_join
-from diff_xsec.assets.grv98 import load
+from genie_diff_scanner.observables import inelastic_c12 as f
+from genie_diff_scanner.models import inelastic_bound as b,res_em,dis_join
+from genie_diff_scanner.assets.grv98 import load
 from validate_nuclear_inelastic import write,sha,ROOT
 
 

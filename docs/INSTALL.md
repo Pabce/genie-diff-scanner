@@ -1,10 +1,10 @@
-# Installing diff-xsec
+# Installing genie-diff-scanner
 
 On your own machine: Linux on x86_64 or arm64, or macOS. For lxplus, see
 [LXPLUS.md](LXPLUS.md).
 
 You need Python 3.12 or newer, git, about 1 GB of disk and at least 8 GB of
-memory. You also need the data bundle, `diff-xsec-data.tar.gz` (about
+memory. You also need the data bundle, `genie-diff-scanner-data.tar.gz` (about
 130 MB): GENIE's configuration and data files at the commit the library was
 validated against. It is attached to each
 [release](https://github.com/Pabce/genie-diff-scanner/releases) and built with
@@ -13,8 +13,8 @@ validated against. It is attached to each
 ## 1. Get the code
 
 ```bash
-git clone https://github.com/Pabce/genie-diff-scanner.git diff-xsec
-cd diff-xsec
+git clone https://github.com/Pabce/genie-diff-scanner.git
+cd genie-diff-scanner
 ```
 
 The repository is about 20 MB. The validation records (`audit/`, 22 GB) are
@@ -26,14 +26,14 @@ a separate repository that the library and the tune tests do not need; see
 At the top of the checkout:
 
 ```bash
-curl -LO https://github.com/Pabce/genie-diff-scanner/releases/download/v0.1.0/diff-xsec-data.tar.gz
-tar -xzf diff-xsec-data.tar.gz
+curl -LO https://github.com/Pabce/genie-diff-scanner/releases/download/v0.1.0/genie-diff-scanner-data.tar.gz
+tar -xzf genie-diff-scanner-data.tar.gz
 ```
 
 This creates `genie-ref/` (GENIE's `config/` and `data/evgen/` at the pinned
 commit, recorded in `genie-ref/GENIE_COMMIT`) and `out/tune-census/` (reduced
 GENIE splines for the tune tests). Both are ignored by git. The library finds
-`genie-ref/` by itself. To keep GENIE elsewhere, set `DIFF_XSEC_GENIE_ROOT` to
+`genie-ref/` by itself. To keep GENIE elsewhere, set `GENIE_DIFF_SCANNER_GENIE_ROOT` to
 a directory holding `config/` and `data/`. `$GENIE` is never used, because a
 different GENIE release changes the physics.
 
@@ -60,7 +60,7 @@ uv sync --python 3.12 --extra test --extra examples
 
 Install editable (both recipes above do). The tune channels read files
 relative to the checkout. The `examples` extra adds matplotlib for the
-example plots, and installing the package also installs the `diff-xsec-scan`
+example plots, and installing the package also installs the `genie-diff-scan`
 command ([SCAN.md](SCAN.md)).
 
 ## 4. Check the installation
@@ -98,7 +98,7 @@ JAX compiles each model on first use. To keep the compiled programs between
 runs, add this to `~/.bashrc`:
 
 ```bash
-export JAX_COMPILATION_CACHE_DIR="$HOME/.cache/diff-xsec-jax"
+export JAX_COMPILATION_CACHE_DIR="$HOME/.cache/genie-diff-scanner-jax"
 export JAX_PERSISTENT_CACHE_MIN_COMPILE_TIME_SECS=0
 ```
 

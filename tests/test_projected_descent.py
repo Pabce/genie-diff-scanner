@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
-from diff_xsec.inference.projected_descent import projected_step,projected_gradient,feasible_difference,scaled_bounds
-from diff_xsec.inference.fit_spec import FitSpec,Coordinate
+from genie_diff_scanner.inference.projected_descent import projected_step,projected_gradient,feasible_difference,scaled_bounds
+from genie_diff_scanner.inference.fit_spec import FitSpec,Coordinate
 
 
 def test_bound_does_not_stop_other_coordinates():

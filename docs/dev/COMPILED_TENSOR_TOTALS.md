@@ -27,7 +27,7 @@ also pass. No native density calculation was repeated for this interface work.
 
 `compile_susav2_qe_total`, `compile_susav2_mec_total`,
 `compile_qe_mec_subset` and `bind_subset_parameters` are defined in
-[`tensor_totals.py`](../../src/diff_xsec/core/tensor_totals.py). Inputs are explicit
+[`tensor_totals.py`](../../src/genie_diff_scanner/core/tensor_totals.py). Inputs are explicit
 typed interactions, measures, manifests and numerical settings; only the
 declared original tensor assets may be read by the isolated operators.
 

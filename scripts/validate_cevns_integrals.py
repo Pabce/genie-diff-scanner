@@ -10,9 +10,9 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import cevns as c,cevns_integrals as checked
-from diff_xsec.models.nuclear_general import Target
-from diff_xsec.core.contracts import Status
+from genie_diff_scanner.models import cevns as c,cevns_integrals as checked
+from genie_diff_scanner.models.nuclear_general import Target
+from genie_diff_scanner.core.contracts import Status
 ROOT=Path(__file__).resolve().parents[1]
 SHA=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
@@ -37,13 +37,13 @@ def main():
         if SHA(file)!=digest:raise RuntimeError('Native identity mismatch: '+file)
         native_files[file]=digest
     if SHA(ROOT/'out/reference/cevns')!=prior['binary']:raise RuntimeError('Native binary identity mismatch')
-    for path in ('src/diff_xsec/models/cevns.py','reference/cevns.cxx'):
+    for path in ('src/genie_diff_scanner/models/cevns.py','reference/cevns.cxx'):
         if SHA(ROOT/path)!=prior['sources'][path]:raise RuntimeError('Sealed source identity mismatch: '+path)
-    old=subprocess.check_output(['git','show','3e68744:src/diff_xsec/models/nuclear_general.py'],text=True)
-    if hashlib.sha256(old.encode()).hexdigest()!=prior['sources']['src/diff_xsec/models/nuclear_general.py']:raise RuntimeError('Historical nuclear source mismatch')
+    old=subprocess.check_output(['git','show','3e68744:src/genie_diff_scanner/models/nuclear_general.py'],text=True)
+    if hashlib.sha256(old.encode()).hexdigest()!=prior['sources']['src/genie_diff_scanner/models/nuclear_general.py']:raise RuntimeError('Historical nuclear source mismatch')
     names=('Target','density_parameters','density')
     extract=lambda s:{n.name:ast.dump(n,include_attributes=False) for n in ast.parse(s).body if isinstance(n,(ast.FunctionDef,ast.ClassDef)) and n.name in names}
-    if extract(old)!=extract((ROOT/'src/diff_xsec/models/nuclear_general.py').read_text()):raise RuntimeError('CEvNS nuclear dependency changed')
+    if extract(old)!=extract((ROOT/'src/genie_diff_scanner/models/nuclear_general.py').read_text()):raise RuntimeError('CEvNS nuclear dependency changed')
     receipts={};loaded={}
     for path in sorted(seed.glob('*.receipt.json')):
         receipt=json.loads(path.read_text());raw=path.with_name(path.name.replace('.receipt.json','.json'))
@@ -56,8 +56,8 @@ def main():
             loaded[file]=digest
     for file,digest in loaded.items():
         if SHA(file)!=digest:raise RuntimeError('Loaded native image mismatch: '+file)
-    paths=('src/diff_xsec/models/cevns_integrals.py','src/diff_xsec/models/cevns.py','src/diff_xsec/models/nuclear_general.py','src/diff_xsec/core/contracts.py','src/diff_xsec/numerics/moving_boundary.py','scripts/validate_cevns_integrals.py','tests/test_cevns_integrals.py','uv.lock')
-    identity={'source_hashes':{p:SHA(ROOT/p) for p in paths},'native_identity_sha256':SHA(seed/'identity.json'),'native_receipts':receipts,'loaded_images':loaded,'native_files_verified':len(native_files),'native_binary':prior['binary'],'nuclear_bridge':{'historical_commit':'3e68744','historical_sha256':prior['sources']['src/diff_xsec/models/nuclear_general.py'],'ast_equal':list(names)},'jax':jax.__version__,'x64':True,'rules':{'moment':[512,1024],'transfer':[64,128]},'acceptance':{'value_rtol':1e-7,'moment_rtol':1e-8,'gradient_rtol':1e-6,'atol':0.},'native_comparison_gates':{'points':2e-8,'totals':2e-8,'upper_derivative_scaled':2e-6}}
+    paths=('src/genie_diff_scanner/models/cevns_integrals.py','src/genie_diff_scanner/models/cevns.py','src/genie_diff_scanner/models/nuclear_general.py','src/genie_diff_scanner/core/contracts.py','src/genie_diff_scanner/numerics/moving_boundary.py','scripts/validate_cevns_integrals.py','tests/test_cevns_integrals.py','uv.lock')
+    identity={'source_hashes':{p:SHA(ROOT/p) for p in paths},'native_identity_sha256':SHA(seed/'identity.json'),'native_receipts':receipts,'loaded_images':loaded,'native_files_verified':len(native_files),'native_binary':prior['binary'],'nuclear_bridge':{'historical_commit':'3e68744','historical_sha256':prior['sources']['src/genie_diff_scanner/models/nuclear_general.py'],'ast_equal':list(names)},'jax':jax.__version__,'x64':True,'rules':{'moment':[512,1024],'transfer':[64,128]},'acceptance':{'value_rtol':1e-7,'moment_rtol':1e-8,'gradient_rtol':1e-6,'atol':0.},'native_comparison_gates':{'points':2e-8,'totals':2e-8,'upper_derivative_scaled':2e-6}}
     if out.exists():
         if not args.resume or json.loads((out/'identity.json').read_text())!=identity:raise RuntimeError('Fresh output or matching --resume required')
     else:out.mkdir(parents=True);write(out/'identity.json',identity)

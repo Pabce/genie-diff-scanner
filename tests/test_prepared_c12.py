@@ -4,11 +4,11 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.models import res_em,res_basis,dis_join,dis_em
-from diff_xsec.models.inelastic_common import Common
-from diff_xsec.numerics import spline_quadrature as sq
-from diff_xsec.numerics.moving_boundary import gauss_legendre
-from diff_xsec.observables import prepared_c12 as fast,c12
+from genie_diff_scanner.models import res_em,res_basis,dis_join,dis_em
+from genie_diff_scanner.models.inelastic_common import Common
+from genie_diff_scanner.numerics import spline_quadrature as sq
+from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
+from genie_diff_scanner.observables import prepared_c12 as fast,c12
 
 
 @pytest.mark.parametrize('neutron',[False,True])
@@ -65,7 +65,7 @@ def test_prepared_domain_and_full_parameter_api_are_separate():
 
 
 def test_support_certificate_bounds_dense_native_states():
-    from diff_xsec.models import nuclear_c12,inelastic_bound as b
+    from genie_diff_scanner.models import nuclear_c12,inelastic_bound as b
     p=c12.Parameters().inelastic;e=1.501;ep=e-.886;co=np.cos(np.deg2rad(37.5))
     ceiling=fast.support_ceiling(p,e,ep,co)
     pn=jnp.linspace(0,.269,1001);q0,q3,q2=b.lab_kinematics(p.common,e,ep,co)[2:5]

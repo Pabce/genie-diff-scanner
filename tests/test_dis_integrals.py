@@ -3,8 +3,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import dis_integrals as di,dis_structure as ds
-from diff_xsec.core import Current
+from genie_diff_scanner.models import dis_integrals as di,dis_structure as ds
+from genie_diff_scanner.core import Current
 from test_dis_general import P,CP
 from test_res_dis import grid
 

@@ -7,7 +7,7 @@ requeue/handoff overhead across at most three already bounded phases.
 """
 from pathlib import Path
 import argparse,hashlib,json,runpy,sys,time
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 import validate_coherent_ar_dependencies as scheduling
 ROOT=Path(__file__).resolve().parents[1]
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()

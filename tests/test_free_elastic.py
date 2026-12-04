@@ -2,8 +2,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models.elastic_form_factors import elastic_form_factors
-from diff_xsec.models.free_elastic import rosenbluth_dq2,rosenbluth_elastic_measure,rosenbluth_bin,q2_from_cosine
+from genie_diff_scanner.models.elastic_form_factors import elastic_form_factors
+from genie_diff_scanner.models.free_elastic import rosenbluth_dq2,rosenbluth_elastic_measure,rosenbluth_bin,q2_from_cosine
 
 P={'QEL-Mv':.84,'AnomMagnMoment-P':2.793,'AnomMagnMoment-N':-1.913042}
 M=.938272081
@@ -43,7 +43,7 @@ def test_moving_energy_bin_edge_derivative_matches_density():
 
 
 def test_native_q2_support_is_not_the_massless_endpoint():
-    from diff_xsec.models.free_elastic import native_em_q2_limits
+    from genie_diff_scanner.models.free_elastic import native_em_q2_limits
     low,high=native_em_q2_limits(1.,M)
     massless=4/(1+2/M)
     assert float(low)==.02 and float(high)<massless

@@ -6,10 +6,10 @@ import jax
 import numpy as np
 import pytest
 
-from diff_xsec.core import Current, Interaction, Numerics, Status, Target, compile_model
-from diff_xsec.core.bosted_nuclear import flatten_nuclear_parameters
-from diff_xsec.models import bosted_christy
-from diff_xsec.models.bosted_christy_nuclear import SmearingTables
+from genie_diff_scanner.core import Current, Interaction, Numerics, Status, Target, compile_model
+from genie_diff_scanner.core.bosted_nuclear import flatten_nuclear_parameters
+from genie_diff_scanner.models import bosted_christy
+from genie_diff_scanner.models.bosted_christy_nuclear import SmearingTables
 
 
 ROOT = Path(__file__).resolve().parents[1]

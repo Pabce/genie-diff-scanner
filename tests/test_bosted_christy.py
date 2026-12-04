@@ -5,7 +5,7 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import bosted_christy as bc
+from genie_diff_scanner.models import bosted_christy as bc
 
 
 def fixture():

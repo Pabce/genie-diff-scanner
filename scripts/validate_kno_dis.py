@@ -9,10 +9,10 @@ from jax.flatten_util import ravel_pytree
 import numpy as np
 from direct_native_campaign import DirectCampaign,sha
 from validate_dis_general import ROOT,GENIE,source_files,parameters as dis_parameters,options
-from diff_xsec.assets.grv98 import load,prepare
-from diff_xsec.core import Target,Current
-from diff_xsec.inventory.native import atomic_json
-from diff_xsec.models import agky_kno,dis_general,dis_native_total,kno_dis
+from genie_diff_scanner.assets.grv98 import load,prepare
+from genie_diff_scanner.core import Target,Current
+from genie_diff_scanner.inventory.native import atomic_json
+from genie_diff_scanner.models import agky_kno,dis_general,dis_native_total,kno_dis
 
 
 def sources():
@@ -89,8 +89,8 @@ def main(lock):
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--output',type=Path,required=True);ap.add_argument('--xml',action='store_true');args=ap.parse_args();out=args.output.resolve()
     native=DirectCampaign(out,ROOT/'out/reference/kno_dis',sources(),genie=GENIE,
         native_profile='ordinary_KNO_factory_uncached; direct_and_fresh_total_flags; no_total')
-    paths=[Path(__file__),ROOT/'src/diff_xsec/models/kno_dis.py',ROOT/'src/diff_xsec/models/agky_kno.py',
-        ROOT/'src/diff_xsec/models/dis_native_total.py',ROOT/'src/diff_xsec/models/dis_general.py']
+    paths=[Path(__file__),ROOT/'src/genie_diff_scanner/models/kno_dis.py',ROOT/'src/genie_diff_scanner/models/agky_kno.py',
+        ROOT/'src/genie_diff_scanner/models/dis_native_total.py',ROOT/'src/genie_diff_scanner/models/dis_general.py']
     processing={str(p.relative_to(ROOT)):sha(p) for p in paths}
     grid=prepare(load(GENIE/'data/evgen/pdfs/GRV98lo_patched.LHgrid'));rows=fixtures(args.xml)
     override={'sf:PDF-Q2min':.91,'pdf:PDF-Q2min':.86} if args.xml else {}

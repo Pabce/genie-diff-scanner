@@ -5,11 +5,11 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 
-from diff_xsec.models import nuclear_general as nuclear
-from diff_xsec.models import nuclear_measure as measure
-from diff_xsec.models import nuclear_nieves_local_vertex_cdf as cdf
-from diff_xsec.models import nuclear_nieves_tensor as tensor
-from diff_xsec.models import nuclear_radial as radial
+from genie_diff_scanner.models import nuclear_general as nuclear
+from genie_diff_scanner.models import nuclear_measure as measure
+from genie_diff_scanner.models import nuclear_nieves_local_vertex_cdf as cdf
+from genie_diff_scanner.models import nuclear_nieves_tensor as tensor
+from genie_diff_scanner.models import nuclear_radial as radial
 
 
 HBARC=.19732698040000002
@@ -81,8 +81,8 @@ def test_equal_species_lindhard_threshold_keeps_native_inequality():
 
 def test_weighted_nieves_point_matches_radius_first_medium_at_the_same_state():
     from test_nuclear_nieves_coulomb import fixture
-    from diff_xsec.models import nuclear_nieves_provider as provider
-    from diff_xsec.models import nuclear_qel_com as com
+    from genie_diff_scanner.models import nuclear_nieves_provider as provider
+    from genie_diff_scanner.models import nuclear_qel_com as com
 
     source=stock()
     target=source.target

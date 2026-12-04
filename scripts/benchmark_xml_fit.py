@@ -17,11 +17,11 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.observables import c12
-from diff_xsec.inference.fit_spec import FitSpec
-from diff_xsec.inference.preparation import PreparedFit,strategy
+from genie_diff_scanner.observables import c12
+from genie_diff_scanner.inference.fit_spec import FitSpec
+from genie_diff_scanner.inference.preparation import PreparedFit,strategy
 from benchmark_sealock_fit import assemble_files,save as write_json
-from diff_xsec.inference.projected_descent import scaled_bounds,projected_step,projected_gradient,feasible_difference
+from genie_diff_scanner.inference.projected_descent import scaled_bounds,projected_step,projected_gradient,feasible_difference
 from validation_progress import progress
 from fit_quality import report as quality_report
 
@@ -43,7 +43,7 @@ def digest(path):
 
 def preparation_proof(seed,reference):
     """Allow only the audited evaluation-only change to the prepared module."""
-    name='src/diff_xsec/observables/prepared_c12.py'
+    name='src/genie_diff_scanner/observables/prepared_c12.py'
     old=subprocess.check_output(['git','show',reference+':'+name],cwd=ROOT,text=True)
     if hashlib.sha256(old.encode()).hexdigest()!=seed['source'][name]:
         raise ValueError('Historical preparation source does not match saved receipt')

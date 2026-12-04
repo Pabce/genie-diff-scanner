@@ -28,8 +28,8 @@ with live recoil support.
 import jax
 jax.config.update("jax_enable_x64", True)
 
-from diff_xsec.core.compiled import compile_model
-from diff_xsec.core.contracts import Current, Interaction, Target, load_model_manifest
+from genie_diff_scanner.core.compiled import compile_model
+from genie_diff_scanner.core.contracts import Current, Interaction, Target, load_model_manifest
 
 spec = load_model_manifest("config/strange-kaon-c12.json")
 carbon = Target(1000060120, 12, 6)

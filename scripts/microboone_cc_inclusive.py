@@ -67,7 +67,7 @@ def _neutrino():
     """The observable layer, imported on first use: the data and folding here need only numpy (the plots)."""
     import jax
     jax.config.update("jax_enable_x64", True)
-    from diff_xsec.observables import neutrino
+    from genie_diff_scanner.observables import neutrino
     return neutrino
 
 

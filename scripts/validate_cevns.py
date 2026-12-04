@@ -6,9 +6,9 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import cevns as c
-from diff_xsec.models.nuclear_general import Target
-from diff_xsec.numerics.moving_boundary import gauss_legendre
+from genie_diff_scanner.models import cevns as c
+from genie_diff_scanner.models.nuclear_general import Target
+from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
 ROOT=Path(__file__).resolve().parents[1]
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def write(p,obj):
@@ -22,7 +22,7 @@ def main():
     for folder in ('src/Physics/Coherent/XSection','src/Physics/NuclearState','src/Framework/Interaction'):
         native+=list((genie/folder).glob('*.cxx'))+list((genie/folder).glob('*.h'))
     native += [genie/'src/Framework/Utils/KineUtils.cxx',genie/'src/Framework/Conventions/Constants.h',genie/'src/Framework/Conventions/Units.h',genie/'src/Physics/XSectionIntegration/GSLXSecFunc.cxx']
-    sources=[ROOT/'src/diff_xsec/models/cevns.py',ROOT/'src/diff_xsec/models/nuclear_general.py',ROOT/'reference/cevns.cxx',Path(__file__),ROOT/'uv.lock']
+    sources=[ROOT/'src/genie_diff_scanner/models/cevns.py',ROOT/'src/genie_diff_scanner/models/nuclear_general.py',ROOT/'reference/cevns.cxx',Path(__file__),ROOT/'uv.lock']
     identity={'genie_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=genie,text=True).strip(),'native':{str(p):sha(p) for p in native},'sources':{str(p.relative_to(ROOT)):sha(p) for p in sources},'binary':sha(binary),'build':json.loads((ROOT/'out/reference/cevns-build-command.json').read_text()),'tune_bootstrap':'G21_11a_00_000','model':'genie::PattonCEvNSPXSec/Default direct fixture, not tune dispatch','profiles':{'tight':{'moment_abs_tol':1e-12,'moment_rel_tol':1e-10,'projected_total_abs_tol_GeV^-2':1e-28,'projected_total_rel_tol':1e-10},'default':'native configured defaults retained only for discrepancy audit'},'units':{'dq2':'GeV^-4','dta':'GeV^-3','total':'GeV^-2'},'numerics':{'moment_order':512,'q2_order':64,'strong_moment_order':1024,'strong_q2_order':128},'gates':{'native_moment_relative':2e-9,'native_differential_relative':2e-8,'native_projection_relative':2e-8,'gradient_relative_scaled':2e-6},'jax':jax.__version__,'x64':True}
     if identity['genie_commit']!='b230cbdd6b35bedcd0725cd0962a9ff57d58d695':ap.error('Unexpected GENIE commit')
     out=args.output.resolve()

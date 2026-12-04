@@ -10,9 +10,9 @@ import jax.numpy as jnp
 import numpy as np
 import pytest
 
-from diff_xsec.core.compiled import compile_model, Numerics
-from diff_xsec.core.contracts import Current, Interaction, Target, Status
-from diff_xsec.core.nuclear_qel import OBSERVABLE
+from genie_diff_scanner.core.compiled import compile_model, Numerics
+from genie_diff_scanner.core.contracts import Current, Interaction, Target, Status
+from genie_diff_scanner.core.nuclear_qel import OBSERVABLE
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = json.loads((ROOT/'config/new-qel-nuclear.json').read_text())
@@ -199,7 +199,7 @@ def spectral2d_fixture():
 
 
 def test_spectral2d_invalid_ordinary_support_does_not_trace_unused_joint_rule(monkeypatch):
-    from diff_xsec.models import nuclear_spectral
+    from genie_diff_scanner.models import nuclear_spectral
     spec=spectral2d_fixture()
     model=compile(spec,free_parameters=('QEL-CC-XSecScale',))
     def forbidden(*args,**kwargs):
@@ -214,8 +214,8 @@ def test_spectral2d_invalid_ordinary_support_does_not_trace_unused_joint_rule(mo
 
 
 def test_finite_history_compiled_zero_acceptance_keeps_prior_response():
-    from diff_xsec.models import nuclear_qel_invariants as angular
-    from diff_xsec.models import nuclear_qel_com as com,nuclear_general as nuclear
+    from genie_diff_scanner.models import nuclear_qel_invariants as angular
+    from genie_diff_scanner.models import nuclear_qel_com as com,nuclear_general as nuclear
     spec=history_fixture();model=compile(spec,free_parameters=('QEL-CC-XSecScale',))
     parameters=spec['parameters'];points=[[.8]]
     actual=model.evaluate(parameters,points)

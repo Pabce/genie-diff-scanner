@@ -8,9 +8,9 @@ import jax.numpy as jnp
 import numpy as np
 from jax.flatten_util import ravel_pytree
 from direct_native_campaign import DirectCampaign,sha
-from diff_xsec.inventory.native import atomic_json
-from diff_xsec.models import mec_empirical as m
-from diff_xsec.numerics.moving_boundary import gauss_legendre
+from genie_diff_scanner.inventory.native import atomic_json
+from genie_diff_scanner.models import mec_empirical as m
+from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
 ROOT=Path(__file__).resolve().parents[1];GENIE=Path('/Users/pbarham/opt/genie-dev')
 
 
@@ -38,7 +38,7 @@ def pure_row(p,r,cut=.02):
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--out',type=Path,required=True);args=ap.parse_args();args.out.mkdir(parents=True,exist_ok=True)
-    paths=[Path(__file__),ROOT/'src/diff_xsec/models/mec_empirical.py',ROOT/'reference/mec_empirical.cxx']
+    paths=[Path(__file__),ROOT/'src/genie_diff_scanner/models/mec_empirical.py',ROOT/'reference/mec_empirical.cxx']
     sources={str(p.relative_to(ROOT)):sha(p) for p in paths};atomic_json(args.out/'source-identity.json',sources)
     with (ROOT/'out/full-port-heavy.lock').open('a+') as lock:
         while True:

@@ -6,7 +6,7 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.models import res_nuclear as n,res_nuclear_integrals as ni,res_weak as rs
+from genie_diff_scanner.models import res_nuclear as n,res_nuclear_integrals as ni,res_weak as rs
 
 
 def fixture():

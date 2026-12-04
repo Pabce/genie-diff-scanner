@@ -23,8 +23,8 @@ E=3 GeV, Q²=0.1 GeV² and y=0.4.
 import jax
 jax.config.update("jax_enable_x64", True)
 
-from diff_xsec.core.compiled import compile_model
-from diff_xsec.core.contracts import Current, Interaction, Target, load_model_manifest
+from genie_diff_scanner.core.compiled import compile_model
+from genie_diff_scanner.core.contracts import Current, Interaction, Target, load_model_manifest
 
 spec = load_model_manifest("config/coherent-bs-carbon.json")
 interaction = Interaction(14, Current.CC, Target(1000060120, 12, 6), "COH")

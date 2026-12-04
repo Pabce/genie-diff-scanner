@@ -3,7 +3,7 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 from numpy.polynomial import Polynomial as P
-from diff_xsec.models import nuclear_smith_moniz_endpoint_geometry as g
+from genie_diff_scanner.models import nuclear_smith_moniz_endpoint_geometry as g
 X=np.array([.939565413,.938272081,11.1748631,.1056583745,.221,.025,10.2540193,8.])
 LO=1e-5;HI=20.
 

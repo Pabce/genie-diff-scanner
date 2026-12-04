@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from diff_xsec.inference.fit_spec import Coordinate, FitSpec
+from genie_diff_scanner.inference.fit_spec import Coordinate, FitSpec
 
 
 def test_cut_benchmark_rejects_unprepared_dependencies_and_unhandled_priors(monkeypatch):

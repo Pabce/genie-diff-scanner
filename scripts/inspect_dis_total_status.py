@@ -4,7 +4,7 @@ import argparse,fcntl,threading
 from pathlib import Path
 from validate_dis_general import ROOT,GENIE,source_files
 from direct_native_campaign import DirectCampaign,sha
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('--output',required=True,type=Path);args=ap.parse_args();out=args.output.resolve()

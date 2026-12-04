@@ -7,9 +7,9 @@ import jax
 import numpy as np
 import pytest
 
-from diff_xsec.core import Current, Interaction, Status, Target, compile_model, compile_sum, load_model_manifest
-from diff_xsec.core.dark_elastic import OBSERVABLE
-from diff_xsec.models import dark_elastic as model
+from genie_diff_scanner.core import Current, Interaction, Status, Target, compile_model, compile_sum, load_model_manifest
+from genie_diff_scanner.core.dark_elastic import OBSERVABLE
+from genie_diff_scanner.models import dark_elastic as model
 
 jax.config.update('jax_enable_x64', True)
 ROOT = Path(__file__).resolve().parents[1]

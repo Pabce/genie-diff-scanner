@@ -20,9 +20,9 @@ Explicit low-level masses, widths and constants remain phase two.
 
 ## Numerical rules and support
 
-The accepted [`photon_coherent`](../../src/diff_xsec/models/photon_coherent.py)
+The accepted [`photon_coherent`](../../src/genie_diff_scanner/models/photon_coherent.py)
 density remains unchanged. The separate
-[`photon_coherent_stable`](../../src/diff_xsec/models/photon_coherent_stable.py)
+[`photon_coherent_stable`](../../src/genie_diff_scanner/models/photon_coherent_stable.py)
 provider has an identical prediction body and replaces only positive-x
 hyperbolic evaluation with exact identities:
 `csch(x)=2*exp(-x)/[-expm1(-2*x)]` and
@@ -31,7 +31,7 @@ There is no smoothing, cutoff, small-q extension or fitted normalization;
 q=0 remains undefined. This avoids NaN derivatives at native representable
 high-Q² zeros without altering the physical support.
 
-The [`photon_coherent_integrals`](../../src/diff_xsec/models/photon_coherent_integrals.py)
+The [`photon_coherent_integrals`](../../src/genie_diff_scanner/models/photon_coherent_integrals.py)
 rule `log-propagator`, version `positive-invariant-v1`, resolves the n1
 propagator endpoint analytically. At fixed n2/n3, write `s13=A-B*n1`,
 `C=ml²-mW²+A`, and `D=ml²-mW²+s13`. With `a=mW²`, `b=ml²`, `S=s`, `Q=q²`,

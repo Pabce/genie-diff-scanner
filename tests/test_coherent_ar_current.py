@@ -3,9 +3,9 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.models import coherent_ar as model,coherent_ar_current as current,coherent_ar_eikonal as eikonal
-from diff_xsec.models.coherent_ar_diagrams import diagram_polynomials
-from diff_xsec.models.coherent_ar_bessel import j0_j1
+from genie_diff_scanner.models import coherent_ar as model,coherent_ar_current as current,coherent_ar_eikonal as eikonal
+from genie_diff_scanner.models.coherent_ar_diagrams import diagram_polynomials
+from genie_diff_scanner.models.coherent_ar_bessel import j0_j1
 
 
 def constants():

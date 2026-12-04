@@ -2,7 +2,7 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models.mec_map_roots import real_roots
+from genie_diff_scanner.models.mec_map_roots import real_roots
 
 
 def test_all_six_moving_roots_and_implicit_jacobian():

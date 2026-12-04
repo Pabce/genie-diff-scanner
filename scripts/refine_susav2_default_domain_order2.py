@@ -4,7 +4,7 @@ import time
 from pathlib import Path
 import numpy as np
 from susav2_default_domain_common import ROOT,BASE,read,sha,verify,slot,function
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 
 out=BASE/'order2-refinement-v1';out.mkdir(parents=True,exist_ok=True);pilot=BASE/'pilot-v1'
 pi=read(pilot/'processing-identity.json');verify(pi['sources'])

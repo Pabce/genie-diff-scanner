@@ -11,10 +11,10 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 from direct_native_campaign import DirectCampaign,sha
-from diff_xsec.inventory.native import atomic_json
-from diff_xsec.assets.grv98 import load,prepare
-from diff_xsec.models import dis_structure as ds
-from diff_xsec.core import Target,Current
+from genie_diff_scanner.inventory.native import atomic_json
+from genie_diff_scanner.assets.grv98 import load,prepare
+from genie_diff_scanner.models import dis_structure as ds
+from genie_diff_scanner.core import Target,Current
 
 ROOT=Path(__file__).resolve().parents[1]
 GENIE=Path(os.environ.get('GENIE','/Users/pbarham/opt/genie-dev'))
@@ -90,7 +90,7 @@ def main():
         atomic_json(out/'progress.json',dict(completed=summaries))
     atomic_json(out/'summary.json',dict(passed=True,scope='bounded initial values only; derivatives/configuration matrix/integrals pending',profiles=summaries,
         source_identity=native.identity_hash,full_P15_complete=False))
-    atomic_json(out/'processing-identity.json',{str(p.relative_to(ROOT)):sha(p) for p in [Path(__file__),ROOT/'src/diff_xsec/models/dis_structure.py',ROOT/'src/diff_xsec/assets/grv98.py',ROOT/'scripts/direct_native_campaign.py']})
+    atomic_json(out/'processing-identity.json',{str(p.relative_to(ROOT)):sha(p) for p in [Path(__file__),ROOT/'src/genie_diff_scanner/models/dis_structure.py',ROOT/'src/genie_diff_scanner/assets/grv98.py',ROOT/'scripts/direct_native_campaign.py']})
     print(json.dumps(summaries,indent=2),flush=True)
 
 

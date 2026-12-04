@@ -2,20 +2,20 @@ import json
 from dataclasses import replace
 import hashlib
 from pathlib import Path
-from diff_xsec.genie_paths import genie_data_root
+from genie_diff_scanner.genie_paths import genie_data_root
 
 import jax
 import jax.numpy as jnp
 import numpy as np
 import pytest
 
-from diff_xsec.core.compiled import Numerics, compile_model
-from diff_xsec.core.contracts import Current, Interaction, Status, Target
-from diff_xsec.core.susav2 import ASSET_HASHES, POINT_OBSERVABLE
-from diff_xsec.models import qel_form_factors
-from diff_xsec.models import nuclear_general, nuclear_qel_com, nuclear_qel_invariants
-from diff_xsec.models import elastic_outgoing, nuclear_elastic, nuclear_elastic_fold, nuclear_map, nuclear_qel_legacy
-from diff_xsec.numerics.moving_boundary import gauss_legendre
+from genie_diff_scanner.core.compiled import Numerics, compile_model
+from genie_diff_scanner.core.contracts import Current, Interaction, Status, Target
+from genie_diff_scanner.core.susav2 import ASSET_HASHES, POINT_OBSERVABLE
+from genie_diff_scanner.models import qel_form_factors
+from genie_diff_scanner.models import nuclear_general, nuclear_qel_com, nuclear_qel_invariants
+from genie_diff_scanner.models import elastic_outgoing, nuclear_elastic, nuclear_elastic_fold, nuclear_map, nuclear_qel_legacy
+from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
 
 jax.config.update('jax_enable_x64', True)
 
@@ -203,7 +203,7 @@ def test_old_ls_owner_selects_held_state_or_ground_state_momentum_average():
 
 
 def test_old_ls_sf1d_history_retains_prior_direction_and_leaves_held_branch_unchanged():
-    from diff_xsec.models import nuclear_spectral1d_sampler as sampler
+    from genie_diff_scanner.models import nuclear_spectral1d_sampler as sampler
     from test_nuclear_spectral1d import synthetic
 
     species = nuclear_general.Target(12,6,True)
@@ -578,7 +578,7 @@ def test_collinear_invariant_scalar_xml_operator_has_finite_limit():
 
 
 def test_portable_legacy_ls_owner_separates_held_and_averaged_q2(tmp_path):
-    from diff_xsec.core.free_ccqe import CONSTANTS
+    from genie_diff_scanner.core.free_ccqe import CONSTANTS
     path = tmp_path/'fermi.xml'
     path.write_text('<fermi_momentum_const><kf_table name="Default">'
         '<kf nucleus_pdgc="1000060120"><p>.22</p><n>.23</n></kf></kf_table></fermi_momentum_const>')
@@ -662,7 +662,7 @@ def test_grouped_free_cc_bba03_join_rejects_point_derivative():
 
 
 def test_spectral_fermi_mover_lightcone_uses_full_active_triangle_support():
-    from diff_xsec.models import nuclear_elastic_fold, nuclear_spectral
+    from genie_diff_scanner.models import nuclear_elastic_fold, nuclear_spectral
     # The high-p, high-removal corner has zero vertex density. Its triangle
     # still carries positive mass in any sufficiently small neighborhood.
     grid = nuclear_spectral.Grid(jnp.array([0.,.5]),jnp.array([0.,.5]),
@@ -680,7 +680,7 @@ def test_spectral_fermi_mover_lightcone_uses_full_active_triangle_support():
 
 def test_generated_em_direction_threshold_inverts_native_massive_limit():
     from scipy.optimize import brentq
-    from diff_xsec.models import free_elastic, nuclear_elastic
+    from genie_diff_scanner.models import free_elastic, nuclear_elastic
     for mass,lepton,cutoff in ((.89,.0005109989461,.02),(.95,.1056583745,.12),
                                 (.91,1.77686,3.4),(.91,1.77686,.02)):
         recoil=.939565413
@@ -696,8 +696,8 @@ def test_generated_em_direction_threshold_inverts_native_massive_limit():
 
 
 def test_outgoing_energy_density_exact_azimuth_and_collinear_rules():
-    from diff_xsec.models.elastic_outgoing import EnergyProjection, energy_density_rule
-    from diff_xsec.numerics.moving_boundary import gauss_legendre
+    from genie_diff_scanner.models.elastic_outgoing import EnergyProjection, energy_density_rule
+    from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
     rule = gauss_legendre(12)
     geometry = EnergyProjection(.6,.5,1.1,.22,.17,True,True)
     edges = jnp.array([.1,.32,.61,1.1])
@@ -716,7 +716,7 @@ def test_outgoing_energy_density_exact_azimuth_and_collinear_rules():
 
 
 def test_generated_fermi_mover_binding_checks_unsampled_histogram_tails():
-    from diff_xsec.models import nuclear_elastic_fold as fold, nuclear_map, nuclear_radial
+    from genie_diff_scanner.models import nuclear_elastic_fold as fold, nuclear_map, nuclear_radial
     target = nuclear_general.Target(12,6,True)
     medium = fold.Medium(11.1748631,10.2540193,.938272081,1.8756129)
     hit = .939565413
@@ -742,7 +742,7 @@ def test_generated_fermi_mover_binding_checks_unsampled_histogram_tails():
 
 
 def test_spectral1d_binding_cubic_maximum_includes_interior_critical_point():
-    from diff_xsec.models.nuclear_elastic_fold import _polynomial_maximum
+    from genie_diff_scanner.models.nuclear_elastic_fold import _polynomial_maximum
     # Intervals where a simple endpoint-only check would miss a positive tail.
     coefficients = jnp.array([[-1.,5.,-4.,-.01],[-1.,3.,-3.,0.]])
     value = jax.jit(_polynomial_maximum)(coefficients,jnp.zeros(2),jnp.ones(2))
@@ -750,7 +750,7 @@ def test_spectral1d_binding_cubic_maximum_includes_interior_critical_point():
 
 
 def test_effective_massless_nc_forward_join_moves_with_binding():
-    from diff_xsec.models import nuclear_effective, nuclear_elastic_fold as fold
+    from genie_diff_scanner.models import nuclear_effective, nuclear_elastic_fold as fold
     target=nuclear_general.Target(12,6,True)
     params=nuclear_effective.Parameters(1.0005,.65037,.42,.32,.5,2.,1.,.5,.01,.0125,.7)
     spec=nuclear_effective.Spec(nuclear_general.HistogramSpec.at(params.pmax))
@@ -813,7 +813,7 @@ def test_energy_density_polar_contacts_obey_lab_conservation_and_move_with_cutof
 
 
 def test_z_expansion_q4_normalization_pole_is_rejected_at_an_exact_matrix_tie():
-    from diff_xsec.models.elastic_form_factors import z_coefficients, z_coordinate
+    from genie_diff_scanner.models.elastic_form_factors import z_coefficients, z_coordinate
     coefficients = jnp.array([.42])
     assert float(z_coordinate(0.,-16.,9.)) == -.25
     assert bool(jnp.all(jnp.isnan(z_coefficients(coefficients,1.,-16.,9.,q4_limit=True))))
@@ -888,7 +888,7 @@ def test_historical_tau_momentum_contact_matches_bound_invariant_threshold():
 
 
 def test_old_ls_sf2d_stale_weight_and_missing_target_reset():
-    from diff_xsec.models import nuclear_sampler_history, nuclear_spectral
+    from genie_diff_scanner.models import nuclear_sampler_history, nuclear_spectral
 
     source=nuclear_map.Selection(nuclear_map.Algorithm('genie::SpectralFunc','Default'),'IntegralNuclearModel')
     species=nuclear_general.Target(12,6,True)
@@ -936,7 +936,7 @@ def test_old_ls_sf2d_stale_weight_and_missing_target_reset():
     ('genie::SpectralFunc1d',{'FermiMomentumTable':'Default','UseRFGRemovalE':True,
         'UseRFGMomentumCutoff':True,'RFG-MomentumCutOff':.005,'RFG-NucRemovalE@Pdg=1000180400':.21})])
 def test_generated_spectral_missing_target_uses_zero_momentum_and_removal(name,registry):
-    from diff_xsec.models import nuclear_elastic_fold as fold
+    from genie_diff_scanner.models import nuclear_elastic_fold as fold
 
     species=nuclear_general.Target(40,18,True)
     source=nuclear_map.Selection(nuclear_map.Algorithm(name,'Default'),'NuclearModel')
@@ -958,7 +958,7 @@ def test_generated_spectral_missing_target_uses_zero_momentum_and_removal(name,r
 
 
 def test_generated_sf1d_one_call_history_preserves_prior_removal_and_direction():
-    from diff_xsec.models import nuclear_spectral1d_sampler as sampler
+    from genie_diff_scanner.models import nuclear_spectral1d_sampler as sampler
     from test_nuclear_spectral1d import synthetic
 
     species=nuclear_general.Target(12,6,True)

@@ -5,9 +5,9 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import nuclear_qel_high_energy as h,nuclear_qel_stationary as s
-from diff_xsec.models import nuclear_general as n,nuclear_qel_local as l,nuclear_qel_com as q
-from diff_xsec.core.contracts import Prediction,Status
+from genie_diff_scanner.models import nuclear_qel_high_energy as h,nuclear_qel_stationary as s
+from genie_diff_scanner.models import nuclear_general as n,nuclear_qel_local as l,nuclear_qel_com as q
+from genie_diff_scanner.core.contracts import Prediction,Status
 
 
 def fixture():
@@ -15,7 +15,7 @@ def fixture():
     path=root/'audit/full-port-execution-2026-10-31/nuclear-qel-stationary/pilot-v1/native.jsonl'
     rows=[json.loads(line) for line in path.read_text().splitlines()]
     meta,row=rows[0],rows[12]
-    from diff_xsec.models import free_weak as w
+    from genie_diff_scanner.models import free_weak as w
     p={key:float(value['value']) for group in ('registry','elastic_registry','axial_registry')
        for key,value in meta[group].items() if key in w.cc_parameter_keys()}
     medium=l.Medium(row['nucleus_mass'],row['remnant_mass'],row['isobar_mass'],meta['local_hbarc'],meta['pauli_hbarc'])

@@ -4,8 +4,8 @@ import jax.numpy as jnp
 import numpy as np
 import pytest
 from scipy.integrate import quad
-from diff_xsec.models import strange_kaon as density, strange_kaon_integrals as model
-from diff_xsec.core import Prediction, Status, Target
+from genie_diff_scanner.models import strange_kaon as density, strange_kaon_integrals as model
+from genie_diff_scanner.core import Prediction, Status, Target
 
 C = density.Constants(1.16639e-5, .939565413, .938272081, .493677, .497611,
                       1.197449, 1.192642, 1.115683, .547862, .134977, .13957)

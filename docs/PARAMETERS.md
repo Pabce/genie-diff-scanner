@@ -1,7 +1,7 @@
 # Tune parameters
 
 Every continuous parameter of each supported tune, as
-`diff-xsec-scan --tune T --probe P --target A --list-parameters` prints it
+`genie-diff-scan --tune T --probe P --target A --list-parameters` prints it
 (or `build_tune(T, P, A).parameters` and `.differentiable` in Python). Any of
 them can be set with `--param KEY=VALUE` or a `{KEY: value}` dictionary. Those
 marked *yes* can also be fitted: they have exact derivatives (`--jacobian`,

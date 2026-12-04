@@ -53,7 +53,7 @@ as the physical response of the continuous model. XML derivative qualification
 must keep these profiles and their domain statuses distinct.
 
 The ordinary-factory16×16 LO pilot generated all120 tables in a fresh directory
-under `diff-xsec/out/hedis-cache`, leaving GENIE read-only. All360 sampled channel
+under `genie-diff-scanner/out/hedis-cache`, leaving GENIE read-only. All360 sampled channel
 states were kinematically valid;296 had positive density. Fresh JAX construction
 matches all92,160 native serialized table cells to2.12e-16 on the declared scale,
 and360 SF interpolations to6.12e-16. The continuous-versus-serialized difference

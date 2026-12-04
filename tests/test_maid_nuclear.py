@@ -3,8 +3,8 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.models import maid_nuclear as n,maid_fallback as f
-from diff_xsec.core.contracts import Target,Status
+from genie_diff_scanner.models import maid_nuclear as n,maid_fallback as f
+from genie_diff_scanner.core.contracts import Target,Status
 from test_maid_fallback import P,H,R,C,COUNTS,RES,ARGS
 
 

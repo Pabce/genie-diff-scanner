@@ -5,7 +5,7 @@ three native BWNorm/cap controls; the BaryonResUtils pole masses remain literal
 inputs distinct from XML MAID resonance masses. No cache history is inferred.
 """
 import jax.numpy as jnp
-from diff_xsec.models import maid_rsbw as m,maid_xsec as point,res_em,res_weak
+from genie_diff_scanner.models import maid_rsbw as m,maid_xsec as point,res_em,res_weak
 from maid_density_profile import manifest as ordinary_manifest,resolved as ordinary_resolved
 from maid_rs_density_profile import manifest as rs_manifest,resolved as rs_resolved
 

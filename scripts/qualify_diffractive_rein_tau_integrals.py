@@ -7,14 +7,14 @@ from validate_diffractive_rein_crossings import campaign
 from validate_diffractive_rein import inputs
 from validate_coherent_rs import reuse_native
 from validate_mec_empirical_reweight import Slot
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 ROOT=Path(__file__).resolve().parents[1]
 def main():
  ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--out',type=Path,required=True);ap.add_argument('--pilot',type=Path,required=True);args=ap.parse_args();out=args.out.resolve();out.mkdir(parents=True,exist_ok=True);pilot=args.pilot.resolve();base=pilot.parent;start=time.monotonic()
  assert json.loads((pilot/'summary.json').read_text())['passed_value']
  fine=json.loads((base/'tau-support-panels-v3/order-64.json').read_text());assert fine['value_refinement']<2e-6 and fine['gradient_refinement']<2e-5
  paths=[Path(__file__),ROOT/'scripts/validate_diffractive_rein_crossings.py',ROOT/'reference/diffractive_rein_crossings.cxx',pilot/'summary.json',base/'tau-support-panels-v3/identity.json',base/'tau-support-panels-v3/order-48.json',base/'tau-support-panels-v3/order-64.json']
- paths += [ROOT/'src/diff_xsec/models'/p for p in ('diffractive_rein.py','diffractive_rein_integrals.py','diffractive_rein_split_integrals.py','mec_map_roots.py','inelastic_phase_space.py')]
+ paths += [ROOT/'src/genie_diff_scanner/models'/p for p in ('diffractive_rein.py','diffractive_rein_integrals.py','diffractive_rein_split_integrals.py','mec_map_roots.py','inelastic_phase_space.py')]
  old=json.loads((base/'tau-support-panels-v3/identity.json').read_text())
  for p in paths:
   if str(p.relative_to(ROOT)) in old:assert sha(p)==old[str(p.relative_to(ROOT))]
@@ -25,7 +25,7 @@ def main():
   import jax
   jax.config.update('jax_enable_x64',True)
   import jax.numpy as jnp
-  from diff_xsec.models import diffractive_rein_split_integrals as model
+  from genie_diff_scanner.models import diffractive_rein_split_integrals as model
   native=campaign(out);reuse_native(native,pilot)
   row=[16,1,5.,1e-10,2000000,0.,5];nominal=native('ReinDFR',[row]);p,table,c,pc=inputs(nominal[0]);p={k:float(v) for k,v in p.items()}
   opts=dict(mass=nominal[1]['mass'],lepton_mass=nominal[1]['lepton_mass'],current='CC',table=table,constants=c,phase_constants=pc,t_order=64,p_order=64)

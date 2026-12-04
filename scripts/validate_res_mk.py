@@ -5,8 +5,8 @@ from pathlib import Path
 import jax
 jax.config.update('jax_enable_x64',True)
 import numpy as np
-from diff_xsec.models import res_mk as mk
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.models import res_mk as mk
+from genie_diff_scanner.inventory.native import atomic_json
 from direct_native_campaign import DirectCampaign,sha,digest
 ROOT=Path(__file__).resolve().parents[1];GENIE=Path(os.environ.get('GENIE','/Users/pbarham/opt/genie-dev'))
 
@@ -49,7 +49,7 @@ def qualify_xml(native,out,p,c,br):
         start=len(rows);rows.extend([[channel,probe,e,w,q,float(x),0.,3] for x in xn])
         groups.append(dict(channel=channel,probe=probe,kind='pion_integral',start=start,stop=len(rows),point=(e,w,q)))
     data=native('NoPauliBlock',rows);ref=np.array([r['value'] for r in data[1:]])
-    signature=digest(dict(native_identity=native.identity_hash,parameters=p,constants=c._asdict(),branching=br,rows=rows,source={str(f):sha(f) for f in [Path(__file__),*[ROOT/'src/diff_xsec/models'/('res_mk'+suffix+'.py') for suffix in ('','_background','_resonance')]]}))
+    signature=digest(dict(native_identity=native.identity_hash,parameters=p,constants=c._asdict(),branching=br,rows=rows,source={str(f):sha(f) for f in [Path(__file__),*[ROOT/'src/genie_diff_scanner/models'/('res_mk'+suffix+'.py') for suffix in ('','_background','_resonance')]]}))
     checkpoint=out/'jax-progress.json';saved=json.loads(checkpoint.read_text()) if checkpoint.exists() else None
     if saved is not None and saved['signature']!=signature:raise ValueError('MK processing identity changed; preserve this output and choose a new directory')
     completed=0 if saved is None else saved['completed_groups']
@@ -90,7 +90,7 @@ def qualify_xml(native,out,p,c,br):
             atomic_json(out/'xml-progress.json',dict(completed=checks))
         print(f'MK XML complete {i+1}/{len(keys)}: {key}',flush=True)
     atomic_json(out/'fixtures.json',dict(rows=rows,parameters=p,constants=c._asdict(),branching=br,native=ref.tolist(),groups=groups,values=actual.tolist(),native_reduced=baseline.tolist(),keys=keys,jacobian=jac.tolist()))
-    atomic_json(out/'summary.json',dict(state='passed',angular_point_count=32,pion_integral_cases=4,xml_keys=keys,checks=checks,refinement=refined,maximum_scaled_derivative_error=max(x['maximum_scaled_error'] for x in checks),native_identity_hash=native.identity_hash,source_hashes={str(f.relative_to(ROOT)):sha(f) for f in [ROOT/'src/diff_xsec/models'/('res_mk'+suffix+'.py') for suffix in ('','_background','_resonance')]},seconds=time.monotonic()-started,full_P14_complete=False,caveats=['Pointwise zero derivatives of MK-WMax and background switching endpoints are not integral/boundary qualification','No full W-Q2 total qualification in this stage']))
+    atomic_json(out/'summary.json',dict(state='passed',angular_point_count=32,pion_integral_cases=4,xml_keys=keys,checks=checks,refinement=refined,maximum_scaled_derivative_error=max(x['maximum_scaled_error'] for x in checks),native_identity_hash=native.identity_hash,source_hashes={str(f.relative_to(ROOT)):sha(f) for f in [ROOT/'src/genie_diff_scanner/models'/('res_mk'+suffix+'.py') for suffix in ('','_background','_resonance')]},seconds=time.monotonic()-started,full_P14_complete=False,caveats=['Pointwise zero derivatives of MK-WMax and background switching endpoints are not integral/boundary qualification','No full W-Q2 total qualification in this stage']))
 
 
 def main():
@@ -108,7 +108,7 @@ def main():
         atomic_json(out/'progress.json',dict(state='running',checks=checks))
         np.testing.assert_allclose(value,r['value'],rtol=2e-10,atol=1e-27)
         if i%4==3:print(f'MK2020 angular pilot {i+1}/{len(rows)} compared',flush=True)
-    atomic_json(out/'summary.json',dict(state='pilot_passed',checks=checks,maximum_relative_error=max(x['relative_error'] for x in checks),native_identity_hash=native.identity_hash,source_hashes={str(f.relative_to(ROOT)):sha(f) for f in [ROOT/'src/diff_xsec/models'/('res_mk'+suffix+'.py') for suffix in ('','_background','_resonance')]},seconds=time.monotonic()-started,full_P14_complete=False,xml_derivatives_qualified=False,integrals_qualified=False))
+    atomic_json(out/'summary.json',dict(state='pilot_passed',checks=checks,maximum_relative_error=max(x['relative_error'] for x in checks),native_identity_hash=native.identity_hash,source_hashes={str(f.relative_to(ROOT)):sha(f) for f in [ROOT/'src/genie_diff_scanner/models'/('res_mk'+suffix+'.py') for suffix in ('','_background','_resonance')]},seconds=time.monotonic()-started,full_P14_complete=False,xml_derivatives_qualified=False,integrals_qualified=False))
     print('MK2020 angular pilot passed',flush=True)
     if args.xml:qualify_xml(native,out/'xml',p,c,br)
 

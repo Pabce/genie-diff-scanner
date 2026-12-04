@@ -1,13 +1,13 @@
 import json
 from pathlib import Path
-from diff_xsec.genie_paths import genie_data_root
+from genie_diff_scanner.genie_paths import genie_data_root
 import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.models import nuclear_general as n,nuclear_spectral as s
-from diff_xsec.numerics.moving_boundary import gauss_legendre
+from genie_diff_scanner.models import nuclear_general as n,nuclear_spectral as s
+from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
 ROOT=Path(__file__).resolve().parents[1]
 EVIDENCE=ROOT/'audit/full-port-execution-2026-10-31/nuclear-spectral/qualification-v1'
 ASSETS=genie_data_root()/'evgen/nucl/spectral_functions'

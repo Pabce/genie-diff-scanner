@@ -3,8 +3,8 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.core import Prediction,Status
-from diff_xsec.models import strange_kaon_channel_sum as model
+from genie_diff_scanner.core import Prediction,Status
+from genie_diff_scanner.models import strange_kaon_channel_sum as model
 
 def p(v,s=Status.OK,g=Status.UNQUALIFIED,error=jnp.nan):
     return Prediction(jnp.asarray([v]),jnp.asarray([s]),jnp.asarray([g]),jnp.asarray([error]))

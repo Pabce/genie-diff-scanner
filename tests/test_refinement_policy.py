@@ -1,6 +1,6 @@
 import numpy as np
 import pytest
-from diff_xsec.numerics.refinement import Budget,select_rule,RefinementFailure
+from genie_diff_scanner.numerics.refinement import Budget,select_rule,RefinementFailure
 
 
 def test_gradient_and_components_cannot_cancel_a_failed_rule():

@@ -9,15 +9,15 @@ import jax.numpy as jnp
 import numpy as np
 import pytest
 
-from diff_xsec.core.contracts import Status, Prediction
-from diff_xsec.models import free_weak as weak
-from diff_xsec.models import nuclear_general as nuclear, nuclear_map as mapping
-from diff_xsec.models import nuclear_measure as measure
-from diff_xsec.models import nuclear_qel_general as general
-from diff_xsec.models import nuclear_qel_local as local
-from diff_xsec.models import nuclear_qel_com as com
-from diff_xsec.models import nuclear_qel_invariants as invariants
-from diff_xsec.models import nuclear_radial as radial
+from genie_diff_scanner.core.contracts import Status, Prediction
+from genie_diff_scanner.models import free_weak as weak
+from genie_diff_scanner.models import nuclear_general as nuclear, nuclear_map as mapping
+from genie_diff_scanner.models import nuclear_measure as measure
+from genie_diff_scanner.models import nuclear_qel_general as general
+from genie_diff_scanner.models import nuclear_qel_local as local
+from genie_diff_scanner.models import nuclear_qel_com as com
+from genie_diff_scanner.models import nuclear_qel_invariants as invariants
+from genie_diff_scanner.models import nuclear_radial as radial
 
 ROOT = Path(__file__).resolve().parents[1]
 

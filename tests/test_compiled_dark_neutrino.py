@@ -8,9 +8,9 @@ jax.config.update('jax_enable_x64',True)
 import numpy as np
 import pytest
 
-from diff_xsec.core import Current,Interaction,Target,Status,compile_model
-from diff_xsec.core.composition import compile_sum
-from diff_xsec.core.dark_neutrino import POINT,BIN,RANGE,KEYS,MIXINGS,DarkNeutrinoNumerics
+from genie_diff_scanner.core import Current,Interaction,Target,Status,compile_model
+from genie_diff_scanner.core.composition import compile_sum
+from genie_diff_scanner.core.dark_neutrino import POINT,BIN,RANGE,KEYS,MIXINGS,DarkNeutrinoNumerics
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -97,8 +97,8 @@ def test_nominal_certificate_survives_caller_manifest_mutation():
 
 
 def test_immutable_manifest_loader_matches_plain_json():
-    from diff_xsec.core.contracts import load_model_manifest
-    from diff_xsec.core.dark_neutrino import digest,QUALIFIED
+    from genie_diff_scanner.core.contracts import load_model_manifest
+    from genie_diff_scanner.core.dark_neutrino import digest,QUALIFIED
     plain,s,x=model();path=ROOT/'config/compiled-dark-neutrino-unitarity-nominal.json'
     frozen=load_model_manifest(path)
     assert digest(frozen)==digest(s) and digest(frozen) in QUALIFIED

@@ -1,5 +1,5 @@
 import pytest
-from diff_xsec.parameters.catalogue import declarations,matches,build,source_reads
+from genie_diff_scanner.parameters.catalogue import declarations,matches,build,source_reads
 
 
 def test_xml_lines_vectors_matrices_and_nonregistry_tables(tmp_path):

@@ -3,9 +3,9 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.models import cevns as c,cevns_integrals as checked
-from diff_xsec.models.nuclear_general import Target
-from diff_xsec.core.contracts import Status
+from genie_diff_scanner.models import cevns as c,cevns_integrals as checked
+from genie_diff_scanner.models.nuclear_general import Target
+from genie_diff_scanner.core.contracts import Status
 
 
 def test_underresolved_moments_do_not_get_numerical_acceptance():

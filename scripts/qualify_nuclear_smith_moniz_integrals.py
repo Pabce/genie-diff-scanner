@@ -6,8 +6,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import nuclear_smith_moniz as sm,nuclear_smith_moniz_integrals as model
-from diff_xsec.models.nuclear_general import Target
+from genie_diff_scanner.models import nuclear_smith_moniz as sm,nuclear_smith_moniz_integrals as model
+from genie_diff_scanner.models.nuclear_general import Target
 from validate_nuclear_histogram_quadrature import slot,save
 from validate_nuclear_smith_moniz import verify_xml_namespace
 ROOT=Path(__file__).resolve().parents[1];BASE=ROOT/'audit/full-port-execution-2026-10-31/nuclear-smith-moniz-integrals';GENIE=Path('/Users/pbarham/opt/genie-dev')

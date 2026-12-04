@@ -14,7 +14,7 @@ try:
   from scipy.special import spence
   from scipy.integrate import quad
   from direct_native_campaign import DirectCampaign,sha
-  from diff_xsec.inventory.native import atomic_json
+  from genie_diff_scanner.inventory.native import atomic_json
   ap=argparse.ArgumentParser();ap.add_argument('--output',required=True,type=Path);args=ap.parse_args();out=args.output.resolve()
   genie=Path('/Users/pbarham/opt/genie-dev');audit=json.loads((ROOT/'audit/full-port-execution-2026-10-31/bardin/source-v1/findings.json').read_text())
   sources=[Path(p) for p in audit['source_hashes']]+[ROOT/'reference/bardin.cxx',ROOT/'out/reference/bardin-build-command.json']

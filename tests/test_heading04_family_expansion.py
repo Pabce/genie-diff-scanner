@@ -2,16 +2,16 @@
 import hashlib
 import json
 from pathlib import Path
-from diff_xsec.genie_paths import genie_data_root
+from genie_diff_scanner.genie_paths import genie_data_root
 import shutil
 
 import jax
 import numpy as np
 import pytest
 
-from diff_xsec.core import Current, Interaction, Status, Target, compile_model
-from diff_xsec.core.bosted_christy import flatten_parameters
-from diff_xsec.models import bosted_christy, mec_nieves
+from genie_diff_scanner.core import Current, Interaction, Status, Target, compile_model
+from genie_diff_scanner.core.bosted_christy import flatten_parameters
+from genie_diff_scanner.models import bosted_christy, mec_nieves
 
 
 ROOT = Path(__file__).resolve().parents[1]

@@ -9,11 +9,11 @@ import numpy as np
 from run_all_xml_fit import load_assets
 from benchmark_xml_fit import digest,save
 from validation_progress import progress
-from diff_xsec.observables import c12,inelastic_c12 as fold,res_w_c12 as rw
-from diff_xsec.observables.sparse_c12 import SparseFold
-from diff_xsec.observables import res_cumulative
-from diff_xsec.inference.fit_spec import FitSpec
-from diff_xsec.inference.native_kno import NativeKNOConstraints
+from genie_diff_scanner.observables import c12,inelastic_c12 as fold,res_w_c12 as rw
+from genie_diff_scanner.observables.sparse_c12 import SparseFold
+from genie_diff_scanner.observables import res_cumulative
+from genie_diff_scanner.inference.fit_spec import FitSpec
+from genie_diff_scanner.inference.native_kno import NativeKNOConstraints
 
 
 def main():

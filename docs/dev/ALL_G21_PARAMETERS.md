@@ -104,8 +104,8 @@ the student's screenshot percentages remain coordinate scales only.
 
 ## Source of truth
 
-Current kernels and aliases: `src/diff_xsec/observables/c12.py`,
-`src/diff_xsec/models/nuclear_parameters.py`, `inelastic_parameters.py`.
+Current kernels and aliases: `src/genie_diff_scanner/observables/c12.py`,
+`src/genie_diff_scanner/models/nuclear_parameters.py`, `inelastic_parameters.py`.
 Runtime and capability evidence: [runtime export](RUNTIME_AND_BOUNDARIES.md),
 [capability snapshot](../../audit/nuclear-c12-2026-10-29/parameter-capabilities.json),
 [dependency audit](G21_DEPENDENCY_AUDIT.md),

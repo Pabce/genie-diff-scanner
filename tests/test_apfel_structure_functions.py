@@ -3,7 +3,7 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.models import apfel_structure_functions as sf,apfel_grid as grid
+from genie_diff_scanner.models import apfel_structure_functions as sf,apfel_grid as grid
 
 
 def test_flavor_rotation_preserves_each_physical_basis_vector():

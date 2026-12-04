@@ -56,7 +56,7 @@ selections retain the general differentiated fold.
 
 ## Proposed architecture
 
-The `diff_xsec` Python/JAX package contains the moving-boundary numerical
+The `genie_diff_scanner` Python/JAX package contains the moving-boundary numerical
 prototype, C12 SuSAv2 electron QE/MEC components and elementary EM RES/DIS. JAX/jaxlib 0.12.0.1 with CPU/x64 is tested and pinned in `uv.lock`.
 The module table describes the intended full architecture. Audited C12 QE/MEC,
 elementary RES/DIS, and the C12 RES/DIS nuclear layer are implemented, along

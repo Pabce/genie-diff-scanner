@@ -7,8 +7,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import res_mk as mk,res_mk_integrals as integrals
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.models import res_mk as mk,res_mk_integrals as integrals
+from genie_diff_scanner.inventory.native import atomic_json
 from direct_native_campaign import DirectCampaign,sha,digest
 from validate_res_mk import inputs,source_closure
 ROOT=Path(__file__).resolve().parents[1];GENIE=Path(os.environ.get('GENIE','/Users/pbarham/opt/genie-dev'))
@@ -45,7 +45,7 @@ def main():
   if locked or (native.cache/(digest(request)+'.json')).exists():return native('NoPauliBlock',coordinates,configuration)
   with heavy('MK native quadrature '+str(order)+' '+str(extra or {})):return native('NoPauliBlock',coordinates,configuration)
  base=call(orders[0]);p,c,br=inputs(base[0]);nominal={**p['CC'],**p['NC'],'Wcut':overrides['Wcut']};keys=tuple(sorted(nominal));vector=jnp.array([nominal[k] for k in keys])
- sources={str(f.relative_to(ROOT)):sha(f) for f in [Path(__file__),*[ROOT/'src/diff_xsec/models'/('res_mk'+suffix+'.py') for suffix in ('','_background','_resonance','_integrals','_panels')]]}
+ sources={str(f.relative_to(ROOT)):sha(f) for f in [Path(__file__),*[ROOT/'src/genie_diff_scanner/models'/('res_mk'+suffix+'.py') for suffix in ('','_background','_resonance','_integrals','_panels')]]}
  signature=digest(dict(native_identity=native.identity_hash,source=sources,cases=cases,parameters=p,constants=c._asdict(),branching=br,overrides=overrides))
  checkpoint=out/'jax-progress.json';saved=json.loads(checkpoint.read_text()) if checkpoint.exists() else dict(signature=signature,rules={})
  if saved['signature']!=signature:raise ValueError('Processing identity changed; preserve completed work and choose a new output directory')

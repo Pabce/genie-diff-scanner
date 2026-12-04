@@ -5,7 +5,7 @@ import argparse, json, time
 from direct_native_campaign import DirectCampaign, sha
 from validate_coherent_bs_fm import NATIVE_SOURCES, inputs
 from validate_mec_empirical_reweight import Slot
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 
 ROOT = Path(__file__).resolve().parents[1]
 GENIE = Path('/Users/pbarham/opt/genie-dev')
@@ -25,7 +25,7 @@ def main():
              ROOT/'out/reference/coherent-bs-fm-integrals-build-command.json',
              ROOT/'out/reference/coherent_bs_fm_integrals',
              ROOT/'audit/full-port-execution-2026-10-31/coherent-bs/source/pion-inputs.json']
-    paths += [ROOT/'src/diff_xsec/models'/p for p in ('coherent_bs_fm.py','coherent_bs_fm_integrals.py',
+    paths += [ROOT/'src/genie_diff_scanner/models'/p for p in ('coherent_bs_fm.py','coherent_bs_fm_integrals.py',
               'coherent_bs.py','coherent_bs_integrals.py','coherent_rs.py','mec_map_roots.py')]
     paths += [GENIE/'src'/p for p in NATIVE_SOURCES]
     sources = {str(p):sha(p) for p in paths}
@@ -43,7 +43,7 @@ def main():
         import jax
         jax.config.update('jax_enable_x64',True)
         import jax.numpy as jnp
-        from diff_xsec.models import coherent_bs_fm_integrals as model
+        from genie_diff_scanner.models import coherent_bs_fm_integrals as model
         native = DirectCampaign(out,paths[5],paths[2:5]+[GENIE/'src'/p for p in NATIVE_SOURCES],
             genie=GENIE,timeout=180,
             native_profile='FM_Q2_y_t_bounded_support_adaptive;literal_native_density;explicit_signed_values;NEval_and_cap;not_default_Integral')

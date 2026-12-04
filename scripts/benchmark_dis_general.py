@@ -6,8 +6,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 from jax.flatten_util import ravel_pytree
-from diff_xsec.assets.grv98 import load,prepare
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.assets.grv98 import load,prepare
+from genie_diff_scanner.inventory.native import atomic_json
 from validate_dis_general import ROOT,predictor
 from direct_native_campaign import sha
 
@@ -37,7 +37,7 @@ def main():
             record['timings'][name]=dict(cold_seconds=cold,warm_median_seconds=statistics.median(samples),warm_min_seconds=min(samples),warm_samples_seconds=samples)
             atomic_json(out/(label+'-progress.json'),record)
         profiles.append(record)
-    paths=[Path(__file__),ROOT/'scripts/validate_dis_general.py',*[ROOT/'src/diff_xsec/models'/p for p in ('dis_general.py','charm_dis.py','inelastic_phase_space.py','dis_structure.py')]]
+    paths=[Path(__file__),ROOT/'scripts/validate_dis_general.py',*[ROOT/'src/genie_diff_scanner/models'/p for p in ('dis_general.py','charm_dis.py','inelastic_phase_space.py','dis_structure.py')]]
     atomic_json(out/'summary.json',dict(passed=True,asset_preparation_seconds=preparation,profiles=profiles,jax=jax.__version__,devices=[str(x) for x in jax.devices()],x64=True,
         source_hashes={str(p.relative_to(ROOT)):sha(p) for p in paths},scope='Bounded density batches only; no inclusive total, nuclear fold or end-to-end fit throughput claim'))
 

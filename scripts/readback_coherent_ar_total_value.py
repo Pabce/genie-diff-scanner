@@ -4,7 +4,7 @@ from pathlib import Path
 import json
 import numpy as np
 from direct_native_campaign import sha
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 ROOT=Path(__file__).resolve().parents[1];BASE=ROOT/'audit/full-port-execution-2026-10-31/coherent-ar/full-total-continuation-v1'
 read=lambda p:json.loads(Path(p).read_text())
 def main():
@@ -40,6 +40,6 @@ def main():
     assert all(r['passed'] and r['python_isolated'] and not r['forbidden_attempts'] for r in pure)
     checks['selected_native_relative']=abs(sum(r['value'] for r in pure)-nominal)/abs(nominal)
     max_native=max(r['native_relative'] for r in pure)
-    result=dict(passed=max(list(checks.values())[:3])<3e-6 and max_native<3e-7,qualification='value-only candidate; E derivative refinement, native FD and other selected operators remain separate',native_value=nominal,pure_value=sum(r['value'] for r in pure),raw_pure_energy_derivative=sum(r['energy_derivative'] for r in pure),checks=checks,maximum_panel_native_relative=max_native,value_gate=3e-6,native_gate=3e-7,inputs=hashes,source_hashes={str(p):sha(p) for p in [Path(__file__),ROOT/'src/diff_xsec/models/coherent_ar_total_panels.py',ROOT/'src/diff_xsec/models/coherent_ar_total_composite.py']},qualified_total=False,scope='C12 +14 NC E1, complete ordinary native wrapper support and explicit three-azimuth projection; no stochastic/default COHXSecAR Integral or tune claim')
+    result=dict(passed=max(list(checks.values())[:3])<3e-6 and max_native<3e-7,qualification='value-only candidate; E derivative refinement, native FD and other selected operators remain separate',native_value=nominal,pure_value=sum(r['value'] for r in pure),raw_pure_energy_derivative=sum(r['energy_derivative'] for r in pure),checks=checks,maximum_panel_native_relative=max_native,value_gate=3e-6,native_gate=3e-7,inputs=hashes,source_hashes={str(p):sha(p) for p in [Path(__file__),ROOT/'src/genie_diff_scanner/models/coherent_ar_total_panels.py',ROOT/'src/genie_diff_scanner/models/coherent_ar_total_composite.py']},qualified_total=False,scope='C12 +14 NC E1, complete ordinary native wrapper support and explicit three-azimuth projection; no stochastic/default COHXSecAR Integral or tune claim')
     atomic_json(BASE/'value-convergence.json',result);print('AR full-support value-only readback',result['passed'],nominal,checks,flush=True)
 if __name__=='__main__':main()

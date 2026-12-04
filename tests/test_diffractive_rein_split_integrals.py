@@ -4,7 +4,7 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 from decimal import Decimal, localcontext
-from diff_xsec.models import diffractive_rein_split_integrals as m
+from genie_diff_scanner.models import diffractive_rein_split_integrals as m
 
 
 def physical_polynomials(q,nu,t,e,mass,ml,mpi):
@@ -54,7 +54,7 @@ def test_minimum_recoil_cut_obeys_forward_two_body_energy_momentum():
     np.testing.assert_allclose(recoil_p+cluster_p,e,rtol=3e-15)
     assert .26<t<.28
 
-from diff_xsec.core.contracts import Status
+from genie_diff_scanner.core.contracts import Status
 from test_diffractive_rein import fixture
 
 

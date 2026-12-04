@@ -2,8 +2,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import dark_neutrino as density,dark_neutrino_totals as model
-from diff_xsec.core import Target,Status
+from genie_diff_scanner.models import dark_neutrino as density,dark_neutrino_totals as model
+from genie_diff_scanner.core import Target,Status
 
 P={'Dark-KineticMixing':.002,'Dark-Alpha':.1,'Dark-NeutrinoMass':.42,
    'Dark-MediatorMass':.03,'Dark-Mixings2':jnp.array([.001,.002,.003,.8])}

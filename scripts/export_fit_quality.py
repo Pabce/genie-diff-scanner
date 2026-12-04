@@ -6,7 +6,7 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import numpy as np
 from benchmark_sealock_fit import assemble_files,digest,save,SCALES
-from diff_xsec.observables import c12,prepared_c12
+from genie_diff_scanner.observables import c12,prepared_c12
 from validation_progress import progress
 from fit_quality import report
 

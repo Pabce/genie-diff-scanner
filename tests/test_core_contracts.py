@@ -4,12 +4,12 @@ jax.config.update('jax_enable_x64', True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.core.contracts import (
+from genie_diff_scanner.core.contracts import (
     Asset, Capability, Current, Interaction, Measure, Parameter, Qualification,
     Status, Target, complete_total, load_model_manifest, validate_parameter_selection,
 )
-from diff_xsec.core.adapters import c12_prediction, nuclear_histogram_prediction, free_elastic_q2_prediction
-from diff_xsec.observables.c12 import Result
+from genie_diff_scanner.core.adapters import c12_prediction, nuclear_histogram_prediction, free_elastic_q2_prediction
+from genie_diff_scanner.observables.c12 import Result
 
 
 def test_totals_fail_closed_in_jit_and_do_not_hide_missing_components():
@@ -79,7 +79,7 @@ def test_asset_construction_dependencies_and_immutable_manifest(tmp_path):
 
 
 def test_free_and_conditional_nuclear_vertical_adapters():
-    from diff_xsec.models import nuclear_general as n
+    from genie_diff_scanner.models import nuclear_general as n
     histogram = n.local_histogram(n.LocalParameters(src_fraction=.2), .221, n.HistogramSpec(1000))
     result = nuclear_histogram_prediction(histogram)
     np.testing.assert_allclose(result.total.sum(), 1., atol=1e-14)

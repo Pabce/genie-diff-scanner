@@ -4,7 +4,7 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.models import dis_join,dis_em,inelastic_common
+from genie_diff_scanner.models import dis_join,dis_em,inelastic_common
 
 
 @pytest.mark.parametrize('cut',[1.080135593,1.3,1.7,2.335267203,2.9])

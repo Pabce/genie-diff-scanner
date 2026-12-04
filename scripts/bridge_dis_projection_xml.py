@@ -14,10 +14,10 @@ from jax.flatten_util import ravel_pytree
 import numpy as np
 from direct_native_campaign import sha,digest
 from validate_dis_general import ROOT,GENIE,parameters,options
-from diff_xsec.assets.grv98 import load,prepare
-from diff_xsec.core import Target,Current
-from diff_xsec.models import dis_projection as p
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.assets.grv98 import load,prepare
+from genie_diff_scanner.core import Target,Current
+from genie_diff_scanner.models import dis_projection as p
+from genie_diff_scanner.inventory.native import atomic_json
 
 
 def main(lock):
@@ -27,7 +27,7 @@ def main(lock):
     identity=json.loads((previous/'identity.json').read_text());ih=digest(identity);assert ih==old['native_identity']
     for source,h in old['sources'].items():assert sha(ROOT/source)==h,source
     for source,h in identity['files'].items():assert sha(source)==h,source
-    production=[Path(__file__),ROOT/'src/diff_xsec/models/dis_projection.py'];ps={str(f.relative_to(ROOT)):sha(f) for f in production}
+    production=[Path(__file__),ROOT/'src/genie_diff_scanner/models/dis_projection.py'];ps={str(f.relative_to(ROOT)):sha(f) for f in production}
     records=[]
     def native(model,rows,changes):
         request=dict(identity=ih,model=model,rows=rows,overrides=changes);key=digest(request);receipt=previous/'cache'/(key+'.json');payload=previous/'cache'/(key+'.json.gz')

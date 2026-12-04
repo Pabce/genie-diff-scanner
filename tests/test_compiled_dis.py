@@ -10,14 +10,14 @@ import jax.numpy as jnp
 import numpy as np
 import pytest
 
-from diff_xsec.core.contracts import Current, Interaction, Status, Target
-from diff_xsec.core.dis import compile_dis
-from diff_xsec.models.dis_projection import from_xy
+from genie_diff_scanner.core.contracts import Current, Interaction, Status, Target
+from genie_diff_scanner.core.dis import compile_dis
+from genie_diff_scanner.models.dis_projection import from_xy
 
 jax.config.update('jax_enable_x64', True)
 ROOT = Path(__file__).resolve().parents[1]
 CARBON = Target(1000060120, 12, 6)
-GRV = os.environ.get('DIFF_XSEC_TEST_GRV98')
+GRV = os.environ.get('GENIE_DIFF_SCANNER_TEST_GRV98')
 DIRECT = 'dSigma_dxdy'
 OUTGOING = 'd2Sigma_dEprime_dcostheta'
 
@@ -33,7 +33,7 @@ def binding(current=Current.CC, *, charm=False):
 
 def compile_fixture(spec, *, interaction=None, observable=DIRECT, free_parameters=None):
     if GRV is None:
-        pytest.skip('Set DIFF_XSEC_TEST_GRV98 to the explicit hash-locked GRV98 asset')
+        pytest.skip('Set GENIE_DIFF_SCANNER_TEST_GRV98 to the explicit hash-locked GRV98 asset')
     spec = copy.deepcopy(spec)
     spec['assets']['grv98_lo']['path'] = GRV
     return compile_dis(spec, interaction=interaction or binding(), observable=observable,

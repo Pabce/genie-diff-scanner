@@ -113,7 +113,7 @@ import jax.numpy as jnp
     result=jnp.zeros(terms.shape[:-1]+(108,),dtype=terms.dtype).at[...,r*6+a].add(terms)
     return result.reshape(result.shape[:-1]+(18,6))
 '''
-    module=ROOT/'src/diff_xsec/models/res_weak_helicity.py';module.write_text(body)
+    module=ROOT/'src/genie_diff_scanner/models/res_weak_helicity.py';module.write_text(body)
     manifest['coefficient_counts']={k:len(v) for k,v in all_coefficients.items()};manifest['generated_module_sha256']=hashlib.sha256(module.read_bytes()).hexdigest()
     (out/'correspondence.json').write_text(json.dumps(manifest,indent=2)+'\n');print(manifest['coefficient_counts'])
 

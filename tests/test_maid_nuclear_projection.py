@@ -3,8 +3,8 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.core.contracts import Target,Status
-from diff_xsec.models import maid_nuclear_projection as nuclear,maid_projection as geometry,maid_rs_xsec as point
+from genie_diff_scanner.core.contracts import Target,Status
+from genie_diff_scanner.models import maid_nuclear_projection as nuclear,maid_projection as geometry,maid_rs_xsec as point
 from test_maid_rs_projection import P,H,R,C
 
 

@@ -9,8 +9,8 @@ jax.config.update('jax_enable_x64',True)
 import numpy as np
 from validate_dis_structure import ROOT,GENIE,source_files,parameters,predictor
 from direct_native_campaign import DirectCampaign,sha,digest
-from diff_xsec.inventory.native import atomic_json
-from diff_xsec.assets.grv98 import load,prepare
+from genie_diff_scanner.inventory.native import atomic_json
+from genie_diff_scanner.assets.grv98 import load,prepare
 
 
 def canonical(row):
@@ -57,7 +57,7 @@ def main():
                 rows.append([1000060120,h,p,c,.12,7.,0,0,0,0,.83])
         # Missing species return the native zero structure functions.
         rows.append([1000010010 if h==2112 else 1000000010,h,14,1,.2,2.,0,0,0,0,mass])
-    sources={str(p.relative_to(ROOT)):sha(p) for p in [Path(__file__),ROOT/'scripts/validate_dis_structure.py',ROOT/'src/diff_xsec/models/dis_structure.py',ROOT/'src/diff_xsec/assets/grv98.py',ROOT/'src/diff_xsec/models/dis_em.py']}
+    sources={str(p.relative_to(ROOT)):sha(p) for p in [Path(__file__),ROOT/'scripts/validate_dis_structure.py',ROOT/'src/genie_diff_scanner/models/dis_structure.py',ROOT/'src/genie_diff_scanner/assets/grv98.py',ROOT/'src/genie_diff_scanner/models/dis_em.py']}
     summaries=[]
     for model in ('BY','QPM'):
         raw=native(model,rows);meta=raw[0];p=parameters(meta,model);expected=np.array([r['values'] for r in raw[1:]])

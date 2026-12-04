@@ -3,8 +3,8 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.core.contracts import Status
-from diff_xsec.models import maid_projection as projection,maid_rs_xsec as point
+from genie_diff_scanner.core.contracts import Status
+from genie_diff_scanner.models import maid_projection as projection,maid_rs_xsec as point
 
 P={'RES-EM-XSecScale':1.,'Wcut':1.7,'PionMass':.13957,'EtaNMass':.547}
 H=dict(DeltaMass=1.29,RSVectorMass=.84,**{'RES-Omega':1.05,'RES-Zeta':.76338,'RSOriginalPhase':-1.})

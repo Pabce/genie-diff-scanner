@@ -1,7 +1,7 @@
-"""diff_xsec.fit on problems with known answers."""
+"""genie_diff_scanner.fit on problems with known answers."""
 import numpy as np
 
-from diff_xsec.fit import fit_quality, levenberg_marquardt
+from genie_diff_scanner.fit import fit_quality, levenberg_marquardt
 
 X = np.linspace(0, 2, 40)
 TRUE = np.array([2.0, -1.3])

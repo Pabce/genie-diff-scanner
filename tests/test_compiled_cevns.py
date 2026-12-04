@@ -8,11 +8,11 @@ import jax.numpy as jnp
 import numpy as np
 import pytest
 
-from diff_xsec.core.compiled import compile_model, Numerics
-from diff_xsec.core.cevns import CEvNSNumerics, UPPER
-from diff_xsec.core.contracts import Current, Interaction, Status, Target
-from diff_xsec.models import cevns as raw, cevns_integrals as checked
-from diff_xsec.models.nuclear_general import Target as NuclearTarget
+from genie_diff_scanner.core.compiled import compile_model, Numerics
+from genie_diff_scanner.core.cevns import CEvNSNumerics, UPPER
+from genie_diff_scanner.core.contracts import Current, Interaction, Status, Target
+from genie_diff_scanner.models import cevns as raw, cevns_integrals as checked
+from genie_diff_scanner.models.nuclear_general import Target as NuclearTarget
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -106,8 +106,8 @@ def test_manifest_numerics_and_unsupported_contexts():
 
 
 def test_checked_composition_keeps_child_acceptance_and_selection():
-    from diff_xsec.core.composition import compile_sum
-    from diff_xsec.core.checked_composition import CheckedCompiledSum
+    from genie_diff_scanner.core.composition import compile_sum
+    from genie_diff_scanner.core.checked_composition import CheckedCompiledSum
     m, s = model()
     total = compile_sum({'cevns':m}, required_components=('cevns',),
                         parameter_bindings={'cevns':{UPPER:'shared_upper'}})

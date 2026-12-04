@@ -3,8 +3,8 @@ jax.config.update('jax_enable_x64', True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.models import nuclear_histogram_quadrature as g, nuclear_general as n, nuclear_radial as r
-from diff_xsec.numerics.moving_boundary import gauss_legendre
+from genie_diff_scanner.models import nuclear_histogram_quadrature as g, nuclear_general as n, nuclear_radial as r
+from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
 
 
 def test_exact_polynomial_moments_and_preserved_nonunit_mass():

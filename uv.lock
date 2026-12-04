@@ -106,7 +106,7 @@ wheels = [
 ]
 
 [[package]]
-name = "diff-xsec"
+name = "genie-diff-scanner"
 source = { editable = "." }
 dependencies = [
     { name = "jax" },

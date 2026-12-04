@@ -14,11 +14,11 @@ import jax
 jax.config.update("jax_enable_x64", True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.core import nieves_correlated_vertex as v
-from diff_xsec.core.contracts import Interaction, Current, Target, Prediction, Measure
-from diff_xsec.core.prediction_adapter import PredictionAdapter
-from diff_xsec.core.compiled import CompiledModel
-from diff_xsec.core.compiled import compile_model, Numerics
+from genie_diff_scanner.core import nieves_correlated_vertex as v
+from genie_diff_scanner.core.contracts import Interaction, Current, Target, Prediction, Measure
+from genie_diff_scanner.core.prediction_adapter import PredictionAdapter
+from genie_diff_scanner.core.compiled import CompiledModel
+from genie_diff_scanner.core.compiled import compile_model, Numerics
 
 assert Path(v.__file__).resolve().is_relative_to(ROOT / "src")
 

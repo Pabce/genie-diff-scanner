@@ -12,8 +12,8 @@ from jax.flatten_util import ravel_pytree
 import numpy as np
 from validate_dis_structure import ROOT,GENIE,source_files,parameters,predictor
 from direct_native_campaign import DirectCampaign,sha
-from diff_xsec.inventory.native import atomic_json
-from diff_xsec.assets.grv98 import load,prepare
+from genie_diff_scanner.inventory.native import atomic_json
+from genie_diff_scanner.assets.grv98 import load,prepare
 
 
 def main():
@@ -76,7 +76,7 @@ def main():
     atomic_json(out/'summary.json',dict(passed=True,profiles=completed,discrete_profiles=discrete,identity_hash=native.identity_hash,
         derivative_budget=3e-5,value_rtol=3e-11,value_atol=3e-13,full_P15_complete=False,
         caveats=['Structure functions only; cross-section/charm-subtraction/integral layers pending','Default0.8 cutoff at native GRV clamp is a nonsmooth domain, not a two-sided derivative fixture','Consumer cutoff coordinates explicitly separated for derivative checks']))
-    paths=[Path(__file__),ROOT/'scripts/validate_dis_structure.py',ROOT/'scripts/direct_native_campaign.py',ROOT/'src/diff_xsec/models/dis_structure.py',ROOT/'src/diff_xsec/models/dis_em.py',ROOT/'src/diff_xsec/assets/grv98.py']
+    paths=[Path(__file__),ROOT/'scripts/validate_dis_structure.py',ROOT/'scripts/direct_native_campaign.py',ROOT/'src/genie_diff_scanner/models/dis_structure.py',ROOT/'src/genie_diff_scanner/models/dis_em.py',ROOT/'src/genie_diff_scanner/assets/grv98.py']
     atomic_json(out/'processing-identity.json',{str(p.relative_to(ROOT)):sha(p) for p in paths})
     print('DIS structure XML/configuration qualification complete',flush=True)
 

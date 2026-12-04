@@ -6,7 +6,7 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.models.free_weak import (llewellyn_smith_cc,ahrens_nc,ls_cc_form_factors,weak_q2_limits,q2_integral,LEPTON_MASSES,PROTON_MASS,NEUTRON_MASS)
+from genie_diff_scanner.models.free_weak import (llewellyn_smith_cc,ahrens_nc,ls_cc_form_factors,weak_q2_limits,q2_integral,LEPTON_MASSES,PROTON_MASS,NEUTRON_MASS)
 
 FIXTURES=json.loads((Path(__file__).resolve().parents[1]/'audit/full-port-execution-2026-10-31/weak/fixtures.json').read_text())['models']
 def fixture(family):return next(x for x in FIXTURES if x['family']==family)

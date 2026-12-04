@@ -5,7 +5,7 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.models import res_spp as spp
+from genie_diff_scanner.models import res_spp as spp
 
 
 def test_all_native_isospin_weights():

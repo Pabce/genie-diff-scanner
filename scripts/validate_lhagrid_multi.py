@@ -14,7 +14,7 @@ import jax
 jax.config.update('jax_enable_x64', True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.assets import lhagrid, lhagrid_multi as lh
+from genie_diff_scanner.assets import lhagrid, lhagrid_multi as lh
 from validate_lhagrid import sha, save
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -35,8 +35,8 @@ def main(lock):
     out.mkdir(parents=True, exist_ok=True)
     acquired = json.loads(ASSET.read_text())
     conf = Path('/opt/homebrew/share/LHAPDF/lhapdf.conf')
-    sources = [Path(__file__), ROOT/'scripts/validate_lhagrid.py', ROOT/'src/diff_xsec/assets/lhagrid.py',
-               ROOT/'src/diff_xsec/assets/lhagrid_multi.py', ROOT/'reference/lhagrid.cxx',
+    sources = [Path(__file__), ROOT/'scripts/validate_lhagrid.py', ROOT/'src/genie_diff_scanner/assets/lhagrid.py',
+               ROOT/'src/genie_diff_scanner/assets/lhagrid_multi.py', ROOT/'reference/lhagrid.cxx',
                Path('/opt/homebrew/opt/lhapdf/lib/libLHAPDF.dylib'), conf,
                Path('/opt/homebrew/include/LHAPDF/KnotArray.h')]
     identity = {str(p): sha(p) for p in sources}

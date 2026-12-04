@@ -6,8 +6,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import nuclear_nieves_coulomb as model,nuclear_coulomb as vc,nuclear_qel_com as com,nuclear_general as nuclear,free_weak as w
-from diff_xsec.numerics.moving_boundary import gauss_legendre
+from genie_diff_scanner.models import nuclear_nieves_coulomb as model,nuclear_coulomb as vc,nuclear_qel_com as com,nuclear_general as nuclear,free_weak as w
+from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
 from validate_nuclear_histogram_quadrature import slot,save
 from validate_nuclear_smith_moniz import verify_xml_namespace
 ROOT=Path(__file__).resolve().parents[1];BASE=ROOT/'audit/full-port-execution-2026-10-31/nuclear-nieves';GENIE=Path('/Users/pbarham/opt/genie-dev')

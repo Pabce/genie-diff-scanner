@@ -6,9 +6,9 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.models import res_basis,nuclear_c12,inelastic_bound as b
-from diff_xsec.observables import c12,inelastic_c12 as f,res_cumulative as rc
-from diff_xsec.inference.fit_spec import FitSpec
+from genie_diff_scanner.models import res_basis,nuclear_c12,inelastic_bound as b
+from genie_diff_scanner.observables import c12,inelastic_c12 as f,res_cumulative as rc
+from genie_diff_scanner.inference.fit_spec import FitSpec
 
 
 def all_bound():

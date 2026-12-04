@@ -6,10 +6,10 @@ import jax.numpy as jnp
 import numpy as np
 import pytest
 
-from diff_xsec.models import nuclear_nieves_transfer as nieves
-from diff_xsec.models import nuclear_nieves_total as total
-from diff_xsec.models import nuclear_qel_transfer as phase
-from diff_xsec.core.contracts import Status
+from genie_diff_scanner.models import nuclear_nieves_transfer as nieves
+from genie_diff_scanner.models import nuclear_nieves_total as total
+from genie_diff_scanner.models import nuclear_qel_transfer as phase
+from genie_diff_scanner.core.contracts import Status
 
 
 def test_transfer_ring_preserves_the_lab_mass_shell_and_recoil():

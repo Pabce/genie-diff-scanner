@@ -2,8 +2,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.models import strange_kaon_azimuth as model
-from diff_xsec.core import Prediction,Status
+from genie_diff_scanner.models import strange_kaon_azimuth as model
+from genie_diff_scanner.core import Prediction,Status
 
 def test_exact_periodic_quadratic_measure_and_coefficient_derivatives(monkeypatch):
     def polynomial(p,e,tl,tk,ct,phi,**kwargs):

@@ -5,7 +5,7 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.models import qel_form_factors as qel
+from genie_diff_scanner.models import qel_form_factors as qel
 
 FIXTURE=Path(__file__).resolve().parents[1]/'audit/full-port-execution-2026-10-31/qel-form-factors/qualified-v1/fixtures.json'
 DATA=json.loads(FIXTURE.read_text())

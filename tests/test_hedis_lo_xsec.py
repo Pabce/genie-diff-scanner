@@ -4,9 +4,9 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.core import Target
-from diff_xsec.core.contracts import Status
-from diff_xsec.models import hedis_lo as sf,hedis_lo_xsec as model
+from genie_diff_scanner.core import Target
+from genie_diff_scanner.core.contracts import Status
+from genie_diff_scanner.models import hedis_lo as sf,hedis_lo_xsec as model
 
 P={k:1. for k in model.KEYS}
 P.update({'MassW':80.4,'MassZ':91.1876,'Rho':.01,'Sin2ThW':.231,

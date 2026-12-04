@@ -4,7 +4,7 @@ from pathlib import Path
 import argparse,json,threading,time
 from direct_native_campaign import DirectCampaign,sha
 from validate_coherent_ar_dependencies import Slot
-from diff_xsec.inventory.native import atomic_json
+from genie_diff_scanner.inventory.native import atomic_json
 ROOT=Path(__file__).resolve().parents[1];BASE=ROOT/'audit/full-port-execution-2026-10-31/mec-general';GENIE=Path('/Users/pbarham/opt/genie-dev');read=lambda p:json.loads(Path(p).read_text())
 PAIRS=(('nn',2000000200),('pn',2000000201),('pp',2000000202))
 def main():
@@ -28,10 +28,10 @@ def main():
    jax.config.update('jax_enable_x64',True)
    import jax.numpy as jnp
    import numpy as np
-   from diff_xsec.models import mec_empirical_tensor as model,mec_empirical,qel_susav2_general as point
-   from diff_xsec.models.nuclear_general import Target,load_fermi_table
-   from diff_xsec.numerics.moving_boundary import gauss_legendre
-   from diff_xsec.core import Status
+   from genie_diff_scanner.models import mec_empirical_tensor as model,mec_empirical,qel_susav2_general as point
+   from genie_diff_scanner.models.nuclear_general import Target,load_fermi_table
+   from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
+   from genie_diff_scanner.core import Status
   reports=[]
   for case in cases:
    name=case['name'];probe=case['probe'];current=case['current'];rows=[[identity['target'],probe,current,cluster,identity['energy']] for pair,cluster in PAIRS];raws=[]

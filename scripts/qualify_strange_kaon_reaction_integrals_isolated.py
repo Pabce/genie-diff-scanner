@@ -20,7 +20,7 @@ def main():
   else:save(out/'inputs.json',inputs)
   for name in ('home','cwd','cache'):(out/name).mkdir(exist_ok=True)
   worker=ROOT/'scripts/strange_kaon_reaction_integrals_isolated_worker.py'
-  receipt=dict(worker_sha256=sha(worker),input_sha256=sha(out/'inputs.json'),physics_sources={**identity['sources'],**{str(p):sha(p) for p in [ROOT/'src/diff_xsec/__init__.py',ROOT/'src/diff_xsec/models/__init__.py',*sorted((ROOT/'src/diff_xsec/core').glob('*.py'))]}},pure_rule_sha256=sha(datafile),launcher_sha256=sha(__file__))
+  receipt=dict(worker_sha256=sha(worker),input_sha256=sha(out/'inputs.json'),physics_sources={**identity['sources'],**{str(p):sha(p) for p in [ROOT/'src/genie_diff_scanner/__init__.py',ROOT/'src/genie_diff_scanner/models/__init__.py',*sorted((ROOT/'src/genie_diff_scanner/core').glob('*.py'))]}},pure_rule_sha256=sha(datafile),launcher_sha256=sha(__file__))
   if (out/'identity.json').exists():assert json.loads((out/'identity.json').read_text())==receipt
   else:save(out/'identity.json',receipt)
   env=dict(PATH='/usr/bin:/bin',HOME=str(out/'home'),XDG_CACHE_HOME=str(out/'cache'),JAX_PLATFORMS='cpu',JAX_ENABLE_X64='true',OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1')

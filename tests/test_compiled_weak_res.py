@@ -6,9 +6,9 @@ import jax
 import numpy as np
 import pytest
 
-from diff_xsec.core import Current, Interaction, Status, Target, compile_model
-from diff_xsec.core.weak_res import DENSITY, TOTAL
-from diff_xsec.models import res_weak as rs
+from genie_diff_scanner.core import Current, Interaction, Status, Target, compile_model
+from genie_diff_scanner.core.weak_res import DENSITY, TOTAL
+from genie_diff_scanner.models import res_weak as rs
 
 jax.config.update('jax_enable_x64', True)
 ROOT = Path(__file__).resolve().parents[1]

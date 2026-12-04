@@ -5,13 +5,13 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.assets.tensors import Tensor, read_tensor, interpolate
-from diff_xsec.models.qe_c12 import (
+from genie_diff_scanner.assets.tensors import Tensor, read_tensor, interpolate
+from genie_diff_scanner.models.qe_c12 import (
     Model, Parameters, density, value_and_jacobian, require_parameters, load_c12,
     OK, NONSMOOTH, INVALID, NONCONVERGED, GEV2_TO_NB,
 )
-from diff_xsec.observables.qe_bins import Bin, integrate_bin, bin_value_and_jacobian, checked_bin
-from diff_xsec.numerics.moving_boundary import gauss_legendre
+from genie_diff_scanner.observables.qe_bins import Bin, integrate_bin, bin_value_and_jacobian, checked_bin
+from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
 
 
 def constant_model():

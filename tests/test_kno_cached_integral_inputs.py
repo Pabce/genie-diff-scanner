@@ -5,8 +5,8 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.core import Current
-from diff_xsec.models import kno_cached_integrals as model
+from genie_diff_scanner.core import Current
+from genie_diff_scanner.models import kno_cached_integrals as model
 
 ROOT=Path(__file__).resolve().parents[1]
 P=json.loads((ROOT/'audit/full-port-execution-2026-10-31/dis-general/kno-integrals-EM-v1/nominal-12.json').read_text())['request']['parameters']

@@ -24,9 +24,9 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
-from diff_xsec.core.compiled import Numerics
-from diff_xsec.core.contracts import Interaction,Target,Current,Status,Measure
-from diff_xsec.core.susav2 import compile_susav2_qe
+from genie_diff_scanner.core.compiled import Numerics
+from genie_diff_scanner.core.contracts import Interaction,Target,Current,Status,Measure
+from genie_diff_scanner.core.susav2 import compile_susav2_qe
 interaction=Interaction(f['probe'],Current(f['current']),Target(f['target'],f['A'],f['Z']),'QEL',f['hit']);measure=Measure(tuple(f['measure']['coordinates']),f['measure']['units'],f['measure']['normalization'],f['measure']['kind'],f['measure']['support_description'])
 model=compile_susav2_qe(f['spec'],interaction=interaction,observable=f['observable'],measure=measure,numerics=Numerics(**f['numerics']))
 p=f['spec']['parameters'];x=jnp.asarray(f['points'])
@@ -38,6 +38,6 @@ process=ctypes.CDLL(None);process._dyld_image_count.restype=ctypes.c_uint32;proc
 images=[process._dyld_get_image_name(i).decode() for i in range(process._dyld_image_count())];assert not any(forbidden(p) or Path(p).name.startswith(('libGFw','libGPh')) for p in images)
 native_modules=[n for n in sys.modules if n.split('.')[0] in ('ROOT','cppyy','genie','pyroot','lhapdf','apfel')];reference_reads=[p for p in reads if (forbidden(p) and Path(p)!=asset_path) or ('/audit/' in p and Path(p)!=fixture_path)]
 assert not native_modules and not reference_reads and not attempts
-sources={str(Path(m.__file__).resolve()):hashlib.sha256(Path(m.__file__).read_bytes()).hexdigest() for n,m in tuple(sys.modules.items()) if n.startswith('diff_xsec') and getattr(m,'__file__','').endswith('.py')}
+sources={str(Path(m.__file__).resolve()):hashlib.sha256(Path(m.__file__).read_bytes()).hexdigest() for n,m in tuple(sys.modules.items()) if n.startswith('genie_diff_scanner') and getattr(m,'__file__','').endswith('.py')}
 r=dict(passed=True,name=f['name'],evaluation='direct unwrapped batch evaluation',values=value.tolist(),value_scaled=error,value_status=np.asarray(raw.value_status).tolist(),raw_gradient_status=np.asarray(raw.gradient_status).tolist(),loaded_images=images,native_modules=native_modules,forbidden_attempts=attempts,reference_reads=reference_reads,explicit_asset_reads=sorted(set(p for p in reads if Path(p)==asset_path)),fixture_sha256=hashlib.sha256(fixture_path.read_bytes()).hexdigest(),production_source_hashes=sources,isolated=True,cwd=str(Path.cwd().resolve()),home=str(Path.home().resolve()))
 tmp=output.with_suffix('.tmp');tmp.write_bytes(gzip.compress((json.dumps(r,indent=2,allow_nan=False)+'\n').encode(),mtime=0));tmp.replace(output);print('Direct unwrapped batch value passed',flush=True)

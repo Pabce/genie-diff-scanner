@@ -4,10 +4,10 @@ jax.config.update('jax_enable_x64',True)
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from diff_xsec.models import nuclear_c12 as n,inelastic_bound as b,res_em,dis_join
-from diff_xsec.models.tensor_em import INVALID,NONCONVERGED
-from diff_xsec.observables import inelastic_c12 as f
-from diff_xsec.numerics.moving_boundary import gauss_legendre
+from genie_diff_scanner.models import nuclear_c12 as n,inelastic_bound as b,res_em,dis_join
+from genie_diff_scanner.models.tensor_em import INVALID,NONCONVERGED
+from genie_diff_scanner.observables import inelastic_c12 as f
+from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
 from test_res_dis import grid
 
 
@@ -59,7 +59,7 @@ def test_binding_masses_and_unsupported_branch_rejection():
 
 
 def test_all_continuous_inputs_are_selectable_without_losing_other_sections():
-    from diff_xsec.models.nuclear_parameters import items,get,replace
+    from genie_diff_scanner.models.nuclear_parameters import items,get,replace
     p=f.Parameters();entries=items(p)
     assert len(entries)==97 and len(set(k for k,_ in entries))==97
     for name,value in entries:

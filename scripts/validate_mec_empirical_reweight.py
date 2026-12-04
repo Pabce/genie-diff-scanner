@@ -17,9 +17,9 @@ jax.config.update('jax_enable_x64', True)
 import jax.numpy as jnp
 import numpy as np
 from direct_native_campaign import DirectCampaign, sha
-from diff_xsec.inventory.native import atomic_json
-from diff_xsec.models import mec_empirical_reweight as m
-from diff_xsec.numerics.moving_boundary import gauss_legendre
+from genie_diff_scanner.inventory.native import atomic_json
+from genie_diff_scanner.models import mec_empirical_reweight as m
+from genie_diff_scanner.numerics.moving_boundary import gauss_legendre
 
 ROOT = Path(__file__).resolve().parents[1]
 GENIE = Path('/Users/pbarham/opt/genie-dev')
@@ -72,8 +72,8 @@ def main():
     ap.add_argument('--current', choices=('CC','NC'), default='CC')
     ap.add_argument('--q3max', type=float)
     args = ap.parse_args(); out=args.out.resolve(); out.mkdir(parents=True, exist_ok=True)
-    sources = [Path(__file__), ROOT/'src/diff_xsec/models/mec_empirical_reweight.py',
-               ROOT/'src/diff_xsec/models/mec_empirical.py', ROOT/'reference/mec_empirical_reweight.cxx']
+    sources = [Path(__file__), ROOT/'src/genie_diff_scanner/models/mec_empirical_reweight.py',
+               ROOT/'src/genie_diff_scanner/models/mec_empirical.py', ROOT/'reference/mec_empirical_reweight.cxx']
     hashes = {str(p.relative_to(ROOT)):sha(p) for p in sources}
     identity_path = out/'source-identity.json'
     if identity_path.exists():

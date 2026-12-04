@@ -4,9 +4,9 @@ import jax
 jax.config.update('jax_enable_x64',True)
 import numpy as np
 import pytest
-from diff_xsec.observables.adaptive_c12 import AdaptiveFold,AdaptiveComponent
-from diff_xsec.observables.inelastic_c12 import rules
-from diff_xsec.numerics.refinement import Budget,RefinementFailure
+from genie_diff_scanner.observables.adaptive_c12 import AdaptiveFold,AdaptiveComponent
+from genie_diff_scanner.observables.inelastic_c12 import rules
+from genie_diff_scanner.numerics.refinement import Budget,RefinementFailure
 
 
 def make_folds(factory,calls):
